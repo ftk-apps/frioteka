@@ -41,7 +41,8 @@ h1,h2,.ff{font-family:"Fredoka One",sans-serif;font-weight:400}
 .top{display:flex;align-items:center;gap:6px}
 .ico{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:22px}
 .ico:active{background:rgba(255,255,255,.15)}
-.ico.oc{visibility:hidden}
+.ico.cero{flex-direction:column;font-size:20px;line-height:1;width:50px}
+.ico.cero small{font-family:Nunito;font-size:10px;font-weight:800;margin-top:2px}
 .logo{font-family:"Fredoka One",sans-serif;font-size:22px;flex:1;text-align:center;line-height:1.1}
 .logo small{display:block;font-family:Nunito;font-size:11px;font-weight:700;opacity:.85}
 .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin:8px 6px 0;overflow:hidden}
@@ -147,7 +148,7 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
   <div class="top">
     <button class="ico" id="bAtras" aria-label="Volver">←</button>
     <div class="logo" id="tit">Armá tu semana<small>FRIOTEKA</small></div>
-    <button class="ico oc" aria-hidden="true">←</button>
+    <button class="ico cero" id="bCero" aria-label="Empezar de cero">↺<small>De cero</small></button>
   </div>
   <div class="bar" id="bar"><i id="barI"></i></div>
 </div>
@@ -299,13 +300,13 @@ function pintar(){
   if(VISTA==="quiz"){
     var q=PREG[PASO];$("bar").style.display="block";$("barI").style.width=((PASO+1)/PREG.length*100)+"%";
     $("tit").innerHTML="Armá tu semana<small>Pregunta "+(PASO+1)+" de "+PREG.length+"</small>";
-    $("bAtras").style.visibility=(PASO>0||ST.plan)?"visible":"hidden";
+    $("bAtras").style.visibility=(PASO>0||ST.plan)?"visible":"hidden";$("bCero").style.visibility=(PASO>0||ST.plan)?"visible":"hidden";
     m.innerHTML='<div class="q"><h2>'+q.t+'</h2><div class="sub">'+q.s+'</div>'+q.h()+'</div>';
     var ult=PASO===PREG.length-1;
     pie.innerHTML='<div class="foot"><button class="big" id="bSig"'+(q.ok()?"":" disabled")+'>'+(ult?"Armar mi semana 🍳":"Continuar")+'</button></div>';
     var r=$("rng");if(r)r.oninput=function(){S.presu=+r.value;S.barato=false;$("mto").textContent=fmt(S.presu);$("mto").className="monto";document.querySelectorAll('[data-k=barato]').forEach(function(b){b.classList.remove("on");});};
     return;}
-  $("bar").style.display="none";
+  $("bar").style.display="none";$("bCero").style.visibility="visible";
   if(VISTA==="receta"){pintarReceta(m,pie);return;}
   if(VISTA==="lista"){pintarLista(m,pie);return;}
   if(VISTA==="pedido"){pintarPedido(m,pie);return;}
@@ -427,6 +428,7 @@ document.addEventListener("click",function(e){
   if(t.id==="bOtra"){armarPlan();ST.hechos={};guardar();pintar();return;}
   if(t.id==="bCocine"){var s=RECV.slot;ST.hechos[s]=!ST.hechos[s];guardar();pintar();return;}
   if(t.id==="bRe"){VISTA="quiz";PASO=0;pintar();return;}
+  if(t.id==="bCero"){if(ST.plan&&ST.plan.length&&!confirm("¿Empezar de cero? Se borra tu semana y tus respuestas."))return;FP="";ST={S:JSON.parse(JSON.stringify(S0)),plan:null,checks:{},hechos:{}};S=ST.S;guardar();VISTA="quiz";PASO=0;pintar();return;}
   if(t.id==="bBorrar"){ST={S:JSON.parse(JSON.stringify(S0)),plan:null,checks:{},hechos:{}};S=ST.S;guardar();VISTA="quiz";PASO=0;pintar();return;}
   if(t.id==="bEnviar"){enviar();return;}
   if(t.id==="bVolverSem"){VISTA="sem";TAB="sem";pintar();return;}
