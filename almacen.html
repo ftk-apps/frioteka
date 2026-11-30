@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>❄ FRIOTEKA — Almacén (prueba)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyC5voDKO_imN8QqRRpjMQdwV7QILrJw40g",
+  authDomain: "frioteka-preventista.firebaseapp.com",
+  projectId: "frioteka-preventista",
+  storageBucket: "frioteka-preventista.firebasestorage.app",
+  messagingSenderId: "212598423220",
+  appId: "1:212598423220:web:aee51bc39626b3c08621e1"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+window._guardarPendienteCliente = async function(pend){
+  try {
+    const snap = await getDoc(doc(db,"datos","pendientes"));
+    var lista = snap.exists() ? snap.data().lista : [];
+    lista.unshift(pend);
+    if(lista.length>200) lista=lista.slice(0,200);
+    await setDoc(doc(db,"datos","pendientes"),{lista:lista});
+  } catch(e){ console.warn("Firebase error:",e); }
+};
+</script>
+<style>
+:root{--rojo:#D90812;--rojo2:#A8060E;--rosa:#FDEBEC;--bg:#F4F2EF;--card:#fff;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE;}
+body.may{--rojo:#1565C0;--rojo2:#0D47A1;--rosa:#E3EEFB}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);max-width:520px;margin:0 auto;padding-bottom:120px;min-height:100vh;transition:background .2s}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+.hdr{position:sticky;top:0;z-index:30;background:var(--rojo);color:#fff;padding:10px 14px 12px;border-radius:0 0 18px 18px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:22px;position:relative}
+.ico:active{background:rgba(255,255,255,.15)}
+.logo{font-family:"Fredoka One",sans-serif;font-size:24px;letter-spacing:.5px;line-height:1.1}
+.badge{position:absolute;top:2px;right:0;background:#fff;color:var(--rojo);font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 4px}
+.modo{display:inline-block;margin-top:4px;background:#fff;color:var(--rojo2);font-size:12px;font-weight:800;border-radius:10px;padding:2px 10px}
+.buscar{margin-top:8px;background:#fff;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--gris)}
+.buscar input{flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:10px 0;background:none;color:var(--txt);min-width:0}
+.tabs{position:sticky;top:112px;z-index:25;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:7px 14px;border-radius:20px;background:#fff;border:1px solid var(--linea);font-size:14px;font-weight:700;color:#444;white-space:nowrap}
+.tab.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.promo{margin:4px 14px 6px;background:var(--rojo);color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.promo b{font-family:"Fredoka One",sans-serif;font-size:20px;font-weight:400;display:block}
+.promo small{font-size:13px;opacity:.95}
+.promo .pc{font-size:30px;line-height:1}
+.sec{padding:14px 14px 4px;scroll-margin-top:170px}
+.sec h2{font-family:"Fredoka One",sans-serif;font-weight:400;font-size:19px;color:var(--rojo2);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h2 span{font-family:Nunito,sans-serif;font-size:12px;color:var(--gris);font-weight:600}
+.row{background:var(--card);border-radius:14px;padding:9px;display:flex;gap:11px;align-items:center;margin-bottom:8px}
+.ph{width:64px;height:64px;border-radius:10px;background:var(--rosa);flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--rojo);font-size:24px}
+.ph img{width:100%;height:100%;object-fit:contain;background:#fff}
+.ph img.togo{object-fit:cover;cursor:zoom-in}
+.info{flex:1;min-width:0}
+.nom{font-size:14px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cod{font-size:12px;color:var(--gris);margin-top:2px}
+.tag{display:inline-block;background:var(--rosa);color:var(--rojo2);font-weight:800;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px}
+.tag.mv{background:#FFF1CC;color:#7A5200}
+.pre{font-size:17px;font-weight:800;margin-top:3px}
+.pre.of{color:var(--rojo2)}
+.pre small{font-size:12px;color:var(--gris);font-weight:600}
+.ctl{display:flex;align-items:center;gap:6px;flex:none}
+.b{width:38px;height:38px;border-radius:10px;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.b.mas{background:var(--rojo);color:#fff}
+.b.men{border:1.5px solid var(--rojo);color:var(--rojo)}
+.cant{min-width:20px;text-align:center;font-weight:800}
+.vacio{text-align:center;color:var(--gris);padding:30px 10px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;z-index:30;background:#fff;border-top:1px solid var(--linea);padding:8px 14px calc(22px + env(safe-area-inset-bottom))}
+.aviso{font-size:12px;font-weight:700;color:#555;text-align:center;margin-bottom:6px;display:none}
+.aviso.ok{color:#1B7D33}
+.verped{width:100%;background:var(--rojo);color:#fff;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px}
+.verped.off{background:#D8D3CD}
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.velo.on{opacity:1;pointer-events:auto}
+.menu{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:330px;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:16px 14px 30px}
+.menu.on{transform:none}
+.mcab{background:var(--rojo);border-radius:18px;color:#fff;text-align:center;padding:18px 12px}
+.mlogo{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--rojo);font-family:"Fredoka One",sans-serif;font-size:17px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.mcab b{font-size:16px;display:block}.mcab small{opacity:.9;font-size:13px}
+.mit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 8px;border-bottom:1px solid var(--linea);font-size:15px;font-weight:700}
+.mit i{width:30px;height:30px;border-radius:9px;background:var(--rosa);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;flex:none}
+.mit span{margin-left:auto;color:#bbb}
+.mit.dest{background:var(--rosa);border-radius:12px;border:0;margin-top:8px;color:var(--rojo2)}
+.mtit{font-size:12px;font-weight:800;color:var(--gris);margin:16px 8px 4px;text-transform:uppercase;letter-spacing:.5px}
+.hoja{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:520px;max-height:90vh;background:var(--bg);z-index:50;border-radius:22px 22px 0 0;transition:transform .25s;display:flex;flex-direction:column}
+.hoja.on{transform:translate(-50%,0)}
+.hcab{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#fff;border-radius:22px 22px 0 0;border-bottom:1px solid var(--linea)}
+.hcab h3{font-family:"Fredoka One",sans-serif;font-weight:400;font-size:20px;color:var(--rojo2)}
+.hcuerpo{overflow-y:auto;padding:12px 14px 24px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:10px 4px}
+.campo{margin-top:10px}
+.campo label{font-size:13px;font-weight:700;color:#555;display:block;margin-bottom:4px}
+.campo input{width:100%;border:1px solid var(--linea);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff}
+.pagos{display:flex;gap:8px;flex-wrap:wrap}
+.pago{padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--linea);font-weight:700;font-size:14px}
+.pago.on{border-color:var(--rojo);background:var(--rosa);color:var(--rojo2)}
+.wa{width:100%;margin-top:14px;background:#1F9D55;color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:16px}
+.pie{margin:18px 14px 8px;background:#fff;border-radius:16px;padding:18px 16px;text-align:center}
+.pie p{font-size:14px;line-height:1.45;color:#444}
+.waof{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:#1F9D55;color:#fff;border-radius:14px;padding:13px 18px;font-weight:800;font-size:15px;width:100%}
+.err{color:#B3261E;font-size:13px;font-weight:700;margin-top:8px;display:none}
+.listo{position:fixed;inset:0;z-index:60;background:var(--rojo);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.listo.on{display:flex}
+.listo .big{font-size:64px;margin-bottom:12px}
+.listo h3{font-family:"Fredoka One",sans-serif;font-weight:400;font-size:28px;margin-bottom:8px}
+.listo p{font-size:15px;opacity:.95;margin-bottom:6px;max-width:320px;line-height:1.5}
+.listo button{margin-top:22px;background:#fff;color:var(--rojo);border-radius:14px;padding:14px 30px;font-weight:800;font-size:16px}
+#togoZoom{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:500;padding:20px}
+#togoZoom img{max-width:100%;max-height:100%;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.menu,.hoja,.velo{transition:none}}
+.ph .emo{font-size:26px}
+.hint{font-size:11px;color:var(--gris);font-weight:600}
+.nota{margin:6px 14px 0;background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;color:#555;font-weight:600}
+.lin{display:flex;justify-content:space-between;gap:8px;padding:8px 4px;border-bottom:1px solid var(--linea);font-size:14px}
+.lin small{display:block;color:var(--gris);font-size:12px}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="top">
+    <span class="ico" aria-hidden="true">🧂</span>
+    <div style="text-align:center"><div class="logo">FRIOTEKA</div><div class="modo">Almacén</div></div>
+    <button class="ico" id="bCarro" aria-label="Ver pedido">🛒<span class="badge" id="badge">0</span></button>
+  </div>
+  <label class="buscar"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Buscar producto o código" aria-label="Buscar producto o código"></label>
+</header>
+<nav class="tabs" id="tabs" aria-label="Familias"></nav>
+<div class="nota" id="nota"></div>
+<main id="lista"></main>
+<div class="bar"><button class="verped off" id="bVer"><span id="cantTxt">Tu pedido está vacío</span><span id="totTxt">$0</span></button></div>
+<div class="velo" id="velo"></div>
+<section class="hoja" id="hoja" aria-label="Tu pedido">
+  <div class="hcab"><h3>Tu pedido</h3><button class="ico" id="bCerrar" aria-label="Cerrar" style="color:#555">✕</button></div>
+  <div class="hcuerpo">
+    <div id="detalle"></div>
+    <div class="tot"><span>Total</span><span id="totFin">$0</span></div>
+    <div class="campo"><label for="fNom">Tu nombre *</label><input id="fNom" autocomplete="name"></div>
+    <div class="campo"><label for="fDir">Dirección de entrega *</label><input id="fDir" autocomplete="street-address" placeholder="Calle, número, barrio"></div>
+    <div class="campo"><label for="fTel">Teléfono</label><input id="fTel" inputmode="tel" autocomplete="tel"></div>
+    <div class="campo"><label>Forma de pago *</label><div class="pagos" id="pagos"><button class="pago" data-p="efectivo">💵 Efectivo</button><button class="pago" data-p="transferencia">🏦 Transferencia</button></div></div>
+    <div class="err" id="err">Completá nombre, dirección y forma de pago.</div>
+    <button class="wa" id="bEnviar">Enviar pedido por WhatsApp</button>
+  </div>
+</section>
+<div class="listo" id="listo"><div class="big">🎉</div><h3>¡Pedido enviado!</h3><p>Llegó al local. Terminá de confirmarlo por WhatsApp.</p><p id="listoTot"></p><button id="bOtro">Seguir comprando</button></div>
+
+<script>
+/* ============================================================
+   ALMACÉN — app de prueba (OK de Banchi 30/11/2026). Va a entrar al Catálogo clientes.
+   Datos: almacen.json, armado con tools/almacen_datos.py desde APP CLIENTE\datos\ALMACEN_APP.xlsx
+   (dueño: Precios almacén). Solo precio minorista. Lo de balanza se vende de a 250 g.
+   Fotos: Open Food Facts por código de barras; si no hay, ícono.
+   ============================================================ */
+var WA_NUM="5493541613373";
+var $=function(i){return document.getElementById(i);};
+function fmt(n){return "$ "+Math.round(n).toLocaleString("es-AR");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var D={productos:[],fecha:""};
+(function(){try{var x=new XMLHttpRequest();x.open("GET","almacen.json?v="+Date.now(),false);x.send();if(x.status===200){D=JSON.parse(x.responseText);try{localStorage.setItem("ftkAlmDat",x.responseText);}catch(e){}}}catch(e){}
+  if(!D.productos.length){try{D=JSON.parse(localStorage.getItem("ftkAlmDat"))||D;}catch(e){}}})();
+var PRODS=D.productos.filter(function(p){return !p.soloGestion&&p.precio>0;});
+var PX={};PRODS.forEach(function(p){PX[p.cod]=p;});
+var FAMS=[];PRODS.forEach(function(p){if(FAMS.indexOf(p.fam)<0)FAMS.push(p.fam);});
+var ORDEN=["Despensa","Condimentos y salsas","Lácteos, fiambres y huevos","Panificados y masas","Bebidas"];
+FAMS.sort(function(a,b){return (ORDEN.indexOf(a)+99)%99-(ORDEN.indexOf(b)+99)%99;});
+var EMO={"Despensa":"🥫","Condimentos y salsas":"🧂","Lácteos, fiambres y huevos":"🧀","Panificados y masas":"🍞","Bebidas":"🥤"};
+var CAR={};try{CAR=JSON.parse(localStorage.getItem("ftkAlmCar"))||{};}catch(e){}
+Object.keys(CAR).forEach(function(k){if(!PX[k])delete CAR[k];});
+var FP="",FOTOS={};try{FOTOS=JSON.parse(localStorage.getItem("ftkAlmFotos"))||{};}catch(e){}
+function guardar(){try{localStorage.setItem("ftkAlmCar",JSON.stringify(CAR));}catch(e){}}
+
+function precioTxt(p){return p.kilo?fmt(p.precio)+' <small>el kilo · se vende de a 250 g</small>':fmt(p.precio);}
+function cantTxt(p,c){return p.kilo?(c>=1?String(c).replace(".",",")+" kg":Math.round(c*1000)+" g"):String(c);}
+function sub(p,c){return p.precio*c;}
+function pintar(){
+  var q=$("q").value.trim().toLowerCase(),h="";
+  FAMS.forEach(function(f){var L=PRODS.filter(function(p){return p.fam===f&&(!q||p.nom.toLowerCase().indexOf(q)>=0||p.cod.indexOf(q)>=0);});
+    if(!L.length)return;
+    h+='<section class="sec" id="f'+FAMS.indexOf(f)+'"><h2>'+EMO[f]+' '+esc(f)+' <span>'+L.length+'</span></h2>';
+    L.forEach(function(p){var c=CAR[p.cod]||0;
+      h+='<div class="row"><div class="ph" data-foto="'+esc(p.cod)+'">'+fotoHtml(p)+'</div><div class="info"><div class="nom">'+esc(p.nom)+'</div><div class="cod">Cód. '+esc(p.cod)+'</div><div class="pre">'+precioTxt(p)+'</div></div>'+
+        '<div class="ctl">'+(c?'<button class="b men" data-m="'+esc(p.cod)+'" aria-label="Sacar uno">−</button><span class="cant">'+cantTxt(p,c)+'</span>':'')+'<button class="b mas" data-s="'+esc(p.cod)+'" aria-label="Agregar">+</button></div></div>';});
+    h+='</section>';});
+  $("lista").innerHTML=h||'<div class="vacio">No encontramos ese producto.</div>';
+  $("tabs").innerHTML=FAMS.map(function(f,i){return '<button class="tab" data-t="'+i+'">'+EMO[f]+' '+esc(f)+'</button>';}).join("");
+  barra();observar();}
+function fotoHtml(p){var u=FOTOS[p.cod];return u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.parentNode.innerHTML=\'<span class=emo>'+EMO[p.fam]+'</span>\'">':'<span class="emo">'+EMO[p.fam]+'</span>';}
+/* fotos: Open Food Facts por código de barras, solo cuando la fila se ve */
+var pedidas={};
+function observar(){if(!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);buscarFoto(e.target.dataset.foto);});},{rootMargin:"200px"});
+  document.querySelectorAll("[data-foto]").forEach(function(el){if(!(el.dataset.foto in FOTOS))io.observe(el);});}
+function buscarFoto(c){if(pedidas[c]||c.length<8)return;pedidas[c]=1;
+  fetch("https://world.openfoodfacts.org/api/v2/product/"+c+".json?fields=image_front_small_url").then(function(r){return r.json();}).then(function(j){
+    var u=j&&j.product&&j.product.image_front_small_url||"";FOTOS[c]=u;try{localStorage.setItem("ftkAlmFotos",JSON.stringify(FOTOS));}catch(e){}
+    if(u)document.querySelectorAll('[data-foto="'+c+'"]').forEach(function(el){el.innerHTML=fotoHtml(PX[c]);});}).catch(function(){});}
+function totales(){var n=0,t=0;Object.keys(CAR).forEach(function(k){var p=PX[k];n+=p.kilo?1:CAR[k];t+=sub(p,CAR[k]);});return {n:n,t:t};}
+function barra(){var T=totales();$("badge").style.display=T.n?"flex":"none";$("badge").textContent=T.n;
+  $("bVer").className="verped"+(T.n?"":" off");$("cantTxt").textContent=T.n?"Ver pedido · "+T.n+" producto"+(T.n>1?"s":""):"Tu pedido está vacío";$("totTxt").textContent=fmt(T.t);}
+function cambiar(c,d){var p=PX[c];var v=Math.round(((CAR[c]||0)+d*p.paso)*100)/100;if(v<=0)delete CAR[c];else CAR[c]=v;guardar();var y=window.scrollY;pintar();window.scrollTo(0,y);if($("hoja").classList.contains("on"))detalle();}
+function detalle(){var ks=Object.keys(CAR);
+  $("detalle").innerHTML=ks.length?ks.map(function(k){var p=PX[k],c=CAR[k];return '<div class="lin"><div>'+esc(p.nom)+'<small>Cód. '+esc(k)+' · '+cantTxt(p,c)+(p.kilo?' (aprox., por peso)':' x '+fmt(p.precio))+'</small></div><div style="display:flex;gap:6px;align-items:center"><button class="b men" data-m="'+esc(k)+'" aria-label="Sacar uno">−</button><b>'+fmt(sub(p,c))+'</b></div></div>';}).join(""):'<div class="vacio">Todavía no agregaste productos.</div>';
+  $("totFin").textContent=fmt(totales().t);}
+function abrir(on){$("hoja").classList.toggle("on",on);$("velo").classList.toggle("on",on);if(on)detalle();}
+function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
+function enviar(){var nom=$("fNom").value.trim(),dir=$("fDir").value.trim(),tel=$("fTel").value.trim(),ks=Object.keys(CAR);
+  if(!nom||!dir||!FP||!ks.length){$("err").style.display="block";return;}$("err").style.display="none";
+  var T=totales(),m="🧂 *PEDIDO ALMACÉN — FRIOTEKA*\n📋 "+nom+"\n📍 "+dir+"\n"+(tel?"📱 "+tel+"\n":"")+"💳 "+FP.charAt(0).toUpperCase()+FP.slice(1)+"\n\n";
+  var items=ks.map(function(k){var p=PX[k],c=CAR[k];m+="• ["+k+"] "+p.nom+" x"+cantTxt(p,c)+" = "+fmt(sub(p,c))+"\n";return {cod:k,nom:p.nom,cant:c,unid:p.kilo?"kg":"u",precio:p.precio,subtotal:sub(p,c),almacen:true};});
+  m+="\n💰 *TOTAL: "+fmt(T.t)+"*";if(ks.some(function(k){return PX[k].kilo;}))m+="\n(lo que va por peso se ajusta al pesarlo)";
+  var f=fecha();
+  var pend={id:Date.now(),origen:"cliente-web",almacen:true,fecha:f.fecha,hora:f.hora,cliente:nom,dir:dir,tel:tel,fpago:FP,total:T.t,items:items,estado:"pendiente"};
+  if(window._guardarPendienteCliente)window._guardarPendienteCliente(pend);
+  window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(m),"_blank");
+  $("listoTot").textContent="Total "+fmt(T.t);CAR={};guardar();abrir(false);pintar();$("listo").classList.add("on");}
+document.addEventListener("click",function(e){var t=e.target.closest("button,[data-t]");if(!t)return;
+  if(t.dataset.s){cambiar(t.dataset.s,1);return;}
+  if(t.dataset.m){cambiar(t.dataset.m,-1);return;}
+  if(t.dataset.t!=null){var s=$("f"+t.dataset.t);if(s)s.scrollIntoView({behavior:"smooth"});return;}
+  if(t.dataset.p){FP=t.dataset.p;document.querySelectorAll(".pago").forEach(function(b){b.classList.toggle("on",b.dataset.p===FP);});return;}
+  if(t.id==="bVer"||t.id==="bCarro"){if(Object.keys(CAR).length)abrir(true);return;}
+  if(t.id==="bCerrar"){abrir(false);return;}
+  if(t.id==="bEnviar"){enviar();return;}
+  if(t.id==="bOtro"){$("listo").classList.remove("on");return;}});
+$("velo").onclick=function(){abrir(false);};
+$("q").oninput=pintar;
+$("nota").innerHTML="🧪 Prueba del almacén · "+PRODS.length+" productos · precios al "+esc(D.fecha||"—")+". Precio de mostrador; lo que va por balanza se ajusta al pesarlo.";
+pintar();
+</script>
+</body>
+</html>
