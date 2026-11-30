@@ -3,10 +3,10 @@
 Fuentes (todas de solo lectura para Apps):
   - CHEF\\PRUEBA_ARMA_TU_SEMANA.html  -> piezas, ingredientes con opciones y combinaciones (las arma Chef)
   - APP CLIENTE\\datos\\RECETAS.xlsx   -> alérgenos, estilo y minutos de cada pieza; pasos de las recetas
-  - APP CLIENTE\\datos\\ALMACEN_APP.xlsx -> precio de almacén (dueño: Precios almacén)
+  - almacen.json (app de almacén) -> precio de almacén del sistema t051 + ALMACEN_APP
 Los congelados NO se guardan acá: la app los lee en vivo de precios.json.
 
-Uso: python3 tools/arma_semana_datos.py <PRUEBA.html> <RECETAS.xlsx> <ALMACEN_APP.xlsx> <salida.json>
+Uso: python3 tools/arma_semana_datos.py <PRUEBA.html> <RECETAS.xlsx> <almacen.json> <salida.json>
 """
 import json, re, sys
 import openpyxl
@@ -67,15 +67,13 @@ for c in D["combos"]:
         if pre:
             c["r"] = pre[0]
 
-wa = openpyxl.load_workbook(almacen, data_only=True)["ALMACEN_APP"]
+# almacén: almacen.json de la app de almacén (precios del sistema t051 + ALMACEN_APP de Precios almacén)
 alm = {}
-for r in wa.iter_rows(min_row=2, values_only=True):
-    if r[0] and r[2]:
-        alm[str(r[0]).strip()] = {"n": str(r[1]), "p": float(r[2]), "f": str(r[3] or ""),
-                                  "kilo": str(r[4] or "").lower().startswith("s"), "app": str(r[5] or "")}
-
+for p in json.load(open(almacen, encoding="utf-8"))["productos"]:
+    if p.get("precio", 0) > 0:
+        alm[str(p["cod"])] = {"n": p["nom"], "p": float(p["precio"]), "f": p.get("fecha", ""), "kilo": bool(p.get("kilo")), "app": "Sí"}
 prods = {c: {"n": v["n"], "p": v["p"], "k": v["k"]} for c, v in D["prods"].items()}
-out = {"fuente": "piezas y combinaciones: CHEF\\PRUEBA_ARMA_TU_SEMANA.html · alérgenos, estilo y pasos: APP CLIENTE\\datos\\RECETAS.xlsx · almacén: APP CLIENTE\\datos\\ALMACEN_APP.xlsx",
+out = {"fuente": "piezas y combinaciones: CHEF\\PRUEBA_ARMA_TU_SEMANA.html · alérgenos, estilo y pasos: APP CLIENTE\\datos\\RECETAS.xlsx · almacén: almacen.json (sistema t051 + ALMACEN_APP)",
        "pieces": D["pieces"], "combos": D["combos"], "prodsChef": prods, "almacen": alm, "pasos": pasos}
 json.dump(out, open(salida, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("piezas", len(D["pieces"]), "combinaciones", len(D["combos"]), "con receta", sum(1 for c in D["combos"] if c.get("r")),
