@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>❄ FRIOTEKA — Armá tu semana (nueva)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="precios.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyC5voDKO_imN8QqRRpjMQdwV7QILrJw40g",
+  authDomain: "frioteka-preventista.firebaseapp.com",
+  projectId: "frioteka-preventista",
+  storageBucket: "frioteka-preventista.firebasestorage.app",
+  messagingSenderId: "212598423220",
+  appId: "1:212598423220:web:aee51bc39626b3c08621e1"
+});
+const db = getFirestore(app);
+/* Mismo camino que los pedidos del Catálogo clientes: datos/pendientes → Gestión */
+window._guardarPendienteCliente = async function(pend){
+  try {
+    const snap = await getDoc(doc(db,"datos","pendientes"));
+    var lista = snap.exists() ? snap.data().lista : [];
+    lista.unshift(pend);
+    if(lista.length>200) lista=lista.slice(0,200);
+    await setDoc(doc(db,"datos","pendientes"),{lista:lista});
+  } catch(e){ console.warn("Firebase error:",e); }
+};
+</script>
+<style>
+:root{--rojo:#D90812;--rojo2:#A8060E;--rosa:#FDEBEC;--bg:#F4F2EF;--card:#fff;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE;--verde:#1E8E3E}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:110px}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+a{color:inherit}
+h1,h2,.ff{font-family:"Fredoka One",sans-serif;font-weight:400}
+.hdr{position:sticky;top:0;z-index:30;background:var(--rojo);color:#fff;padding:10px 12px 12px;border-radius:0 0 18px 18px}
+.top{display:flex;align-items:center;gap:6px}
+.ico{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:22px}
+.ico:active{background:rgba(255,255,255,.15)}
+.ico.cero{flex-direction:column;font-size:20px;line-height:1;width:50px}
+.ico.cero small{font-family:Nunito;font-size:10px;font-weight:800;margin-top:2px}
+.logo{font-family:"Fredoka One",sans-serif;font-size:22px;flex:1;text-align:center;line-height:1.1}
+.logo small{display:block;font-family:Nunito;font-size:11px;font-weight:700;opacity:.85}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin:8px 6px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:3px;transition:width .25s}
+.wrap{padding:16px 14px}
+.q h2{font-size:25px;line-height:1.15;margin:6px 2px 4px}
+.q .sub{color:var(--gris);font-size:14px;margin:0 2px 18px}
+.opts{display:grid;gap:10px}
+.opts.g2{grid-template-columns:1fr 1fr}
+.op{background:#fff;border:2px solid var(--linea);border-radius:16px;padding:14px;text-align:left;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;min-height:58px;position:relative}
+.op .e{font-size:24px}
+.op small{display:block;font-weight:600;color:var(--gris);font-size:12px}
+.op.on{border-color:var(--rojo);background:var(--rosa)}
+.op.on::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--rojo);font-weight:800}
+.cnt{background:#fff;border-radius:18px;padding:18px;text-align:center;margin-bottom:12px}
+.cnt .row{display:flex;align-items:center;justify-content:center;gap:22px}
+.cnt .n{font-family:"Fredoka One";font-size:46px;color:var(--rojo);min-width:60px}
+.cnt .l{color:var(--gris);font-weight:700;font-size:14px}
+.rb{width:52px;height:52px;border-radius:50%;background:var(--rosa);color:var(--rojo);font-size:28px;font-weight:800}
+.dias{display:flex;gap:6px;justify-content:center}
+.dia{width:44px;height:54px;border-radius:14px;background:#fff;border:2px solid var(--linea);font-family:"Fredoka One";font-size:20px}
+.dia.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.monto{text-align:center;font-family:"Fredoka One";font-size:40px;color:var(--rojo);margin:20px 0 4px}
+.monto.off{color:var(--gris);opacity:.5}
+input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
+.rng{display:flex;justify-content:space-between;color:var(--gris);font-size:12px;font-weight:700}
+.coc{background:#fff;border-radius:18px;padding:10px;margin-bottom:12px}
+.coc svg{width:100%;display:block}
+.coc g[data-ap]{cursor:pointer}
+.coc g[data-ap] .mk{fill:#fff;stroke:#C9C2BA;stroke-width:3}
+.coc g[data-ap].on .mk{stroke:var(--rojo);fill:var(--rosa)}
+.coc g[data-ap] .ck{display:none}
+.coc g[data-ap].on .ck{display:block}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:12px 14px 18px;background:linear-gradient(transparent,var(--bg) 30%);max-width:520px;margin:0 auto;z-index:20}
+.big{width:100%;background:var(--rojo);color:#fff;border-radius:16px;padding:16px;font-weight:800;font-size:17px;box-shadow:0 6px 16px rgba(217,8,18,.25)}
+.big:disabled{background:#D9D3CC;box-shadow:none}
+.big.sec{background:#fff;color:var(--rojo);border:2px solid var(--rojo);box-shadow:none}
+.tot{background:var(--rojo);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.tot .t1{font-size:13px;font-weight:700;opacity:.9}
+.tot .t2{font-family:"Fredoka One";font-size:36px;line-height:1.15}
+.tot .t3{font-size:12px;opacity:.9}
+.tot .lc{display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--txt);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:800;font-size:15px;width:100%}
+.aviso{background:#FFF4D6;color:#7a4b00;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.dlab{font-weight:800;color:var(--gris);font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin:14px 4px 6px}
+.pl{background:#fff;border-radius:18px;padding:10px;display:flex;gap:12px;align-items:center;margin-bottom:8px;width:100%;text-align:left}
+.pl.hecho{opacity:.55}
+.ph{width:78px;height:78px;border-radius:14px;background:var(--rosa);flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:34px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pl .nm{font-weight:800;font-size:15px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}
+.chip{background:var(--rosa);color:var(--rojo2);border-radius:20px;font-size:11px;font-weight:800;padding:2px 8px}
+.chip.g{background:#EEF6EF;color:var(--verde)}
+.meta{color:var(--gris);font-size:12px;font-weight:700}
+.cam{font-size:12px;font-weight:800;color:var(--rojo);padding:4px 0 0}
+.tabs{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:#fff;display:flex;border-radius:18px 18px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.06);z-index:25;padding:6px 8px 10px}
+.tabs button{flex:1;padding:8px 4px;border-radius:20px;font-weight:800;font-size:13px;color:var(--gris)}
+.tabs button.on{background:var(--rosa);color:var(--rojo)}
+.tabs span{display:block;font-size:20px}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px}
+.card h3{font-family:"Fredoka One";font-weight:400;font-size:18px;margin-bottom:8px}
+.hero{height:190px;border-radius:20px;overflow:hidden;background:var(--rosa);display:flex;align-items:center;justify-content:center;font-size:70px;margin-bottom:12px}
+.hero img{width:100%;height:100%;object-fit:cover}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.kpi{background:#fff;border-radius:14px;padding:8px 4px;text-align:center}
+.kpi b{display:block;font-family:"Fredoka One";font-weight:400;font-size:17px;color:var(--rojo)}
+.kpi span{font-size:11px;color:var(--gris);font-weight:700}
+.ing{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea)}
+.ing:first-of-type{border-top:0}
+.ing .mi{width:42px;height:42px;border-radius:10px;background:var(--bg);flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:20px}
+.ing .mi img{width:100%;height:100%;object-fit:cover}
+.ing .x{flex:1;font-size:14px;font-weight:700;line-height:1.25}
+.ing .x small{display:block;color:var(--gris);font-weight:600;font-size:12px}
+.ing .q{font-weight:800;font-size:13px;text-align:right;white-space:nowrap}
+.ing .q small{display:block;color:var(--gris);font-weight:600;font-size:11px}
+.paso{display:flex;gap:12px;padding:8px 0}
+.paso b{width:28px;height:28px;border-radius:50%;background:var(--rojo);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px}
+.paso p{font-size:15px;line-height:1.4}
+.sec{font-family:"Fredoka One";font-size:17px;margin:16px 4px 6px;color:var(--rojo2)}
+.li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:6px}
+.li.ok{opacity:.5}
+.li.ok .x{text-decoration:line-through}
+.cb{width:28px;height:28px;border-radius:9px;border:2px solid #CFC8C0;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.li.ok .cb{background:var(--verde);border-color:var(--verde)}
+.li .x{flex:1;font-weight:700;font-size:14px;line-height:1.25}
+.li .x small{display:block;color:var(--gris);font-weight:600;font-size:12px}
+.li .pr{font-weight:800;font-size:14px;white-space:nowrap}
+.conf{background:#FFF4D6;color:#7a4b00;border-radius:10px;font-size:11px;font-weight:800;padding:3px 7px;white-space:nowrap}
+.campo{margin-bottom:12px}
+.campo label{display:block;font-weight:800;font-size:13px;margin:0 2px 5px}
+.campo input{width:100%;padding:14px;border-radius:14px;border:2px solid var(--linea);font:inherit;font-size:16px;background:#fff}
+.err{display:none;color:var(--rojo);font-weight:700;font-size:13px;margin:6px 2px}
+.listo{text-align:center;padding:40px 10px}
+.listo .e{font-size:60px}
+.vacio{text-align:center;color:var(--gris);padding:30px 10px;font-weight:600}
+.ini{width:100%;background:#fff;border:2px solid var(--linea);border-radius:20px;padding:20px 16px;display:flex;gap:14px;align-items:center;text-align:left;margin-bottom:12px}
+.ini .e{font-size:40px}
+.ini b{display:block;font-family:"Fredoka One";font-weight:400;font-size:21px;color:var(--rojo)}
+.ini small{display:block;color:var(--gris);font-weight:600;font-size:14px;margin-top:2px}
+.op.mini{min-height:50px;padding:10px;font-size:14px}
+.op.mini .e{font-size:20px}
+.fils{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:2px}
+.fil{flex:none;background:#fff;border:2px solid var(--linea);border-radius:20px;padding:8px 12px;font-weight:800;font-size:13px}
+.fil.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.quiero{margin-top:6px;background:var(--rojo);color:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px}
+.ep{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:800;font-size:13px}
+.ep button[data-ep]{width:32px;height:32px;border-radius:50%;background:var(--rosa);color:var(--rojo);font-size:18px;font-weight:800}
+.ep .sacar{margin-left:auto;color:var(--gris);font-size:12px;font-weight:800;text-decoration:underline}
+.chip.gr{background:#F1EEEA;color:#555}
+.nutb{width:100%;background:#fff;border:2px dashed #CFC8C0;border-radius:14px;padding:12px;font-weight:800;font-size:14px;margin-bottom:10px;color:var(--gris)}
+.nutb.on{border-style:solid;border-color:var(--verde);color:var(--verde)}
+.rango{display:flex;justify-content:space-between;gap:10px}
+.rango small{display:block;color:var(--gris);font-weight:700;font-size:12px}
+.rango b{font-family:"Fredoka One";font-weight:400;font-size:20px}
+.money{display:flex;gap:8px;align-items:center;margin-top:8px}
+.money input{flex:1;padding:12px;border-radius:12px;border:2px solid var(--linea);font:inherit;font-size:16px;font-weight:800}
+.pz{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--rojo2);margin:12px 0 2px}
+.ing.off{opacity:.45}
+.ing.off .x{text-decoration:line-through}
+.ing select{display:block;width:100%;margin-top:6px;padding:8px;border-radius:10px;border:2px solid var(--linea);font:inherit;font-size:13px;background:#fff}
+.x2{flex:none;align-self:flex-start;font-size:12px;font-weight:800;color:var(--rojo);background:var(--rosa);border-radius:10px;padding:6px 10px}
+.ten{margin-top:4px;font-size:11px;font-weight:800;color:var(--gris);background:var(--bg);border-radius:10px;padding:5px 8px;white-space:nowrap}
+.li.ok .ten{color:var(--verde)}
+.pref{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--linea);font-size:14px}
+.pref:first-of-type{border-top:0}
+.pref b{color:var(--gris);font-weight:700}
+.pref span{font-weight:800;text-align:right}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="top">
+    <button class="ico" id="bAtras" aria-label="Volver">←</button>
+    <div class="logo" id="tit">Armá tu semana<small>FRIOTEKA</small></div>
+    <button class="ico cero" id="bCero" aria-label="Empezar de cero">↺<small>De cero</small></button>
+  </div>
+  <div class="bar" id="bar"><i id="barI"></i></div>
+</div>
+<div class="wrap" id="main"></div>
+<div id="pie"></div>
+
+<script>
+/* ============================================================
+   ARMÁ TU SEMANA — versión nueva por piezas (prueba, pedido de Banchi 29/11 desde FTK · Chef)
+   Datos: arma-tu-semana-v2.json (se arma con tools/arma_semana_datos.py desde
+          CHEF\PRUEBA_ARMA_TU_SEMANA.html + APP CLIENTE\datos\RECETAS.xlsx + ALMACEN_APP.xlsx)
+   Congelados: precio en vivo de precios.json (minorista). Almacén: ALMACEN_APP.
+   Lo que no está en ninguna de las dos: "precio a confirmar" (precio de Chef, oct-2026).
+   ============================================================ */
+var WA_NUM="5493541613373";
+var DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],DL=["L","M","M","J","V","S","D"];
+var CARNES=["Pollo","Vaca","Cerdo","Pescado"];
+var AVISO_MED="Las calorías y los valores nutricionales son aproximados. Si seguís una dieta especial, tenés celiaquía, alergias o algún problema de salud, consultá con tu médico o nutricionista antes de cambiar tu alimentación.";
+var $=function(i){return document.getElementById(i);};
+function fmt(n){return "$ "+Math.round(n).toLocaleString("es-AR");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function r500(n){return Math.round(n/500)*500;}
+function gr(g){g=Math.round(g);return g>=1000?String(Math.round(g/100)/10).replace(".",",")+" kg":g+" g";}
+function lindo(s){s=String(s).toLowerCase().replace(/^paq\.\s*/,"");return s.charAt(0).toUpperCase()+s.slice(1);}
+function img(c){return "https://files-fenovo.sfo3.cdn.digitaloceanspaces.com/imagenes-web/"+c+"/"+c+"-o1.jpg";}
+
+/* ---------- datos ---------- */
+var LISTA=window.PRECIOS||{};var PX={};(LISTA.P||[]).forEach(function(p){PX[String(p.codigo)]=p;});
+var FECHA_LISTA=(LISTA.lista&&LISTA.lista.fecha)||"";
+var D2={pieces:{},combos:[],prodsChef:{},almacen:{},pasos:{}};
+(function(){try{var x=new XMLHttpRequest();x.open("GET","arma-tu-semana-v2.json?v="+Date.now(),false);x.send();if(x.status===200){D2=JSON.parse(x.responseText);try{localStorage.setItem("ftkAts2Dat",x.responseText);}catch(e){}}}catch(e){}
+  if(!D2.combos.length){try{D2=JSON.parse(localStorage.getItem("ftkAts2Dat"))||D2;}catch(e){}}})();
+var PZ=D2.pieces;
+/* producto: precio de la app (congelados) > ALMACEN_APP > Chef (a confirmar) */
+var PR={};
+Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D2.almacen[c];
+  if(p){var K=p.unidad==="K";PR[c]={n:p.nombre,p:p.precioMinorista,k:K?1000:ch.k,src:"cong",kilo:K,paso:K?500:0,cat:p.categoria};}
+  else if(a){PR[c]={n:a.n,p:a.p,k:a.kilo?1000:ch.k,src:"alm",kilo:a.kilo,paso:a.kilo?250:0,cat:"ALMACÉN"};}
+  else PR[c]={n:ch.n,p:ch.p,k:ch.k,src:"conf",kilo:false,paso:0,cat:"ALMACÉN"};});
+function carneOf(p){var z=PZ[p];if(z.t==="Plato único")return /pollo/i.test(z.n)?"Pollo":"Vegetariano";var c=z.carne;return !c||c==="—"?"Vegetariano":c;}
+function apOf(p){return PZ[p]&&PZ[p].ap?PZ[p].ap.split(" · "):null;}
+function ketoOk(k){return String(k).indexOf("Sí")===0;}
+function optCost(o){return o.cs.reduce(function(a,x){var q=PR[x.c];return a+(q?x.q/q.k*q.p:0);},0);}
+
+/* ---------- estado ---------- */
+var S0={pers:2,chicos:0,plan:"",dias:[1,1,1,1,1,0,0],gustos:[],dieta:"",alerg:[],carnes:CARNES.slice(),apar:[]};
+var ST={S:JSON.parse(JSON.stringify(S0)),plan:null,elig:[],tengo:[],budget:null,nut:false,cal:0,respondio:false};
+function guardar(){try{localStorage.setItem("ftkAts2",JSON.stringify(ST));}catch(e){}}
+try{var g0=JSON.parse(localStorage.getItem("ftkAts2"));if(g0&&g0.S)ST=g0;}catch(e){}
+if(!ST.elig)ST.elig=[];if(!ST.tengo)ST.tengo=[];
+var S=ST.S;
+var VISTA="inicio",PASO=0,TAB="sem",RECV=null,PREV=null,FP="",MSEL=[],MFIL=[];
+
+/* ---------- preguntas ---------- */
+var PREG=[
+ {t:"¿Cuántos comen en casa?",s:"Con esto calculamos cuánto comprar para todos.",ok:function(){return S.pers>0;},
+  h:function(){return cnt("pers",S.pers,"persona"+(S.pers>1?"s":""))+cnt("chicos",S.chicos,"de ellos, chicos");}},
+ {t:"¿Qué querés planificar?",s:"Podés cambiarlo cuando quieras.",ok:function(){return !!S.plan;},
+  h:function(){return '<div class="opts">'+[["ac","🍽","Almuerzos y cenas","Dos comidas por día"],["a","☀️","Solo almuerzos","Una comida por día"],["c","⚡","Solo cenas rápidas","30 minutos o menos"]].map(function(x){return op("plan",x[0],x[1],x[2],x[3],S.plan===x[0]);}).join("")+'</div>';}},
+ {t:"Marcá tus días",s:"Solo planificamos los días que marques.",ok:function(){return S.dias.some(Boolean);},
+  h:function(){return '<div class="dias">'+DL.map(function(d,i){return '<button class="dia'+(S.dias[i]?" on":"")+'" data-dia="'+i+'">'+d+'</button>';}).join("")+'</div><div class="sub" style="text-align:center;margin-top:14px">'+nSlots()+' comida'+(nSlots()>1?"s":"")+' en la semana</div>';}},
+ {t:"¿Qué platos te gustan más?",s:"Marcá hasta 3. Les damos prioridad.",ok:function(){return true;},
+  h:function(){return '<div class="opts g2">'+[["Rápido","⚡","Rápidos"],["Liviano","🥗","Livianos"],["De toda la vida","👵","De toda la vida"],["De olla","🍲","De olla"],["Tipo delivery","🍔","Tipo delivery"],["Con mucha verdura","🥦","Con mucha verdura"],["Mucha proteína","💪","Con mucha proteína"]].map(function(x){return op("gustos",x[0],x[1],x[2],"",S.gustos.indexOf(x[0])>=0);}).join("")+'</div>';}},
+ {t:"¿Comés de todo?",s:"Así sabemos qué platos mostrarte.",ok:function(){return !!S.dieta;},
+  h:function(){return '<div class="opts g2">'+[["todo","😋","Sí, como de todo",""],["keto","🥑","Keto","Sin arroz, papas ni pasta"],["veg","🥕","Vegetariano",""],["vgn","🌱","Vegano","Confirmá en el envase"],["scr","🐔","Sin carne roja","Sin vaca ni cerdo"]].map(function(x){return op("dieta",x[0],x[1],x[2],x[3],S.dieta===x[0]);}).join("")+'</div>';}},
+ {t:"¿Alguna alergia o restricción?",s:"Sacamos los platos que los tengan.",ok:function(){return true;},
+  h:function(){return '<div class="opts g2">'+[["","✅","Ninguna"],["tacc","🌾","Sin TACC"],["leche","🥛","Sin lactosa"],["huevo","🥚","Huevo"],["soja","🫘","Soja"],["mostaza","🌭","Mostaza"],["pescado","🐟","Pescado"]].map(function(x){return op("alerg",x[0],x[1],x[2],"",x[0]?S.alerg.indexOf(x[0])>=0:!S.alerg.length);}).join("")+'</div>';}},
+ {t:"¿Qué carnes comés?",s:"Lo que no marques no entra en el plan.",ok:function(){return true;},skip:function(){return S.dieta==="veg"||S.dieta==="vgn";},
+  h:function(){var ic={Vaca:"🥩",Cerdo:"🍖",Pollo:"🍗",Pescado:"🐟"};return '<div class="opts g2">'+CARNES.filter(function(c){return !(S.dieta==="scr"&&(c==="Vaca"||c==="Cerdo"));}).map(function(c){return op("carnes",c,ic[c],c,"",S.carnes.indexOf(c)>=0);}).join("")+'</div>';}},
+ {t:"Tocá lo que tenés en tu cocina",s:"Te mostramos solo los platos que podés hacer.",ok:function(){return S.apar.length>0;},
+  h:function(){return '<div class="coc">'+cocina()+'</div><div class="opts g2">'+[["Hornallas","🔥"],["Horno","♨️"],["Microondas","📻"],["Freidora","🍟"]].map(function(x){return op("apar",x[0],x[1],x[0]==="Freidora"?"Air fryer":x[0],"",S.apar.indexOf(x[0])>=0);}).join("")+'</div>';}}
+];
+function op(k,v,e,t,s,on){return '<button class="op'+(on?" on":"")+'" data-k="'+k+'" data-v="'+esc(v)+'"><span class="e">'+e+'</span><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></button>';}
+function cnt(k,n,l){return '<div class="cnt"><div class="row"><button class="rb" data-c="'+k+'" data-d="-1">−</button><div class="n">'+n+'</div><button class="rb" data-c="'+k+'" data-d="1">+</button></div><div class="l">'+l+'</div></div>';}
+function cocina(){function on(a){return S.apar.indexOf(a)>=0?" on":"";}
+  var ck='<g class="ck"><circle r="13" fill="#D90812"/><path d="M-6 0l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+  return '<svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">'+
+  '<rect x="0" y="0" width="340" height="230" rx="14" fill="#EAF2FB"/><rect x="0" y="150" width="340" height="80" fill="#DCE6F2"/><rect x="0" y="140" width="340" height="12" fill="#B9C7D8"/>'+
+  '<g data-ap="Microondas" class="'+on("Microondas")+'"><rect class="mk" x="20" y="30" width="110" height="70" rx="10"/><rect x="30" y="40" width="66" height="50" rx="6" fill="#9FB4CC"/><circle cx="114" cy="52" r="5" fill="#7d8ea3"/><circle cx="114" cy="72" r="5" fill="#7d8ea3"/><text x="75" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#33465c">Microondas</text><g transform="translate(128,32)">'+ck+'</g></g>'+
+  '<g data-ap="Hornallas" class="'+on("Hornallas")+'"><rect class="mk" x="150" y="100" width="120" height="40" rx="8"/><ellipse cx="180" cy="120" rx="16" ry="7" fill="#3b3b3b"/><ellipse cx="240" cy="120" rx="16" ry="7" fill="#3b3b3b"/><text x="210" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#33465c">Hornallas</text><g transform="translate(268,102)">'+ck+'</g></g>'+
+  '<g data-ap="Horno" class="'+on("Horno")+'"><rect class="mk" x="150" y="152" width="120" height="72" rx="8"/><rect x="162" y="166" width="96" height="46" rx="6" fill="#4a4a4a"/><rect x="172" y="174" width="76" height="30" rx="4" fill="#E8833A" opacity=".85"/><text x="210" y="194" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Horno</text><g transform="translate(268,154)">'+ck+'</g></g>'+
+  '<g data-ap="Freidora" class="'+on("Freidora")+'"><rect class="mk" x="40" y="160" width="74" height="62" rx="16"/><rect x="52" y="186" width="50" height="26" rx="6" fill="#3b3b3b"/><circle cx="77" cy="174" r="5" fill="#E8833A"/><text x="77" y="153" text-anchor="middle" font-size="12" font-weight="800" fill="#33465c">Air fryer</text><g transform="translate(112,162)">'+ck+'</g></g>'+
+  '</svg>';}
+
+/* ---------- motor (lógica de Chef, PRUEBA_ARMA_TU_SEMANA.html) ---------- */
+function eq(){var ch=Math.min(S.chicos,S.pers);return (S.pers-ch)+ch*0.6;}
+function slotsDef(){var s=[];S.dias.forEach(function(on,i){if(!on)return;if(S.plan==="ac"){s.push({dia:i,com:"Almuerzo"});s.push({dia:i,com:"Cena"});}else s.push({dia:i,com:S.plan==="a"?"Almuerzo":"Cena"});});return s;}
+function nSlots(){return slotsDef().length;}
+var ALERG_TXT={leche:/leche/i,huevo:/huevo|mayonesa/i,soja:/soja/i,mostaza:/mostaza/i,pescado:/pescado/i};
+/* filtros: los de las preguntas (o, en "Elijo yo", los de esa pantalla) */
+function filtros(menu){var f={keto:S.dieta==="keto",tacc:S.alerg.indexOf("tacc")>=0,alerg:S.alerg.filter(function(a){return a!=="tacc";}),
+  apar:S.apar.length?S.apar:["Hornallas","Horno","Microondas","Freidora"],carnes:null,veg:S.dieta==="veg"||S.dieta==="vgn",vgn:S.dieta==="vgn",rap:S.plan==="c",cal:ST.nut?ST.cal:0};
+  if(f.veg)f.carnes=["Vegetariano"];else if(S.dieta==="scr")f.carnes=S.carnes.filter(function(c){return c!=="Vaca"&&c!=="Cerdo";}).concat("Vegetariano");else f.carnes=S.carnes.concat("Vegetariano");
+  if(menu){f.rap=MFIL.indexOf("rap")>=0;if(MFIL.indexOf("tacc")>=0)f.tacc=true;if(MFIL.indexOf("keto")>=0)f.keto=true;if(MFIL.indexOf("frei")>=0)f.frei=true;}
+  return f;}
+function variant(c,F){
+  var ps=c.p.slice(),drop={},name=c.n;(c.drop||[]).forEach(function(d){drop[d]=1;});
+  if(F.carnes.indexOf(carneOf(ps[0]))<0)return null;
+  if(F.veg){for(var i=0;i<ps.length;i++){var dz=String(PZ[ps[i]].dieta||"");if(/^No vegetariana/i.test(dz)&&!(ps[i]==="PRE07"&&Object.keys(drop).some(function(k){return /Jamón/.test(k);})))return null;}}
+  if(F.vgn&&!ps.every(function(p){return /vegana/i.test(PZ[p].dieta||"");}))return null;
+  if(F.keto){
+    if(ps.some(function(p){return p.charAt(0)==="U";}))return null;
+    for(var j=0;j<ps.length;j++){var z=PZ[ps[j]];if((z.t==="Proteína"||z.t==="Preparación")&&!ketoOk(z.keto)&&!/sin /.test(z.keto))return null;
+      if(/sin arvejas/.test(z.keto))drop[ps[j]+":Arvejas"]=1;if(/sin azúcar/.test(z.keto))drop[ps[j]+":Azúcar"]=1;}
+    var hasVer=ps.some(function(p){return PZ[p].t==="Verdura";}),cambio=false;
+    ps=[].concat.apply([],ps.map(function(p){var z=PZ[p];if(z.t==="Agregado"){cambio=true;return [];}
+      if(z.t==="Base"&&!ketoOk(z.keto)){cambio=true;return hasVer?[]:["VER01"];}return [p];}));
+    if(cambio){var gq=ps.filter(function(p){return ["Proteína","Preparación"].indexOf(PZ[p].t)<0;}).map(function(p){return PZ[p].n.toLowerCase();});
+      name=(c.n.indexOf("Pasta con salsa bolognesa")===0?"Salsa bolognesa":c.n.split(" con ")[0])+(gq.length?" con "+gq.join(" y "):"");}
+  }
+  var v={n:name,base:c.n,p:ps,drop:drop,rec:!!c.rec,keto:F.keto,pro:ps[0],r:c.r||null};
+  var nut=nutOf(v,null);v.kcal=nut[0];v.prot=nut[1];
+  if(F.tacc&&!ps.every(function(p){return PZ[p].tacc;}))return null;
+  for(var a=0;a<F.alerg.length;a++){var re=ALERG_TXT[F.alerg[a]];if(re&&ps.some(function(p){return re.test(PZ[p].alerg||"");}))return null;}
+  if(F.cal&&v.kcal>F.cal)return null;
+  if(!ps.every(function(p){var x=apOf(p);return !x||x.some(function(y){return F.apar.indexOf(y)>=0;});}))return null;
+  if(F.frei&&!ps.some(function(p){var x=apOf(p);return x&&x.indexOf("Freidora")>=0;}))return null;
+  v.min=Math.max.apply(null,ps.map(function(p){return PZ[p].min||0;}));
+  if(F.rap&&v.min>30)return null;
+  v.cmin=costOf(v,{},"min");v.cmax=costOf(v,{},"max");
+  v.gusto=puntGusto(v);
+  return v;}
+function puntGusto(v){var g=0;S.gustos.forEach(function(x){if(x==="Mucha proteína"){if(v.prot>=35)g++;}else if(x==="Con mucha verdura"){if(v.p.some(function(p){return PZ[p].ver;}))g++;}else if(v.p.some(function(p){return String(PZ[p].estilo||"").indexOf(x)===0;}))g++;});return g;}
+function defOff(v){var o=[];v.p.forEach(function(p){PZ[p].ings.forEach(function(g,i){if(g.off)o.push(p+":"+i);});});return o;}
+function ings(v){var out=[];v.p.forEach(function(p){PZ[p].ings.forEach(function(g,i){if(v.drop[p+":"+g.i])return;out.push({p:p,i:i,k:p+":"+i,g:g});});});return out;}
+function costOf(v,sel,mode,off){var t=0;ings(v).forEach(function(x){if(x.g.casa||(off&&off.indexOf(x.k)>=0))return;var o=x.g.o;
+  var j=mode==="min"?0:mode==="max"?o.length-1:(sel[x.k]||0);t+=optCost(o[Math.min(j,o.length-1)]);});return t;}
+function nutOf(v,off){var n=[0,0,0,0,0,0];v.p.forEach(function(p){var z=PZ[p];var main=-1;z.ings.some(function(g,i){if(!g.casa){main=i;return true;}});
+  if(off&&off.indexOf(p+":"+main)>=0)return;(z.nut||[]).forEach(function(x,i){n[i]+=+x||0;});});return n.map(Math.round);}
+function eligible(F){var seen={},out=[];D2.combos.forEach(function(c){var v=variant(c,F);if(v&&!seen[v.n]){seen[v.n]=1;out.push(v);}});return out;}
+function pick(list,n,key,desc){var s=list.slice().sort(function(a,b){return (desc?b[key]-a[key]:a[key]-b[key])||(b.rec-a.rec);});var o=[],up={},un={};
+  s.forEach(function(v){if(o.length<n&&!up[v.pro]){o.push(v);up[v.pro]=1;un[v.n]=1;}});
+  s.forEach(function(v){if(o.length<n&&!un[v.n]){o.push(v);un[v.n]=1;}});
+  for(var i=0;o.length<n&&s.length;i++)o.push(s[i%s.length]);return o;}
+function rango(E){var n=nSlots(),pp=eq();return {lo:r500(pick(E,n,"cmin").reduce(function(a,v){return a+v.cmin;},0)*pp),hi:r500(pick(E,n,"cmax",1).reduce(function(a,v){return a+v.cmax;},0)*pp)};}
+function slotCost(s){return costOf(s.v,s.sel,"sel",s.off);}
+function totalMenu(){return (ST.plan||[]).reduce(function(a,s){return a+slotCost(s);},0)*eq()+ST.elig.reduce(function(a,e){return a+slotCost(e)*e.pp;},0);}
+function totalPlan(sl){return sl.reduce(function(a,s){return a+slotCost(s);},0)*eq();}
+function nuevoSlot(v,base){return {v:v,sel:{},off:defOff(v),dia:base?base.dia:null,com:base?base.com:null};}
+/* arma el menú que entra en la plata: primero platos (sin repetir proteína), después marcas */
+function armar(E){
+  var B=ST.budget,pp=eq(),def=slotsDef(),n=def.length;var sl=pick(E,n,"cmin").map(function(v,i){return nuevoSlot(v,def[i]);});
+  var t=B/pp/n,usedN={},usedP={};
+  sl=sl.map(function(s0,i){var best=null,bs=1e18;
+    E.forEach(function(c){if(usedN[c.n])return;var rep=usedP[c.pro]&&E.length>n*3;
+      var sc=(c.cmin>t?1e9+c.cmin:0)+Math.abs(Math.min(c.cmax,t)-t)+(rep?5e8:0)-(c.rec?50:0)-c.gusto*400+((i*7919+c.n.length*104729)%97);
+      if(sc<bs){bs=sc;best=c;}});
+    if(!best)best=s0.v;usedN[best.n]=1;usedP[best.pro]=1;return nuevoSlot(best,def[i]);});
+  var guard=0;
+  while(totalPlan(sl)>B&&guard++<60){var w=0;sl.forEach(function(s,i){if(slotCost(s)>slotCost(sl[w]))w=i;});
+    var cand=pick(E.filter(function(c){return !sl.some(function(s){return s.v.n===c.n;});}),1,"cmin")[0];if(!cand||cand.cmin>=slotCost(sl[w]))break;sl[w]=nuevoSlot(cand,def[w]);}
+  var up=true;guard=0;while(up&&guard++<400){up=false;var cs=[];
+    sl.forEach(function(s){ings(s.v).forEach(function(x){if(x.g.casa||!x.g.o)return;var j=s.sel[x.k]||0;if(j+1<x.g.o.length)cs.push({s:s,x:x,j:j,d:optCost(x.g.o[j+1])-optCost(x.g.o[j])});});});
+    cs.sort(function(a,b){return a.d-b.d;});for(var q=0;q<cs.length;q++){var c=cs[q];if(totalPlan(sl)+c.d*pp<=B){c.s.sel[c.x.k]=c.j+1;up=true;break;}}}
+  ST.plan=sl;}
+/* guardar sin perder qué plato era (las variantes se recalculan) */
+function serial(s){return {n:s.v.n,sel:s.sel,off:s.off,dia:s.dia,com:s.com,pp:s.pp};}
+function revivir(arr,F){var E=eligible(F),ix={};E.forEach(function(v){ix[v.n]=v;});var all=null;
+  return (arr||[]).map(function(s){var v=ix[s.n];if(!v){if(!all){all={};eligible(filtrosAbiertos()).forEach(function(x){all[x.n]=x;});}v=all[s.n];}
+    return v?{v:v,sel:s.sel||{},off:s.off||[],dia:s.dia,com:s.com,pp:s.pp}:null;}).filter(Boolean);}
+function filtrosAbiertos(){return {keto:false,tacc:false,alerg:[],apar:["Hornallas","Horno","Microondas","Freidora"],carnes:CARNES.concat("Vegetariano"),veg:false,vgn:false,rap:false,cal:0};}
+function guardarTodo(){var p=ST.plan,e=ST.elig;ST.plan=p?p.map(serial):null;ST.elig=e.map(serial);guardar();ST.plan=p;ST.elig=e;}
+(function(){if(ST.plan&&ST.plan.length&&ST.plan[0].n){ST.plan=revivir(ST.plan,filtros());}if(ST.elig.length&&ST.elig[0].n){ST.elig=revivir(ST.elig,filtrosAbiertos());}})();
+
+/* ---------- pedido en paquetes enteros ---------- */
+function pedido(){var m={},casa={};
+  function sumar(s,mult){ings(s.v).forEach(function(x){if(x.g.casa){casa[x.g.i]=1;return;}if(s.off.indexOf(x.k)>=0)return;
+    var o=x.g.o[Math.min(s.sel[x.k]||0,x.g.o.length-1)];o.cs.forEach(function(c){m[c.c]=(m[c.c]||0)+c.q*mult;});});}
+  (ST.plan||[]).forEach(function(s){sumar(s,eq());});ST.elig.forEach(function(e){sumar(e,e.pp);});
+  var rows=Object.keys(m).map(function(c){var p=PR[c],q=m[c],cant,unid,txt;
+    if(p.kilo){cant=Math.max(p.paso,Math.ceil(q/p.paso-1e-9)*p.paso)/1000;unid="kg";txt="usás "+gr(q)+" → "+String(cant).replace(".",",")+" kg (por peso)";}
+    else{cant=Math.max(1,Math.ceil(q/p.k-1e-9));unid="u";txt="usás "+(p.k<=12?Math.round(q*10)/10+" u.":gr(q))+" → "+cant+" paquete"+(cant>1?"s":"");}
+    return {c:c,p:p,q:q,cant:cant,unid:unid,txt:txt,sub:p.p*cant,tengo:ST.tengo.indexOf(c)>=0};});
+  rows.sort(function(a,b){var oa=a.p.src==="cong"?0:a.p.src==="alm"?1:2,ob=b.p.src==="cong"?0:b.p.src==="alm"?1:2;return oa-ob||(a.p.cat<b.p.cat?-1:a.p.cat>b.p.cat?1:0)||b.sub-a.sub;});
+  var total=rows.reduce(function(a,r){return a+(r.tengo?0:r.sub);},0),conf=rows.filter(function(r){return r.p.src==="conf"&&!r.tengo;}).length;
+  return {rows:rows,total:total,conf:conf,casa:Object.keys(casa).sort()};}
+
+/* ---------- pantallas ---------- */
+function usa(v){var u=[],F=filtros();v.p.forEach(function(p){var a=apOf(p);if(!a)return;var x=a.filter(function(y){return F.apar.indexOf(y)>=0;})[0];if(x&&u.indexOf(x)<0)u.push(x);});return u.map(function(x){return x==="Freidora"?"Air fryer":x;});}
+function codPrincipal(v){var c=null;v.p.some(function(p){return PZ[p].ings.some(function(g){if(g.o&&/^\d{4}$/.test(g.o[0].cs[0].c)&&PX[g.o[0].cs[0].c]){c=g.o[0].cs[0].c;return true;}});});return c;}
+function emo(v){var c=carneOf(v.pro);return {Pollo:"🍗",Vaca:"🥩",Cerdo:"🍖",Pescado:"🐟",Vegetariano:"🥗"}[c]||"🍽";}
+function foto(v,cl){var c=codPrincipal(v);return '<div class="'+cl+'">'+(c?'<img src="'+img(c)+'" alt="" onerror="this.parentNode.textContent=\''+emo(v)+'\'">':emo(v))+'</div>';}
+function chipsPlato(v,s){var h='<div class="chips">';if(v.rec)h+='<span class="chip">⭐ Recomendada</span>';if(v.keto)h+='<span class="chip g">Keto</span>';
+  h+='<span class="chip gr">Se hace en: '+esc(usa(v).join(" + "))+'</span>';if(ST.nut){var n=nutOf(v,s?s.off:null);h+='<span class="chip gr">'+n[0]+' kcal</span><span class="chip gr">'+n[1]+' g proteína</span>';}return h+'</div>';}
+function hayEspecial(){return S.dieta==="keto"||S.alerg.indexOf("tacc")>=0||(ST.nut&&ST.cal)||MFIL.indexOf("keto")>=0||MFIL.indexOf("tacc")>=0;}
+
+function pintar(){
+  var m=$("main"),pie=$("pie");window.scrollTo(0,0);
+  $("bCero").style.visibility="visible";
+  if(VISTA==="quiz"){
+    var q=PREG[PASO];$("bar").style.display="block";$("barI").style.width=((PASO+1)/(PREG.length+1)*100)+"%";
+    $("tit").innerHTML="Armá tu semana<small>Pregunta "+(PASO+1)+" de "+PREG.length+"</small>";
+    $("bAtras").style.visibility="visible";$("bCero").style.visibility=(PASO>0||tieneAlgo())?"visible":"hidden";
+    m.innerHTML='<div class="q"><h2>'+q.t+'</h2><div class="sub">'+q.s+'</div>'+q.h()+'</div>';
+    var ult=PASO===PREG.length-1;
+    pie.innerHTML='<div class="foot"><button class="big" id="bSig"'+(q.ok()?"":" disabled")+'>'+(ult?"Ver cuánto sale 💸":"Continuar")+'</button></div>';return;}
+  $("bar").style.display="none";
+  if(VISTA==="presu"){pintarPresu(m,pie);return;}
+  if(VISTA==="receta"){pintarReceta(m,pie);return;}
+  if(VISTA==="lista"){pintarLista(m,pie);return;}
+  if(VISTA==="pedido"){pintarPedido(m,pie);return;}
+  if(VISTA==="listo"){$("tit").innerHTML="¡Pedido enviado!<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";pie.innerHTML="";
+    m.innerHTML='<div class="listo"><div class="e">🎉</div><h2 class="ff" style="font-size:26px;margin:10px 0">'+esc(PREV.nombre)+', ¡ya lo tenemos!</h2><p style="color:var(--gris);font-weight:600">Tu pedido llegó al local. Terminá de confirmarlo por WhatsApp.</p><p class="ff" style="font-size:24px;color:var(--rojo);margin:14px 0">'+fmt(PREV.total)+'</p><button class="big sec" id="bVolverSem">Volver a mi semana</button></div>';return;}
+  if(VISTA==="inicio"){$("tit").innerHTML="Armá tu semana<small>FRIOTEKA</small>";$("bAtras").style.visibility=tieneAlgo()?"visible":"hidden";$("bCero").style.visibility=tieneAlgo()?"visible":"hidden";pie.innerHTML="";
+    m.innerHTML='<div class="q"><h2>¿Cómo armamos tu semana?</h2><div class="sub">Te decimos qué cocinar con productos FRIOTEKA y cuánto gastás.</div></div>'+
+      '<button class="ini" id="bIniQ"><span class="e">🍳</span><span><b>Armámela vos</b><small>Contestás unas preguntas, elegís cuánto gastar y te armamos las comidas.</small></span></button>'+
+      '<button class="ini" id="bIniM"><span class="e">🍽</span><span><b>Elijo yo qué comer</b><small>¿Qué tenés ganas de comer hoy? Mirá los platos y elegí.</small></span></button>';return;}
+  $("tit").innerHTML=(TAB==="menu"?"Elijo yo":"Tu semana")+"<small>FRIOTEKA</small>";$("bAtras").style.visibility="hidden";
+  pie.innerHTML=(TAB==="menu"&&ST.elig.length?'<div class="foot" style="bottom:66px;background:none;padding-bottom:6px"><button class="big" data-ir="lista">🛒 Ver pedido · '+ST.elig.length+' plato'+(ST.elig.length>1?"s":"")+' elegido'+(ST.elig.length>1?"s":"")+'</button></div>':'')+'<div class="tabs">'+[["sem","📅","Mi semana"],["menu","🍽","Elijo yo"],["pre","⚙️","Preferencias"]].map(function(t){return '<button data-tab="'+t[0]+'" class="'+(TAB===t[0]?"on":"")+'"><span>'+t[1]+'</span>'+t[2]+'</button>';}).join("")+'</div>';
+  if(TAB==="sem")pintarSemana(m);else if(TAB==="menu")pintarMenu(m);else pintarPrefs(m);}
+function tieneAlgo(){return !!((ST.plan&&ST.plan.length)||ST.elig.length);}
+
+function pintarPresu(m,pie){$("tit").innerHTML="¿Cuánto querés gastar?<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";
+  var E=eligible(filtros());
+  if(!E.length){m.innerHTML='<div class="vacio">😕 Con esas respuestas o con lo que tenés para cocinar todavía no tenemos platos.<br>Probá sacando un filtro o sumando un aparato.<br><br><button class="big" id="bRe">Cambiar respuestas</button></div>';pie.innerHTML="";return;}
+  var R=rango(E),sug=r500((R.lo+R.hi)/2);if(ST.budget==null||ST.budget<R.lo||ST.budget>R.hi)ST.budget=sug;
+  var n=nSlots();
+  m.innerHTML='<div class="q"><h2>¿Cuánto querés gastar?</h2><div class="sub">Para '+n+' comida'+(n>1?"s":"")+' para '+S.pers+' persona'+(S.pers>1?"s":"")+', con lo que elegiste. Es un estimativo de lo que usás en las recetas.</div></div>'+
+   '<div class="card"><div class="rango"><div><small>Lo más barato</small><b>'+fmt(R.lo)+'</b></div><div style="text-align:right"><small>Lo más caro</small><b>'+fmt(R.hi)+'</b></div></div>'+
+   '<div class="monto" id="mto">'+fmt(ST.budget)+'</div><input type="range" id="rng" min="'+R.lo+'" max="'+Math.max(R.hi,R.lo+500)+'" step="500" value="'+ST.budget+'" aria-label="Cuánto querés gastar">'+
+   '<div class="money"><input id="bin" inputmode="numeric" value="'+ST.budget+'" aria-label="Monto"><button class="cam" id="bSug">Sugerido '+fmt(sug)+'</button></div>'+
+   '<div class="meta" style="margin-top:8px">Con más plata subimos las marcas y elegimos platos más completos.</div></div>'+
+   '<div class="meta" style="margin:4px 4px 0">'+E.length+' platos posibles para tus respuestas.</div>';
+  pie.innerHTML='<div class="foot"><button class="big" id="bArmar">Armar mi semana 🍳</button></div>';
+  $("rng").oninput=function(){ST.budget=+this.value;$("mto").textContent=fmt(ST.budget);$("bin").value=ST.budget;};
+  $("bin").onchange=function(){var v=+String(this.value).replace(/\D/g,"");ST.budget=Math.min(R.hi,Math.max(R.lo,v||R.lo));pintar();};
+  $("bSug").onclick=function(){ST.budget=sug;pintar();};}
+
+function platoCard(s,i,kind){var v=s.v,c=slotCost(s)*(kind==="e"?1:1);
+  return '<div class="pl" data-slot="'+kind+i+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="meta">'+(kind==="e"?"Elegido · para "+s.pp+" persona"+(s.pp>1?"s":""):esc(s.com||""))+'</div><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,s)+
+   '<div class="meta">'+(v.min?"⏱ "+v.min+" min · ":"")+fmt(c)+' x porción</div>'+
+   (kind==="e"?'<div class="ep"><button data-ep="'+i+'" data-d="-1">−</button><span>'+s.pp+' persona'+(s.pp>1?"s":"")+'</span><button data-ep="'+i+'" data-d="1">+</button><button class="sacar" data-saca="'+i+'">Sacar</button></div>':'<button class="cam" data-cam="'+i+'">🔄 Cambiar plato</button>')+'</div></div>';}
+function pintarSemana(m){
+  var hayPlan=!!(ST.plan&&ST.plan.length);
+  if(!hayPlan&&!ST.elig.length){m.innerHTML='<div class="vacio">Todavía no tenés platos.<br><br><button class="big" id="bIniQ">🍳 Armámela vos</button><div style="height:10px"></div><button class="big sec" data-tab="menu">🍽 Elijo yo qué comer</button></div>';return;}
+  var t=totalMenu(),P=pedido();
+  var h='<div class="tot"><div class="t1">Tu menú cuesta</div><div class="t2">'+fmt(t)+'</div><div class="t3">'+(hayPlan?"Tu monto: "+fmt(ST.budget)+" · ":"")+'precios del día'+(FECHA_LISTA?" ("+FECHA_LISTA+")":"")+'</div>'+
+    '<button class="lc" data-ir="lista"><span>🛒 Pedido en paquetes enteros</span><span>'+fmt(P.total)+' ›</span></button></div>';
+  h+='<button class="nutb'+(ST.nut?" on":"")+'" id="bNut">'+(ST.nut?"Calorías y proteínas: se muestran (tocá para ocultar)":"¿Te interesan las calorías y proteínas?")+'</button>';
+  if(ST.nut)h+='<div class="fils" id="cal">'+[[0,"Sin tope"],[500,"Hasta 500 kcal"],[600,"Hasta 600"],[700,"Hasta 700"],[850,"Hasta 850"]].map(function(x){return '<button class="fil'+(ST.cal===x[0]?" on":"")+'" data-cal="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><div class="meta" style="margin:0 4px 8px">Tope de calorías por comida. Cambia los platos de la semana.</div>';
+  if(hayEspecial())h+='<div class="aviso">ℹ️ '+AVISO_MED+'</div>';
+  if(hayPlan&&t>ST.budget+1)h+='<div class="aviso">💸 No llegamos a '+fmt(ST.budget)+' con estas respuestas: es lo más barato que encontramos.</div>';
+  if(hayPlan)h+='<button class="cam" id="bMonto" style="margin:0 4px 4px">✏️ Cambiar el monto</button>';
+  if(ST.elig.length){h+='<div class="dlab">🍽 Elegidos por vos</div>';ST.elig.forEach(function(e,i){h+=platoCard(e,i,"e");});h+='<button class="cam" data-tab="menu" style="margin:0 4px 6px">＋ Elegir más platos</button>';}
+  var dAnt=-1;(ST.plan||[]).forEach(function(s,i){if(s.dia!==dAnt){h+='<div class="dlab">'+DIAS[s.dia]+'</div>';dAnt=s.dia;}h+=platoCard(s,i,"p");});
+  h+='<div style="height:10px"></div>'+(hayPlan?'<button class="big sec" id="bOtra">🔀 Otra semana con la misma plata</button>':'<button class="big sec" id="bIniQ">🍳 Que me armen la semana</button>')+'<div style="height:10px"></div><button class="big" data-ir="lista">Ver pedido y comprar</button>';
+  m.innerHTML=h;}
+
+var GRUPOS=[
+ {t:"¿Carne, pollo o pescado?",c:[["Pollo","🍗","Pollo"],["Vaca","🥩","Carne de vaca"],["Cerdo","🍖","Cerdo"],["Pescado","🐟","Pescado"],["Vegetariano","🥗","Vegetariano"]],f:function(v,k){return carneOf(v.pro)===k;}},
+ {t:"¿Con qué?",c:[["arroz","🍚","Con arroz"],["papas","🍟","Con papas"],["pure","🥔","Con puré"],["pasta","🍝","Pastas y ñoquis"],["verdura","🥦","Con verdura"],["unico","🌮","Plato único"]],
+  f:function(v,k){var ps=v.p;return k==="arroz"?ps.indexOf("BAS01")>=0:k==="papas"?ps.some(function(p){return /^BAS0[2-5]$/.test(p);}):k==="pure"?ps.some(function(p){return p==="BAS06"||p==="BAS09"||p==="PRE12";}):k==="pasta"?ps.some(function(p){return p==="BAS07"||p==="BAS08";}):k==="verdura"?ps.some(function(p){return PZ[p].t==="Verdura"||PZ[p].t==="Agregado";}):ps[0].charAt(0)==="U";}}];
+var FILS=[["rap","⚡ 30 min o menos"],["tacc","🌾 Sin TACC"],["keto","🥑 Keto"],["frei","🍟 Air fryer"]];
+function eligEn(n){for(var i=0;i<ST.elig.length;i++)if(ST.elig[i].v.n===n)return i;return -1;}
+function pintarMenu(m){var E=eligible(filtros(true)),A=E.filter(function(v){return GRUPOS.every(function(g){var sel=g.c.filter(function(c){return MSEL.indexOf(c[0])>=0;});return !sel.length||sel.some(function(c){return g.f(v,c[0]);});});});
+  A.sort(function(a,b){return (b.rec-a.rec)||(a.cmin-b.cmin);});
+  var h='<div class="q"><h2>¿Qué tenés ganas de comer hoy?</h2><div class="sub">Tocá lo que te tiente y vamos filtrando.</div></div>';
+  GRUPOS.forEach(function(g){h+='<div class="dlab">'+g.t+'</div><div class="opts g2">'+g.c.map(function(c){var n=E.filter(function(v){return g.f(v,c[0]);}).length;return '<button class="op mini'+(MSEL.indexOf(c[0])>=0?" on":"")+'" data-cat="'+c[0]+'"><span class="e">'+c[1]+'</span><span>'+c[2]+'<small>'+n+' plato'+(n!==1?"s":"")+'</small></span></button>';}).join("")+'</div>';});
+  h+='<div class="fils">'+FILS.map(function(f){return '<button class="fil'+(MFIL.indexOf(f[0])>=0?" on":"")+'" data-fil="'+f[0]+'">'+f[1]+'</button>';}).join("")+'</div>';
+  if(hayEspecial())h+='<div class="aviso">ℹ️ '+AVISO_MED+'</div>';
+  h+='<div class="dlab">'+(A.length?A.length+' plato'+(A.length>1?"s":""):"No hay platos con todo eso junto")+(MSEL.length||MFIL.length?' · <button class="cam" id="bLimpiar" style="padding:0">Borrar filtros</button>':'')+'</div>';
+  A.slice(0,60).forEach(function(v){var i=eligEn(v.n);
+    h+='<div class="pl" data-ver="'+esc(v.n)+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,null)+'<div class="meta">'+(v.min?"⏱ "+v.min+" min · ":"")+'desde '+fmt(v.cmin)+' x porción</div>'+
+     (i>=0?'<div class="ep"><button data-ep="'+i+'" data-d="-1">−</button><span>'+ST.elig[i].pp+' persona'+(ST.elig[i].pp>1?"s":"")+'</span><button data-ep="'+i+'" data-d="1">+</button><button class="sacar" data-saca="'+i+'">Sacar</button></div>':'<button class="quiero" data-quiero="'+esc(v.n)+'">＋ Lo quiero</button>')+'</div></div>';});
+  if(A.length>60)h+='<div class="meta" style="text-align:center;margin:8px">Hay '+(A.length-60)+' más: elegí un filtro para verlos.</div>';
+  if(!A.length)h+='<div class="vacio">Probá sacando algún filtro.</div>';
+  if(ST.elig.length)h+='<div style="height:70px"></div>';
+  m.innerHTML=h;}
+
+function pintarPrefs(m){var nm={ac:"Almuerzos y cenas",a:"Solo almuerzos",c:"Solo cenas rápidas"},dt={todo:"Como de todo",keto:"Keto",veg:"Vegetariano",vgn:"Vegano",scr:"Sin carne roja"},al={tacc:"Sin TACC",leche:"Sin lactosa",huevo:"Huevo",soja:"Soja",mostaza:"Mostaza",pescado:"Pescado"};
+  if(!ST.respondio){m.innerHTML='<div class="vacio">Todavía no contestaste las preguntas.<br><br><button class="big" id="bRe">🍳 Contestar las preguntas</button></div>';return;}
+  var rows=[["Personas",S.pers+(S.chicos?" ("+S.chicos+" chicos)":"")],["Qué planifico",nm[S.plan]||"—"],["Días",DL.filter(function(d,i){return S.dias[i];}).join(" ")],["Monto",ST.budget?fmt(ST.budget):"—"],["Me gustan",S.gustos.join(", ")||"—"],["Dieta",dt[S.dieta]||"—"],["Restricciones",S.alerg.map(function(a){return al[a];}).join(", ")||"Ninguna"],["Carnes",(S.dieta==="veg"||S.dieta==="vgn")?"—":S.carnes.join(", ")||"Ninguna"],["Cocina",S.apar.map(function(a){return a==="Freidora"?"Air fryer":a;}).join(", ")]];
+  m.innerHTML='<div class="card"><h3>Tus respuestas</h3>'+rows.map(function(r){return '<div class="pref"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>';}).join("")+'</div><button class="big" id="bRe">✏️ Cambiar respuestas</button><div style="height:10px"></div><button class="big sec" id="bBorrar">Empezar de cero</button>';}
+
+function slotDe(id){return id.charAt(0)==="e"?ST.elig[+id.slice(1)]:ST.plan[+id.slice(1)];}
+function pintarReceta(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,kind=RECV.id?RECV.id.charAt(0):null,mult=kind==="e"?s.pp:kind==="p"?eq():S.pers;
+  if(!s)s={v:v,sel:{},off:defOff(v)};
+  $("tit").innerHTML="Receta<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";
+  var nut=nutOf(v,s.off),ps=D2.pasos[v.r]||null;
+  var h=foto(v,"hero")+'<h2 class="ff" style="font-size:23px;line-height:1.15;margin:0 2px 8px">'+esc(v.n)+'</h2>'+chipsPlato(v,s)+
+   '<div class="kpis"><div class="kpi"><b>'+(v.min||"—")+'</b><span>minutos</span></div><div class="kpi"><b>'+fmt(slotCost(s)).replace("$ ","$")+'</b><span>x porción</span></div><div class="kpi"><b>'+String(Math.round(mult*10)/10).replace(".",",")+'</b><span>porciones</span></div><div class="kpi"><b>'+fmt(slotCost(s)*mult).replace("$ ","$")+'</b><span>el plato</span></div></div>';
+  h+='<div class="card"><h3>Ingredientes</h3><div class="meta" style="margin:-4px 0 6px">Cantidades para '+String(Math.round(mult*10)/10).replace(".",",")+' porciones. Podés sacar cualquier ingrediente o cambiar la marca.</div>';
+  v.p.forEach(function(p){var z=PZ[p];h+='<div class="pz">'+esc(z.t)+': '+esc(z.n)+'</div>';
+    ings(v).filter(function(x){return x.p===p;}).forEach(function(x){
+      if(x.g.casa){h+='<div class="ing"><div class="mi">🏠</div><div class="x">'+esc(x.g.i)+'<small>Tenés que tener en casa</small></div></div>';return;}
+      var off=s.off.indexOf(x.k)>=0,o=x.g.o,j=Math.min(s.sel[x.k]||0,o.length-1),cur=o[j],q=cur.cs.reduce(function(a,c){return a+c.q;},0)*mult,c0=cur.cs[0].c,P0=PR[c0];
+      var ic=/^\d{4}$/.test(c0)&&PX[c0]?'<img src="'+img(c0)+'" alt="" onerror="this.parentNode.textContent=\'❄\'">':'🧂';
+      h+='<div class="ing'+(off?" off":"")+'"><div class="mi">'+ic+'</div><div class="x">'+esc(x.g.i)+' · '+(P0&&P0.k<=12?Math.round(q*10)/10+" u.":gr(q))+
+        '<small>'+cur.cs.map(function(c){return 'Cód. '+esc(c.c)+' '+esc(lindo(PR[c.c].n))+(PR[c.c].src==="conf"?' <span class="conf">precio a confirmar</span>':'');}).join(" + ")+'</small>'+
+        (o.length>1&&!off?'<select data-sel="'+esc(x.k)+'" aria-label="Marca de '+esc(x.g.i)+'">'+o.map(function(op,i){return '<option value="'+i+'"'+(i===j?" selected":"")+'>'+esc(op.nv)+' · '+esc(op.cs.map(function(c){return lindo(PR[c.c].n);}).join(" + "))+' · '+fmt(optCost(op)*mult)+'</option>';}).join("")+'</select>':'')+
+        '</div><button class="x2" data-off="'+esc(x.k)+'">'+(off?"Volver a poner":"Sacar")+'</button></div>';});});
+  h+='</div>';
+  if(ST.nut)h+='<div class="card"><h3>Por porción (aprox.)</h3><div class="kpis" style="margin:0"><div class="kpi"><b>'+nut[0]+'</b><span>kcal</span></div><div class="kpi"><b>'+nut[1]+' g</b><span>proteínas</span></div><div class="kpi"><b>'+nut[2]+' g</b><span>grasas</span></div><div class="kpi"><b>'+nut[3]+' g</b><span>carbohidr.</span></div></div></div>';
+  if(ps){h+='<div class="card"><h3>Paso a paso</h3>'+(ps.n!==v.n?'<div class="meta" style="margin:-4px 0 6px">Receta: '+esc(ps.n)+'</div>':'')+ps.pasos.map(function(p,i){return '<div class="paso"><b>'+(i+1)+'</b><p>'+esc(p)+'</p></div>';}).join("")+'</div>';
+    if(ps.consejos)h+='<div class="card"><h3>👩‍🍳 Consejos</h3><div style="font-size:14px;line-height:1.5">'+esc(ps.consejos)+'</div></div>';
+    h+='<div class="card"><h3>Para tener en cuenta</h3><div style="font-size:14px;line-height:1.5">'+(ps.alerg?'<b>Contiene:</b> '+esc(ps.alerg)+'<br>':'')+(ps.dura?'<b>Cuánto dura:</b> '+esc(ps.dura):'')+'</div></div>';}
+  else{var al=v.p.map(function(p){return PZ[p].alerg;}).filter(Boolean);h+='<div class="card"><h3>Paso a paso</h3><div style="font-size:14px;color:var(--gris);font-weight:600">Esta combinación todavía no tiene el paso a paso escrito. Lo está preparando FRIOTEKA.</div>'+(al.length?'<div style="font-size:14px;margin-top:8px"><b>Contiene:</b> '+esc(al.join(" · "))+'</div>':'')+'</div>';}
+  m.innerHTML=h;
+  pie.innerHTML=kind==="p"?'<div class="foot"><button class="big sec" data-cam="'+RECV.id.slice(1)+'">🔄 Cambiar plato</button></div>':kind==="e"?'<div class="foot"><button class="big sec" data-saca="'+RECV.id.slice(1)+'">✓ Elegido · Sacar</button></div>':'<div class="foot"><button class="big" data-quiero="'+esc(v.n)+'">＋ Lo quiero</button></div>';}
+
+function pintarLista(m,pie){var P=pedido();
+  $("tit").innerHTML="Tu pedido<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";
+  var h='<div class="tot"><div class="t1">Total del pedido</div><div class="t2">'+fmt(P.total)+'</div><div class="t3">En paquetes enteros · precios del día'+(FECHA_LISTA?" ("+FECHA_LISTA+")":"")+'</div></div>'+
+   '<div class="aviso">📦 El pedido va en paquetes enteros, así que sale más que tu menú ('+fmt(totalMenu())+'): lo que sobra te queda en el freezer o la alacena para otras comidas. Si algo ya lo tenés (aceite, sal, condimentos), tocá «Ya lo tengo».</div>';
+  if(P.conf)h+='<div class="aviso">🧂 '+P.conf+' producto'+(P.conf>1?"s":"")+' de almacén tiene'+(P.conf>1?"n":"")+' el precio a confirmar: el local te lo confirma.</div>';
+  var sec="";
+  P.rows.forEach(function(r){var s2=r.p.src==="cong"?"❄ "+lindo(r.p.cat):"🧂 Almacén";if(s2!==sec){sec=s2;h+='<div class="sec">'+sec+'</div>';}
+    h+='<div class="li'+(r.tengo?" ok":"")+'"><div class="x">'+esc(lindo(r.p.n))+'<small>Cód. '+esc(r.c)+' · '+r.txt+'</small>'+(r.p.src==="conf"?'<span class="conf">precio a confirmar</span>':'')+'</div><div style="text-align:right"><div class="pr">'+(r.tengo?"—":fmt(r.sub))+'</div><button class="ten" data-ten="'+esc(r.c)+'">'+(r.tengo?"Lo llevo":"Ya lo tengo")+'</button></div></div>';});
+  if(P.casa.length)h+='<div class="sec">🏠 Tenés que tener en casa</div><div class="card" style="font-size:14px;font-weight:600">'+esc(P.casa.join(" · "))+'<div class="meta" style="margin-top:6px">No lo vendemos: no suma al total.</div></div>';
+  m.innerHTML=h;
+  pie.innerHTML='<div class="foot"><button class="big" data-ir="pedido"'+(P.rows.some(function(r){return !r.tengo;})?"":" disabled")+'>🛍 Hacer mi pedido · '+fmt(P.total)+'</button></div>';}
+
+function pintarPedido(m,pie){var P=pedido();
+  $("tit").innerHTML="Hacer mi pedido<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";
+  var d=ST.datos||{},n=P.rows.filter(function(r){return !r.tengo;}).length;
+  m.innerHTML='<div class="tot"><div class="t1">Tu pedido</div><div class="t2">'+fmt(P.total)+'</div><div class="t3">'+n+' productos · '+((ST.plan||[]).length+ST.elig.length)+' comidas</div></div>'+
+   '<div class="card"><div class="campo"><label>Tu nombre *</label><input id="fNom" value="'+esc(d.nombre||"")+'" autocomplete="name"></div>'+
+   '<div class="campo"><label>Dirección de entrega *</label><input id="fDir" value="'+esc(d.dir||"")+'" placeholder="Calle, número, barrio" autocomplete="street-address"></div>'+
+   '<div class="campo"><label>Teléfono</label><input id="fTel" value="'+esc(d.tel||"")+'" inputmode="tel" autocomplete="tel"></div>'+
+   '<div class="campo"><label>Forma de pago *</label><div class="opts g2">'+[["efectivo","💵","Efectivo"],["transferencia","🏦","Transferencia"]].map(function(x){return op("fp",x[0],x[1],x[2],"",FP===x[0]);}).join("")+'</div></div>'+
+   '<div class="err" id="err">Completá nombre, dirección y forma de pago.</div></div>';
+  pie.innerHTML='<div class="foot"><button class="big" id="bEnviar">Enviar pedido por WhatsApp</button></div>';}
+function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
+function enviar(){var val=function(i){return $(i).value.trim();};var nombre=val("fNom"),dir=val("fDir"),tel=val("fTel");
+  if(!nombre||!dir||!FP){$("err").style.display="block";return;}
+  ST.datos={nombre:nombre,dir:dir,tel:tel};var P=pedido(),rows=P.rows.filter(function(r){return !r.tengo;});
+  var m="🍳 *ARMÁ TU SEMANA — PEDIDO FRIOTEKA*\n📋 "+nombre+"\n📍 "+dir+"\n";if(tel)m+="📱 "+tel+"\n";
+  m+="💳 "+FP.charAt(0).toUpperCase()+FP.slice(1)+"\n👥 "+S.pers+" persona"+(S.pers>1?"s":"")+(S.chicos?" ("+S.chicos+" chicos)":"")+"\n\n";
+  var items=rows.map(function(r){m+="• ["+r.c+"] "+r.p.n+" x"+String(r.cant).replace(".",",")+r.unid+" = "+fmt(r.sub)+(r.p.src==="conf"?" (precio a confirmar)":"")+"\n";
+    return {cod:r.c,nom:r.p.n,cant:r.cant,unid:r.unid,precio:r.p.p,subtotal:r.sub,aConfirmar:r.p.src==="conf"};});
+  m+="\n💰 *TOTAL: "+fmt(P.total)+"*"+(P.conf?" (con "+P.conf+" precio"+(P.conf>1?"s":"")+" a confirmar)":"")+"\n";
+  var sem=(ST.plan||[]).map(function(s){return {dia:DIAS[s.dia],comida:s.com,receta:s.v.n};}).concat(ST.elig.map(function(e){return {dia:"Elegido",comida:"Para "+e.pp+" persona"+(e.pp>1?"s":""),receta:e.v.n};}));
+  m+="\n📅 *Mi semana:*\n"+sem.map(function(s){return s.dia==="Elegido"?"• Elegido ("+s.comida.toLowerCase()+"): "+s.receta:"• "+s.dia+" "+s.comida.toLowerCase()+": "+s.receta;}).join("\n");
+  if(P.casa.length)m+="\n\n🏠 Tengo en casa: "+P.casa.join(", ");
+  var f=fecha();
+  var pend={id:Date.now(),origen:"cliente-web",armaTuSemana:true,version:"piezas",personas:S.pers,chicos:S.chicos,fecha:f.fecha,hora:f.hora,cliente:nombre,dir:dir,tel:tel,fpago:FP,total:P.total,montoMenu:Math.round(totalMenu()),items:items,semana:sem,estado:"pendiente"};
+  if(window._guardarPendienteCliente)window._guardarPendienteCliente(pend);
+  window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(m),"_blank");
+  PREV={nombre:nombre,total:P.total};guardarTodo();VISTA="listo";pintar();}
+
+/* ---------- eventos ---------- */
+function toggle(arr,v,max){var i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else{if(max&&arr.length>=max)return;arr.push(v);}}
+function sig(d){var p=PASO+d;while(p>=0&&p<PREG.length&&PREG[p].skip&&PREG[p].skip())p+=d;return p;}
+function rearmar(){var E=eligible(filtros());if(!E.length){ST.plan=[];return;}var R=rango(E);if(ST.budget==null||ST.budget<R.lo||ST.budget>R.hi)ST.budget=r500((R.lo+R.hi)/2);armar(E);}
+function cambiar(i){var E=eligible(filtros()),used={},usedP={};ST.plan.forEach(function(s){used[s.v.n]=1;usedP[s.v.pro]=1;});
+  var cur=-1;E.forEach(function(v,k){if(v.n===ST.plan[i].v.n)cur=k;});
+  for(var d=1;d<=E.length;d++){var c=E[(cur+d+E.length)%E.length];if((!used[c.n]&&(!usedP[c.pro]||d>E.length/2))||E.length<=ST.plan.length){ST.plan[i]=nuevoSlot(c,ST.plan[i]);break;}}}
+function repintarQuieto(){var y=window.scrollY;pintar();window.scrollTo(0,y);}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button,[data-slot],[data-ver],g[data-ap]");if(!t)return;
+  if(t.dataset.ap){toggle(S.apar,t.dataset.ap);pintar();return;}
+  if(t.dataset.k){var k=t.dataset.k,v=t.dataset.v;
+    if(k==="gustos")toggle(S.gustos,v,3);
+    else if(k==="alerg"){if(!v)S.alerg=[];else toggle(S.alerg,v);}
+    else if(k==="carnes"||k==="apar")toggle(S[k],v);
+    else if(k==="fp"){FP=v;document.querySelectorAll("[data-k=fp]").forEach(function(b){b.classList.toggle("on",b.dataset.v===v);});return;}
+    else S[k]=v;
+    if(k==="dieta"&&v==="scr")S.carnes=S.carnes.filter(function(c){return c!=="Vaca"&&c!=="Cerdo";});
+    if(k==="dieta"&&(v==="todo"||v==="keto")&&!S.carnes.length)S.carnes=CARNES.slice();
+    ST.budget=null;pintar();return;}
+  if(t.dataset.c){var c=t.dataset.c;S[c]=Math.max(c==="pers"?1:0,Math.min(c==="pers"?12:S.pers,S[c]+(+t.dataset.d)));if(S.chicos>S.pers)S.chicos=S.pers;ST.budget=null;pintar();return;}
+  if(t.dataset.dia!=null){S.dias[+t.dataset.dia]=S.dias[+t.dataset.dia]?0:1;ST.budget=null;pintar();return;}
+  if(t.id==="bSig"){if(PASO>=PREG.length-1){ST.respondio=true;VISTA="presu";}else PASO=sig(1);pintar();return;}
+  if(t.id==="bArmar"){var E=eligible(filtros());armar(E);ST.tengo=[];guardarTodo();VISTA="sem";TAB="sem";pintar();return;}
+  if(t.id==="bAtras"){if(VISTA==="quiz"){if(PASO>0)PASO=sig(-1);else VISTA=tieneAlgo()?"sem":"inicio";}else if(VISTA==="presu"){VISTA="quiz";PASO=PREG.length-1;}else if(VISTA==="pedido")VISTA="lista";else{if(VISTA==="receta"&&RECV&&RECV.desde)TAB=RECV.desde;VISTA="sem";}pintar();return;}
+  if(t.id==="bIniQ"||t.id==="bRe"){VISTA="quiz";PASO=0;pintar();return;}
+  if(t.id==="bIniM"){VISTA="sem";TAB="menu";pintar();return;}
+  if(t.id==="bMonto"){VISTA="presu";pintar();return;}
+  if(t.id==="bNut"){ST.nut=!ST.nut;if(!ST.nut&&ST.cal){ST.cal=0;rearmar();}guardarTodo();repintarQuieto();return;}
+  if(t.dataset.cal!=null){ST.cal=+t.dataset.cal;if(ST.plan&&ST.plan.length)rearmar();guardarTodo();repintarQuieto();return;}
+  if(t.dataset.cat){toggle(MSEL,t.dataset.cat);repintarQuieto();return;}
+  if(t.dataset.fil){toggle(MFIL,t.dataset.fil);repintarQuieto();return;}
+  if(t.id==="bLimpiar"){MSEL=[];MFIL=[];pintar();return;}
+  if(t.dataset.quiero){var vn=t.dataset.quiero;if(eligEn(vn)<0){var E2=eligible(filtros(VISTA!=="receta"||TAB==="menu")).concat(eligible(filtrosAbiertos())),vv=null;E2.some(function(x){if(x.n===vn){vv=x;return true;}});
+      if(vv){var ns=nuevoSlot(vv,null);ns.pp=S.pers;ST.elig.push(ns);}}guardarTodo();if(VISTA==="receta"){RECV={id:"e"+eligEn(vn),desde:RECV.desde};}repintarQuieto();return;}
+  if(t.dataset.saca!=null){ST.elig.splice(+t.dataset.saca,1);guardarTodo();if(VISTA==="receta"){VISTA="sem";}repintarQuieto();return;}
+  if(t.dataset.ep!=null){var ee=ST.elig[+t.dataset.ep];ee.pp=Math.max(1,Math.min(12,ee.pp+(+t.dataset.d)));guardarTodo();repintarQuieto();return;}
+  if(t.dataset.cam!=null){cambiar(+t.dataset.cam);guardarTodo();if(VISTA==="receta")RECV={id:"p"+t.dataset.cam,desde:"sem"};repintarQuieto();return;}
+  if(t.dataset.off){var s=slotDe(RECV.id)||null;if(s){var ix=s.off.indexOf(t.dataset.off);if(ix>=0)s.off.splice(ix,1);else s.off.push(t.dataset.off);guardarTodo();}repintarQuieto();return;}
+  if(t.dataset.ten){toggle(ST.tengo,t.dataset.ten);guardarTodo();repintarQuieto();return;}
+  if(t.dataset.slot){RECV={id:t.dataset.slot,desde:TAB};VISTA="receta";pintar();return;}
+  if(t.dataset.ver){var vn2=t.dataset.ver,i2=eligEn(vn2);if(i2>=0){RECV={id:"e"+i2,desde:"menu"};}else{var vx=null;eligible(filtros(true)).some(function(x){if(x.n===vn2){vx=x;return true;}});RECV={v:vx,desde:"menu"};}VISTA="receta";pintar();return;}
+  if(t.dataset.ir){VISTA=t.dataset.ir;pintar();return;}
+  if(t.dataset.tab){TAB=t.dataset.tab;VISTA="sem";pintar();return;}
+  if(t.id==="bOtra"){var E3=eligible(filtros());E3.forEach(function(v){v.gusto+=Math.random()*1.5;});armar(E3);guardarTodo();pintar();return;}
+  if(t.id==="bCero"||t.id==="bBorrar"){if(tieneAlgo()&&!confirm("¿Empezar de cero? Se borra tu semana, los platos elegidos y tus respuestas."))return;FP="";MSEL=[];MFIL=[];ST={S:JSON.parse(JSON.stringify(S0)),plan:null,elig:[],tengo:[],budget:null,nut:false,cal:0,respondio:false};S=ST.S;guardar();VISTA="inicio";PASO=0;pintar();return;}
+  if(t.id==="bEnviar"){enviar();return;}
+  if(t.id==="bVolverSem"){VISTA="sem";TAB="sem";pintar();return;}
+});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset.sel&&RECV&&RECV.id){var s=slotDe(RECV.id);s.sel[t.dataset.sel]=+t.value;guardarTodo();repintarQuieto();}});
+if(tieneAlgo()){VISTA="sem";}
+pintar();
+</script>
+
+</body>
+</html>
