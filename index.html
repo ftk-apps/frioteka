@@ -2283,10 +2283,10 @@ function renderCC(c){
             :'<span style="font-size:13px;font-weight:700;color:var(--rojo);">Debe: '+fmt(isNaN(fac.saldo)?fac.monto||0:fac.saldo)+'</span>')
           +'</div></div>'
           // Pagos imputados a esta factura
-          +((pagosPorFac[fac.id]&&pagosPorFac[fac.id].length)
+          +((fac.aplicados&&fac.aplicados.length)
             ?'<div style="border-top:1px solid '+estadoBorder+';padding:4px 10px 6px;">'
               +'<div style="font-size:10px;font-weight:700;color:#888;margin-bottom:3px;text-transform:uppercase;">Pagos aplicados</div>'
-              +pagosPorFac[fac.id].map(function(p){
+              +fac.aplicados.map(function(p){
                 return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;">'
                   +'<span style="color:#555;">'+p.fecha+' · '+(p.nota||'Pago')+'</span>'
                   +'<span style="color:#16a34a;font-weight:700;">− '+fmt(p.monto)+'</span>'
@@ -2383,7 +2383,7 @@ function renderCC(c){
     +'<div id="ccImputDetalle" style="margin-bottom:16px;"></div>'
     +'<div style="display:flex;gap:10px;">'
     +'<button class="btn-sm" style="flex:1;padding:14px;background:#f0f0f0;" onclick="cerrarImputModal()">← Volver</button>'
-    +'<button class="btn-sm" style="flex:2;padding:14px;background:#16a34a;color:white;font-size:16px;" onclick="confirmarPagoCC()">✅ Confirmar pago</button>'
+    +'<button class="btn-sm" style="flex:2;padding:14px;background:#16a34a;color:white;font-size:16px;" id="ccBtnConf" onclick="confirmarPagoCC()">✅ Confirmar pago</button>'
     +'</div></div></div>';
 
   // Modal agregar movimiento manual (admin)
@@ -2475,7 +2475,7 @@ function previsualizarImputacion(){
   if(!cli)return;
   var facs=_obtenerFacturasCC(cli).filter(function(f){return !isNaN(f.saldo)&&f.saldo>0.5;});
   facs.sort(function(a,b){return (b.vencida-a.vencida)||(_fechaNum(a.fecha)-_fechaNum(b.fecha));});
-  _ccSel={monto:monto,saldoAnterior:_calcSaldoCC(cli),items:facs.map(function(f){return {id:f.id,label:f.label,saldo:f.saldo,vencida:f.vencida,diasVenc:f.diasVenc,fechaVenc:f.fechaVenc,chk:false,ap:0};})};
+  _ccSel={monto:monto,saldoAnterior:_calcSaldoCC(cli),items:facs.map(function(f){return {id:f.id,label:f.label,fecha:f.fecha,total:f.monto,saldo:f.saldo,vencida:f.vencida,diasVenc:f.diasVenc,fechaVenc:f.fechaVenc,chk:false,ap:0};})};
   document.getElementById('ccImputCliente').textContent=_ccModalCliente;
   _ccRenderSel();
   document.getElementById('ccModal').style.display='none';
@@ -2483,32 +2483,55 @@ function previsualizarImputacion(){
 }
 function _ccAsignado(){return _ccSel.items.reduce(function(a,i){return a+(i.chk?i.ap:0);},0);}
 function _ccRenderSel(){
-  var S=_ccSel,asig=_ccAsignado(),resto=S.monto-asig;
-  var h='<div id="ccSelRes" style="position:sticky;top:0;background:white;padding:6px 0 8px;z-index:2;">'
-    +'<div style="display:flex;justify-content:space-between;font-size:13px;"><span>Pago</span><b>'+fmt(S.monto)+'</b></div>'
-    +'<div style="display:flex;justify-content:space-between;font-size:13px;"><span>Asignado a boletas</span><b style="color:#16a34a;">'+fmt(asig)+'</b></div>'
-    +'<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:'+(resto<-1?'var(--rojo)':(resto>1?'#cc5500':'#16a34a'))+';"><span>'+(resto<-1?'Asignaste de más':'Sin asignar (queda a cuenta)')+'</span><span>'+fmt(Math.abs(resto))+'</span></div>'
-    +'</div>';
-  if(!S.items.length) h+='<div style="color:#16a34a;font-size:13px;padding:6px 0;">No hay boletas pendientes: el pago queda como saldo a favor.</div>';
-  else h+='<button class="btn-sm" style="background:#f0f0f0;margin:2px 0 6px;font-size:12px;" onclick="_ccSugerir()">Sugerir las más viejas</button>';
-  S.items.forEach(function(it,i){
+  var S=_ccSel,asig=_ccAsignado(),resto=S.monto-asig,pct=Math.min(100,Math.round(asig/S.monto*100));
+  if(resto<=1)S.aCuenta=false;
+  // Saldo del pago: va bajando a medida que tildás boletas
+  var h='<div style="position:sticky;top:0;background:white;padding:4px 0 10px;z-index:2;">'
+    +'<div style="background:'+(resto>1?'#FFF4D6':'#e8f5e9')+';border-radius:12px;padding:10px 12px;">'
+    +'<div style="font-size:12px;color:#555;">Pago recibido <b>'+fmt(S.monto)+'</b></div>'
+    +'<div style="font-size:13px;color:#555;margin-top:2px;">'+(resto>1?'Te quedan por aplicar':'Pago aplicado completo')+'</div>'
+    +'<div style="font-size:26px;font-weight:800;color:'+(resto>1?'#cc5500':'#16a34a')+';">'+fmt(Math.max(0,resto))+'</div>'
+    +'<div style="height:8px;background:#eee;border-radius:4px;margin-top:6px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:#16a34a;"></div></div>'
+    +'</div></div>';
+  if(!S.items.length) h+='<div style="color:#16a34a;font-size:13px;padding:6px 0;">No hay boletas pendientes.</div>';
+  else h+='<div style="font-size:12px;color:#555;margin-bottom:6px;">Tocá cada boleta que cancela este pago. Se descuenta del pago en el orden que las tocás.</div>';
+  // Mostrar las tildadas en el orden en que se tildaron, con el saldo que va quedando
+  var corrido=S.monto;
+  var ord=S.items.map(function(it,i){return {it:it,i:i};}).sort(function(a,b){return (a.it.chk?a.it.orden:1e9+a.i)-(b.it.chk?b.it.orden:1e9+b.i);});
+  ord.forEach(function(o){var it=o.it,i=o.i;
     var tag=it.vencida?'<span style="color:#B40000;font-weight:700;">⚠️ VENCIDA hace '+Math.abs(it.diasVenc)+' día'+(Math.abs(it.diasVenc)!==1?'s':'')+'</span>':(it.fechaVenc?'<span style="color:#555;">vence '+it.fechaVenc+'</span>':'');
+    var det='';
+    if(it.chk){corrido-=it.ap;var cancela=it.ap>=it.saldo-0.5;
+      det='<div style="margin-top:6px;padding:6px 8px;background:white;border-radius:8px;font-size:13px;">'
+        +'<div style="display:flex;justify-content:space-between;"><span>Se descuenta del pago</span><b style="color:#16a34a;">− '+fmt(it.ap)+'</b></div>'
+        +'<div style="display:flex;justify-content:space-between;"><span>Boleta</span><b style="color:'+(cancela?'#16a34a':'#1a73e8')+';">'+(cancela?'✅ queda CANCELADA':'Pago parcial · sigue debiendo '+fmt(it.saldo-it.ap))+'</b></div>'
+        +'<div style="display:flex;justify-content:space-between;color:#555;"><span>Del pago te quedan</span><b>'+fmt(Math.max(0,corrido))+'</b></div>'
+        +'<div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;"><span>Cambiar monto $</span><input type="number" inputmode="numeric" value="'+Math.round(it.ap)+'" onchange="_ccMonto('+i+',this.value)" style="flex:1;padding:6px;border:2px solid var(--borde);border-radius:8px;font-size:14px;"></div>'
+        +'</div>';}
     h+='<div style="border:1.5px solid '+(it.chk?'#16a34a':(it.vencida?'#B40000':'#ddd'))+';background:'+(it.chk?'#e8f5e9':(it.vencida?'#fff0f0':'#fafafa'))+';border-radius:10px;padding:8px 10px;margin-bottom:6px;">'
-      +'<label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="width:22px;height:22px;margin-top:2px;" '+(it.chk?'checked':'')+' onchange="_ccTog('+i+')">'
-      +'<span style="flex:1;font-size:13px;"><b>'+it.label+'</b><br><span style="font-size:11px;">'+tag+'</span> · <span style="font-size:12px;">Debe '+fmt(it.saldo)+'</span></span></label>'
-      +(it.chk?'<div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;"><span>Aplicar $</span><input type="number" inputmode="numeric" value="'+Math.round(it.ap)+'" onchange="_ccMonto('+i+',this.value)" style="flex:1;padding:8px;border:2px solid var(--borde);border-radius:8px;font-size:15px;">'
-        +'<span style="white-space:nowrap;color:'+(it.ap>=it.saldo-0.5?'#16a34a':'#1a73e8')+';font-weight:700;">'+(it.ap>=it.saldo-0.5?'✅ cancela':'queda '+fmt(it.saldo-it.ap))+'</span></div>':'')
-      +'</div>';
+      +'<label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="width:24px;height:24px;margin-top:2px;" '+(it.chk?'checked':'')+(!it.chk&&resto<=1?' disabled':'')+' onchange="_ccTog('+i+')">'
+      +'<span style="flex:1;font-size:13px;"><b>'+it.label+'</b> <span style="color:#888;font-size:11px;">del '+(it.fecha||'—')+'</span><br><span style="font-size:11px;">'+tag+'</span><br><span style="font-size:12px;">Total '+fmt(it.total)+(it.total-it.saldo>1?' · ya pagado '+fmt(it.total-it.saldo):'')+' · <b style="color:var(--rojo);">Debe '+fmt(it.saldo)+'</b></span></span></label>'
+      +det+'</div>';
   });
+  // Si sobra plata, hay que elegir adónde va
+  if(resto>1){
+    h+='<div style="border:2px solid #cc5500;border-radius:12px;padding:10px;margin-top:8px;background:#FFF8EE;">'
+      +'<div style="font-weight:800;font-size:14px;color:#cc5500;margin-bottom:6px;">Sobran '+fmt(resto)+'. ¿Adónde van?</div>'
+      +(S.items.some(function(it){return !it.chk;})?'<div style="font-size:12px;color:#555;margin-bottom:6px;">• Tocá otra boleta de arriba para aplicarlos ahí, o</div>':'')
+      +'<label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;cursor:pointer;"><input type="checkbox" style="width:22px;height:22px;" '+(S.aCuenta?'checked':'')+' onchange="_ccSel.aCuenta=this.checked;_ccRenderSel()"> Dejarlos a cuenta del cliente (saldo a favor)</label>'
+      +'</div>';
+  }
   var nuevo=S.saldoAnterior-S.monto;
-  h+='<div style="margin-top:8px;padding:8px 12px;background:#f5f5f5;border-radius:8px;display:flex;justify-content:space-between;font-size:13px;"><span>Saldo anterior:</span><span style="font-weight:700;">'+fmt(S.saldoAnterior)+'</span></div>'
-    +'<div style="padding:8px 12px;background:#e8f5e9;border-radius:8px;display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:4px;"><span>Saldo nuevo:</span><span style="color:'+(nuevo>0?'var(--rojo)':'#16a34a')+';">'+fmt(nuevo)+'</span></div>';
+  h+='<div style="margin-top:8px;padding:8px 12px;background:#f5f5f5;border-radius:8px;display:flex;justify-content:space-between;font-size:13px;"><span>Saldo del cliente antes:</span><span style="font-weight:700;">'+fmt(S.saldoAnterior)+'</span></div>'
+    +'<div style="padding:8px 12px;background:#e8f5e9;border-radius:8px;display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:4px;"><span>Saldo del cliente después:</span><span style="color:'+(nuevo>0?'var(--rojo)':'#16a34a')+';">'+fmt(nuevo)+'</span></div>';
   document.getElementById('ccImputDetalle').innerHTML=h;
+  var bc=document.getElementById('ccBtnConf');if(bc){var ok=resto<=1||S.aCuenta;bc.disabled=!ok;bc.style.opacity=ok?'1':'.45';bc.textContent=ok?'✅ Confirmar pago':'Elegí adónde van los '+fmt(resto);}
 }
-function _ccTog(i){var it=_ccSel.items[i];it.chk=!it.chk;if(it.chk){var libre=_ccSel.monto-_ccAsignado();it.ap=Math.max(0,Math.min(it.saldo,libre));}else it.ap=0;_ccRenderSel();}
-function _ccMonto(i,v){var it=_ccSel.items[i];var n=parseFloat(String(v).replace(',','.'))||0;it.ap=Math.max(0,Math.min(it.saldo,n));if(it.ap<=0)it.chk=false;_ccRenderSel();}
+var _ccOrden=0;
+function _ccTog(i){var it=_ccSel.items[i];it.chk=!it.chk;if(it.chk){it.orden=++_ccOrden;var libre=_ccSel.monto-_ccAsignado();it.ap=Math.max(0,Math.min(it.saldo,libre));}else it.ap=0;_ccRenderSel();}
+function _ccMonto(i,v){var it=_ccSel.items[i];var n=parseFloat(String(v).replace(',','.'))||0;var otros=_ccAsignado()-it.ap;it.ap=Math.max(0,Math.min(it.saldo,n,_ccSel.monto-otros));if(it.ap<=0)it.chk=false;_ccRenderSel();}
 function _ccSugerir(){var resto=_ccSel.monto;_ccSel.items.forEach(function(it){it.chk=false;it.ap=0;});
-  _ccSel.items.slice().sort(function(a,b){return (a.fechaVenc?_fechaNum(a.fechaVenc):0)-(b.fechaVenc?_fechaNum(b.fechaVenc):0);}).forEach(function(it){if(resto<=0.5)return;it.ap=Math.min(it.saldo,resto);it.chk=true;resto-=it.ap;});_ccRenderSel();}
+  _ccSel.items.slice().sort(function(a,b){return (a.fechaVenc?_fechaNum(a.fechaVenc):0)-(b.fechaVenc?_fechaNum(b.fechaVenc):0);}).forEach(function(it){if(resto<=0.5)return;it.ap=Math.min(it.saldo,resto);it.chk=true;it.orden=++_ccOrden;resto-=it.ap;});_ccRenderSel();}
 function _calcSaldoCC(cli){
   // Calcula el saldo corrido del cliente (igual que renderCC)
   var mv=pedidos.filter(function(p){return p.cliente===cli.nombre&&p.fpago==="Cta. Corriente";});
@@ -2558,15 +2581,26 @@ function _obtenerFacturasCC(cli){
       facturas.push({id:'__mov__'+i,label:(m.desc||'Cargo manual'),fecha:m.fecha||'—',fechaVenc:null,monto:Math.abs(m.monto),pagado:0,saldo:Math.abs(m.monto),vencida:false,diasVenc:null});
     }
   });
-  // Ventas en CC
+  // Ventas en CC. (30/11) Si el número de NV se repite (pasó antes del arreglo del 28/11), cada boleta lleva su propio id: NV#1, NV#2...
+  var cntNv={},ordNv={};mv.forEach(function(v){cntNv[v.nv]=(cntNv[v.nv]||0)+1;});
   mv.forEach(function(v){
-    var lbl=(compLabel(v)?compLabel(v)+' · ':'')+v.nv;
+    ordNv[v.nv]=(ordNv[v.nv]||0)+1;
+    var lbl=(compLabel(v)?compLabel(v)+' · ':'')+v.nv+(cntNv[v.nv]>1?' ('+fmt(parseFloat(v.total)||0)+')':'');
     var fvenc=v.fecha?_sumarDias(v.fecha,20):null;
     var dias=fvenc?_diasHasta(fvenc):null;
-    facturas.push({id:v.nv,pidx:pedidos.indexOf(v),label:lbl,fecha:v.fecha||'—',fechaVenc:fvenc,monto:parseFloat(v.total)||0,pagado:0,saldo:parseFloat(v.total)||0,vencida:dias!==null&&dias<0,diasVenc:dias});
+    facturas.push({id:cntNv[v.nv]>1?v.nv+'#'+ordNv[v.nv]:v.nv,nv:v.nv,total:parseFloat(v.total)||0,pidx:pedidos.indexOf(v),label:lbl,fecha:v.fecha||'—',fechaVenc:fvenc,monto:parseFloat(v.total)||0,pagado:0,saldo:parseFloat(v.total)||0,vencida:dias!==null&&dias<0,diasVenc:dias});
   });
   // Ordenar por fecha (más vieja primero)
   facturas.sort(function(a,b){return _fechaNum(a.fecha)-_fechaNum(b.fecha);});
+  facturas.forEach(function(f){f.aplicados=[];});
+  // Aplica un monto a una boleta; si el id es un NV repetido sin "#" (pagos viejos), lo reparte entre esas boletas en orden
+  function aplicarA(id,monto,pago){
+    var fac=facturas.find(function(f){return f.id===id;});
+    var grupo=fac?[fac]:facturas.filter(function(f){return f.nv===id;});
+    var resto=monto;
+    grupo.forEach(function(f,k){if(resto<=0)return;var a=(k===grupo.length-1)?resto:Math.min(Math.max(0,f.monto-f.pagado),resto);if(a<=0)return;
+      f.pagado+=a;f.saldo=Math.max(0,f.monto-f.pagado);resto-=a;f.aplicados.push({fecha:pago.fecha,nota:pago.nota,monto:a});});
+  }
   // Imputar pagos existentes (FIFO)
   var pagosOrdenados=(cli.pagosCC||[]).slice().sort(function(a,b){return _fechaNum(a.fecha)-_fechaNum(b.fecha);});
   pagosOrdenados.forEach(function(pago){
@@ -2574,8 +2608,7 @@ function _obtenerFacturasCC(cli){
     // Si el pago tiene imputación guardada, usarla
     if(pago.imputacion&&pago.imputacion.length){
       pago.imputacion.forEach(function(imp){
-        var fac=facturas.find(function(f){return f.id===imp.id;});
-        if(fac){fac.pagado+=(imp.montoAplicado!=null?imp.montoAplicado:imp.monto)||0;fac.saldo=Math.max(0,fac.monto-fac.pagado);}
+        aplicarA(imp.id,(imp.montoAplicado!=null?imp.montoAplicado:imp.monto)||0,pago);
       });
     } else if(pago.manual){
       // (30/11) Pago con boletas elegidas a mano y nada asignado: queda a cuenta, no se reparte solo
@@ -2586,6 +2619,7 @@ function _obtenerFacturasCC(cli){
           var imp=Math.min(facturas[i].saldo,resto);
           facturas[i].pagado+=imp;
           facturas[i].saldo=Math.max(0,facturas[i].monto-facturas[i].pagado);
+          facturas[i].aplicados.push({fecha:pago.fecha,nota:pago.nota,monto:imp});
           resto-=imp;
         }
       }
@@ -2690,7 +2724,7 @@ function confirmarPagoCC(){
   if(!cli.pagosCC) cli.pagosCC=[];
   if(_ccSel&&_ccSel.monto===monto){var asg=_ccAsignado();
     if(asg>monto+1){alert('Asignaste '+fmt(asg)+' y el pago es de '+fmt(monto)+'. Bajá algún monto.');return;}
-    if(asg<1&&_ccSel.items.length&&!confirm('No elegiste ninguna boleta. El pago de '+fmt(monto)+' queda a cuenta, sin cancelar boletas. ¿Seguís?'))return;}
+    if(monto-asg>1&&!_ccSel.aCuenta&&_ccSel.items.length){alert('Te quedan '+fmt(monto-asg)+' sin aplicar: tocá otra boleta o marcá "Dejarlos a cuenta del cliente".');return;}}
   var fecha=fechaInput||new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
 
   // Calcular saldo ANTES del pago
