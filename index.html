@@ -425,7 +425,7 @@ input:checked+.sw-sl:before{transform:translateX(20px);}
 .export-quick-btns button.on{background:var(--rojo);color:white;}
 
 .cc-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:flex;align-items:center;justify-content:center;}
-.cc-modal-box{background:white;border-radius:20px;padding:28px 24px;width:92%;max-width:380px;}
+.cc-modal-box{background:white;border-radius:20px;padding:28px 24px;width:92%;max-width:380px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .cc-mov.v{color:var(--rojo);}
 .cc-mov.p{color:var(--verde);}
 .busca-g{width:100%;padding:10px 14px;border:1.5px solid var(--borde);border-radius:8px;font-size:14px;margin-bottom:12px;}
@@ -2381,7 +2381,7 @@ function renderCC(c){
     +'<div style="font-size:17px;font-weight:700;margin-bottom:4px;">📋 ¿Qué boletas cancela este pago?</div>'
     +'<div id="ccImputCliente" style="font-size:13px;color:var(--gris);margin-bottom:14px;"></div>'
     +'<div id="ccImputDetalle" style="margin-bottom:16px;"></div>'
-    +'<div style="display:flex;gap:10px;">'
+    +'<div style="display:flex;gap:10px;position:sticky;bottom:-28px;background:white;padding:10px 0 4px;margin-bottom:-4px;box-shadow:0 -6px 10px -6px rgba(0,0,0,.15);">'
     +'<button class="btn-sm" style="flex:1;padding:14px;background:#f0f0f0;" onclick="cerrarImputModal()">← Volver</button>'
     +'<button class="btn-sm" style="flex:2;padding:14px;background:#16a34a;color:white;font-size:16px;" id="ccBtnConf" onclick="confirmarPagoCC()">✅ Confirmar pago</button>'
     +'</div></div></div>';
