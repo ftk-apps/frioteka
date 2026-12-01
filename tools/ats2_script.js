@@ -42,7 +42,7 @@ var ST={S:JSON.parse(JSON.stringify(S0)),plan:null,elig:[],tengo:[],budget:null,
 function guardar(){try{localStorage.setItem("ftkAts2",JSON.stringify(ST));}catch(e){}}
 try{var g0=JSON.parse(localStorage.getItem("ftkAts2"));if(g0&&g0.S)ST=g0;}catch(e){}
 if(!ST.elig)ST.elig=[];if(!ST.tengo)ST.tengo=[];
-var S=ST.S;
+var S=ST.S;S.sc=0;
 var VISTA="inicio",PASO=0,TAB="sem",RECV=null,PREV=null,FP="",MSEL=[],MFIL=[];
 
 /* ---------- preguntas ---------- */
@@ -53,8 +53,6 @@ var PREG=[
   h:function(){return '<div class="opts">'+[["ac","🍽","Almuerzos y cenas","Dos comidas por día"],["a","☀️","Solo almuerzos","Una comida por día"],["c","⚡","Solo cenas rápidas","30 minutos o menos"]].map(function(x){return op("plan",x[0],x[1],x[2],x[3],S.plan===x[0]);}).join("")+'</div>';}},
  {t:"Marcá tus días",s:"Solo planificamos los días que marques.",ok:function(){return S.dias.some(Boolean);},
   h:function(){return '<div class="dias">'+DL.map(function(d,i){return '<button class="dia'+(S.dias[i]?" on":"")+'" data-dia="'+i+'">'+d+'</button>';}).join("")+'</div><div class="sub" style="text-align:center;margin-top:14px">'+nSlots()+' comida'+(nSlots()>1?"s":"")+' en la semana</div>';}},
- {t:"¿Cuántos días no querés cocinar?",s:"Esos días te ponemos platos listos: lasagnas, tartas, empanadas, pizza. Solo se calientan.",ok:function(){return true;},
-  h:function(){var nd=S.dias.filter(Boolean).length;if(S.sc>nd)S.sc=nd;return cnt("sc",S.sc,S.sc===1?"día sin cocinar":"días sin cocinar")+'<div class="sub" style="text-align:center;margin-top:10px">'+(S.sc?"Son los últimos "+(S.sc>1?S.sc+" días":"día")+" que marcaste.":"Cocinás todos los días.")+'</div>';}},
  {t:"¿Qué platos te gustan más?",s:"Marcá hasta 3. Les damos prioridad.",ok:function(){return true;},
   h:function(){return '<div class="opts g2">'+[["Rápido","⚡","Rápidos"],["Liviano","🥗","Livianos"],["De toda la vida","👵","De toda la vida"],["De olla","🍲","De olla"],["Tipo delivery","🍔","Tipo delivery"],["Con mucha verdura","🥦","Con mucha verdura"],["Mucha proteína","💪","Con mucha proteína"]].map(function(x){return op("gustos",x[0],x[1],x[2],"",S.gustos.indexOf(x[0])>=0);}).join("")+'</div>';}},
  {t:"¿Comés de todo?",s:"Así sabemos qué platos mostrarte.",ok:function(){return !!S.dieta;},
