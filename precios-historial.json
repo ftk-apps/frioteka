@@ -4795,5 +4795,37 @@
 "despues": "min 9999 / may 8291"
 }
 ]
+},
+{
+"fecha": "03/12/2026",
+"hora": "08:15",
+"tipo": "Cambio de precio",
+"fuente": "t051 y t045 .frioteka.ar/admin/productos (RETAIL)",
+"cargo": "Claude",
+"aprobo": "Banchi",
+"resumen": "Suben 3601, 3605 y 3609 (minorista y mayorista del sistema). Ninguno va por balanza",
+"cambios": [
+{
+"cod": 3605,
+"producto": "MILANESA DE POLLO X800",
+"campo": "precio",
+"antes": "min 12559 / may 10044",
+"despues": "min 12990 / may 10346"
+},
+{
+"cod": 3601,
+"producto": "PAQ. 4 MED. POLLO JAMON Y QUESO X320GR",
+"campo": "precio",
+"antes": "min 6099 / may 4220",
+"despues": "min 6290 / may 4356"
+},
+{
+"cod": 3609,
+"producto": "MED. POLLO S/R X4 X320GR",
+"campo": "precio",
+"antes": "min 6729 / may 4719",
+"despues": "min 6950 / may 4861"
+}
+]
 }
 ]
