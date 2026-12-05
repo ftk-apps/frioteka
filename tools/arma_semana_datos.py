@@ -73,7 +73,12 @@ usados = set(D["prods"])  # solo el almacén que usan las recetas (archivo más 
 for p in json.load(open(almacen, encoding="utf-8"))["productos"]:
     if p.get("precio", 0) > 0 and str(p["cod"]) in usados:
         alm[str(p["cod"])] = {"n": p["nom"], "p": float(p["precio"]), "f": p.get("fecha", ""), "kilo": bool(p.get("kilo")), "app": "Sí"}
-prods = {c: dict({"n": v["n"], "k": v["k"]}, **({"w": 1} if v.get("w") else {})) for c, v in D["prods"].items()}  # sin precio propio: V2 usa solo precios de las apps
+# Chef 05/12 (CHEF-0027, OK de Banchi): polentas y leche Plenty sin precio en las apps -> precio de RECETAS "a confirmar"
+#   hasta que Precios almacén las dé de alta. Ningún otro producto lleva precio propio.
+A_CONFIRMAR = {"7797470002292", "7797470196137", "7797470197523", "7797470008348", "7790580138721", "7790580138738",
+               "7790580126315", "7790580126322", "7790580155025", "7798125300367"}
+prods = {c: dict({"n": v["n"], "k": v["k"]}, **({"w": 1} if v.get("w") else {}), **({"pc": v["p"]} if c in A_CONFIRMAR and v.get("p") else {}))
+         for c, v in D["prods"].items()}
 # Chef 05/12 (CHEF-0017): el paso a paso va en cada pieza (ps/cj); el de la receta entera queda solo si alguna pieza no lo tiene
 con_ps = {k for k, z in D["pieces"].items() if z.get("ps")}
 if all(any(p in con_ps for p in c["p"]) for c in D["combos"]):
