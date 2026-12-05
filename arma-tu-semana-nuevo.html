@@ -265,7 +265,8 @@ var PREG=[
  {t:"¿Cuántos comen en casa?",s:"Con esto calculamos cuánto comprar para todos.",ok:function(){return S.pers>0;},
   h:function(){return cnt("pers",S.pers,"persona"+(S.pers>1?"s":""))+cnt("chicos",S.chicos,"de ellos, chicos");}},
  {t:"¿Qué querés planificar?",s:"Podés cambiarlo cuando quieras.",ok:function(){return !!S.plan;},
-  h:function(){return '<div class="opts">'+[["ac","🍽","Almuerzos y cenas","Dos comidas por día"],["a","☀️","Solo almuerzos","Una comida por día"],["c","⚡","Solo cenas rápidas","30 minutos o menos"]].map(function(x){return op("plan",x[0],x[1],x[2],x[3],S.plan===x[0]);}).join("")+'</div>';}},
+  h:function(){return '<div class="opts">'+[["ac","🍽","Almuerzos y cenas","Dos comidas por día"],["a","☀️","Solo almuerzos","Una comida por día"],["c","⚡","Solo cenas rápidas","30 minutos o menos"]].map(function(x){return op("plan",x[0],x[1],x[2],x[3],S.plan===x[0]);}).join("")+
+   '<div class="op" style="opacity:.55;cursor:default"><span class="e">☕</span><span>Desayunos y meriendas<small>Muy pronto: estamos preparando las recetas</small></span></div></div>';}},
  {t:"Marcá tus días",s:"Solo planificamos los días que marques.",ok:function(){return S.dias.some(Boolean);},
   h:function(){return '<div class="dias">'+DL.map(function(d,i){return '<button class="dia'+(S.dias[i]?" on":"")+'" data-dia="'+i+'">'+d+'</button>';}).join("")+'</div><div class="sub" style="text-align:center;margin-top:14px">'+nSlots()+' comida'+(nSlots()>1?"s":"")+' en la semana</div>'+
    cnt("sc",S.sc||0,"días sin cocinar: van platos listos, solo calentar");}},

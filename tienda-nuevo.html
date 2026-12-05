@@ -28,28 +28,38 @@ h2{font-family:"Fredoka One";font-weight:400;font-size:24px;margin:4px 2px 4px}
 .foot{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;padding:10px 14px 16px;background:linear-gradient(transparent,var(--bg) 30%)}
 .big{display:flex;justify-content:space-between;width:100%;background:var(--rojo);color:#fff;border-radius:16px;padding:16px 18px;font-weight:800;font-size:17px}
 .big.off{background:#bbb}
+.nuevo{display:block;margin:0 auto 8px;background:none;border:0;font:inherit;font-weight:800;font-size:13px;color:var(--rojo);cursor:pointer}
 .envio{font-size:12px;font-weight:700;color:var(--gris);text-align:center;margin-bottom:6px}
 </style>
 </head>
 <body>
 <header class="hdr"><div class="logo">FRIOTEKA</div><small>Hacemos simples tus comidas</small></header>
 <main class="wrap">
-  <h2>¿Qué querés comprar?</h2>
+  <h2 id="frase">¿Por dónde arrancamos?</h2>
   <div class="sub">Sumá de las tres: todo va a un solo pedido.</div>
   <a class="ent" href="cliente-nuevo.html"><span class="e">❄</span><span><b>Congelados</b><small>Hamburguesas, milanesas, papas, pastas, verduras…</small></span><span class="n" id="nC" hidden></span></a>
   <a class="ent" href="almacen-nuevo.html"><span class="e">🧂</span><span><b>Almacén</b><small>Lácteos, fiambres, fideos, aceites, bebidas…</small></span><span class="n" id="nA" hidden></span></a>
   <a class="ent" href="arma-tu-semana-nuevo.html"><span class="e">🍳</span><span><b>Armá tu semana</b><small>Te decimos qué cocinar y armamos el pedido</small></span><span class="n" id="nS" hidden></span></a>
 </main>
-<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
+<div class="foot"><div class="envio" id="envio"></div><button class="nuevo" id="bNuevo" hidden>🗑 Pedido nuevo (empezar de cero)</button><a class="big" id="bPed" href="pedido-nuevo.html"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
 <script>
 /* Inicio de la tienda (prueba, carrito único OK de Banchi 04/12) */
+/* Frases que rotan cada vez que se abre la app (Banchi 04/12): generales + la del día + la de la hora */
+var GEN=["¿Por dónde arrancamos?","¿Qué te tienta hoy?","¿Qué cocinamos esta semana?","¿Qué tenés ganas de comer?","Hoy, ¿algo rico y fácil?","¿Armamos la semana juntos?","¿Qué no puede faltar en tu freezer?","Pensemos qué comer, que el resto lo hacemos nosotros","¿Algo rápido o con tiempo para cocinar?","La heladera vacía tiene solución"];
+var DIA=["Domingo de olla y sobremesa","Lunes: arranca la semana, ¿la organizamos?","Martes: ¿qué comemos hoy?","Miércoles bisagra: ¿nos damos un gusto?","Jueves: ya se huele el finde","¡Viernes! ¿Picadita o algo especial?","Sábado: ¿cocinamos tranqui o algo listo?"];
+(function(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"})),h=d.getHours();
+  var hora=h<12?"Buen día: ¿qué va a ser el almuerzo?":h<19?"Buenas tardes: ¿ya pensaste la cena?":"Para esta noche, ¿algo liviano?";
+  var pool=GEN.concat([DIA[d.getDay()],DIA[d.getDay()],hora]),n=0;
+  try{n=(+localStorage.getItem("ftkFrase")||0)+1;localStorage.setItem("ftkFrase",n);}catch(e){n=Math.floor(Math.random()*99);}
+  document.getElementById("frase").textContent=pool[n%pool.length];})();
 function pintar(){var R=FTKCAR.resumen(),f=FTKCAR.fmt;
   function n(id,v){var e=document.getElementById(id);e.hidden=!v;e.textContent=v;}
   n("nC",R.cong.length);n("nA",R.alm.length);n("nS",R.ats.length?"✓":"");
   document.getElementById("pTxt").textContent=R.total?"🛒 Ver mi pedido":"🛒 Tu pedido está vacío";
   document.getElementById("pTot").textContent=R.total?f(R.total):"";
   document.getElementById("bPed").className="big"+(R.total?"":" off");
-  var a=FTKCAR.avisoEnvio(R.total);document.getElementById("envio").textContent=a?a.tx:"";}
+  var a=FTKCAR.avisoEnvio(R.total);document.getElementById("envio").textContent=a?a.tx:"";document.getElementById("bNuevo").hidden=!R.total;}
+document.getElementById("bNuevo").onclick=function(){if(confirm("¿Empezar un pedido nuevo? Se borra todo lo que elegiste (congelados, almacén y recetas)."))FTKCAR.vaciar();pintar();};
 pintar();window.addEventListener("pageshow",pintar);
 </script>
 </body>
