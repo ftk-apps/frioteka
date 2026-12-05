@@ -10,7 +10,7 @@
    Un botón con atributo data-nav-menu abre el menú.
    ============================================================ */
 (function(){
-  var V="20261205h",WA="5493541613373";
+  var V="20261205i",WA="5493541613373";
   var TABS=[["inicio","🏠","Inicio","tienda-nuevo.html"],["ats","📅","Armá tu semana","arma-tu-semana-nuevo.html"],
     ["hoy","🍽","¿Qué comemos hoy?","arma-tu-semana-nuevo.html#hoy"],["combo","🎉","Combo Salvador","combos-nuevo.html"],["pedido","🛒","Mi pedido","pedido-nuevo.html"]];
   /* Locales: al público siempre por dirección (nunca por número) */
@@ -32,7 +32,7 @@
     ".ftk-velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}.ftk-velo.on{opacity:1;pointer-events:auto}"+
     ".ftk-dr{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;background:#fff;z-index:80;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:18px 14px 30px;font-family:Nunito,sans-serif;box-shadow:4px 0 22px rgba(0,0,0,.15)}.ftk-dr.on{transform:none}"+
     ".ftk-dr h2{font-family:'Fredoka One',Nunito,sans-serif;font-weight:400;color:#D90812;font-size:24px;margin:2px 4px 14px;display:flex;justify-content:space-between;align-items:center}"+
-    ".ftk-dr h2 button,.ftk-sh .x{border:0;background:#F4F2EF;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;color:#1F1F1F}"+
+    ".ftk-dr h2 button,.ftk-sh .cab .x{border:0;background:#F4F2EF;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;color:#1F1F1F}"+
     ".ftk-it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:14px 8px;font:inherit;font-size:16px;font-weight:700;color:#1F1F1F;text-align:left;text-decoration:none;border-bottom:1px solid #E7E3DE;cursor:pointer}"+
     ".ftk-it i{font-style:normal;font-size:22px;width:28px;text-align:center}.ftk-it em{margin-left:auto;font-style:normal;color:#6F6F6F}"+
     ".ftk-sh{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:520px;max-height:92vh;background:#F4F2EF;z-index:75;border-radius:22px 22px 0 0;transition:transform .25s;display:flex;flex-direction:column;font-family:Nunito,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.2)}"+
@@ -50,6 +50,9 @@
     ".seg button.on{background:#fff;color:#D90812;box-shadow:0 2px 8px rgba(0,0,0,.1)}"+
     ".seg button small{display:block;font-size:11.5px;font-weight:700;color:#8a8a8a;margin-top:2px}"+
     /* Salvador arriba de la tab bar (y del botón grande de abajo si hay) */
+    "body.ftk-foot{padding-bottom:calc(var(--navH) + 110px)!important}"+
+    /* con una hoja abierta, la etiqueta "Precios al…" no tapa su botón */
+    "body.ftk-shon [data-ftk-mov]{display:none!important}"+
     ".salv{bottom:calc(var(--navH) + 14px)!important}body.ftk-foot .salv{bottom:calc(var(--navH) + 86px)!important}"+
     /* snackbar (Chef 05/12): uno solo, arriba de la tab bar (y del botón grande); mientras está, Salvador sube para no quedar tapado */
     ".ftk-snk{position:fixed;left:50%;bottom:calc(var(--navH) + 12px);transform:translate(-50%,16px);width:calc(100% - 24px);max-width:496px;background:#262626;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;min-height:50px;display:flex;align-items:center;gap:10px;font-family:Nunito,sans-serif;font-size:14.5px;font-weight:700;line-height:1.3;z-index:85;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)}"+
@@ -114,9 +117,9 @@
   function cerrarMenu(){if(!dr)return;dr.classList.remove("on");if(!sh.classList.contains("on"))velo.classList.remove("on");}
   /* ---------- bottom sheet ---------- */
   function sheet(o){$("ftkShT").textContent=o.t||"";$("ftkShB").innerHTML=o.h||"";$("ftkShP").innerHTML=o.foot||"";shClose=o.onClose||null;
-    if(!o.keep)$("ftkShB").scrollTop=0;sh.style.transform="";sh.classList.add("on");velo.classList.add("on");document.body.style.overflow="hidden";return $("ftkShB");}
+    if(!o.keep)$("ftkShB").scrollTop=0;sh.style.transform="";sh.classList.add("on");velo.classList.add("on");document.body.style.overflow="hidden";document.body.classList.add("ftk-shon");return $("ftkShB");}
   function cerrarSheet(sinAviso){if(!sh||!sh.classList.contains("on"))return;sh.classList.remove("on");sh.style.transform="";if(!dr.classList.contains("on"))velo.classList.remove("on");
-    document.body.style.overflow="";var f=shClose;shClose=null;if(f&&!sinAviso)f();}
+    document.body.style.overflow="";document.body.classList.remove("ftk-shon");var f=shClose;shClose=null;if(f&&!sinAviso)f();}
   function arrastre(){var y0=null,x0=0,dy=0,desdeCue=false,cue=null;
     function ini(e){var t=e.touches?e.touches[0]:e;cue=$("ftkShB");desdeCue=!!e.target.closest(".cue");
       if(desdeCue&&cue.scrollTop>0){y0=null;return;}y0=t.clientY;x0=t.clientX;dy=0;}
