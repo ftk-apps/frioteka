@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205j"></script>
-<script src="salvador.js?v=20261205j"></script>
-<script src="nav.js?v=20261205j"></script>
+<script src="carrito.js?v=20261205k"></script>
+<script src="salvador.js?v=20261205k"></script>
+<script src="nav.js?v=20261205k"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -167,7 +167,7 @@ a{color:inherit;text-decoration:none}
     <div class="campo"><label for="fNom">Tu nombre *</label><input id="fNom" autocomplete="name"></div>
     <div class="campo"><label for="fDir">Dirección de entrega *</label><input id="fDir" autocomplete="street-address" placeholder="Calle, número, barrio"></div>
     <div class="campo"><label for="fTel">Teléfono</label><input id="fTel" inputmode="tel" autocomplete="tel"></div>
-    <div class="campo"><label>Forma de pago *</label><div class="pagos" id="pagos"><button class="pago" data-p="efectivo">💵 Efectivo</button><button class="pago" data-p="transferencia">🏦 Transferencia</button></div></div>
+    <div class="campo"><label>Forma de pago *</label><div class="pagos" id="pagos"><button class="pago on" data-p="transferencia">🏦 Transferencia</button></div><small style="display:block;font-weight:700;color:#6F6F6F;margin-top:6px">El pago es solo por transferencia.</small></div>
     <label class="chk" id="chk18" style="display:none"><input type="checkbox" id="c18"> Soy mayor de 18 años (el pedido tiene bebidas con alcohol).</label>
     <div class="err" id="err">Completá nombre, dirección y forma de pago.</div>
     <button class="wa" id="bEnviar">Enviar pedido por WhatsApp</button>
@@ -202,7 +202,7 @@ var ESPIGA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" 
 /* CARRITO ÚNICO (prueba 04/12): el almacén se guarda en carrito.js junto con congelados y Armá tu semana */
 var CAR={};(function(){var a=FTKCAR.getAlm();for(var k in a)CAR[k]=a[k].cant;})();
 Object.keys(CAR).forEach(function(k){if(!PX[k])delete CAR[k];});
-var FP="",FOTOS={};try{FOTOS=JSON.parse(localStorage.getItem("ftkAlmFotos"))||{};}catch(e){}
+var FP="transferencia",FOTOS={};try{FOTOS=JSON.parse(localStorage.getItem("ftkAlmFotos"))||{};}catch(e){}
 var FAM=FAMS[0],SUB="",MARCA="",TAM="";
 function guardar(){var o={};Object.keys(CAR).forEach(function(k){var p=PX[k];if(p)o[k]={c:k,n:p.nom,p:p.precio,kilo:!!p.kilo,cant:CAR[k]};});FTKCAR.setAlm(o);}
 
@@ -281,7 +281,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("button,[da
   if(t.dataset.t!=null){FAM=t.dataset.t;SUB="";MARCA="";TAM="";$("q").value="";pintar();window.scrollTo(0,0);t=document.querySelector('.tab.on');if(t)t.scrollIntoView({inline:"center",block:"nearest"});return;}
   if(t.dataset.sub!=null){SUB=t.dataset.sub;MARCA="";TAM="";pintar();window.scrollTo(0,0);return;}
   if(t.dataset.p){FP=t.dataset.p;document.querySelectorAll(".pago").forEach(function(b){b.classList.toggle("on",b.dataset.p===FP);});return;}
-  if(t.id==="bVer"||t.id==="bCarro"){location.href="pedido-nuevo.html?v=20261205j";return;}
+  if(t.id==="bVer"||t.id==="bCarro"){location.href="pedido-nuevo.html?v=20261205k";return;}
   if(t.id==="bCerrar"){abrir(false);return;}
   if(t.id==="bEnviar"){enviar();return;}
   if(t.id==="bOtro"){$("listo").classList.remove("on");return;}});

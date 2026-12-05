@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205j"></script>
-<script src="combos.js?v=20261205j"></script>
-<script src="salvador.js?v=20261205j"></script>
-<script src="nav.js?v=20261205j"></script>
+<script src="carrito.js?v=20261205k"></script>
+<script src="combos.js?v=20261205k"></script>
+<script src="salvador.js?v=20261205k"></script>
+<script src="nav.js?v=20261205k"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -325,7 +325,7 @@ function sacarFila(k,c){var L=k==="need"?ST.needDesp:ST.tengo;toggle(L,c);guarda
   /* después de deslizar no se abre el plato */
   document.addEventListener("click",function(e){if(tragar&&e.target.closest(".sw")){e.stopPropagation();e.preventDefault();tragar=false;}},true);})();
 function minus(n){n=String(n||"");return n.charAt(0).toLowerCase()+n.slice(1);}
-var VISTA="inicio",PASO=0,TAB="sem",RECV=null,PREV=null,FP="",MSEL=[],MFIL=[];
+var VISTA="inicio",PASO=0,TAB="sem",RECV=null,PREV=null,FP="transferencia",MSEL=[],MFIL=[];
 
 /* ---------- preguntas ---------- */
 var PREG=[
@@ -809,7 +809,7 @@ function pintarPedido(m,pie){var R=resumen(),P=R.P;
    '<div class="card"><div class="campo"><label>Tu nombre *</label><input id="fNom" value="'+esc(d.nombre||"")+'" autocomplete="name"></div>'+
    '<div class="campo"><label>Dirección de entrega *</label><input id="fDir" value="'+esc(d.dir||"")+'" placeholder="Calle, número, barrio" autocomplete="street-address"></div>'+
    '<div class="campo"><label>Teléfono</label><input id="fTel" value="'+esc(d.tel||"")+'" inputmode="tel" autocomplete="tel"></div>'+
-   '<div class="campo"><label>Forma de pago *</label><div class="opts g2">'+[["efectivo","💵","Efectivo"],["transferencia","🏦","Transferencia"]].map(function(x){return op("fp",x[0],x[1],x[2],"",FP===x[0]);}).join("")+'</div></div>'+
+   '<div class="campo"><label>Forma de pago *</label><div class="opts g2">'+[["transferencia","🏦","Transferencia"]].map(function(x){return op("fp",x[0],x[1],x[2],"",FP===x[0]);}).join("")+'</div><small style="display:block;font-weight:700;color:#6F6F6F;margin-top:6px">El pago es solo por transferencia.</small></div>'+
    '<div class="err" id="err">Completá nombre, dirección y forma de pago.</div></div>';
   pie.innerHTML='<div class="foot"><button class="big" id="bEnviar">Enviar pedido por WhatsApp</button></div>';}
 function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
@@ -848,7 +848,7 @@ function hoyIdx(){return (new Date().getDay()+6)%7;}
 var SALUDOS=["¡Arrancó la semana! ¿Qué cocinamos?","Martes: buen día para ordenar la semana","Mitad de semana, ¿cómo venimos?","Jueves: ya casi es finde","¡Viernes! Hoy te podés dar un gusto","Sábado tranqui: cocinemos rico","Domingo: armemos la semana que viene"];
 function saludo(){return SALUDOS[hoyIdx()];}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261205j">❄ Congelados</a><a href="almacen-nuevo.html?v=20261205j">🧂 Almacén</a><a href="combos-nuevo.html?v=20261205j">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261205k">❄ Congelados</a><a href="almacen-nuevo.html?v=20261205k">🧂 Almacén</a><a href="combos-nuevo.html?v=20261205k">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -867,7 +867,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261205j";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261205k";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1018,7 +1018,7 @@ document.addEventListener("click",function(e){
   if(t.dataset.ir){if(t.dataset.ir==="lista"){irSheet("lista");return;}VISTA=t.dataset.ir;pintar();return;}
   if(t.dataset.tab){TAB=t.dataset.tab;VISTA="sem";pintar();return;}
   if(t.id==="bOtra"){var E3=eligible(filtros());E3.forEach(function(v){v.gusto+=Math.random()*1.5;});armar(E3);guardarTodo();pintar();return;}
-  if(t.id==="bCero"||t.id==="bBorrar"){if(tieneAlgo()&&!confirm("¿Empezar de cero? Se borra tu semana, los platos elegidos y tus respuestas (tus favoritos y tu freezer quedan)."))return;FP="";MSEL=[];MFIL=[];var kf=ST.fav,kr=ST.rating,kz=ST.freezer,ku=ST.ult;ST=ST0();ST.fav=kf;ST.rating=kr;ST.freezer=kz;ST.ult=ku;S=ST.S;guardar();VISTA="inicio";PASO=0;pintar();return;}
+  if(t.id==="bCero"||t.id==="bBorrar"){if(tieneAlgo()&&!confirm("¿Empezar de cero? Se borra tu semana, los platos elegidos y tus respuestas (tus favoritos y tu freezer quedan)."))return;FP="transferencia";MSEL=[];MFIL=[];var kf=ST.fav,kr=ST.rating,kz=ST.freezer,ku=ST.ult;ST=ST0();ST.fav=kf;ST.rating=kr;ST.freezer=kz;ST.ult=ku;S=ST.S;guardar();VISTA="inicio";PASO=0;pintar();return;}
   if(t.id==="bEnviar"){enviar();return;}
   if(t.id==="bAlCarro"){sumarAlCarrito();return;}
   if(t.id==="bDesp"){ST.desp=ST.desp===false;guardarTodo();repintarQuieto();return;}
