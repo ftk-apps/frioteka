@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>❄ FRIOTEKA — Combo Salvador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="precios.js"></script>
+<script src="carrito.js"></script>
+<script src="salvador.js"></script>
+<style>
+:root{--rojo:#D90812;--rosa:#FDEBEC;--bg:#F4F2EF;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE;--verde:#1E8E3E}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:180px}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+.hdr{position:sticky;top:0;z-index:30;background:var(--rojo);color:#fff;padding:10px 12px 12px;border-radius:0 0 18px 18px}
+.top{display:flex;align-items:center;gap:6px}
+.ico{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:22px;flex-direction:column;line-height:1}
+.ico small{font-size:10px;font-weight:800;margin-top:2px}
+.logo{font-family:"Fredoka One",sans-serif;font-size:22px;flex:1;text-align:center;line-height:1.1}
+.logo small{display:block;font-family:Nunito;font-size:11px;font-weight:700;opacity:.85}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tab{flex:1;border-radius:999px;padding:9px 6px;font-weight:800;font-size:14px;background:rgba(255,255,255,.18);color:#fff}
+.tab.on{background:#fff;color:var(--rojo)}
+.wrap{padding:14px}
+.intro{font-size:15px;font-weight:700;color:var(--gris);margin:2px 4px 12px;line-height:1.4}
+.cb{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+.cb h3{font-family:"Fredoka One";font-weight:400;font-size:21px;line-height:1.15}
+.cb .pitch{font-size:14px;font-weight:600;color:var(--gris);margin:4px 0 10px;line-height:1.4}
+.it{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;padding:5px 0;border-top:1px dashed var(--linea)}
+.it span:last-child{white-space:nowrap;color:var(--gris)}
+.it small{display:block;color:var(--gris);font-weight:600;font-size:11px}
+.pr{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:12px}
+.pr b{font-family:"Fredoka One";font-weight:400;font-size:28px;color:var(--rojo);line-height:1}
+.pr .pp{font-size:13px;font-weight:700;color:var(--gris)}
+.est{display:inline-block;background:#FFF4D6;color:#7a4b00;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle}
+.quiero{background:var(--rojo);color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;font-size:15px;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:8px}
+.b{width:40px;height:40px;border-radius:50%;background:var(--rosa);color:var(--rojo);font-size:22px;font-weight:800}
+.cant{min-width:26px;text-align:center;font-weight:800;font-size:16px}
+.sec{font-size:12px;font-weight:800;color:var(--rojo);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 2px}
+.opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.op{background:#fff;border:2px solid var(--linea);border-radius:16px;padding:12px 6px;font-weight:800;font-size:13px;text-align:center}
+.op .e{display:block;font-size:28px;margin-bottom:4px}
+.op.on{border-color:var(--rojo);background:var(--rosa)}
+.cnt{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:800}
+.pills{display:flex;gap:6px;margin-bottom:12px}.pill{border:2px solid var(--linea);background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}.pill.on{border-color:var(--rojo);background:var(--rosa);color:var(--rojo)}
+.nota{font-size:12px;font-weight:600;color:var(--gris);margin:8px 4px 0;line-height:1.4}
+.foot{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;padding:10px 14px 16px;background:linear-gradient(transparent,var(--bg) 30%);z-index:40}
+.big{display:flex;justify-content:space-between;width:100%;background:var(--rojo);color:#fff;border-radius:16px;padding:16px 18px;font-weight:800;font-size:17px}
+.big.off{background:#bbb}
+.envio{font-size:12px;font-weight:700;color:var(--gris);text-align:center;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="top"><a class="ico" href="tienda-nuevo.html" aria-label="Inicio">🏠<small>Inicio</small></a><div class="logo">Combo Salvador<small>FRIOTEKA</small></div><span class="ico"></span></div>
+  <div class="tabs"><button class="tab on" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="evento">Modo evento</button></div>
+</header>
+<main class="wrap" id="main"></main>
+<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
+<script>
+/* ============================================================
+   COMBO SALVADOR (Chef 05/12, OK de Banchi): todo lo que es combo armado.
+   Precios: los arma Precios almacén (CHEF-0036). Mientras tanto el precio es la suma de los productos
+   a precio minorista y se marca "estimado". Cuando llegue el precio fijo, va en "precio" de cada combo.
+   Todo con código. "Armá tu semana" queda para el menú del día a día.
+   ============================================================ */
+var fmt=FTKCAR.fmt;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var PX={};(window.PRECIOS.P||[]).forEach(function(p){PX[String(p.codigo)]=p;});
+var ALM={};(function(){try{var x=new XMLHttpRequest();x.open("GET","almacen.json?v="+Date.now(),false);x.send();if(x.status===200)JSON.parse(x.responseText).productos.forEach(function(p){ALM[p.cod]=p;});}catch(e){}})();
+function lindo(n){return String(n).toLowerCase().replace(/^paq\.?\s*/,"").replace(/\b\w/,function(c){return c.toUpperCase();});}
+/* componente: c = código, q = cantidad. Busca primero en congelados y después en almacén */
+function comp(c,q){c=String(c);if(PX[c])return {c:c,n:lindo(PX[c].nombre),q:q,p:+PX[c].precioMinorista,src:"cong"};
+  if(ALM[c])return {c:c,n:ALM[c].nom,q:q,p:+ALM[c].precio,src:"alm"};return null;}
+function armar(lista){var it=[];for(var i=0;i<lista.length;i++){var x=comp(lista[i][0],lista[i][1]);if(!x)return null;if(x.q>0)it.push(x);}return it;}
+
+var PROMOS=[
+ {id:"p-hamb12",n:"Hamburguesas x12",e:"🍔",pitch:"Doce hamburguesas Swift con su pan. Sacás del freezer, a la plancha y en 10 minutos comen todos.",l:[[1564,1],[2713,2]],pp:6,precio:null},
+ {id:"p-hamb24",n:"Hamburguesas x24",e:"🍔",pitch:"Para la juntada grande o para tener el freezer resuelto un mes.",l:[[1564,2],[2713,4]],pp:12,precio:null},
+ {id:"p-pizza",n:"Promo pizza",e:"🍕",pitch:"Dos pizzas grandes de muzzarella: al horno 12 minutos y listo.",l:[[2449,2]],pp:4,precio:null},
+ {id:"p-tarta",n:"Promo tarta",e:"🥧",pitch:"Jamón y queso + verdura. Una para hoy y otra para cuando no tengas ganas de cocinar.",l:[[2442,1],[2439,1]],pp:4,precio:null}];
+var COMBOS=[
+ {id:"c-pasta",n:"Pasta del domingo",e:"🍝",pitch:"Ravioles, la salsa y el queso rallado. No pensás nada: hervís, salseás y a la mesa.",l:[[3410,2],["7797470199121",1],["7790398100132",1]],pp:4,precio:null},
+ {id:"c-pizza",n:"Noche de pizza",e:"🍕",pitch:"Dos pizzas grandes, aros de cebolla y una Coca bien fría. Plan resuelto.",l:[[2449,2],[3039,1],["7790895000997",1]],pp:4,precio:null},
+ {id:"c-mila",n:"Milanesa con papas",e:"🥩",pitch:"El clásico de siempre: milanesas de carne y papas bastón. Directo del freezer.",l:[[3620,1],[3053,1]],pp:3,precio:null}];
+function cardCombo(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,precio:d.precio,pp:d.pp,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(d.id);
+  return '<div class="cb"><h3>'+d.e+' '+esc(d.n)+'</h3><div class="pitch">'+esc(d.pitch)+'</div>'+
+   it.map(function(x){return '<div class="it"><span>'+esc(x.n)+'<small>Cód. '+esc(x.c)+'</small></span><span>x'+x.q+'</span></div>';}).join("")+
+   '<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+'<div class="pp">'+(d.pp?'Para '+d.pp+' · '+fmt(pc.p/d.pp)+' por persona':'')+'</div></div>'+
+   (k?'<div class="ctl"><button class="b" data-cb="'+d.id+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant">'+k+'</span><button class="b" data-cb="'+d.id+'" data-d="1" aria-label="Sumar uno">+</button></div>':'<button class="quiero" data-cb="'+d.id+'" data-d="1">＋ Lo quiero</button>')+'</div></div>';}
+
+/* ---------- Modo evento: ocasión + personas → picadita + principal + postre con cantidades justas ---------- */
+var EV={oc:"cumple",n:10,papas:"smile"};
+var C=Math.ceil;
+function evento(){var n=EV.n,o=EV.oc,pic,pri,pos;
+  if(o==="infantil"){pic=[[3511,C(n/4)],[3523,C(n/4)]];pri=[[1520,n],[2713,C(n*2/6)],[EV.papas==="smile"?3041:3040,C(n/5)]];pos=[[3305,n]];}
+  else if(o==="reunion"){pic=[[3510,C(n/6)],[3520,C(n/6)]];pri=[[1564,C(n*2/12)],[2713,C(n*2/6)]];pos=[[3316,C(n/4)]];}
+  else{pic=[[3510,C(n/6)],[3512,C(n/6)],[3039,C(n/8)]];pri=[[2449,C(n/3)],[2443,C(n/4)]];pos=[[3297,C(n/10)]];}
+  return {pic:armar(pic),pri:armar(pri),pos:armar(pos)};}
+var OCAS=[["cumple","🎂","Cumpleaños"],["reunion","🍻","Reunión"],["infantil","🎈","Cumple infantil"]];
+function pintarEvento(){var E=evento(),todos=[].concat(E.pic||[],E.pri||[],E.pos||[]);
+  var id="ev-"+EV.oc+"-"+EV.n+(EV.oc==="infantil"?"-"+EV.papas:""),nom=OCAS.filter(function(x){return x[0]===EV.oc;})[0][2]+" para "+EV.n;
+  var cb={n:nom,precio:null,pp:EV.n,items:todos},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(id);
+  function bloque(t,L){return '<div class="sec">'+t+'</div>'+(L||[]).map(function(x){return '<div class="it"><span>'+esc(x.n)+'<small>Cód. '+esc(x.c)+'</small></span><span>x'+x.q+'</span></div>';}).join("");}
+  var h='<div class="intro">Decinos qué festejás y cuántos son. Nosotros calculamos todo: picadita, plato principal y postre, con las cantidades justas.</div>'+
+   '<div class="opts">'+OCAS.map(function(x){return '<button class="op'+(EV.oc===x[0]?" on":"")+'" data-oc="'+x[0]+'"><span class="e">'+x[1]+'</span>'+x[2]+'</button>';}).join("")+'</div>'+
+   '<div class="cnt"><span>'+(EV.oc==="infantil"?"¿Cuántos chicos?":"¿Cuántas personas?")+'</span><span class="ctl"><button class="b" data-n="-1" aria-label="Menos">−</button><span class="cant">'+EV.n+'</span><button class="b" data-n="1" aria-label="Más">+</button></span></div>'+
+   (EV.oc==="infantil"?'<div class="pills"><button class="pill'+(EV.papas==="smile"?" on":"")+'" data-pa="smile">😀 Papas smile</button><button class="pill'+(EV.papas==="noisette"?" on":"")+'" data-pa="noisette">🟡 Papas noisette</button></div>':'')+
+   '<div class="cb"><h3>'+OCAS.filter(function(x){return x[0]===EV.oc;})[0][1]+' '+esc(nom)+'</h3>'+
+   bloque("🧀 Picadita",E.pic)+bloque(EV.oc==="infantil"?"🍔 Hamburguesitas con papas":"🍽 Plato principal",E.pri)+bloque("🍨 Postre",E.pos)+
+   '<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+'<div class="pp">'+fmt(pc.p/EV.n)+' por persona</div></div>'+
+   (k?'<div class="ctl"><span class="cant">✓</span><button class="quiero" data-evq="'+id+'" style="background:#888">Sacar</button></div>':'<button class="quiero" data-evs="1">＋ Sumar al pedido</button>')+'</div></div>'+
+   '<div class="nota">Bebidas aparte: las encontrás en Almacén. Las cantidades se calculan para que sobre poco y no falte nada.</div>';
+  return {h:h,id:id,cb:cb};}
+
+var TAB="promos";
+function pintar(){var m=document.getElementById("main"),h="";
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===TAB);});
+  if(TAB==="promos")h='<div class="intro">Promos listas para sumar. Elegís, te llega y comés rico sin pensar.</div>'+PROMOS.map(cardCombo).join("");
+  else if(TAB==="combos")h='<div class="intro">Combos armados para resolver una comida entera, con todo lo que hace falta.</div>'+COMBOS.map(cardCombo).join("");
+  else h=pintarEvento().h;
+  m.innerHTML=h;barra();}
+function barra(){var R=FTKCAR.resumen(),a=FTKCAR.avisoEnvio(R.total);
+  document.getElementById("pTxt").textContent=R.total?"🛒 Ver mi pedido":"🛒 Tu pedido está vacío";
+  document.getElementById("pTot").textContent=R.total?fmt(R.total):"";
+  document.getElementById("bPed").className="big"+(R.total?"":" off");
+  document.getElementById("envio").textContent=a?a.tx:"";}
+function defDe(id){return PROMOS.concat(COMBOS).filter(function(d){return d.id===id;})[0];}
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||t.closest(".salv"))return;var y=scrollY;
+  if(t.dataset.tab){TAB=t.dataset.tab;pintar();scrollTo(0,0);
+    if(TAB==="evento"&&window.SALVADOR)SALVADOR.unaVez("evento","Decime qué festejás y cuántos son: yo calculo todo para que no falte nada 🎉","piensa");return;}
+  if(t.dataset.cb){var id=t.dataset.cb,d=defDe(id),it=armar(d.l);FTKCAR.addCombo(id,{n:d.n,precio:d.precio,pp:d.pp,items:it},+t.dataset.d);
+    if(+t.dataset.d>0&&FTKCAR.cantCombo(id)===1&&window.SALVADOR)SALVADOR.decir("¡Buena elección! Ya está en tu pedido. ¿Le sumás algo de almacén?","ok");pintar();scrollTo(0,y);return;}
+  if(t.dataset.oc){EV.oc=t.dataset.oc;if(EV.oc==="infantil"&&EV.n>15)EV.n=10;pintar();scrollTo(0,y);return;}
+  if(t.dataset.n){EV.n=Math.max(2,Math.min(80,EV.n+(+t.dataset.n)));pintar();scrollTo(0,y);return;}
+  if(t.dataset.pa){EV.papas=t.dataset.pa;pintar();scrollTo(0,y);return;}
+  if(t.dataset.evs){var ev=pintarEvento();FTKCAR.addCombo(ev.id,ev.cb,1);if(window.SALVADOR)SALVADOR.decir("¡Listo! El evento ya está en tu pedido. Vos disfrutá, del resto nos ocupamos nosotros.","ok");pintar();scrollTo(0,y);return;}
+  if(t.dataset.evq){FTKCAR.addCombo(t.dataset.evq,null,-99);pintar();scrollTo(0,y);return;}
+});
+pintar();window.addEventListener("pageshow",pintar);
+if(window.SALVADOR)SALVADOR.unaVez("combos","Acá están los combos armados: elegís uno y te olvidás de pensar qué comer. ¿Tenés un cumple? Probá el Modo evento 😉","guino");
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
 <script src="carrito.js"></script>
+<script src="salvador.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -739,7 +740,20 @@ function hoyIdx(){return (new Date().getDay()+6)%7;}
 var SALUDOS=["¡Arrancó la semana! ¿Qué cocinamos?","Martes: buen día para ordenar la semana","Mitad de semana, ¿cómo venimos?","Jueves: ya casi es finde","¡Viernes! Hoy te podés dar un gusto","Sábado tranqui: cocinemos rico","Domingo: armemos la semana que viene"];
 function saludo(){return SALUDOS[hoyIdx()];}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html">❄ Congelados</a><a href="almacen-nuevo.html">🧂 Almacén</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html">❄ Congelados</a><a href="almacen-nuevo.html">🧂 Almacén</a><a href="combos-nuevo.html">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+/* Salvador (Chef 05/12): globitos del tour en cada pantalla, una sola vez; tips cortos al cocinar */
+function salvHook(){if(!window.SALVADOR)return;try{
+  if(VISTA==="inicio"){SALVADOR.paso(2);return;}
+  if(VISTA==="quiz"){var t=PREG[PASO].t;if(/Cuántos|planificar|días/i.test(t))SALVADOR.paso(3);else if(/gust|dieta|comés|carne/i.test(t))SALVADOR.paso(4);else if(/cocinás|aparat|horno/i.test(t))SALVADOR.paso(5);return;}
+  if(VISTA==="presu"){SALVADOR.paso(6);return;}
+  if(VISTA==="sem"&&ST.plan&&ST.plan.length){var R=resumen();if(!SALVADOR.paso(7))if(!SALVADOR.paso(8,{prom:fmt(R.prom)}))if(R.F.length)SALVADOR.paso(9);return;}
+  if(VISTA==="lista"){SALVADOR.paso(10,{envio:""});return;}
+  if(VISTA==="receta"){if(!SALVADOR.paso(11))SALVADOR.paso(12);return;}
+  if(VISTA==="cocina"&&COOK===0){var v=RECV.id?slotDe(RECV.id).v:RECV.v,n=v.n.toLowerCase(),ap=(v.ap||[]).join(" ");
+    var tip=/milanesa|rebozad|formitas|medall/.test(n)?"Van directo del freezer, no las descongeles.":/pasta|fideo|ravio|ñoqui|tallar/.test(n)?"Guardá un chorrito del agua de los fideos: liga la salsa.":
+      /merluza|pescad|boga|pacú|tararira|filet de/.test(n)?"El pescado se cocina rápido: a los 15 minutos fijate.":/arroz/.test(n)?"No revuelvas el arroz mientras se cocina.":/freidora/i.test(ap)?"En la air fryer, en una sola capa quedan más crocantes.":/horno/i.test(ap)?"Prendé el horno antes de empezar: en 10 minutos está listo.":"";
+    if(tip)SALVADOR.tip(tip);}
+}catch(e){}}
 /* CARRITO ÚNICO (prueba 04/12): lo de las recetas se suma al mismo pedido que congelados y almacén */
 function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){return !r.tengo;}).map(function(r){return {c:r.c,n:r.p.n,cant:r.cant,unid:r.unid,p:r.p.p,sub:r.sub};});
   var sem=(ST.plan||[]).map(function(s){return {dia:DIAS[s.dia],comida:s.com,receta:s.v.n};}).concat(ST.elig.map(function(e){return {dia:"Elegido",comida:"Para "+e.pp+" persona"+(e.pp>1?"s":""),receta:e.v.n};}));
@@ -822,6 +836,7 @@ function pvCard(){var u=ST.ult;if(!u)return "";var dd=Math.floor((Date.now()-u.f
   if(!c&&hi===4&&!ST.pv["vie"+new Date().toDateString()]){var pic=eligible(filtros(true)).filter(function(v){return /^PIC/.test(v.p[0]);})[0];if(pic)c={k:"vie"+new Date().toDateString(),h:'🍻 Hoy es un lindo día para un permitido: <b>'+esc(pic.n)+'</b>.',b:'<button class="cam" data-ver="'+esc(pic.n)+'">Ver la picadita</button>'};}
   if(!c)return "";return '<div class="pv">'+c.h+(c.b?'<div style="margin-top:8px">'+c.b+'</div>':'')+'<button class="pvx" data-pvx="'+esc(c.k)+'" aria-label="Cerrar">✕</button></div>';}
 
+(function(){var _p=pintar;pintar=function(){_p.apply(this,arguments);salvHook();};})();
 /* ---------- eventos ---------- */
 function toggle(arr,v,max){var i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else{if(max&&arr.length>=max)return;arr.push(v);}}
 function sig(d){var p=PASO+d;while(p>=0&&p<PREG.length&&PREG[p].skip&&PREG[p].skip())p+=d;return p;}

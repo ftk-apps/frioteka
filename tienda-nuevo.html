@@ -8,10 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
 <script src="carrito.js"></script>
+<script src="salvador.js"></script>
 <style>
 :root{--rojo:#D90812;--rosa:#FDEBEC;--bg:#F4F2EF;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:100px}
+body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:170px}
 a{color:inherit;text-decoration:none}
 .hdr{position:sticky;top:0;z-index:30;background:var(--rojo);color:#fff;padding:18px 16px 20px;border-radius:0 0 22px 22px;text-align:center}
 .logo{font-family:"Fredoka One",sans-serif;font-size:30px;line-height:1}
@@ -39,7 +40,8 @@ h2{font-family:"Fredoka One";font-weight:400;font-size:24px;margin:4px 2px 4px}
   <div class="sub">Sumá de las tres: todo va a un solo pedido.</div>
   <a class="ent" href="cliente-nuevo.html"><span class="e">❄</span><span><b>Congelados</b><small>Hamburguesas, milanesas, papas, pastas, verduras…</small></span><span class="n" id="nC" hidden></span></a>
   <a class="ent" href="almacen-nuevo.html"><span class="e">🧂</span><span><b>Almacén</b><small>Lácteos, fiambres, fideos, aceites, bebidas…</small></span><span class="n" id="nA" hidden></span></a>
-  <a class="ent" href="arma-tu-semana-nuevo.html"><span class="e">🍳</span><span><b>Armá tu semana</b><small>Te decimos qué cocinar y armamos el pedido</small></span><span class="n" id="nS" hidden></span></a>
+  <a class="ent" href="combos-nuevo.html"><span class="e">🎉</span><span><b>Combo Salvador</b><small>Promos, combos y eventos armados: elegís y listo</small></span><span class="n" id="nB" hidden></span></a>
+  <a class="ent" href="arma-tu-semana-nuevo.html"><span class="e">🍳</span><span><b>Armá tu semana</b><small>Comés rico y variado sin pensar qué cocinar</small></span><span class="n" id="nS" hidden></span></a>
 </main>
 <div class="foot"><div class="envio" id="envio"></div><button class="nuevo" id="bNuevo" hidden>🗑 Pedido nuevo (empezar de cero)</button><a class="big" id="bPed" href="pedido-nuevo.html"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
 <script>
@@ -54,13 +56,15 @@ var DIA=["Domingo de olla y sobremesa","Lunes: arranca la semana, ¿la organizam
   document.getElementById("frase").textContent=pool[n%pool.length];})();
 function pintar(){var R=FTKCAR.resumen(),f=FTKCAR.fmt;
   function n(id,v){var e=document.getElementById(id);e.hidden=!v;e.textContent=v;}
-  n("nC",R.cong.length);n("nA",R.alm.length);n("nS",R.ats.length?"✓":"");
+  n("nC",R.cong.length);n("nB",R.combos.length);n("nA",R.alm.length);n("nS",R.ats.length?"✓":"");
   document.getElementById("pTxt").textContent=R.total?"🛒 Ver mi pedido":"🛒 Tu pedido está vacío";
   document.getElementById("pTot").textContent=R.total?f(R.total):"";
   document.getElementById("bPed").className="big"+(R.total?"":" off");
   var a=FTKCAR.avisoEnvio(R.total);document.getElementById("envio").textContent=a?a.tx:"";document.getElementById("bNuevo").hidden=!R.total;}
 document.getElementById("bNuevo").onclick=function(){if(confirm("¿Empezar un pedido nuevo? Se borra todo lo que elegiste (congelados, almacén y recetas)."))FTKCAR.vaciar();pintar();};
 pintar();window.addEventListener("pageshow",pintar);
+/* Salvador: la primera vez se presenta y explica; después, el saludo del día */
+if(window.SALVADOR){if(!SALVADOR.paso(1)){if(!SALVADOR.paso(2))SALVADOR.saludoDelDia();}}
 </script>
 </body>
 </html>

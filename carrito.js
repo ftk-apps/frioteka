@@ -5,6 +5,7 @@
    - cong: { "3006": 2, "T8148": 1 }           congelados y TOGO, por unidad (minorista)
    - alm:  { "779...": {c, n, p, kilo, cant} }  almacén (precio del sistema al sumarlo; "Mi pedido" lo refresca)
    - ats:  { rows:[{c,n,cant,unid,p,sub}], platos, prom, semana:[...], pers, freezer:[...] }
+   - combos: { "<id>": {n, cant, precio (fijo de Precios almacén o null = estimado), pp (personas), items:[{c,n,q,p,src}]} }  (Combo Salvador)
    Precios de congelados y TOGO: siempre de precios.json (precios.js).
    ============================================================ */
 (function(){
@@ -12,19 +13,24 @@
   var LISTA=window.PRECIOS||{},PX={},TX={};
   (LISTA.P||[]).forEach(function(p){PX[String(p.codigo)]=p;});
   (LISTA.TOGO||[]).forEach(function(t){TX["T"+t.codigo]=t;});
-  function leer(){var c=null;try{c=JSON.parse(localStorage.getItem(KEY));}catch(e){}c=c||{};c.cong=c.cong||{};c.alm=c.alm||{};c.ats=c.ats||null;return c;}
+  function leer(){var c=null;try{c=JSON.parse(localStorage.getItem(KEY));}catch(e){}c=c||{};c.cong=c.cong||{};c.alm=c.alm||{};c.ats=c.ats||null;c.combos=c.combos||{};return c;}
   function guardar(c){try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}if(window.FTKCAR&&FTKCAR.onCambio)FTKCAR.onCambio();}
   function precioCong(k){if(TX[k])return +TX[k].precioMin||0;var p=PX[k];return p?(+p.precioMinorista||0):0;}
   function nombreCong(k){if(TX[k])return TX[k].nombre;var p=PX[k];return p?p.nombre:k;}
   function codCong(k){return TX[k]?String(TX[k].codigoMin||TX[k].codigo):k;}
   /* resumen de todo el carrito: secciones, total y unidades */
-  function resumen(){var c=leer(),cong=[],alm=[],ats=[],t=0,n=0;
+  /* precio de un componente de combo: congelados siempre de precios.json; almacén, el guardado al sumarlo */
+  function precioItem(it){if(it.src==="cong"){var p=precioCong(String(it.c));if(p)return p;}return +it.p||0;}
+  function precioCombo(cb){var est=cb.items.reduce(function(a,it){return a+precioItem(it)*it.q;},0);return {p:cb.precio>0?cb.precio:est,est:!(cb.precio>0),suma:est};}
+  function resumen(){var c=leer(),cong=[],alm=[],ats=[],combos=[],t=0,n=0;
     Object.keys(c.cong).forEach(function(k){var q=c.cong[k];if(!(q>0))return;var p=precioCong(k);if(!p)return;
       cong.push({k:k,c:codCong(k),n:nombreCong(k),cant:q,unid:(PX[k]&&PX[k].unidad==="K")?"kg":"u",p:p,sub:p*q,togo:!!TX[k]});t+=p*q;n+=q;});
     Object.keys(c.alm).forEach(function(k){var a=c.alm[k];if(!a||!(a.cant>0)||!(a.p>0))return;
       alm.push({k:k,c:k,n:a.n,cant:a.cant,unid:a.kilo?"kg":"u",p:a.p,sub:a.p*a.cant,kilo:!!a.kilo});t+=a.p*a.cant;n+=a.kilo?1:a.cant;});
     if(c.ats&&c.ats.rows)c.ats.rows.forEach(function(r){ats.push(r);t+=r.sub;n+=r.unid==="kg"?1:r.cant;});
-    return {cong:cong,alm:alm,ats:ats,atsInfo:c.ats,total:t,n:Math.round(n*100)/100};}
+    Object.keys(c.combos).forEach(function(k){var cb=c.combos[k];if(!(cb.cant>0))return;var pc=precioCombo(cb);
+      combos.push({k:k,n:cb.n,cant:cb.cant,p:pc.p,sub:pc.p*cb.cant,estimado:pc.est,pp:cb.pp||0,suma:pc.suma,items:cb.items.map(function(it){return {c:it.c,n:it.n,q:it.q,p:precioItem(it),src:it.src};})});t+=pc.p*cb.cant;n+=cb.cant;});
+    return {cong:cong,alm:alm,ats:ats,combos:combos,atsInfo:c.ats,total:t,n:Math.round(n*100)/100};}
   /* envío gratis: los miércoles en compras de más de $60.000, sumando TODO el pedido (Banchi 04/12) */
   var ENVIO_MIN_MIERC=60000;
   function esMiercoles(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"})).getDay()===3;}
@@ -39,7 +45,10 @@
     setAlm:function(obj){var c=leer();c.alm=obj||{};guardar(c);},
     getAlm:function(){return JSON.parse(JSON.stringify(leer().alm));},
     setAts:function(a){var c=leer();c.ats=a;guardar(c);},
-    vaciar:function(){guardar({cong:{},alm:{},ats:null});},
+    precioCombo:function(cb){return precioCombo(cb);},
+    addCombo:function(id,cb,d){var c=leer(),x=c.combos[id];if(x){x.cant+=(d||1);if(x.cant<=0)delete c.combos[id];}else if((d||1)>0){cb.cant=d||1;c.combos[id]=cb;}guardar(c);},
+    cantCombo:function(id){var x=leer().combos[id];return x?x.cant:0;},
+    vaciar:function(){guardar({cong:{},alm:{},ats:null,combos:{}});},
     /* barra fija "🏠 Inicio · Mi pedido $X" para las páginas que no la tienen */
     onCambio:null
   };
