@@ -74,6 +74,12 @@ for p in json.load(open(almacen, encoding="utf-8"))["productos"]:
     if p.get("precio", 0) > 0 and str(p["cod"]) in usados:
         alm[str(p["cod"])] = {"n": p["nom"], "p": float(p["precio"]), "f": p.get("fecha", ""), "kilo": bool(p.get("kilo")), "app": "Sí"}
 prods = {c: dict({"n": v["n"], "k": v["k"]}, **({"w": 1} if v.get("w") else {})) for c, v in D["prods"].items()}  # sin precio propio: V2 usa solo precios de las apps
+# Chef 05/12 (CHEF-0017): el paso a paso va en cada pieza (ps/cj); el de la receta entera queda solo si alguna pieza no lo tiene
+con_ps = {k for k, z in D["pieces"].items() if z.get("ps")}
+if all(any(p in con_ps for p in c["p"]) for c in D["combos"]):
+    for k in pasos:
+        pasos[k]["pasos"] = []
+        pasos[k]["consejos"] = ""
 out = {"fuente": "piezas y combinaciones: CHEF\\PRUEBA_ARMA_TU_SEMANA.html · alérgenos, estilo y pasos: APP CLIENTE\\datos\\RECETAS.xlsx · almacén: almacen.json (sistema t051 + ALMACEN_APP)",
        "pieces": D["pieces"], "combos": D["combos"], "prodsChef": prods, "almacen": alm, "pasos": pasos}
 json.dump(out, open(salida, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

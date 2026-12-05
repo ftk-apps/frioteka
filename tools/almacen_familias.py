@@ -28,6 +28,29 @@ def U(s):
     return s
 
 EXCLUIR_CAT = {"LIMPIEZA", "HIGIENE PERSONAL", "COSMÉTICA", "GOLOSINAS"}
+# SACADOS POR BANCHI (por ahora; se pueden volver a poner borrando la línea). Banchi 05/12/2026
+SACADOS = {
+    "7790080033199": "Crema de Leche Sancor 200 ml",
+    "7790080033182": "Crema de Leche Sancor 360 ml",
+    "7790080032000": "Leche Sachet Entera Sancor",
+    "7790080014693": "Queso Rallado Reggianito Sancor 100 g",
+    "7791337010444": "Yogur Entero c/cereal La Serenísima 159 g",
+    "7794052000769": "Queso Untable Cheddar (sin marca)",
+    "7794052000608": "Queso Untable Gruyere (sin marca)",
+    "7794052000561": "Queso Untable Queso Azul (sin marca)",
+    "7794052000615": "Queso Untable Salame (sin marca)",
+    "7793913014020": "Yogur Batido Tregar Café 120 g",
+    "7796953303123": "Paté Clásico (sin marca)",
+    "7796953304120": "Paté a la Pimienta Verde (sin marca)",
+    "7790040152977": "Budín Águila Chips 215 g",
+    "7790040152953": "Budín Águila Relleno Chocolate 250 g",
+    "7790040152847": "Budín Cofler Relleno DDL 250 g",
+    "8135": "Mini Donas Miki Rosco",
+    "8108": "Panificación Amapola",
+    "7797470197448": "Pan Dulce Vainilla Marolio",
+    "7792900991320": "Salsa Cli Ají Picante 300 g",
+}
+SACAR_MARCA = r"SANCOR|\bLIVRA\b"  # Banchi 05/12: todos los Sancor y todo Livra afuera por ahora
 EXCLUIR_NOM = r"PILAS|ENCENDEDOR|CARBON VEGETAL|GAS BUTANO|FOSFORO|BOLSAS|JABON|DESOD|REXONA|ESPONJA|LAVANDINA|DETERG|PAPEL HIG|ROLLO|ALCOHOL ESTRELLA|PROTECTOR DIARIO|TOALLITA|HISOPO|PERFUMINA|SUAVIZANTE|INSECTICIDA|RAID|LYSOFORM|CEPILLO|PASTA DENTAL|LIMP ESENCIAL|PAÑUELOS|SORRENTINOS|ENSALADA|CHUPETIN|GOMITAS|ALFAJOR(?!.*TAPITAS)|\\bCARAM\\b|HALLS|QUIMYA|SERTAL|TAFIROL|NESTLE CLASSIC|CARAMELOS?\b(?!.*FLAN)|CHICLE|CHOCOARROZ|TURRON|MANTECOL|BARRITA|MUMM"
 
 # (familia, subfamilia, regex sobre el nombre). Gana la primera que coincide.
@@ -153,6 +176,9 @@ prods, fuera = [], []
 for c, b, n, cat, sub, p, s, uni, tipo, pres, _ in R:
     p = float(p or 0)
     u = U(n)
+    if str(c) in SACADOS or re.search(SACAR_MARCA, u):
+        fuera.append((c, n, cat, "sacado por Banchi"))
+        continue
     if (cat in EXCLUIR_CAT or re.search(EXCLUIR_NOM, u)) and not re.match(r"FLAN|TAPITAS", u):
         fuera.append((c, n, cat, "excluido"))
         continue
@@ -217,6 +243,104 @@ ORDEN = ["Lácteos y huevos", "Fiambres y quesos", "Panificación", "Tapas y mas
          "Condimentos", "Encurtidos", "Despensa", "Galletitas, tostadas y grisines", "Dulces para untar", "Infusiones", "Snacks",
          "Bebidas sin alcohol", "Bebidas con alcohol"]
 prods.sort(key=lambda p: (ORDEN.index(p["fam"]), p["sub"], p["marca"], p["nom"]))
+# SUMADOS A MANO por Banchi (05/12/2026): están en el sistema pero no entraban (sin stock el día de la lectura)
+SUMADOS = [
+    {
+        "cod": "2560",
+        "nom": "Pan Bimbo",
+        "precio": 3990.0,
+        "marca": "Bimbo",
+        "tam": "",
+        "fam": "Panificación",
+        "sub": "",
+        "kilo": false,
+        "paso": 1,
+        "sinTacc": false,
+        "fecha": "05/12/2026"
+    },
+    {
+        "cod": "3333",
+        "nom": "Pan de hamburguesa XL Bimbo x 4",
+        "precio": 4790.0,
+        "marca": "Bimbo",
+        "tam": "x 4",
+        "fam": "Panificación",
+        "sub": "",
+        "kilo": false,
+        "paso": 1,
+        "sinTacc": false,
+        "fecha": "05/12/2026"
+    },
+    {
+        "cod": "3334",
+        "nom": "Pan de hamburguesa de papa Bimbo x 4",
+        "precio": 4200.0,
+        "marca": "Bimbo",
+        "tam": "x 4",
+        "fam": "Panificación",
+        "sub": "",
+        "kilo": false,
+        "paso": 1,
+        "sinTacc": false,
+        "fecha": "05/12/2026"
+    },
+    {
+        "cod": "7793890262643",
+        "nom": "Pan Fargo Cereal y Semillas x 400 g",
+        "precio": 3472.0,
+        "marca": "Fargo",
+        "tam": "400 g",
+        "fam": "Panificación",
+        "sub": "",
+        "kilo": false,
+        "paso": 1,
+        "sinTacc": false,
+        "fecha": "05/12/2026"
+    },
+    {
+        "cod": "7795293202110",
+        "nom": "Pan Lactal Salvado Don Yeyo x 600 g",
+        "precio": 2800.0,
+        "marca": "Don Yeyo",
+        "tam": "600 g",
+        "fam": "Panificación",
+        "sub": "",
+        "kilo": false,
+        "paso": 1,
+        "sinTacc": false,
+        "fecha": "05/12/2026"
+    },
+    {
+        "cod": "7798092610018",
+        "nom": "Sal Parrisal con especias pote 400 g",
+        "precio": 2390.0,
+        "marca": "Parrisal",
+        "tam": "400 g",
+        "fam": "Condimentos",
+        "sub": "Sal",
+        "kilo": false,
+        "paso": 1,
+        "sinTacc": false,
+        "fecha": "05/12/2026"
+    },
+    {
+        "cod": "614143438899",
+        "nom": "Sal Parrisal bolsa 400 g",
+        "precio": 1490.0,
+        "marca": "Parrisal",
+        "tam": "400 g",
+        "fam": "Condimentos",
+        "sub": "Sal",
+        "kilo": false,
+        "paso": 1,
+        "sinTacc": false,
+        "fecha": "05/12/2026"
+    }
+]
+_ya = {p["cod"] for p in prods}
+for _p in SUMADOS:
+    if _p["cod"] not in _ya:
+        prods.append(dict(_p))
 json.dump({"fuente": "Sistema t051 (Almacén y Pesables, solo con stock), leído el 30/11/2026", "fecha": "30/11/2026", "familias": ORDEN, "productos": prods},
           open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 cnt = Counter(p["fam"] for p in prods)

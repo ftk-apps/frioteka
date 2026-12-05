@@ -594,7 +594,7 @@ function slotDe(id){return id.charAt(0)==="e"?ST.elig[+id.slice(1)]:ST.plan[+id.
 function pintarReceta(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,kind=RECV.id?RECV.id.charAt(0):null,mult=kind==="e"?s.pp:kind==="p"?eq():S.pers;
   if(!s)s={v:v,sel:{},off:defOff(v)};
   $("tit").innerHTML="Receta<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";
-  var nut=nutOf(v,s.off),ps=D2.pasos[v.r]||null;
+  var nut=nutOf(v,s.off),ps=pasosDe(v);
   var fv=ST.fav.indexOf(v.n)>=0;
   var h=foto(v,"hero")+'<h2 class="ff" style="font-size:23px;line-height:1.15;margin:0 2px 8px">'+esc(v.n)+'</h2>'+chipsPlato(v,s)+
    '<div style="display:flex;gap:8px;margin:0 2px 10px;flex-wrap:wrap"><button class="cam" id="bFav">'+(fv?"❤️ Me gusta (guardado)":"🤍 Me gustó, guardalo")+'</button>'+(ps?'<button class="cam" id="bCook">👩‍🍳 Hoy cocinás esto</button>':'')+'</div>'+
@@ -669,6 +669,12 @@ function enviar(){var val=function(i){return $(i).value.trim();};var nombre=val(
   PREV={nombre:nombre,total:P.total};guardarTodo();VISTA="listo";pintar();}
 
 /* ================= VERSIÓN 2: partes nuevas ================= */
+/* paso a paso del plato = pasos de sus piezas (preparación + guarnición), Chef 05/12 CHEF-0017 */
+function pasosDe(v){var base=D2.pasos[v.r]||null,segs=v.p.map(function(p){return PZ[p];}).filter(function(z){return z&&z.ps;});
+  if(!segs.length)return base&&base.pasos&&base.pasos.length?base:null;
+  var pasos=[];segs.forEach(function(z){var L=String(z.ps).split("\n").map(function(x){return x.replace(/^\s*\d+[\.\)]\s*/,"").trim();}).filter(Boolean);if(segs.length>1&&L.length)L[0]=z.n+": "+L[0];pasos=pasos.concat(L);});
+  var cj=segs.map(function(z){return z.cj;}).filter(Boolean).join(" ");
+  return {n:v.n,pasos:pasos,consejos:cj,dura:base?base.dura:"",casa:base?base.casa:"",alerg:base?base.alerg:"",min:base?base.min:v.min,dif:base?base.dif:""};}
 function taccOn(){return S.alerg.indexOf("tacc")>=0||MFIL.indexOf("tacc")>=0;}
 function hoyIdx(){return (new Date().getDay()+6)%7;}
 /* saludo distinto cada día (V2 7.4) */
@@ -725,7 +731,7 @@ function pintarHoy(m,pie){$("tit").innerHTML="¿Qué comemos hoy?<small>FRIOTEKA
   m.innerHTML=h;}
 
 /* ---------- Hoy cocinás esto: pasos grandes, un consejo por paso (V2 7.2 y 7.6) ---------- */
-function pintarCocina(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,ps=D2.pasos[v.r];if(!ps){VISTA="receta";pintar();return;}
+function pintarCocina(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,ps=pasosDe(v);if(!ps){VISTA="receta";pintar();return;}
   $("tit").innerHTML="Hoy cocinás esto<small>"+esc(v.n)+"</small>";$("bAtras").style.visibility="visible";
   var N=ps.pasos.length;COOK=Math.max(0,Math.min(N-1,COOK));
   var tips=String(ps.consejos||"").split(/(?<=\.)\s+/).filter(Boolean),tip=COOK<tips.length?tips[COOK]:"";
@@ -768,7 +774,7 @@ document.addEventListener("click",function(e){
   if(t.id==="bFav"){var vf=(RECV.id?slotDe(RECV.id).v:RECV.v).n;toggle(ST.fav,vf);guardarTodo();repintarQuieto();return;}
   if(t.id==="bCook"){COOK=0;VISTA="cocina";pintar();return;}
   if(t.id==="bCookAnt"){COOK--;pintar();return;}
-  if(t.id==="bCookSig"){var pz=D2.pasos[(RECV.id?slotDe(RECV.id).v:RECV.v).r];if(COOK<pz.pasos.length-1){COOK++;pintar();}else{VISTA="receta";pintar();}return;}
+  if(t.id==="bCookSig"){var pz=pasosDe(RECV.id?slotDe(RECV.id).v:RECV.v);if(COOK<pz.pasos.length-1){COOK++;pintar();}else{VISTA="receta";pintar();}return;}
   if(t.id==="bBarato"){abaratar();guardarTodo();repintarQuieto();return;}
   if(t.dataset.apollo!=null){aPollo(+t.dataset.apollo);guardarTodo();repintarQuieto();return;}
   if(t.id==="bListo"){var lm=listoMas();if(lm){var nl=nuevoSlot(lm.v,null);nl.pp=S.pers;ST.elig.push(nl);MSG="😌 Sumado: "+lm.v.n+".";guardarTodo();}repintarQuieto();return;}
