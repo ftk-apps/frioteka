@@ -4827,5 +4827,58 @@
 "despues": "min 6950 / may 4861"
 }
 ]
+},
+{
+"fecha": "05/12/2026",
+"hora": "11:45",
+"tipo": "Alta de productos",
+"fuente": "t051.frioteka.ar/admin/productos (RETAIL), leído 05/12 11:40",
+"cargo": "Claude",
+"aprobo": "Banchi (pedido de Chef vía Precios almacén, 05/12)",
+"resumen": "Alta de 6 congelados que usan las recetas de Armá tu semana. Ninguno va por balanza",
+"cambios": [
+{
+"cod": 3031,
+"producto": "PAQ. ESPINACA X 2.5KG GREENS",
+"campo": "alta",
+"antes": "—",
+"despues": "min 16590 / may 13518, caja 4, por unidad"
+},
+{
+"cod": 3069,
+"producto": "PAQ ESPINACA X500GR BIOMAC",
+"campo": "alta",
+"antes": "—",
+"despues": "min 4690 / may 4279, caja 20, por unidad"
+},
+{
+"cod": 3071,
+"producto": "PAQ. CEBOLLA EN CUBOS BIOMAC X500GR",
+"campo": "alta",
+"antes": "—",
+"despues": "min 4790 / may 3109, caja 20, por unidad"
+},
+{
+"cod": 1700,
+"producto": "FILET DE BOGA (AL PESO)",
+"campo": "alta",
+"antes": "—",
+"despues": "min 19800 / may 16398, caja 10, por kg"
+},
+{
+"cod": 1702,
+"producto": "FILET DE TARARIRA",
+"campo": "alta",
+"antes": "—",
+"despues": "min 19900 / may 17040, caja 10, por kg"
+},
+{
+"cod": 3524,
+"producto": "FILET DE MERLUZA X500GR",
+"campo": "alta",
+"antes": "—",
+"despues": "min 9260 / may 7422, caja 10, por unidad"
+}
+]
 }
 ]
