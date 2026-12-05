@@ -1,0 +1,10 @@
+{
+ "min": 14000,
+ "max": 18600,
+ "fecha": "05/12/2026",
+ "lugares": [
+  "Córdoba capital",
+  "Villa Carlos Paz"
+ ],
+ "fuente": "CHEF\\PRECIOS_VIANDAS.xlsx"
+}

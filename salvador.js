@@ -17,12 +17,36 @@
     5:["explica","¿Tenés horno, air fryer, microondas? Te armo recetas que puedas hacer con lo que tenés."],
     6:["explica","Movés la barrita y te digo qué menú sale con esa plata. Lo que ves es lo que pagás en caja."],
     7:["ok","¡Listo! Este es tu menú. Tocá un plato para cambiarlo, sacarle algo o ver el paso a paso."],
-    8:["guino","Mirá: cada plato te sale {prom}. Una vianda en la zona sale entre $5.000 y $7.000 😉"],
+    8:["guino","Mirá: cada plato te sale {prom}. Una vianda en la zona sale entre {vmin} y {vmax} 😉"],
     9:["freezer","Lo que te sobra de los paquetes queda en el freezer. La semana que viene arrancamos con eso y gastás menos."],
     10:["explica","Este es tu pedido, todo con código. Si ya tenés algo en casa, tocá \"Ya lo tengo\". Desde $70.000 el envío es gratis."],
     11:["ok","¿Te gustó un plato? Guardalo en favoritos y te lo vuelvo a ofrecer."],
     12:["saluda","Cualquier cosa me tocás acá abajo. ¡A cocinar!"]
   };
+  /* Globito por pantalla (Chef 05/12, hoja "POR PANTALLA" de PERSONAJE_CHEF.xlsx): nunca repite el título; al cambiar de pantalla
+     cambian frase e imagen; pantalla que no está en la hoja = sin globito. Frases tal cual las escribió Chef. */
+  var PANT={
+    "Entrada a Armá tu semana":["saluda","¡Hola! Soy Salvador. Vos decime qué te gusta y yo te armo la semana. ¿Dale?"],
+    "¿Cuántos comen en casa?":["explica","¿Para cuántos cocinamos? Así compramos justo, ni de más ni de menos."],
+    "¿Hay chicos?":["piensa","¿Hay bajitos en la mesa? Les guardo algo que les guste."],
+    "¿Qué querés planificar?":["explica","¿Almorzás en casa, cenás o las dos? Contame y lo armamos."],
+    "Marcá tus días":["explica","Avisame qué días te parecen en la semana y lo armamos."],
+    "¿Tenés poco tiempo?":["guino","¿Llegás con la lengua afuera? Tranqui, te tiro cosas que salen en un ratito."],
+    "¿Comés de todo?":["piensa","Es tu momento: decí lo que te gusta y lo hacemos."],
+    "¿Qué platos te gustan más?":["ok","¿Carne, pollo, pastas? Tocá lo que más te tira y le doy con eso."],
+    "¿Alguna alergia o restricción?":["piensa","¿Te cuidás de algo? Tocá de qué te tenés que cuidar y ni lo nombro."],
+    "¿Con qué cocinás?":["cocina","Tocá lo que tenés en tu cocina, decime con qué lo calentás y te tiro la mejor opción."],
+    "¿Cuánto querés gastar?":["explica","Acordate que es el pedido completo: siempre sobra algo, que va al freezer y te adelanta la semana que viene."],
+    "Armando el menú (carga)":["cocina","Bancame un toque que estoy picando la cebolla…"],
+    "Menú listo":["ok","¡Ahí está tu semana! Si algo no te cierra, tocalo y lo cambiamos."],
+    "Plato abierto / paso a paso":["guino","Leelo todo antes de arrancar y prendé el horno primero, hacé caso."],
+    "Pedido":["explica","Esto es lo que te llevás. Si algo ya lo tenés en casa, sacalo."],
+    "Falta poco para envío gratis":["guino","¡Estás a $X de que te lo llevemos gratis! ¿Sumamos algo para el freezer?"],
+    "Pedido enviado":["ok","¡Listo el pollo! Mañana te pregunto cómo te salió."],
+    "¿Qué comemos hoy?":["piensa","¿Cuántos son hoy? Decime y te tiro 3 ideas para ya."],
+    "Combo Salvador":["guino","¿Cumple o juntada? Acá tenés todo armado, solo elegís."]
+  };
+  var pantAct=null;
   var DIA=["Domingo de promo y de pastas. ¿Fideos con tuco?","¡Arrancamos la semana! ¿Te armo el menú?","Martes de promo 🔥 ¿Ya viste lo de hoy?","Mitad de semana. ¿Cómo vas con el freezer?","Jueves: ¿algo rápido para la cena?","¡Viernes! Hoy es un lindo día para una picadita 😄","Sábado: hoy se cocina con tiempo. ¿Algo de olla?"];
   var css=".salv{position:fixed;right:max(12px,calc(50vw - 248px));bottom:92px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:300px;font-family:Nunito,sans-serif}"+
     ".salv-b{background:#fff;border-radius:18px 18px 4px 18px;box-shadow:0 6px 22px rgba(0,0,0,.18);padding:12px 32px 12px 14px;font-size:14px;font-weight:700;line-height:1.4;color:#1F1F1F;position:relative}"+
@@ -61,6 +85,11 @@
     /* saludo del día: una vez por día */
     saludoDelDia:function(){var hoy=new Date().toDateString();if(st.dia===hoy||st.off)return false;st.dia=hoy;guardar();mostrar({t:DIA[new Date().getDay()],p:"saluda"});return true;},
     tip:function(t){mostrar({t:t,p:"guino"});},
+    /* globito de la pantalla: sale cada vez que se entra a otra pantalla; si la pantalla no está en la hoja, no dice nada */
+    pantalla:function(k,vars){if(k===pantAct)return false;pantAct=k;var x=PANT[k];montar();
+      if(!x){bub.hidden=true;ultimo=null;pose("saluda");return false;}
+      if(st.off){pose(x[0]);ultimo={t:x[1].replace("$X",vars&&vars.X||"$X"),p:x[0]};return false;}
+      mostrar({t:x[1].replace("$X",vars&&vars.X||"$X"),p:x[0]});return true;},
     montar:montar
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",montar);else montar();

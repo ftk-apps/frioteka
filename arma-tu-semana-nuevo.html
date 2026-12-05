@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205e"></script>
-<script src="salvador.js?v=20261205e"></script>
+<script src="carrito.js?v=20261205f"></script>
+<script src="salvador.js?v=20261205f"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -54,6 +54,8 @@ h1,h2,.ff{font-family:"Fredoka One",sans-serif;font-weight:400}
 .q .sub{color:var(--gris);font-size:14px;margin:0 2px 18px}
 .opts{display:grid;gap:10px}
 .opts.g2{grid-template-columns:1fr 1fr}
+.otra{display:block;margin-top:16px;font-size:14px}.otra input{display:block;width:100%;margin-top:6px;padding:13px;border:1.5px solid var(--linea);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.otraAv{margin-top:10px!important;font-size:13px}
 .op{background:#fff;border:2px solid var(--linea);border-radius:16px;padding:14px;text-align:left;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;min-height:58px;position:relative}
 .op .e{font-size:24px}
 .op small{display:block;font-weight:600;color:var(--gris);font-size:12px}
@@ -193,7 +195,7 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
 <div class="hdr">
   <div class="top">
     <button class="ico" id="bAtras" aria-label="Volver">←</button>
-    <a class="ico cero" href="tienda-nuevo.html?v=20261205e" aria-label="Inicio" style="text-decoration:none;color:inherit">🏠<small>Inicio</small></a>
+    <a class="ico cero" href="tienda-nuevo.html?v=20261205f" aria-label="Inicio" style="text-decoration:none;color:inherit">🏠<small>Inicio</small></a>
     <div class="logo" id="tit">Armá tu semana<small>FRIOTEKA</small></div>
     <button class="ico cero" id="bCero" aria-label="Empezar de cero">↺<small>De cero</small></button>
   </div>
@@ -251,36 +253,46 @@ function ketoOk(k){return String(k).indexOf("Sí")===0;}
 function optCost(o){return o.cs.reduce(function(a,x){var q=PR[x.c];return a+(q?x.q/q.k*q.p:0);},0);}
 
 /* ---------- estado ---------- */
-var S0={pers:2,chicos:0,plan:"",sc:0,dias:[1,1,1,1,1,0,0],gustos:[],dieta:"",alerg:[],carnes:CARNES.slice(),apar:[]};
+var S0={pers:2,chicos:0,plan:"",poco:"",otra:"",sc:0,dias:[1,1,1,1,1,0,0],gustos:[],dieta:"",alerg:[],carnes:CARNES.slice(),apar:[]};
 function ST0(){return {S:JSON.parse(JSON.stringify(S0)),plan:null,elig:[],tengo:[],budget:null,nut:false,cal:0,respondio:false,needDesp:[],fav:[],rating:{},pv:{},freezer:null,ult:null};}
 var ST=ST0();
 function guardar(){try{localStorage.setItem("ftkAts2",JSON.stringify(ST));}catch(e){}}
 try{var g0=JSON.parse(localStorage.getItem("ftkAts2"));if(g0&&g0.S)ST=g0;}catch(e){}
 if(!ST.elig)ST.elig=[];if(!ST.tengo)ST.tengo=[];if(!ST.fav)ST.fav=[];if(!ST.rating)ST.rating={};if(!ST.pv)ST.pv={};
 if(!ST.needDesp)ST.needDesp=[];
-var S=ST.S;S.sc=0;/* "días sin cocinar" quedó para después (CHEF-0020) */
-var VIANDA={min:5000,max:7000,rev:"dic-2026"};/* vianda de la zona: la revisa Chef una vez por mes */
+var S=ST.S;S.sc=0;if(S.poco==null)S.poco="";if(S.otra==null)S.otra="";S.alerg=(S.alerg||[]).filter(function(a){return a==="leche";});/* 11.13: solo Sin lactosa (Sin TACC en espera) */
+/* "días sin cocinar" quedó para después (CHEF-0020) */
+var VIANDA={min:14000,max:18600,fecha:"05/12/2026"};/* vianda de la zona (Chef 05/12): sale de vianda.json, que se arma con CHEF\\PRECIOS_VIANDAS.xlsx (última fecha relevada) */
+(function(){try{var x=new XMLHttpRequest();x.open("GET","vianda.json?v="+Date.now(),false);x.send();if(x.status===200){var j=JSON.parse(x.responseText);if(j.min>0&&j.max>=j.min)VIANDA=j;}}catch(e){}})();
 var HOY={pp:0,t:30,k:0},COOK=0,MSG="";
 var VISTA="inicio",PASO=0,TAB="sem",RECV=null,PREV=null,FP="",MSEL=[],MFIL=[];
 
 /* ---------- preguntas ---------- */
 var PREG=[
- {t:"¿Cuántos comen en casa?",s:"Con esto calculamos cuánto comprar para todos. ¿Hay chicos? Contalos abajo: les sumamos platos para ellos.",ok:function(){return S.pers>0;},
-  h:function(){return cnt("pers",S.pers,"persona"+(S.pers>1?"s":""))+cnt("chicos",S.chicos,"¿Hay chicos? ¿Cuántos?");}},
+ {t:"¿Cuántos comen en casa?",s:"Contá a todos, grandes y chicos.",ok:function(){return S.pers>0;},
+  h:function(){return cnt("pers",S.pers,"persona"+(S.pers>1?"s":""));}},
+ {t:"¿Hay chicos?",s:"Si hay, les sumamos platos para ellos. Si no, dejalo en cero.",ok:function(){return true;},
+  h:function(){return cnt("chicos",S.chicos,S.chicos?"de los "+S.pers+", "+(S.chicos>1?"son chicos":"es chico"):"Sin chicos");}},
  {t:"¿Qué querés planificar?",s:"Podés cambiarlo cuando quieras.",ok:function(){return !!S.plan;},
-  h:function(){return '<div class="opts">'+[["ac","🍽","Almuerzos y cenas","Dos comidas por día"],["a","☀️","Solo almuerzos","Una comida por día"],["c","⚡","Solo cenas rápidas","30 minutos o menos"]].map(function(x){return op("plan",x[0],x[1],x[2],x[3],S.plan===x[0]);}).join("")+
+  h:function(){return '<div class="opts">'+[["ac","🍽","Almuerzos y cenas","Dos comidas por día"],["a","☀️","Solo almuerzos","Una comida por día"],["c","🌙","Solo cenas","Una comida por día"]].map(function(x){return op("plan",x[0],x[1],x[2],x[3],S.plan===x[0]);}).join("")+
    '<div class="op" style="opacity:.55;cursor:default"><span class="e">☕</span><span>Desayunos y meriendas<small>Muy pronto: estamos preparando las recetas</small></span></div></div>';}},
  {t:"Marcá tus días",s:"Solo planificamos los días que marques.",ok:function(){return S.dias.some(Boolean);},
   h:function(){return '<div class="dias">'+DL.map(function(d,i){return '<button class="dia'+(S.dias[i]?" on":"")+'" data-dia="'+i+'">'+d+'</button>';}).join("")+'</div><div class="sub" style="text-align:center;margin-top:14px">'+nSlots()+' comida'+(nSlots()>1?"s":"")+' en la semana</div>';}},
+ {t:"¿Tenés poco tiempo?",s:"Si es que sí, te damos platos de menos de 20 minutos o listos para calentar.",ok:function(){return !!S.poco;},
+  h:function(){return '<div class="opts">'+[["si","⏱","Sí","Menos de 20 minutos o listos para calentar"],["no","🍳","No","Tengo tiempo para cocinar"]].map(function(x){return op("poco",x[0],x[1],x[2],x[3],S.poco===x[0]);}).join("")+'</div>';}},
  {t:"¿Qué platos te gustan más?",s:"Marcá hasta 3. Les damos prioridad.",ok:function(){return true;},
   h:function(){return '<div class="opts g2">'+[["Rápido","⚡","Rápidos"],["Liviano","🥗","Livianos"],["De toda la vida","👵","De toda la vida"],["De olla","🍲","De olla"],["Tipo delivery","🍔","Tipo delivery"],["Con mucha verdura","🥦","Con mucha verdura"],["Mucha proteína","💪","Con mucha proteína"]].map(function(x){return op("gustos",x[0],x[1],x[2],"",S.gustos.indexOf(x[0])>=0);}).join("")+'</div>';}},
  {t:"¿Comés de todo?",s:"Así sabemos qué platos mostrarte.",ok:function(){return !!S.dieta;},
   h:function(){return '<div class="opts g2">'+[["todo","😋","Sí, como de todo",""],["keto","🥑","Keto","Sin arroz, papas ni pasta"],["veg","🥕","Vegetariano",""],["vgn","🌱","Vegano","Confirmá en el envase"],["scr","🐔","Sin carne roja","Sin vaca ni cerdo"]].map(function(x){return op("dieta",x[0],x[1],x[2],x[3],S.dieta===x[0]);}).join("")+'</div>';}},
- {t:"¿Alguna alergia o restricción?",s:"Sacamos los platos que los tengan.",ok:function(){return true;},
-  h:function(){return '<div class="opts g2">'+[["","✅","Ninguna"],["tacc","🌾","Sin TACC"],["leche","🥛","Sin lactosa"],["huevo","🥚","Huevo"],["soja","🫘","Soja"],["mostaza","🌭","Mostaza"],["pescado","🐟","Pescado"]].map(function(x){return op("alerg",x[0],x[1],x[2],"",x[0]?S.alerg.indexOf(x[0])>=0:!S.alerg.length);}).join("")+'</div>';}},
+ {t:"¿Alguna alergia o restricción?",s:"Tocá lo que corresponda. Si no, seguí.",ok:function(){return true;},
+  h:function(){return '<div class="opts g2">'+op("alerg","","✅","Ninguna","",!S.alerg.length&&!S.otra)+
+   '<button class="op" disabled style="opacity:.55;cursor:default"><span class="e">🌾</span><span>Sin TACC<small>Muy pronto: productos con sello sin TACC</small></span></button>'+
+   op("alerg","leche","🥛","Sin lactosa","",S.alerg.indexOf("leche")>=0)+'</div>'+
+   '<label class="otra"><b>¿Otra alergia o algo que no comés? Escribilo</b><input id="otraIn" type="text" maxlength="60" placeholder="Ej.: maní, mariscos, cebolla" value="'+esc(S.otra||"")+'"></label>'+
+   '<div class="sub otraAv">Sacamos los platos que tienen ese ingrediente, pero revisá la etiqueta: algunos productos pueden tener trazas.</div>';}},
  {t:"¿Qué carnes comés?",s:"Lo que no marques no entra en el plan.",ok:function(){return true;},skip:function(){return S.dieta==="veg"||S.dieta==="vgn";},
   h:function(){var ic={Vaca:"🥩",Cerdo:"🍖",Pollo:"🍗",Pescado:"🐟"};return '<div class="opts g2">'+CARNES.filter(function(c){return !(S.dieta==="scr"&&(c==="Vaca"||c==="Cerdo"));}).map(function(c){return op("carnes",c,ic[c],c,"",S.carnes.indexOf(c)>=0);}).join("")+'</div>';}},
- {t:"Tocá lo que tenés en tu cocina",s:"Te mostramos solo los platos que podés hacer.",ok:function(){return S.apar.length>0;},
+ {t:"¿Con qué cocinás?",s:"Tocá lo que tenés en tu cocina: te mostramos solo los platos que podés hacer.",ok:function(){return S.apar.length>0;},
   h:function(){return '<div class="coc">'+cocina()+'</div><div class="opts g2">'+[["Hornallas","🔥"],["Horno","♨️"],["Microondas","📻"],["Freidora","🍟"]].map(function(x){return op("apar",x[0],x[1],x[0]==="Freidora"?"Air fryer":x[0],"",S.apar.indexOf(x[0])>=0);}).join("")+'</div>';}}
 ];
 function op(k,v,e,t,s,on){return '<button class="op'+(on?" on":"")+'" data-k="'+k+'" data-v="'+esc(v)+'"><span class="e">'+e+'</span><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></button>';}
@@ -300,12 +312,20 @@ function eq(){var ch=Math.min(S.chicos,S.pers);return (S.pers-ch)+ch*0.6;}
 function slotsDef(todas){var s=[],on=[];S.dias.forEach(function(x,i){if(x)on.push(i);});var sc=on.slice(on.length-Math.min(S.sc||0,on.length));
   on.forEach(function(i){var l=sc.indexOf(i)>=0;if(S.plan==="ac"){s.push({dia:i,com:"Almuerzo",sc:l});s.push({dia:i,com:"Cena",sc:l});}else s.push({dia:i,com:S.plan==="a"?"Almuerzo":"Cena",sc:l});});return (!todas&&ST.maxCom&&ST.maxCom<s.length)?s.slice(0,ST.maxCom):s;}
 function nSlots(){return slotsDef().length;}
-var ALERG_TXT={leche:/leche/i,huevo:/huevo|mayonesa/i,soja:/soja/i,mostaza:/mostaza/i,pescado:/pescado/i};
+var ALERG_TXT={leche:/leche/i};
+/* 11.13 casillero libre: la palabra (y su plural, sin tildes) en productos, ingredientes o alérgenos saca el plato */
+function sinTil(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function otraRe(t){var w=sinTil(t).split(/[,;\/]| y | o /).map(function(x){return x.replace(/[^a-zñ0-9 ]/g," ").replace(/\s+/g," ").trim();}).filter(function(x){return x.length>=3;});
+  if(!w.length)return null;
+  return new RegExp("(^|[^a-zñ0-9])("+w.map(function(x){var b=x.replace(/(es|s)$/,"");if(b.length<3)b=x;return b.replace(/ /g,"\\s+")+"(s|es)?";}).join("|")+")(?![a-zñ0-9])");}
+var TXTP={};
+function textoPieza(p){if(TXTP[p]!=null)return TXTP[p];var z=PZ[p],t=[z.n,z.alerg||""];(z.ings||[]).forEach(function(g){t.push(g.i);(g.o||[]).forEach(function(o){t.push(o.nv);(o.cs||[]).forEach(function(c){var pr=PR[c.c]||D2.prodsChef[c.c];if(pr)t.push(pr.n);});});});
+  return TXTP[p]=sinTil(t.join(" | "));}
 /* filtros: los de las preguntas (o, en "Elijo yo", los de esa pantalla) */
-function filtros(menu){var f={keto:S.dieta==="keto",tacc:S.alerg.indexOf("tacc")>=0,alerg:S.alerg.filter(function(a){return a!=="tacc";}),
-  apar:S.apar.length?S.apar:["Hornallas","Horno","Microondas","Freidora"],carnes:null,veg:S.dieta==="veg"||S.dieta==="vgn",vgn:S.dieta==="vgn",rap:S.plan==="c",cal:ST.nut?ST.cal:0,kids:S.chicos>0};
+function filtros(menu){var f={keto:S.dieta==="keto",tacc:false/* Sin TACC en espera de la lista certificada (CHEF-P41) */,alerg:S.alerg.filter(function(a){return a!=="tacc";}),otra:otraRe(S.otra),poco:S.poco==="si",
+  apar:S.apar.length?S.apar:["Hornallas","Horno","Microondas","Freidora"],carnes:null,veg:S.dieta==="veg"||S.dieta==="vgn",vgn:S.dieta==="vgn",rap:false,cal:ST.nut?ST.cal:0,kids:S.chicos>0};
   if(f.veg)f.carnes=["Vegetariano"];else if(S.dieta==="scr")f.carnes=S.carnes.filter(function(c){return c!=="Vaca"&&c!=="Cerdo";}).concat("Vegetariano");else f.carnes=S.carnes.concat("Vegetariano");
-  if(menu){f.rap=MFIL.indexOf("rap")>=0;if(MFIL.indexOf("tacc")>=0)f.tacc=true;if(MFIL.indexOf("keto")>=0)f.keto=true;if(MFIL.indexOf("frei")>=0)f.frei=true;}
+  if(menu){f.rap=MFIL.indexOf("rap")>=0;if(MFIL.indexOf("keto")>=0)f.keto=true;if(MFIL.indexOf("frei")>=0)f.frei=true;}
   return f;}
 function variant(c,F){
   var ps=c.p.slice(),drop={},name=c.n;(c.drop||[]).forEach(function(d){drop[d]=1;});
@@ -334,11 +354,13 @@ function variant(c,F){
   var nut=nutOf(v,null);v.kcal=nut[0];v.prot=nut[1];
   if(F.tacc&&!ps.every(function(p){return PZ[p].tacc;}))return null;
   for(var a=0;a<F.alerg.length;a++){var re=ALERG_TXT[F.alerg[a]];if(re&&ps.some(function(p){return re.test(PZ[p].alerg||"");}))return null;}
+  if(F.otra&&ps.some(function(p){return F.otra.test(textoPieza(p));}))return null;
   if(F.cal&&v.kcal>F.cal)return null;
   if(!ps.every(function(p){var x=apOf(p);return !x||x.some(function(y){return F.apar.indexOf(y)>=0;});}))return null;
   if(F.frei&&!ps.some(function(p){var x=apOf(p);return x&&x.indexOf("Freidora")>=0;}))return null;
   v.min=Math.max.apply(null,ps.map(function(p){return PZ[p].min||0;}));
   if(F.rap&&v.min>30)return null;
+  if(F.poco&&!(listo||v.min<20))return null;/* 11.12 poco tiempo: menos de 20 min o listo para calentar */
   v.cmin=costOf(v,{},"min");v.cmax=costOf(v,{},"max");
   v.gusto=puntGusto(v);
   return v;}
@@ -368,7 +390,7 @@ function serial(s){return {n:s.v.n,sel:s.sel,off:s.off,dia:s.dia,com:s.com,pp:s.
 function revivir(arr,F){var E=eligible(F),ix={};E.forEach(function(v){ix[v.n]=v;});var all=null;
   return (arr||[]).map(function(s){var v=ix[s.n];if(!v){if(!all){all={};eligible(filtrosAbiertos()).forEach(function(x){all[x.n]=x;});}v=all[s.n];}
     return v?{v:v,sel:s.sel||{},off:s.off||[],dia:s.dia,com:s.com,pp:s.pp,sc:!!s.sc}:null;}).filter(Boolean);}
-function filtrosAbiertos(){return {keto:false,tacc:false,alerg:[],apar:["Hornallas","Horno","Microondas","Freidora"],carnes:CARNES.concat("Vegetariano"),veg:false,vgn:false,rap:false,cal:0,kids:true};}
+function filtrosAbiertos(){return {keto:false,tacc:false,alerg:[],otra:otraRe(S.otra),poco:false,apar:["Hornallas","Horno","Microondas","Freidora"],carnes:CARNES.concat("Vegetariano"),veg:false,vgn:false,rap:false,cal:0,kids:true};}
 function guardarTodo(){var p=ST.plan,e=ST.elig;ST.plan=p?p.map(serial):null;ST.elig=e.map(serial);guardar();ST.plan=p;ST.elig=e;}
 (function(){if(ST.plan&&ST.plan.length&&ST.plan[0].n){ST.plan=revivir(ST.plan,filtros());}if(ST.elig.length&&ST.elig[0].n){ST.elig=revivir(ST.elig,filtrosAbiertos());}})();
 
@@ -614,7 +636,7 @@ var GRUPOS=[
  {k:"carne",t:"¿Carne, pollo o pescado?",c:[["Pollo","🍗","Pollo"],["Vaca","🥩","Carne de vaca"],["Cerdo","🍖","Cerdo"],["Pescado","🐟","Pescado y atún"],["Vegetariano","🥗","Vegetariano"]],f:function(v,k){return carneOf(v.p)===k;}},
  {k:"con",t:"¿Con qué?",c:[["arroz","🍚","Con arroz"],["pure","🥔","Con puré"],["papas","🍟","Con papas"],["verdura","🥦","Con verduras"]],
   f:function(v,k){return k==="verdura"?v.p.some(function(p){return PZ[p]&&PZ[p].t==="Verdura";}):guarDe(v)===k;}}];
-var FILS=[["fav","❤️ Mis favoritos"],["rap","⚡ 30 min o menos"],["tacc","🌾 Sin TACC"],["keto","🥑 Keto"],["frei","🍟 Air fryer"]];
+var FILS=[["fav","❤️ Mis favoritos"],["rap","⚡ 30 min o menos"],["keto","🥑 Keto"],["frei","🍟 Air fryer"]];
 function eligEn(n){for(var i=0;i<ST.elig.length;i++)if(ST.elig[i].v.n===n)return i;return -1;}
 function pasaGrupo(v,g){var sel=g.c.filter(function(c){return MSEL.indexOf(c[0])>=0;});return !sel.length||sel.some(function(c){return g.f(v,c[0]);});}
 function pintarMenu(m){var E=eligible(filtros(true));if(MFIL.indexOf("fav")>=0)E=E.filter(function(v){return ST.fav.indexOf(v.n)>=0;});
@@ -641,9 +663,9 @@ function pintarMenu(m){var E=eligible(filtros(true));if(MFIL.indexOf("fav")>=0)E
   if(ST.elig.length)h+='<div style="height:70px"></div>';
   m.innerHTML=h;}
 
-function pintarPrefs(m){var nm={ac:"Almuerzos y cenas",a:"Solo almuerzos",c:"Solo cenas rápidas"},dt={todo:"Como de todo",keto:"Keto",veg:"Vegetariano",vgn:"Vegano",scr:"Sin carne roja"},al={tacc:"Sin TACC",leche:"Sin lactosa",huevo:"Huevo",soja:"Soja",mostaza:"Mostaza",pescado:"Pescado"};
+function pintarPrefs(m){var nm={ac:"Almuerzos y cenas",a:"Solo almuerzos",c:"Solo cenas"},dt={todo:"Como de todo",keto:"Keto",veg:"Vegetariano",vgn:"Vegano",scr:"Sin carne roja"},al={tacc:"Sin TACC",leche:"Sin lactosa",huevo:"Huevo",soja:"Soja",mostaza:"Mostaza",pescado:"Pescado"};
   if(!ST.respondio){m.innerHTML='<div class="vacio">Todavía no contestaste las preguntas.<br><br><button class="big" id="bRe">🍳 Contestar las preguntas</button></div>';return;}
-  var rows=[["Personas",S.pers+(S.chicos?" ("+S.chicos+" chicos)":"")],["Qué planifico",nm[S.plan]||"—"],["Días",DL.filter(function(d,i){return S.dias[i];}).join(" ")],["Monto",ST.budget?fmt(ST.budget):"—"],["Me gustan",S.gustos.join(", ")||"—"],["Dieta",dt[S.dieta]||"—"],["Restricciones",S.alerg.map(function(a){return al[a];}).join(", ")||"Ninguna"],["Carnes",(S.dieta==="veg"||S.dieta==="vgn")?"—":S.carnes.join(", ")||"Ninguna"],["Cocina",S.apar.map(function(a){return a==="Freidora"?"Air fryer":a;}).join(", ")]];
+  var rows=[["Personas",S.pers+(S.chicos?" ("+S.chicos+" chicos)":"")],["Qué planifico",nm[S.plan]||"—"],["Poco tiempo",S.poco==="si"?"Sí":S.poco==="no"?"No":"—"],["Días",DL.filter(function(d,i){return S.dias[i];}).join(" ")],["Monto",ST.budget?fmt(ST.budget):"—"],["Me gustan",S.gustos.join(", ")||"—"],["Dieta",dt[S.dieta]||"—"],["Restricciones",S.alerg.map(function(a){return al[a];}).concat(S.otra?["No como: "+S.otra]:[]).join(", ")||"Ninguna"],["Carnes",(S.dieta==="veg"||S.dieta==="vgn")?"—":S.carnes.join(", ")||"Ninguna"],["Cocina",S.apar.map(function(a){return a==="Freidora"?"Air fryer":a;}).join(", ")]];
   m.innerHTML='<div class="card"><h3>Tus respuestas</h3>'+rows.map(function(r){return '<div class="pref"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>';}).join("")+'</div><button class="big" id="bRe">✏️ Cambiar respuestas</button><div style="height:10px"></div><button class="big sec" id="bBorrar">Empezar de cero</button>';}
 
 function slotDe(id){return id.charAt(0)==="e"?ST.elig[+id.slice(1)]:ST.plan[+id.slice(1)];}
@@ -740,15 +762,13 @@ function hoyIdx(){return (new Date().getDay()+6)%7;}
 var SALUDOS=["¡Arrancó la semana! ¿Qué cocinamos?","Martes: buen día para ordenar la semana","Mitad de semana, ¿cómo venimos?","Jueves: ya casi es finde","¡Viernes! Hoy te podés dar un gusto","Sábado tranqui: cocinemos rico","Domingo: armemos la semana que viene"];
 function saludo(){return SALUDOS[hoyIdx()];}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261205e">❄ Congelados</a><a href="almacen-nuevo.html?v=20261205e">🧂 Almacén</a><a href="combos-nuevo.html?v=20261205e">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
-/* Salvador (Chef 05/12): globitos del tour en cada pantalla, una sola vez; tips cortos al cocinar */
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261205f">❄ Congelados</a><a href="almacen-nuevo.html?v=20261205f">🧂 Almacén</a><a href="combos-nuevo.html?v=20261205f">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+/* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
-  if(VISTA==="inicio"){SALVADOR.paso(2);return;}
-  if(VISTA==="quiz"){var t=PREG[PASO].t;if(/Cuántos|planificar|días/i.test(t))SALVADOR.paso(3);else if(/gust|dieta|comés|carne/i.test(t))SALVADOR.paso(4);else if(/cocinás|aparat|horno/i.test(t))SALVADOR.paso(5);return;}
-  if(VISTA==="presu"){SALVADOR.paso(6);return;}
-  if(VISTA==="sem"&&ST.plan&&ST.plan.length){var R=resumen();if(!SALVADOR.paso(7))if(!SALVADOR.paso(8,{prom:fmt(R.prom)}))if(R.F.length)SALVADOR.paso(9);return;}
-  if(VISTA==="lista"){SALVADOR.paso(10);return;}
-  if(VISTA==="receta"){if(!SALVADOR.paso(11))SALVADOR.paso(12);return;}
+  var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
+    VISTA==="sem"?(TAB==="sem"&&ST.plan&&ST.plan.length?"Menú listo":"-sem-"+TAB):VISTA==="receta"?"Plato abierto / paso a paso":
+    VISTA==="lista"||VISTA==="pedido"?"Pedido":VISTA==="listo"?"Pedido enviado":VISTA==="hoy"?"¿Qué comemos hoy?":"-"+VISTA+(VISTA==="cocina"?COOK:"");
+  SALVADOR.pantalla(k);
   if(VISTA==="cocina"&&COOK===0){var v=RECV.id?slotDe(RECV.id).v:RECV.v,n=v.n.toLowerCase(),ap=(v.ap||[]).join(" ");
     var tip=/milanesa|rebozad|formitas|medall/.test(n)?"Van directo del freezer, no las descongeles.":/pasta|fideo|ravio|ñoqui|tallar/.test(n)?"Guardá un chorrito del agua de los fideos: liga la salsa.":
       /merluza|pescad|boga|pacú|tararira|filet de/.test(n)?"El pescado se cocina rápido: a los 15 minutos fijate.":/arroz/.test(n)?"No revuelvas el arroz mientras se cocina.":/freidora/i.test(ap)?"En la air fryer, en una sola capa quedan más crocantes.":/horno/i.test(ap)?"Prendé el horno antes de empezar: en 10 minutos está listo.":"";
@@ -760,7 +780,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261205e";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261205f";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -870,7 +890,7 @@ document.addEventListener("click",function(e){
   if(t.id==="bNuevoMismo"&&ST.ult){var vfz=0;if(frzOn())for(var fc2 in ST.freezer.items)vfz+=valor(fc2,ST.freezer.items[fc2]);ST.budget=r500(Math.max(500,ST.ult.budget-vfz));ST.elig=[];ST.tengo=[];var En=eligible(filtros());En.forEach(function(v){v.gusto+=Math.random()*1.5;});if(En.length){var Rn=rango(En);if(ST.budget<Rn.lo)ST.budget=Rn.lo;armar(En);}ST.pv.fin=1;MSG="✨ Menú nuevo, mismas respuestas y monto"+(frzOn()?", usando lo que tenés en el freezer":"")+".";guardarTodo();VISTA="sem";TAB="sem";pintar();return;}
   if(t.dataset.k){var k=t.dataset.k,v=t.dataset.v;
     if(k==="gustos")toggle(S.gustos,v,3);
-    else if(k==="alerg"){if(!v)S.alerg=[];else toggle(S.alerg,v);}
+    else if(k==="alerg"){if(!v){S.alerg=[];S.otra="";}else toggle(S.alerg,v);}
     else if(k==="carnes"||k==="apar")toggle(S[k],v);
     else if(k==="fp"){FP=v;document.querySelectorAll("[data-k=fp]").forEach(function(b){b.classList.toggle("on",b.dataset.v===v);});return;}
     else S[k]=v;
@@ -880,7 +900,10 @@ document.addEventListener("click",function(e){
   if(t.dataset.c){var c=t.dataset.c;S[c]=Math.max(c==="pers"?1:0,Math.min(c==="pers"?12:c==="sc"?S.dias.filter(Boolean).length:S.pers,(S[c]||0)+(+t.dataset.d)));if(S.chicos>S.pers)S.chicos=S.pers;ST.budget=null;ST.maxCom=null;pintar();return;}
   if(t.dataset.dia!=null){S.dias[+t.dataset.dia]=S.dias[+t.dataset.dia]?0:1;ST.budget=null;ST.maxCom=null;pintar();return;}
   if(t.id==="bSig"){if(PASO>=PREG.length-1){ST.respondio=true;VISTA="presu";}else PASO=sig(1);pintar();return;}
-  if(t.id==="bArmar"){var E=eligible(filtros());armar(E);ST.tengo=[];guardarTodo();VISTA="sem";TAB="sem";pintar();return;}
+  if(t.id==="bArmar"){/* pantalla de carga con el globito de Salvador (hoja POR PANTALLA) */
+    $("main").innerHTML='<div class="vacio" style="padding-top:60px">🍳 Armando tu menú…</div>';$("pie").innerHTML="";
+    if(window.SALVADOR)SALVADOR.pantalla("Armando el menú (carga)");
+    setTimeout(function(){var E=eligible(filtros());armar(E);ST.tengo=[];guardarTodo();VISTA="sem";TAB="sem";pintar();},1300);return;}
   if(t.id==="bAtras"){if(VISTA==="quiz"){if(PASO>0)PASO=sig(-1);else VISTA=tieneAlgo()?"sem":"inicio";}else if(VISTA==="presu"){VISTA="quiz";PASO=PREG.length-1;}else if(VISTA==="pedido")VISTA="lista";else if(VISTA==="cocina")VISTA="receta";else if(VISTA==="hoy")VISTA=tieneAlgo()?"sem":"inicio";else{if(VISTA==="receta"&&RECV&&RECV.desde)TAB=RECV.desde;VISTA="sem";}pintar();return;}
   if(t.id==="bIniQ"||t.id==="bRe"){VISTA="quiz";PASO=0;pintar();return;}
   if(t.id==="bIniM"){VISTA="sem";TAB="menu";pintar();return;}
@@ -913,6 +936,8 @@ document.addEventListener("click",function(e){
   if(t.id==="bTodas"){ST.maxCom=null;ST.budget=null;pintar();return;}
   if(t.id==="bVolverSem"){VISTA="sem";TAB="sem";pintar();return;}
 });
+document.addEventListener("input",function(e){if(e.target.id==="otraIn"){S.otra=e.target.value;TXTP={};ST.budget=null;ST.maxCom=null;guardarTodo();
+  var b=document.querySelector('[data-k=alerg][data-v=""]');if(b)b.classList.toggle("on",!S.alerg.length&&!S.otra.trim());}});
 document.addEventListener("change",function(e){var t=e.target;if(t.dataset.sel&&RECV&&RECV.id){var s=slotDe(RECV.id);s.sel[t.dataset.sel]=+t.value;guardarTodo();repintarQuieto();}});
 if(tieneAlgo()){VISTA="sem";}
 pintar();
