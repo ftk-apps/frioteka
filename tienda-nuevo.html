@@ -7,8 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205f"></script>
-<script src="salvador.js?v=20261205f"></script>
+<script src="carrito.js?v=20261205g"></script>
+<script src="salvador.js?v=20261205g"></script>
+<script src="nav.js?v=20261205g"></script>
 <style>
 :root{--rojo:#D90812;--rosa:#FDEBEC;--bg:#F4F2EF;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -35,16 +36,17 @@ h2{font-family:"Fredoka One";font-weight:400;font-size:24px;margin:4px 2px 4px}
 </style>
 </head>
 <body>
-<header class="hdr"><div class="logo">FRIOTEKA</div><small>Hacemos simples tus comidas</small></header>
+<header class="hdr" style="position:sticky"><button data-nav-menu aria-label="Abrir menú" style="position:absolute;left:10px;top:14px;width:46px;height:46px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer">☰</button><div class="logo">FRIOTEKA</div><small>Hacemos simples tus comidas</small></header>
 <main class="wrap">
   <h2 id="frase">¿Por dónde arrancamos?</h2>
   <div class="sub">Sumá de donde quieras: todo va a un solo pedido.</div>
-  <a class="ent" href="cliente-nuevo.html?v=20261205f"><span class="e">❄</span><span><b>Congelados</b><small>Hamburguesas, milanesas, papas, pastas, verduras…</small></span><span class="n" id="nC" hidden></span></a>
-  <a class="ent" href="almacen-nuevo.html?v=20261205f"><span class="e">🧂</span><span><b>Almacén</b><small>Lácteos, fiambres, fideos, aceites, bebidas…</small></span><span class="n" id="nA" hidden></span></a>
-  <a class="ent" href="combos-nuevo.html?v=20261205f"><span class="e">🎉</span><span><b>Combo Salvador</b><small>Promos, combos y eventos armados: elegís y listo</small></span><span class="n" id="nB" hidden></span></a>
-  <a class="ent" href="arma-tu-semana-nuevo.html?v=20261205f"><span class="e">🍳</span><span><b>Armá tu semana</b><small>Comés rico y variado sin pensar qué cocinar</small></span><span class="n" id="nS" hidden></span></a>
+  <a class="ent" href="cliente-nuevo.html?v=20261205g"><span class="e">❄</span><span><b>Congelados</b><small>Hamburguesas, milanesas, papas, pastas, verduras…</small></span><span class="n" id="nC" hidden></span></a>
+  <a class="ent" href="almacen-nuevo.html?v=20261205g"><span class="e">🧂</span><span><b>Almacén</b><small>Lácteos, fiambres, fideos, aceites, bebidas…</small></span><span class="n" id="nA" hidden></span></a>
+  <a class="ent" href="combos-nuevo.html?v=20261205g"><span class="e">🎉</span><span><b>Combo Salvador</b><small>Promos, combos y eventos armados: elegís y listo</small></span><span class="n" id="nB" hidden></span></a>
+  <a class="ent" href="arma-tu-semana-nuevo.html?v=20261205g"><span class="e">🍳</span><span><b>Armá tu semana</b><small>Comés rico y variado sin pensar qué cocinar</small></span><span class="n" id="nS" hidden></span></a>
+  <div class="envio" id="envio" style="margin-top:14px"></div>
 </main>
-<div class="foot"><div class="envio" id="envio"></div><button class="nuevo" id="bNuevo" hidden>🗑 Pedido nuevo (empezar de cero)</button><a class="big" id="bPed" href="pedido-nuevo.html?v=20261205f"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
+
 <script>
 /* Inicio de la tienda (prueba, carrito único OK de Banchi 04/12) */
 /* Frases que rotan cada vez que se abre la app (Banchi 04/12): generales + la del día + la de la hora */
@@ -58,11 +60,9 @@ var DIA=["Domingo de olla y sobremesa","Lunes: arranca la semana, ¿la organizam
 function pintar(){var R=FTKCAR.resumen(),f=FTKCAR.fmt;
   function n(id,v){var e=document.getElementById(id);e.hidden=!v;e.textContent=v;}
   n("nC",R.cong.length);n("nB",R.combos.length);n("nA",R.alm.length);n("nS",R.ats.length?"✓":"");
-  document.getElementById("pTxt").textContent=R.total?"🛒 Ver mi pedido":"🛒 Tu pedido está vacío";
-  document.getElementById("pTot").textContent=R.total?f(R.total):"";
-  document.getElementById("bPed").className="big"+(R.total?"":" off");
-  var a=FTKCAR.avisoEnvio(R.total);document.getElementById("envio").textContent=a?a.tx:"";document.getElementById("bNuevo").hidden=!R.total;}
-document.getElementById("bNuevo").onclick=function(){if(confirm("¿Empezar un pedido nuevo? Se borra todo lo que elegiste (congelados, almacén y recetas)."))FTKCAR.vaciar();pintar();};
+  var a=FTKCAR.avisoEnvio(R.total);document.getElementById("envio").textContent=a?a.tx:"";if(window.FTKNAV)FTKNAV.badge();}
+/* Mi pedido y "Pedido nuevo" están en la tab bar / en Mi pedido (Chef 05/12: sin funciones repetidas) */
+if(window.FTKNAV)FTKNAV.init("inicio");
 pintar();window.addEventListener("pageshow",pintar);
 /* Salvador: la primera vez se presenta y explica; después, el saludo del día */
 if(window.SALVADOR){if(!SALVADOR.paso(1)){if(!SALVADOR.paso(2))SALVADOR.saludoDelDia();}}

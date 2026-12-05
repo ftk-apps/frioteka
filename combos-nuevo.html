@@ -7,8 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205f"></script>
-<script src="salvador.js?v=20261205f"></script>
+<script src="carrito.js?v=20261205g"></script>
+<script src="salvador.js?v=20261205g"></script>
+<script src="nav.js?v=20261205g"></script>
 <style>
 :root{--rojo:#D90812;--rosa:#FDEBEC;--bg:#F4F2EF;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE;--verde:#1E8E3E}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -56,11 +57,11 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 <header class="hdr">
-  <div class="top"><a class="ico" href="tienda-nuevo.html?v=20261205f" aria-label="Inicio">🏠<small>Inicio</small></a><div class="logo">Combo Salvador<small>FRIOTEKA</small></div><span class="ico"></span></div>
+  <div class="top"><button class="ico menub" data-nav-menu aria-label="Abrir menú" style="border:0;background:none;color:#fff;cursor:pointer;font:inherit;font-size:22px">☰</button><div class="logo">Combo Salvador<small>FRIOTEKA</small></div><span class="ico"></span></div>
   <div class="tabs"><button class="tab on" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="evento">Modo evento</button></div>
 </header>
 <main class="wrap" id="main"></main>
-<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261205f"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
+<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261205g"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
 <script>
 /* ============================================================
    COMBO SALVADOR (Chef 05/12, OK de Banchi): todo lo que es combo armado.
@@ -143,6 +144,8 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");i
 });
 pintar();window.addEventListener("pageshow",pintar);
 if(window.SALVADOR)SALVADOR.pantalla("Combo Salvador");/* hoja POR PANTALLA (Chef 05/12) */
+
+if(window.FTKNAV)FTKNAV.init("combo");
 </script>
 </body>
 </html>

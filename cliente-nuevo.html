@@ -7,8 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205f"></script>
-<script src="salvador.js?v=20261205f"></script>
+<script src="carrito.js?v=20261205g"></script>
+<script src="salvador.js?v=20261205g"></script>
+<script src="nav.js?v=20261205g"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -120,12 +121,13 @@ a{color:inherit;text-decoration:none}
 #togoZoom{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:500;padding:20px}
 #togoZoom img{max-width:100%;max-height:100%;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.menu,.hoja,.velo{transition:none}}
+body:not(.may) .bar,body:not(.may) #bCarro{display:none!important}
 </style>
 </head>
 <body>
 <header class="hdr" id="hdr">
   <div class="top">
-    <a class="ico" href="tienda-nuevo.html?v=20261205f" aria-label="Inicio" style="text-decoration:none">🏠</a><button class="ico" id="bMenu" aria-label="Abrir menú">☰</button>
+    <button class="ico" id="bMenu" aria-label="Abrir menú">☰</button>
     <div style="text-align:center"><div class="logo">FRIOTEKA</div><div class="modo" id="modoTxt" style="display:none">Mayorista · por caja</div></div>
     <button class="ico" id="bCarro" aria-label="Ver pedido">🛒<span class="badge" id="badge">0</span></button>
   </div>
@@ -253,15 +255,9 @@ function marco(){var may=esMay();
   $("modoTxt").style.display=may?"inline-block":"none";
   var fijos=may?'<button class="mit" data-ir="destmay"><i>⭐</i>Destacados mayoristas<span>›</span></button>':'<button class="mit" data-ir="ofertas"><i>🔥</i>Ofertas del mes<span>›</span></button><button class="mit" data-ir="masvendidos"><i>⭐</i>Más vendidos<span>›</span></button>';
   $("mItems").innerHTML='<button class="mit dest" data-modo="'+(may?"min":"may")+'"><i>'+(may?"🛒":"📦")+'</i>'+(may?"Volver a compra minorista":"Compra mayorista (por caja)")+'<span>›</span></button>'+
-    '<a class="mit" href="tienda-nuevo.html?v=20261205f"><i>🏠</i>Inicio<span>›</span></a>'+(may?'':'<a class="mit" href="almacen-nuevo.html?v=20261205f"><i>🧂</i>Almacén<span>›</span></a><a class="mit" href="combos-nuevo.html?v=20261205f"><i>🎉</i>Combo Salvador<span>›</span></a><a class="mit" href="arma-tu-semana-nuevo.html?v=20261205f"><i>🍳</i>Armá tu semana<span>›</span></a>')+fijos+'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido<span>›</span></button><div class="mtit">Familias</div>'+
+    '<div class="mtit">'+(may?"Compra mayorista":"Congelados")+'</div>'+(may?'':'<a class="mit" href="almacen-nuevo.html?v=20261205g"><i>🧂</i>Ir a Almacén<span>›</span></a>')+fijos+(may?'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido por caja<span>›</span></button>':'')+'<div class="mtit">Familias</div>'+
     secciones.filter(function(s){return ["ofertas","masvendidos","destmay"].indexOf(s.id)<0;}).map(function(s){return '<button class="mit" data-ir="'+s.id+'"><i>'+s.ic+'</i>'+s.t+'<span>›</span></button>';}).join("")+
-    '<div class="mtit">Contacto</div>'+
-    '<a class="mit" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent("Av. Ramón J. Cárcano 619, Villa Carlos Paz, Córdoba")+'" target="_blank" rel="noopener"><i>📍</i><div>Cárcano<div class="cod" style="margin-top:0">Av. Ramón J. Cárcano 619 · Villa Carlos Paz</div>'+(HORARIOS.car?'<div class="cod" style="margin-top:2px">🕘 '+HORARIOS.car+'</div>':'')+'</div><span>›</span></a>'+
-    '<a class="mit" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent("Av. San Martín 1211, Villa Carlos Paz, Córdoba")+'" target="_blank" rel="noopener"><i>📍</i><div>San Martín<div class="cod" style="margin-top:0">Av. San Martín 1211 · Villa Carlos Paz</div>'+(HORARIOS.sm?'<div class="cod" style="margin-top:2px">🕘 '+HORARIOS.sm+'</div>':'')+'</div><span>›</span></a>'+
-    '<a class="mit" href="https://wa.me/'+WA_NUM+'" target="_blank" rel="noopener"><i>💬</i>WhatsApp 3541 61-3373<span>›</span></a>'+
-    '<a class="mit" href="'+WA_OFERTAS+'" target="_blank" rel="noopener"><i>🔔</i>Recibí las ofertas por WhatsApp<span>›</span></a>'+
-    '<a class="mit" href="https://frioteka.com.ar/" target="_blank" rel="noopener"><i>🌐</i>Compra online · frioteka.com.ar<span>›</span></a>'+
-    '<a class="mit" href="https://www.instagram.com/FriotekaOficial" target="_blank" rel="noopener"><i>📷</i>Instagram · @FriotekaOficial<span>›</span></a>';
+    '<div class="mtit">Más</div>'+(window.FTKNAV?FTKNAV.itemsHtml():'');
   setTimeout(medir,0);}
 function cambiarModo(m){MODO=m;document.body.classList.toggle("may",m==="may");ped=PED[m];q="";$("q").value="";armar();marco();render();abrir("menu",false);if($("hoja").classList.contains("on"))hoja();window.scrollTo({top:0});}
 function abrir(el,on){$(el).classList.toggle("on",on);$("velo").classList.toggle("on",$("menu").classList.contains("on")||$("hoja").classList.contains("on"));document.body.style.overflow=$("hoja").classList.contains("on")?"hidden":"";}
@@ -292,7 +288,7 @@ function hoja(){var ks=Object.keys(ped);var r=totales();var may=esMay();var prev
     '<button class="wa" id="bWa">Enviar pedido por WhatsApp</button>'
     :'<div class="vacio">Todavía no agregaste productos.<br>Tocá + en lo que quieras llevar.</div>';
   Object.keys(prev).forEach(function(i){if($(i))$(i).value=prev[i];});}
-function verPed(){if(!esMay()){location.href="pedido-nuevo.html?v=20261205f";return;}hoja();abrir("hoja",true);}
+function verPed(){if(!esMay()){location.href="pedido-nuevo.html?v=20261205g";return;}hoja();abrir("hoja",true);}
 
 /* ===== Envío: mismo mensaje, mismo número y mismo pendiente en Firebase que cliente.html ===== */
 function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
@@ -346,6 +342,9 @@ armar();marco();render();
 /* al volver de otra página (Almacén, Mi pedido…), releer el carrito único */
 window.addEventListener("pageshow",function(){var c=FTKCAR.getCong();PED.min={};for(var k in c)if(prods[k])PED.min[k]=c[k];if(!esMay()){ped=PED.min;render();}});
 })();
+
+if(window.FTKNAV)FTKNAV.init("inicio");
+document.addEventListener("click",function(e){if(e.target.closest("#menu [data-ftk]"))abrir("menu",false);});
 </script>
 </body>
 </html>
