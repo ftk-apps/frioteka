@@ -69,10 +69,11 @@ for c in D["combos"]:
 
 # almacén: almacen.json de la app de almacén (precios del sistema t051 + ALMACEN_APP de Precios almacén)
 alm = {}
+usados = set(D["prods"])  # solo el almacén que usan las recetas (archivo más liviano)
 for p in json.load(open(almacen, encoding="utf-8"))["productos"]:
-    if p.get("precio", 0) > 0:
+    if p.get("precio", 0) > 0 and str(p["cod"]) in usados:
         alm[str(p["cod"])] = {"n": p["nom"], "p": float(p["precio"]), "f": p.get("fecha", ""), "kilo": bool(p.get("kilo")), "app": "Sí"}
-prods = {c: {"n": v["n"], "p": v["p"], "k": v["k"]} for c, v in D["prods"].items()}
+prods = {c: dict({"n": v["n"], "k": v["k"]}, **({"w": 1} if v.get("w") else {})) for c, v in D["prods"].items()}  # sin precio propio: V2 usa solo precios de las apps
 out = {"fuente": "piezas y combinaciones: CHEF\\PRUEBA_ARMA_TU_SEMANA.html · alérgenos, estilo y pasos: APP CLIENTE\\datos\\RECETAS.xlsx · almacén: almacen.json (sistema t051 + ALMACEN_APP)",
        "pieces": D["pieces"], "combos": D["combos"], "prodsChef": prods, "almacen": alm, "pasos": pasos}
 json.dump(out, open(salida, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
