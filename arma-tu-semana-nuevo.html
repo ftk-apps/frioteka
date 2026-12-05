@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
+<script src="carrito.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -191,6 +192,7 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
 <div class="hdr">
   <div class="top">
     <button class="ico" id="bAtras" aria-label="Volver">←</button>
+    <a class="ico cero" href="tienda-nuevo.html" aria-label="Inicio" style="text-decoration:none;color:inherit">🏠<small>Inicio</small></a>
     <div class="logo" id="tit">Armá tu semana<small>FRIOTEKA</small></div>
     <button class="ico cero" id="bCero" aria-label="Empezar de cero">↺<small>De cero</small></button>
   </div>
@@ -630,7 +632,7 @@ function pintarLista(m,pie){var R=resumen(),P=R.P;
   var enCasa=P.despCasa.concat(P.casa);
   if(enCasa.length)h+='<div class="sec">🏠 Tenés que tener en casa</div><div class="card" style="font-size:14px;font-weight:600">'+esc(enCasa.join(" · "))+'<div class="meta" style="margin-top:6px">No suma al total.</div></div>';
   m.innerHTML=h;
-  pie.innerHTML='<div class="foot"><button class="big" data-ir="pedido"'+(P.rows.some(function(r){return !r.tengo;})?"":" disabled")+'>🛍 Hacer mi pedido · '+fmt(P.total)+'</button></div>';}
+  pie.innerHTML='<div class="foot"><button class="big" id="bAlCarro"'+(P.rows.some(function(r){return !r.tengo;})?"":" disabled")+'>🛒 Sumar a mi pedido · '+fmt(P.total)+'</button><div class="meta" style="text-align:center;margin-top:6px">Se suma a lo que elegiste en Congelados y Almacén: un solo pedido.</div></div>';}
 
 function pintarPedido(m,pie){var R=resumen(),P=R.P;
   $("tit").innerHTML="Hacer mi pedido<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";
@@ -672,7 +674,16 @@ function hoyIdx(){return (new Date().getDay()+6)%7;}
 var SALUDOS=["¡Arrancó la semana! ¿Qué cocinamos?","Martes: buen día para ordenar la semana","Mitad de semana, ¿cómo venimos?","Jueves: ya casi es finde","¡Viernes! Hoy te podés dar un gusto","Sábado tranqui: cocinemos rico","Domingo: armemos la semana que viene"];
 function saludo(){return SALUDOS[hoyIdx()];}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente.html">❄ Congelados</a><a href="almacen.html">🧂 Almacén</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html">❄ Congelados</a><a href="almacen-nuevo.html">🧂 Almacén</a><span class="on">🍳 Armá tu semana</span></div>';}
+/* CARRITO ÚNICO (prueba 04/12): lo de las recetas se suma al mismo pedido que congelados y almacén */
+function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){return !r.tengo;}).map(function(r){return {c:r.c,n:r.p.n,cant:r.cant,unid:r.unid,p:r.p.p,sub:r.sub};});
+  var sem=(ST.plan||[]).map(function(s){return {dia:DIAS[s.dia],comida:s.com,receta:s.v.n};}).concat(ST.elig.map(function(e){return {dia:"Elegido",comida:"Para "+e.pp+" persona"+(e.pp>1?"s":""),receta:e.v.n};}));
+  FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
+  var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
+  ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
+  guardarTodo();location.href="pedido-nuevo.html";}
+/* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
+(function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
 function frzBanner(){if(!frzOn())return "";var it=ST.freezer.items,a=Object.keys(it).filter(function(c){return PR[c]&&it[c]>0;});if(!a.length)return "";
   return '<div class="aviso">🧊 <b>Ya tenés esto en el freezer:</b> '+esc(lista(a.map(function(c){return cantTxt(c,it[c]);})))+'. Te armo el menú con eso y gastás menos.<div style="margin-top:8px"><button class="cam" id="bSinFrz">Ya no lo tengo</button></div></div>';}
@@ -799,6 +810,7 @@ document.addEventListener("click",function(e){
   if(t.id==="bOtra"){var E3=eligible(filtros());E3.forEach(function(v){v.gusto+=Math.random()*1.5;});armar(E3);guardarTodo();pintar();return;}
   if(t.id==="bCero"||t.id==="bBorrar"){if(tieneAlgo()&&!confirm("¿Empezar de cero? Se borra tu semana, los platos elegidos y tus respuestas (tus favoritos y tu freezer quedan)."))return;FP="";MSEL=[];MFIL=[];var kf=ST.fav,kr=ST.rating,kz=ST.freezer,ku=ST.ult;ST=ST0();ST.fav=kf;ST.rating=kr;ST.freezer=kz;ST.ult=ku;S=ST.S;guardar();VISTA="inicio";PASO=0;pintar();return;}
   if(t.id==="bEnviar"){enviar();return;}
+  if(t.id==="bAlCarro"){sumarAlCarrito();return;}
   if(t.id==="bDesp"){ST.desp=ST.desp===false;guardarTodo();repintarQuieto();return;}
   if(t.dataset.plus!=null){var cx=XC&&XC.casi[+t.dataset.plus];if(cx){ST.plus=ST.plus||{};for(var pc0 in cx.miss.buy)ST.plus[pc0]=(ST.plus[pc0]||0)+cx.miss.buy[pc0];guardarTodo();}repintarQuieto();return;}
   if(t.id==="bHacerM"){ST.maxCom=+t.dataset.m;pintar();return;}

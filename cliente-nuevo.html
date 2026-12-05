@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
+<script src="carrito.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -123,7 +124,7 @@ a{color:inherit;text-decoration:none}
 <body>
 <header class="hdr" id="hdr">
   <div class="top">
-    <button class="ico" id="bMenu" aria-label="Abrir menú">☰</button>
+    <a class="ico" href="tienda-nuevo.html" aria-label="Inicio" style="text-decoration:none">🏠</a><button class="ico" id="bMenu" aria-label="Abrir menú">☰</button>
     <div style="text-align:center"><div class="logo">FRIOTEKA</div><div class="modo" id="modoTxt" style="display:none">Mayorista · por caja</div></div>
     <button class="ico" id="bCarro" aria-label="Ver pedido">🛒<span class="badge" id="badge">0</span></button>
   </div>
@@ -194,7 +195,8 @@ TOGO.forEach(function(t){prods["T"+t.codigo]={k:"T"+t.codigo,togo:true,c:(t.codi
 function vendeMay(k){var p=prods[k];return p&&!p.togo&&p.pm>0&&p.caja>0;}
 function existe(k){return !!prods[k];}
 
-var MODO="min";var PED={min:{},may:{}};var ped=PED.min;var PAGO={min:"",may:""};var q="";var secciones=[];
+/* CARRITO ÚNICO (prueba 04/12): la compra minorista se guarda en carrito.js junto con almacén y Armá tu semana */
+var MODO="min";var PED={min:{},may:{}};(function(){var c=FTKCAR.getCong();for(var k in c)if(prods[k])PED.min[k]=c[k];})();var ped=PED.min;var PAGO={min:"",may:""};var q="";var secciones=[];
 function esMay(){return MODO==="may";}
 function precio(p){return esMay()?p.pm*p.caja:p.p;}
 function cajaTxt(p){return "Caja x "+p.caja+(p.kg?" kg":" u")+" · "+fmt(p.pm)+(p.kg?" el kg":" c/u");}
@@ -238,12 +240,12 @@ function avisoEnvio(t,u){
   if(!esMiercoles()) return {tx:"🚚 Envío gratis solo los miércoles, en compras de más de "+fmt(ENVIO_MIN_MIERC)};
   return envioMinOk(t)?{ok:1,tx:"🚚 ¡Envío gratis desbloqueado! (miércoles)"}:{tx:"Te faltan "+fmt(ENVIO_MIN_MIERC-t)+" para el envío gratis de hoy"};
 }
-function totales(){var r=calc();var may=esMay();var b=$("badge");b.textContent=r.u;b.style.display=r.u?"flex":"none";
-  $("cantTxt").textContent=r.u?(r.u+(may?(r.u>1?" cajas":" caja"):(r.u>1?" productos":" producto"))+" · Ver pedido →"):"Tu pedido está vacío";
+function totales(){var r=calc();var may=esMay();if(!may){var RT=FTKCAR.resumen();r={u:RT.n,t:RT.total};}var b=$("badge");b.textContent=r.u;b.style.display=r.u?"flex":"none";
+  $("cantTxt").textContent=r.u?(r.u+(may?(r.u>1?" cajas":" caja"):(r.u>1?" productos":" producto"))+(may?" · Ver pedido →":" · Ver mi pedido →")):"Tu pedido está vacío";
   $("totTxt").textContent=fmt(r.t);$("bVer").classList.toggle("off",!r.u);
   var a=avisoEnvio(r.t,r.u),av=$("aviso");if(a){av.textContent=a.tx;av.className="aviso"+(a.ok?" ok":"");av.style.display="block";}else av.style.display="none";
   return r;}
-function cambia(k,d){ped[k]=(ped[k]||0)+d;if(ped[k]<=0)delete ped[k];}
+function cambia(k,d){ped[k]=(ped[k]||0)+d;if(ped[k]<=0)delete ped[k];if(!esMay())FTKCAR.setCong(PED.min);}
 
 function marco(){var may=esMay();
   $("tabs").innerHTML=secciones.map(function(s,i){return '<button class="tab'+(i?"":" on")+'" data-ir="'+s.id+'">'+s.tab+'</button>';}).join("");
@@ -251,7 +253,7 @@ function marco(){var may=esMay();
   $("modoTxt").style.display=may?"inline-block":"none";
   var fijos=may?'<button class="mit" data-ir="destmay"><i>⭐</i>Destacados mayoristas<span>›</span></button>':'<button class="mit" data-ir="ofertas"><i>🔥</i>Ofertas del mes<span>›</span></button><button class="mit" data-ir="masvendidos"><i>⭐</i>Más vendidos<span>›</span></button>';
   $("mItems").innerHTML='<button class="mit dest" data-modo="'+(may?"min":"may")+'"><i>'+(may?"🛒":"📦")+'</i>'+(may?"Volver a compra minorista":"Compra mayorista (por caja)")+'<span>›</span></button>'+
-    '<button class="mit" data-ir="top"><i>🏠</i>Inicio<span>›</span></button>'+fijos+'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido<span>›</span></button><div class="mtit">Familias</div>'+
+    '<a class="mit" href="tienda-nuevo.html"><i>🏠</i>Inicio<span>›</span></a>'+(may?'':'<a class="mit" href="almacen-nuevo.html"><i>🧂</i>Almacén<span>›</span></a><a class="mit" href="arma-tu-semana-nuevo.html"><i>🍳</i>Armá tu semana<span>›</span></a>')+fijos+'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido<span>›</span></button><div class="mtit">Familias</div>'+
     secciones.filter(function(s){return ["ofertas","masvendidos","destmay"].indexOf(s.id)<0;}).map(function(s){return '<button class="mit" data-ir="'+s.id+'"><i>'+s.ic+'</i>'+s.t+'<span>›</span></button>';}).join("")+
     '<div class="mtit">Contacto</div>'+
     '<a class="mit" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent("Av. Ramón J. Cárcano 619, Villa Carlos Paz, Córdoba")+'" target="_blank" rel="noopener"><i>📍</i><div>Cárcano<div class="cod" style="margin-top:0">Av. Ramón J. Cárcano 619 · Villa Carlos Paz</div>'+(HORARIOS.car?'<div class="cod" style="margin-top:2px">🕘 '+HORARIOS.car+'</div>':'')+'</div><span>›</span></a>'+
@@ -290,7 +292,7 @@ function hoja(){var ks=Object.keys(ped);var r=totales();var may=esMay();var prev
     '<button class="wa" id="bWa">Enviar pedido por WhatsApp</button>'
     :'<div class="vacio">Todavía no agregaste productos.<br>Tocá + en lo que quieras llevar.</div>';
   Object.keys(prev).forEach(function(i){if($(i))$(i).value=prev[i];});}
-function verPed(){hoja();abrir("hoja",true);}
+function verPed(){if(!esMay()){location.href="pedido-nuevo.html";return;}hoja();abrir("hoja",true);}
 
 /* ===== Envío: mismo mensaje, mismo número y mismo pendiente en Firebase que cliente.html ===== */
 function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
@@ -341,6 +343,8 @@ $("bCerrar").onclick=function(){abrir("hoja",false);};
 $("bVer").onclick=verPed;$("bCarro").onclick=verPed;
 $("bListo").onclick=function(){$("listo").classList.remove("on");window.scrollTo({top:0});};
 armar();marco();render();
+/* al volver de otra página (Almacén, Mi pedido…), releer el carrito único */
+window.addEventListener("pageshow",function(){var c=FTKCAR.getCong();PED.min={};for(var k in c)if(prods[k])PED.min[k]=c[k];if(!esMay()){ped=PED.min;render();}});
 })();
 </script>
 </body>

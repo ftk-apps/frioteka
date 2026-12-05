@@ -1,0 +1,46 @@
+/* ============================================================
+   CARRITO ÚNICO FRIOTEKA (prueba, OK de Banchi 04/12)
+   Un solo pedido para Congelados + Almacén + Armá tu semana.
+   Se guarda en el celular del cliente (localStorage "ftkCarrito").
+   - cong: { "3006": 2, "T8148": 1 }           congelados y TOGO, por unidad (minorista)
+   - alm:  { "779...": {c, n, p, kilo, cant} }  almacén (precio del sistema al sumarlo; "Mi pedido" lo refresca)
+   - ats:  { rows:[{c,n,cant,unid,p,sub}], platos, prom, semana:[...], pers, freezer:[...] }
+   Precios de congelados y TOGO: siempre de precios.json (precios.js).
+   ============================================================ */
+(function(){
+  var KEY="ftkCarrito";
+  var LISTA=window.PRECIOS||{},PX={},TX={};
+  (LISTA.P||[]).forEach(function(p){PX[String(p.codigo)]=p;});
+  (LISTA.TOGO||[]).forEach(function(t){TX["T"+t.codigo]=t;});
+  function leer(){var c=null;try{c=JSON.parse(localStorage.getItem(KEY));}catch(e){}c=c||{};c.cong=c.cong||{};c.alm=c.alm||{};c.ats=c.ats||null;return c;}
+  function guardar(c){try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}if(window.FTKCAR&&FTKCAR.onCambio)FTKCAR.onCambio();}
+  function precioCong(k){if(TX[k])return +TX[k].precioMin||0;var p=PX[k];return p?(+p.precioMinorista||0):0;}
+  function nombreCong(k){if(TX[k])return TX[k].nombre;var p=PX[k];return p?p.nombre:k;}
+  function codCong(k){return TX[k]?String(TX[k].codigoMin||TX[k].codigo):k;}
+  /* resumen de todo el carrito: secciones, total y unidades */
+  function resumen(){var c=leer(),cong=[],alm=[],ats=[],t=0,n=0;
+    Object.keys(c.cong).forEach(function(k){var q=c.cong[k];if(!(q>0))return;var p=precioCong(k);if(!p)return;
+      cong.push({k:k,c:codCong(k),n:nombreCong(k),cant:q,unid:(PX[k]&&PX[k].unidad==="K")?"kg":"u",p:p,sub:p*q,togo:!!TX[k]});t+=p*q;n+=q;});
+    Object.keys(c.alm).forEach(function(k){var a=c.alm[k];if(!a||!(a.cant>0)||!(a.p>0))return;
+      alm.push({k:k,c:k,n:a.n,cant:a.cant,unid:a.kilo?"kg":"u",p:a.p,sub:a.p*a.cant,kilo:!!a.kilo});t+=a.p*a.cant;n+=a.kilo?1:a.cant;});
+    if(c.ats&&c.ats.rows)c.ats.rows.forEach(function(r){ats.push(r);t+=r.sub;n+=r.unid==="kg"?1:r.cant;});
+    return {cong:cong,alm:alm,ats:ats,atsInfo:c.ats,total:t,n:Math.round(n*100)/100};}
+  /* envío gratis: los miércoles en compras de más de $60.000, sumando TODO el pedido (Banchi 04/12) */
+  var ENVIO_MIN_MIERC=60000;
+  function esMiercoles(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"})).getDay()===3;}
+  function fmt(n){return "$"+Math.round(n).toLocaleString("es-AR");}
+  function avisoEnvio(t){if(!t)return null;
+    if(!esMiercoles())return {tx:"🚚 Envío gratis solo los miércoles, en compras de más de "+fmt(ENVIO_MIN_MIERC)+" (suma todo tu pedido)"};
+    return t>ENVIO_MIN_MIERC?{ok:1,tx:"🚚 ¡Envío gratis desbloqueado! (miércoles)"}:{tx:"Te faltan "+fmt(ENVIO_MIN_MIERC-t)+" para el envío gratis de hoy"};}
+  window.FTKCAR={
+    leer:leer,guardar:guardar,resumen:resumen,avisoEnvio:avisoEnvio,fmt:fmt,
+    setCong:function(obj){var c=leer();c.cong={};for(var k in obj)if(obj[k]>0)c.cong[k]=obj[k];guardar(c);},
+    getCong:function(){return JSON.parse(JSON.stringify(leer().cong));},
+    setAlm:function(obj){var c=leer();c.alm=obj||{};guardar(c);},
+    getAlm:function(){return JSON.parse(JSON.stringify(leer().alm));},
+    setAts:function(a){var c=leer();c.ats=a;guardar(c);},
+    vaciar:function(){guardar({cong:{},alm:{},ats:null});},
+    /* barra fija "🏠 Inicio · Mi pedido $X" para las páginas que no la tienen */
+    onCambio:null
+  };
+})();
