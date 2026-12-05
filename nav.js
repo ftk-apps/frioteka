@@ -10,7 +10,7 @@
    Un botón con atributo data-nav-menu abre el menú.
    ============================================================ */
 (function(){
-  var V="20261205l",WA="5493541613373";
+  var V="20261205m",WA="5493541613373";
   var TABS=[["inicio","🏠","Inicio","tienda-nuevo.html"],["ats","📅","Armá tu semana","arma-tu-semana-nuevo.html"],
     ["hoy","🍽","¿Qué comemos hoy?","arma-tu-semana-nuevo.html#hoy"],["combo","🎉","Combo Salvador","combos-nuevo.html"],["pedido","🛒","Mi pedido","pedido-nuevo.html"]];
   /* Locales: al público siempre por dirección (nunca por número) */
@@ -50,16 +50,16 @@
     ".seg button.on{background:#fff;color:#D90812;box-shadow:0 2px 8px rgba(0,0,0,.1)}"+
     ".seg button small{display:block;font-size:11.5px;font-weight:700;color:#8a8a8a;margin-top:2px}"+
     /* Salvador arriba de la tab bar (y del botón grande de abajo si hay) */
-    "body.ftk-foot{padding-bottom:calc(var(--navH) + 110px)!important}"+
+    "body.ftk-foot{padding-bottom:calc(var(--navH) + var(--footH,86px) + 24px)!important}"+
     /* con una hoja abierta, la etiqueta "Precios al…" no tapa su botón */
     "body.ftk-shon [data-ftk-mov]{display:none!important}"+
-    ".salv{bottom:calc(var(--navH) + 14px)!important}body.ftk-foot .salv{bottom:calc(var(--navH) + 86px)!important}"+
+    ".salv{bottom:calc(var(--navH) + 14px)!important}body.ftk-foot .salv{bottom:calc(var(--navH) + var(--footH,72px) + 12px)!important}"+
     /* snackbar (Chef 05/12): uno solo, arriba de la tab bar (y del botón grande); mientras está, Salvador sube para no quedar tapado */
     ".ftk-snk{position:fixed;left:50%;bottom:calc(var(--navH) + 12px);transform:translate(-50%,16px);width:calc(100% - 24px);max-width:496px;background:#262626;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;min-height:50px;display:flex;align-items:center;gap:10px;font-family:Nunito,sans-serif;font-size:14.5px;font-weight:700;line-height:1.3;z-index:85;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)}"+
     ".ftk-snk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.ftk-snk span{flex:1;padding:8px 0}"+
     ".ftk-snk button{border:0;background:none;color:#E0A526;font:inherit;font-weight:800;font-size:15px;padding:10px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}.ftk-snk button:empty{display:none}"+
-    "body.ftk-foot .ftk-snk{bottom:calc(var(--navH) + 86px)}"+
-    "body.ftk-snkon .salv{bottom:calc(var(--navH) + 22px + var(--snkH,56px))!important}body.ftk-snkon.ftk-foot .salv{bottom:calc(var(--navH) + 96px + var(--snkH,56px))!important}"+
+    "body.ftk-foot .ftk-snk{bottom:calc(var(--navH) + var(--footH,72px) + 10px)}"+
+    "body.ftk-snkon .salv{bottom:calc(var(--navH) + 22px + var(--snkH,56px))!important}body.ftk-snkon.ftk-foot .salv{bottom:calc(var(--navH) + var(--footH,72px) + 20px + var(--snkH,56px))!important}"+
     "@media (prefers-reduced-motion:reduce){.ftk-snk{transition:none;transform:translate(-50%,0)}}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
   function $(id){return document.getElementById(id);}
@@ -99,7 +99,9 @@
       if(k==="fav"){cerrarMenu();if(FTKNAV.onFav&&FTKNAV.onFav()===true)return;location.href="arma-tu-semana-nuevo.html?v="+V+"#favoritos";return;}});
     /* ¿hay un botón grande fijo abajo? Salvador sube para no taparlo */
     /* se revisa en el próximo cuadro (sin bucles: solo cambia la clase si hace falta) */
-    var pend=false;function revisar(){pend=false;var f=[].some.call(document.querySelectorAll(".foot,.bar"),function(x){var r=x.getBoundingClientRect();return r.height>0&&getComputedStyle(x).display!=="none"&&x.children.length&&!x.closest(".ftk-sh");});
+    var pend=false;function revisar(){pend=false;var fh=0,f=[].some.call(document.querySelectorAll(".foot,.bar"),function(x){var r=x.getBoundingClientRect();var ok=r.height>0&&getComputedStyle(x).display!=="none"&&x.children.length&&!x.closest(".ftk-sh");if(ok)fh=Math.max(fh,Math.round(r.height));return ok;});
+      /* alto real del botón de abajo: Salvador y el aviso se ponen arriba de él */
+      var fv=fh?fh+"px":"";if(document.body.style.getPropertyValue("--footH")!==fv){if(fv)document.body.style.setProperty("--footH",fv);else document.body.style.removeProperty("--footH");}
       [].forEach.call(document.body.children,function(pb){if(pb.tagName==="DIV"&&!pb.dataset.ftkMov&&pb.style.position==="fixed"&&/precios/i.test(pb.textContent)){pb.dataset.ftkMov=1;pb.style.bottom="calc(var(--navH) + 3px)";}});
       if(document.body.classList.contains("ftk-foot")!==f)document.body.classList.toggle("ftk-foot",f);pintarBadge();}
     var mo=new MutationObserver(function(){if(!pend){pend=true;requestAnimationFrame(revisar);}});

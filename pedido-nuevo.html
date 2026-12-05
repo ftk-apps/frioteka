@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205l"></script>
+<script src="carrito.js?v=20261205m"></script>
 <script>/* por si el navegador trae un carrito.js viejo guardado */if(window.FTKCAR&&!FTKCAR.envio){FTKCAR.envio=function(t){return !t||t>=70000?0:5000;};}</script>
-<script src="salvador.js?v=20261205l"></script>
-<script src="nav.js?v=20261205l"></script>
+<script src="salvador.js?v=20261205m"></script>
+<script src="nav.js?v=20261205m"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -77,6 +77,7 @@ a{color:inherit;text-decoration:none}
 .big:disabled{opacity:.4}
 .mini{font-size:12px;font-weight:800;color:var(--rojo);padding:4px 0}
 .listo{text-align:center;padding:40px 16px}.listo .e{font-size:60px}
+.cancelar{display:block;width:100%;margin-top:6px;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;font-size:14px;color:#6F6F6F;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
 </style>
 </head>
 <body>
@@ -102,19 +103,19 @@ var ALM={};(function(){try{var x=new XMLHttpRequest();x.open("GET","almacen.json
   var c=FTKCAR.leer(),cambio=false;Object.keys(c.alm).forEach(function(k){var p=ALM[k];if(p&&p.precio>0&&p.precio!==c.alm[k].p){c.alm[k].p=p.precio;cambio=true;}});if(cambio)FTKCAR.guardar(c);})();
 
 function pintar(){var m=$("main"),pie=$("pie");
-  if(ENVIADO){m.innerHTML='<div class="listo"><div class="e">🎉</div><h2 style="font-family:Fredoka One;font-size:26px;margin:10px 0">'+esc(ENVIADO.nom)+', ¡ya lo tenemos!</h2><p style="font-weight:800;font-size:17px;margin:6px 0">¡Gracias por tu compra! 🙌</p><p style="font-weight:700;line-height:1.45;margin:8px 0">📦 Enseguida un asesor de <b>FRIOTEKA</b> se pone en contacto con vos para coordinar la transferencia y la entrega.</p><p style="color:var(--gris);font-weight:600;font-size:14px">Acordate de tocar <b>Enviar</b> en el WhatsApp que se abrió.</p><p style="font-family:Fredoka One;font-size:24px;color:var(--rojo);margin:14px 0">'+fmt(ENVIADO.total)+'</p><a class="big" href="tienda-nuevo.html?v=20261205l">Volver al inicio</a></div>';pie.innerHTML="";return;}
+  if(ENVIADO){m.innerHTML='<div class="listo"><div class="e">🎉</div><h2 style="font-family:Fredoka One;font-size:26px;margin:10px 0">'+esc(ENVIADO.nom)+', ¡ya lo tenemos!</h2><p style="font-weight:800;font-size:17px;margin:6px 0">¡Gracias por tu compra! 🙌</p><p style="font-weight:700;line-height:1.45;margin:8px 0">📦 Enseguida un asesor de <b>FRIOTEKA</b> se pone en contacto con vos para coordinar la transferencia y la entrega.</p><p style="color:var(--gris);font-weight:600;font-size:14px">Acordate de tocar <b>Enviar</b> en el WhatsApp que se abrió.</p><p style="font-family:Fredoka One;font-size:24px;color:var(--rojo);margin:14px 0">'+fmt(ENVIADO.total)+'</p><a class="big" href="tienda-nuevo.html?v=20261205m">Volver al inicio</a></div>';pie.innerHTML="";return;}
   var R=FTKCAR.resumen(),h="";
   if(!R.cong.length&&!R.alm.length&&!R.ats.length&&!R.combos.length){
-    m.innerHTML='<div class="vacio">🛒 Tu pedido está vacío.<br>Sumá de donde quieras: todo va al mismo pedido.</div><div class="ent"><a href="cliente-nuevo.html?v=20261205l">❄ Congelados</a><a href="almacen-nuevo.html?v=20261205l">🧂 Almacén</a><a href="combos-nuevo.html?v=20261205l">🎉 Combo Salvador</a><a href="arma-tu-semana-nuevo.html?v=20261205l">🍳 Armá tu semana</a></div>';pie.innerHTML="";return;}
+    m.innerHTML='<div class="vacio">🛒 Tu pedido está vacío.<br>Sumá de donde quieras: todo va al mismo pedido.</div><div class="ent"><a href="cliente-nuevo.html?v=20261205m">❄ Congelados</a><a href="almacen-nuevo.html?v=20261205m">🧂 Almacén</a><a href="combos-nuevo.html?v=20261205m">🎉 Combo Salvador</a><a href="arma-tu-semana-nuevo.html?v=20261205m">🍳 Armá tu semana</a></div>';pie.innerHTML="";return;}
   var a=FTKCAR.avisoEnvio(R.total),env=FTKCAR.envio(R.total);
-  h+='<div class="tot"><div class="t1">Total de tu pedido</div><div class="t2">'+fmt(R.total+env)+'</div>'+(env?'<div class="t1">Productos '+fmt(R.total)+' + envío y armado '+fmt(env)+'</div>':'')+'<div class="t1">Congelados, almacén y recetas, todo junto</div>'+(a?'<div class="envio'+(a.ok?" ok":"")+'">'+a.tx+'</div>':'')+'<button class="mini" id="bNuevo" style="margin-top:6px">🗑 Pedido nuevo (empezar de cero)</button></div>';
-  if(R.combos.length){h+='<div class="sec">🎉 Combo Salvador <a href="combos-nuevo.html?v=20261205l">＋ Sumar</a></div><div class="card">'+R.combos.map(function(r){return '<div class="li" style="flex-wrap:wrap"><div class="x">'+esc(r.n)+(r.estimado?' <span style="background:#FFF4D6;color:#7a4b00;border-radius:999px;padding:1px 7px;font-size:11px">estimado</span>':'')+'<small>'+r.items.map(function(i){return 'Cód. '+esc(i.c)+' '+esc(i.n)+' x'+i.q;}).join(" · ")+'</small></div><div class="ctl"><button class="b" data-cbk="'+esc(r.k)+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant">'+r.cant+'</span><button class="b" data-cbk="'+esc(r.k)+'" data-d="1" aria-label="Sumar uno">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>';
+  h+='<div class="tot"><div class="t1">Total de tu pedido</div><div class="t2">'+fmt(R.total+env)+'</div>'+(env?'<div class="t1">Productos '+fmt(R.total)+' + envío y armado '+fmt(env)+'</div>':'')+'<div class="t1">Congelados, almacén y recetas, todo junto</div>'+(a?'<div class="envio'+(a.ok?" ok":"")+'">'+a.tx+'</div>':'')+'</div>';
+  if(R.combos.length){h+='<div class="sec">🎉 Combo Salvador <a href="combos-nuevo.html?v=20261205m">＋ Sumar</a></div><div class="card">'+R.combos.map(function(r){return '<div class="li" style="flex-wrap:wrap"><div class="x">'+esc(r.n)+(r.estimado?' <span style="background:#FFF4D6;color:#7a4b00;border-radius:999px;padding:1px 7px;font-size:11px">estimado</span>':'')+'<small>'+r.items.map(function(i){return 'Cód. '+esc(i.c)+' '+esc(i.n)+' x'+i.q;}).join(" · ")+'</small></div><div class="ctl"><button class="b" data-cbk="'+esc(r.k)+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant">'+r.cant+'</span><button class="b" data-cbk="'+esc(r.k)+'" data-d="1" aria-label="Sumar uno">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>';
     if(R.combos.some(function(r){return r.estimado;}))h+='<div class="nota">Los combos marcados "estimado" se confirman en el local.</div>';}
-  h+='<div class="sec">❄ Congelados <a href="cliente-nuevo.html?v=20261205l">＋ Sumar</a></div>';
+  h+='<div class="sec">❄ Congelados <a href="cliente-nuevo.html?v=20261205m">＋ Sumar</a></div>';
   h+=R.cong.length?'<div class="card">'+R.cong.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+fmt(r.p)+(r.unid==="kg"?" el kg":" c/u")+'</small></div><div class="ctl"><button class="b" data-cg="'+esc(r.k)+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant">'+cantTxt(r)+'</span><button class="b" data-cg="'+esc(r.k)+'" data-d="1" aria-label="Sumar uno">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>':'<div class="nota">Nada todavía.</div>';
-  h+='<div class="sec">🧂 Almacén <a href="almacen-nuevo.html?v=20261205l">＋ Sumar</a></div>';
+  h+='<div class="sec">🧂 Almacén <a href="almacen-nuevo.html?v=20261205m">＋ Sumar</a></div>';
   h+=R.alm.length?'<div class="card">'+R.alm.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+fmt(r.p)+(r.kilo?" el kg (se ajusta al pesar)":" c/u")+'</small></div><div class="ctl"><button class="b" data-al="'+esc(r.k)+'" data-d="-1" aria-label="Sacar">−</button><span class="cant">'+cantTxt(r)+'</span><button class="b" data-al="'+esc(r.k)+'" data-d="1" aria-label="Sumar">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>':'<div class="nota">Nada todavía.</div>';
-  h+='<div class="sec">🍳 Armá tu semana <a href="arma-tu-semana-nuevo.html?v=20261205l">'+(R.ats.length?"✏️ Cambiar":"＋ Armar")+'</a></div>';
+  h+='<div class="sec">🍳 Armá tu semana <a href="arma-tu-semana-nuevo.html?v=20261205m">'+(R.ats.length?"✏️ Cambiar":"＋ Armar")+'</a></div>';
   if(R.ats.length){var I=R.atsInfo||{},st=R.ats.reduce(function(s,r){return s+r.sub;},0);
     h+='<div class="aviso">🍽 Para tus recetas: <b>'+(I.platos||0)+' platos</b>, '+fmt(I.prom||0)+' cada uno en promedio. Son '+fmt(st)+' de este pedido.</div>';
     h+='<div class="card">'+R.ats.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+cantTxt(r)+'</small></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div><button class="mini" id="bSinAts">Quitar las recetas del pedido</button>';}
@@ -127,7 +128,7 @@ function pintar(){var m=$("main"),pie=$("pie");
     '<div class="campo"><label>Forma de pago *</label><div class="pagos">'+[["transferencia","🏦 Transferencia"]].map(function(x){return '<button class="pago'+(FP===x[0]?" on":"")+'" data-fp="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><small style="display:block;font-weight:700;color:#6F6F6F;margin-top:6px">El pago es solo por transferencia.</small></div>'+
     '<div class="err" id="err">Completá nombre, dirección, teléfono y forma de pago.</div></div>';
   m.innerHTML=h;
-  pie.innerHTML='<button class="big" id="bEnviar">Enviar pedido por WhatsApp · '+fmt(R.total+FTKCAR.envio(R.total))+'</button>';}
+  pie.innerHTML='<button class="big" id="bEnviar">Enviar pedido por WhatsApp · '+fmt(R.total+FTKCAR.envio(R.total))+'</button><button class="cancelar" id="bNuevo">✕ No lo quiero: cancelar pedido</button>';}
 
 function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
 function enviar(){var v=function(i){return $(i).value.trim();},nom=v("fNom"),dir=v("fDir"),tel=v("fTel");
@@ -172,7 +173,9 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");i
   if(t.dataset.al){var A=FTKCAR.getAlm(),k2=t.dataset.al,it=A[k2];if(it){var paso=it.kilo?0.25:1;it.cant=Math.round((it.cant+(+t.dataset.d)*paso)*100)/100;if(it.cant<=0)delete A[k2];FTKCAR.setAlm(A);}var y2=scrollY;pintar();scrollTo(0,y2);return;}
   if(t.dataset.cbk){FTKCAR.addCombo(t.dataset.cbk,null,+t.dataset.d);var y3=scrollY;pintar();scrollTo(0,y3);return;}
   if(t.dataset.fp){FP=t.dataset.fp;document.querySelectorAll(".pago").forEach(function(b){b.classList.toggle("on",b.dataset.fp===FP);});return;}
-  if(t.id==="bNuevo"){if(confirm("¿Empezar un pedido nuevo? Se borra todo lo que elegiste (congelados, almacén y recetas)."))FTKCAR.vaciar();pintar();return;}
+  /* Cancelar pedido (Banchi 05/12): de un toque, con "Deshacer" en el aviso de abajo */
+  if(t.id==="bNuevo"){var antes=FTKCAR.leer();FTKCAR.vaciar();pintar();scrollTo(0,0);
+    if(window.FTKNAV&&FTKNAV.snack)FTKNAV.snack("Pedido cancelado. Ya podés empezar uno nuevo",function(){FTKCAR.guardar(antes);pintar();});return;}
   if(t.id==="bSinAts"){FTKCAR.setAts(null);pintar();return;}
   if(t.id==="bEnviar"){enviar();return;}
 });
