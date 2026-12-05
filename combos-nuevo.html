@@ -7,11 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205g"></script>
-<script src="salvador.js?v=20261205g"></script>
-<script src="nav.js?v=20261205g"></script>
+<script src="carrito.js?v=20261205h"></script>
+<script src="combos.js?v=20261205h"></script>
+<script src="salvador.js?v=20261205h"></script>
+<script src="nav.js?v=20261205h"></script>
 <style>
-:root{--rojo:#D90812;--rosa:#FDEBEC;--bg:#F4F2EF;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE;--verde:#1E8E3E}
+:root{--mostaza:#E0A526;--rojo:#D90812;--rosa:#FDEBEC;--bg:#F4F2EF;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE;--verde:#1E8E3E}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:180px}
 button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
@@ -28,6 +29,10 @@ a{color:inherit;text-decoration:none}
 .wrap{padding:14px}
 .intro{font-size:15px;font-weight:700;color:var(--gris);margin:2px 4px 12px;line-height:1.4}
 .cb{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+/* mostaza (Chef 05/12): solo acento de las tarjetas y la etiqueta; texto oscuro encima */
+.cb{border-top:5px solid var(--mostaza)}
+.etq{display:inline-block;background:var(--mostaza);color:var(--txt);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.cb.foco{box-shadow:0 0 0 3px var(--mostaza);transition:box-shadow .3s}
 .cb h3{font-family:"Fredoka One";font-weight:400;font-size:21px;line-height:1.15}
 .cb .pitch{font-size:14px;font-weight:600;color:var(--gris);margin:4px 0 10px;line-height:1.4}
 .it{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;padding:5px 0;border-top:1px dashed var(--linea)}
@@ -61,7 +66,7 @@ a{color:inherit;text-decoration:none}
   <div class="tabs"><button class="tab on" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="evento">Modo evento</button></div>
 </header>
 <main class="wrap" id="main"></main>
-<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261205g"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
+<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261205h"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
 <script>
 /* ============================================================
    COMBO SALVADOR (Chef 05/12, OK de Banchi): todo lo que es combo armado.
@@ -71,25 +76,10 @@ a{color:inherit;text-decoration:none}
    ============================================================ */
 var fmt=FTKCAR.fmt;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-var PX={};(window.PRECIOS.P||[]).forEach(function(p){PX[String(p.codigo)]=p;});
-var ALM={};(function(){try{var x=new XMLHttpRequest();x.open("GET","almacen.json?v="+Date.now(),false);x.send();if(x.status===200)JSON.parse(x.responseText).productos.forEach(function(p){ALM[p.cod]=p;});}catch(e){}})();
-function lindo(n){return String(n).toLowerCase().replace(/^paq\.?\s*/,"").replace(/\b\w/,function(c){return c.toUpperCase();});}
-/* componente: c = código, q = cantidad. Busca primero en congelados y después en almacén */
-function comp(c,q){c=String(c);if(PX[c])return {c:c,n:lindo(PX[c].nombre),q:q,p:+PX[c].precioMinorista,src:"cong"};
-  if(ALM[c])return {c:c,n:ALM[c].nom,q:q,p:+ALM[c].precio,src:"alm"};return null;}
-function armar(lista){var it=[];for(var i=0;i<lista.length;i++){var x=comp(lista[i][0],lista[i][1]);if(!x)return null;if(x.q>0)it.push(x);}return it;}
-
-var PROMOS=[
- {id:"p-hamb12",n:"Hamburguesas x12",e:"🍔",pitch:"Doce hamburguesas Swift con su pan. Sacás del freezer, a la plancha y en 10 minutos comen todos.",l:[[1564,1],[2713,2]],pp:6,precio:null},
- {id:"p-hamb24",n:"Hamburguesas x24",e:"🍔",pitch:"Para la juntada grande o para tener el freezer resuelto un mes.",l:[[1564,2],[2713,4]],pp:12,precio:null},
- {id:"p-pizza",n:"Promo pizza",e:"🍕",pitch:"Dos pizzas grandes de muzzarella: al horno 12 minutos y listo.",l:[[2449,2]],pp:4,precio:null},
- {id:"p-tarta",n:"Promo tarta",e:"🥧",pitch:"Jamón y queso + verdura. Una para hoy y otra para cuando no tengas ganas de cocinar.",l:[[2442,1],[2439,1]],pp:4,precio:null}];
-var COMBOS=[
- {id:"c-pasta",n:"Pasta del domingo",e:"🍝",pitch:"Ravioles, la salsa y el queso rallado. No pensás nada: hervís, salseás y a la mesa.",l:[[3410,2],["7797470199121",1],["7790398100132",1]],pp:4,precio:null},
- {id:"c-pizza",n:"Noche de pizza",e:"🍕",pitch:"Dos pizzas grandes, aros de cebolla y una Coca bien fría. Plan resuelto.",l:[[2449,2],[3039,1],["7790895000997",1]],pp:4,precio:null},
- {id:"c-mila",n:"Milanesa con papas",e:"🥩",pitch:"El clásico de siempre: milanesas de carne y papas bastón. Directo del freezer.",l:[[3620,1],[3053,1]],pp:3,precio:null}];
+/* promos y combos: combos.js (lo comparte con la franja de promos de Armá tu semana) */
+var armar=FTKCOMBOS.armar,PROMOS=FTKCOMBOS.PROMOS,COMBOS=FTKCOMBOS.COMBOS;
 function cardCombo(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,precio:d.precio,pp:d.pp,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(d.id);
-  return '<div class="cb"><h3>'+d.e+' '+esc(d.n)+'</h3><div class="pitch">'+esc(d.pitch)+'</div>'+
+  return '<div class="cb'+(FOCO===d.id?' foco':'')+'" id="'+d.id+'"><span class="etq">'+(d.id.charAt(0)==="p"?"Promo":"Combo")+'</span><h3>'+d.e+' '+esc(d.n)+'</h3><div class="pitch">'+esc(d.pitch)+'</div>'+
    it.map(function(x){return '<div class="it"><span>'+esc(x.n)+'<small>Cód. '+esc(x.c)+'</small></span><span>x'+x.q+'</span></div>';}).join("")+
    '<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+'<div class="pp">'+(d.pp?'Para '+d.pp+' · '+fmt(pc.p/d.pp)+' por persona':'')+'</div></div>'+
    (k?'<div class="ctl"><button class="b" data-cb="'+d.id+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant">'+k+'</span><button class="b" data-cb="'+d.id+'" data-d="1" aria-label="Sumar uno">+</button></div>':'<button class="quiero" data-cb="'+d.id+'" data-d="1">＋ Lo quiero</button>')+'</div></div>';}
@@ -130,7 +120,7 @@ function barra(){var R=FTKCAR.resumen(),a=FTKCAR.avisoEnvio(R.total);
   document.getElementById("pTot").textContent=R.total?fmt(R.total):"";
   document.getElementById("bPed").className="big"+(R.total?"":" off");
   document.getElementById("envio").textContent=a?a.tx:"";}
-function defDe(id){return PROMOS.concat(COMBOS).filter(function(d){return d.id===id;})[0];}
+function defDe(id){return FTKCOMBOS.def(id);}
 document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||t.closest(".salv"))return;var y=scrollY;
   if(t.dataset.tab){TAB=t.dataset.tab;pintar();scrollTo(0,0);
     if(TAB==="evento"&&window.SALVADOR)SALVADOR.unaVez("evento","Decime qué festejás y cuántos son: yo calculo todo para que no falte nada 🎉","piensa");return;}
@@ -142,7 +132,13 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");i
   if(t.dataset.evs){var ev=pintarEvento();FTKCAR.addCombo(ev.id,ev.cb,1);if(window.SALVADOR)SALVADOR.decir("¡Listo! El evento ya está en tu pedido. Vos disfrutá, del resto nos ocupamos nosotros.","ok");pintar();scrollTo(0,y);return;}
   if(t.dataset.evq){FTKCAR.addCombo(t.dataset.evq,null,-99);pintar();scrollTo(0,y);return;}
 });
-pintar();window.addEventListener("pageshow",pintar);
+/* #p-xxx o #c-xxx (desde la franja de promos): abre la pestaña y marca esa tarjeta */
+var FOCO="";
+function irHash(){var id=location.hash.replace("#","");if(!id||!FTKCOMBOS.def(id))return;TAB=id.charAt(0)==="c"?"combos":"promos";FOCO=id;pintar();
+  var el=document.getElementById(id);if(el)el.scrollIntoView({block:"center"});
+  setTimeout(function(){FOCO="";var e=document.getElementById(id);if(e)e.classList.remove("foco");},2500);
+  history.replaceState(null,"",location.pathname+location.search);}
+pintar();irHash();window.addEventListener("hashchange",irHash);window.addEventListener("pageshow",pintar);
 if(window.SALVADOR)SALVADOR.pantalla("Combo Salvador");/* hoja POR PANTALLA (Chef 05/12) */
 
 if(window.FTKNAV)FTKNAV.init("combo");

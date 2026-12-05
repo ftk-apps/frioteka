@@ -10,7 +10,7 @@
    Un botón con atributo data-nav-menu abre el menú.
    ============================================================ */
 (function(){
-  var V="20261205g",WA="5493541613373";
+  var V="20261205h",WA="5493541613373";
   var TABS=[["inicio","🏠","Inicio","tienda-nuevo.html"],["ats","📅","Armá tu semana","arma-tu-semana-nuevo.html"],
     ["hoy","🍽","¿Qué comemos hoy?","arma-tu-semana-nuevo.html#hoy"],["combo","🎉","Combo Salvador","combos-nuevo.html"],["pedido","🛒","Mi pedido","pedido-nuevo.html"]];
   /* Locales: al público siempre por dirección (nunca por número) */
@@ -26,6 +26,9 @@
     ".ftk-nav a.on:before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#D90812}"+
     ".ftk-nav b{position:absolute;top:5px;left:50%;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#D90812;color:#fff;font-size:11px;line-height:18px;font-weight:800}"+
     ".ftk-nav b:empty{display:none}"+
+    /* Combo Salvador con acento mostaza (Chef 05/12): ícono en píldora mostaza y texto oscuro (blanco no tiene contraste) */
+    ".ftk-nav a[data-t=combo] span{filter:none;opacity:1;background:rgba(224,165,38,.28);border-radius:999px;padding:0 9px}"+
+    ".ftk-nav a[data-t=combo].on{color:#1F1F1F}.ftk-nav a[data-t=combo].on span{background:#E0A526}.ftk-nav a[data-t=combo].on:before{background:#E0A526}"+
     ".ftk-velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}.ftk-velo.on{opacity:1;pointer-events:auto}"+
     ".ftk-dr{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;background:#fff;z-index:80;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:18px 14px 30px;font-family:Nunito,sans-serif;box-shadow:4px 0 22px rgba(0,0,0,.15)}.ftk-dr.on{transform:none}"+
     ".ftk-dr h2{font-family:'Fredoka One',Nunito,sans-serif;font-weight:400;color:#D90812;font-size:24px;margin:2px 4px 14px;display:flex;justify-content:space-between;align-items:center}"+
@@ -47,7 +50,14 @@
     ".seg button.on{background:#fff;color:#D90812;box-shadow:0 2px 8px rgba(0,0,0,.1)}"+
     ".seg button small{display:block;font-size:11.5px;font-weight:700;color:#8a8a8a;margin-top:2px}"+
     /* Salvador arriba de la tab bar (y del botón grande de abajo si hay) */
-    ".salv{bottom:calc(var(--navH) + 14px)!important}body.ftk-foot .salv{bottom:calc(var(--navH) + 86px)!important}";
+    ".salv{bottom:calc(var(--navH) + 14px)!important}body.ftk-foot .salv{bottom:calc(var(--navH) + 86px)!important}"+
+    /* snackbar (Chef 05/12): uno solo, arriba de la tab bar (y del botón grande); mientras está, Salvador sube para no quedar tapado */
+    ".ftk-snk{position:fixed;left:50%;bottom:calc(var(--navH) + 12px);transform:translate(-50%,16px);width:calc(100% - 24px);max-width:496px;background:#262626;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;min-height:50px;display:flex;align-items:center;gap:10px;font-family:Nunito,sans-serif;font-size:14.5px;font-weight:700;line-height:1.3;z-index:85;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)}"+
+    ".ftk-snk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.ftk-snk span{flex:1;padding:8px 0}"+
+    ".ftk-snk button{border:0;background:none;color:#E0A526;font:inherit;font-weight:800;font-size:15px;padding:10px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}.ftk-snk button:empty{display:none}"+
+    "body.ftk-foot .ftk-snk{bottom:calc(var(--navH) + 86px)}"+
+    "body.ftk-snkon .salv{bottom:calc(var(--navH) + 22px + var(--snkH,56px))!important}body.ftk-snkon.ftk-foot .salv{bottom:calc(var(--navH) + 96px + var(--snkH,56px))!important}"+
+    "@media (prefers-reduced-motion:reduce){.ftk-snk{transition:none;transform:translate(-50%,0)}}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
   function $(id){return document.getElementById(id);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -107,10 +117,12 @@
     if(!o.keep)$("ftkShB").scrollTop=0;sh.style.transform="";sh.classList.add("on");velo.classList.add("on");document.body.style.overflow="hidden";return $("ftkShB");}
   function cerrarSheet(sinAviso){if(!sh||!sh.classList.contains("on"))return;sh.classList.remove("on");sh.style.transform="";if(!dr.classList.contains("on"))velo.classList.remove("on");
     document.body.style.overflow="";var f=shClose;shClose=null;if(f&&!sinAviso)f();}
-  function arrastre(){var y0=null,dy=0,desdeCue=false,cue=null;
+  function arrastre(){var y0=null,x0=0,dy=0,desdeCue=false,cue=null;
     function ini(e){var t=e.touches?e.touches[0]:e;cue=$("ftkShB");desdeCue=!!e.target.closest(".cue");
-      if(desdeCue&&cue.scrollTop>0){y0=null;return;}y0=t.clientY;dy=0;}
+      if(desdeCue&&cue.scrollTop>0){y0=null;return;}y0=t.clientY;x0=t.clientX;dy=0;}
     function mov(e){if(y0==null)return;var t=e.touches?e.touches[0]:e;dy=t.clientY-y0;
+      /* deslizar de costado (sacar un producto) no mueve la hoja */
+      if(Math.abs(t.clientX-x0)>Math.abs(dy)&&!sh.classList.contains("drag")){y0=null;sh.style.transform="";return;}
       if(dy<=0){if(desdeCue){y0=null;}sh.style.transform="";return;}
       if(desdeCue&&cue.scrollTop>0){y0=null;return;}
       sh.classList.add("drag");sh.style.transform="translate(-50%,"+dy+"px)";if(e.cancelable)e.preventDefault();}
@@ -118,6 +130,17 @@
     sh.addEventListener("touchstart",ini,{passive:true});sh.addEventListener("touchmove",mov,{passive:false});sh.addEventListener("touchend",fin);
     sh.querySelector(".cab").addEventListener("mousedown",function(e){ini(e);var m=function(ev){mov(ev);},u=function(){fin();document.removeEventListener("mousemove",m);document.removeEventListener("mouseup",u);};
       document.addEventListener("mousemove",m);document.addEventListener("mouseup",u);});}
+  /* ---------- snackbar: FTKNAV.snack(texto, deshacer) — si viene una función, muestra "Deshacer" ---------- */
+  var snk=null,snkT=null,snkU=null;
+  function snack(txt,deshacer){if(!snk){snk=document.createElement("div");snk.className="ftk-snk";snk.setAttribute("role","status");snk.setAttribute("aria-live","polite");
+      snk.innerHTML='<span></span><button type="button"></button>';document.body.appendChild(snk);
+      snk.querySelector("button").onclick=function(){var f=snkU;ocultar();if(f)f();};}
+    clearTimeout(snkT);snkU=typeof deshacer==="function"?deshacer:null;
+    snk.querySelector("span").textContent=txt;snk.querySelector("button").textContent=snkU?"Deshacer":"";
+    /* con una hoja abierta (ej. el resumen del pedido) va arriba de su botón de abajo */
+    var hojaP=sh&&sh.classList.contains("on")&&$("ftkShP");snk.style.bottom=hojaP?(hojaP.offsetHeight+12)+"px":"";
+    snk.classList.add("on");document.body.style.setProperty("--snkH",snk.offsetHeight+"px");document.body.classList.add("ftk-snkon");snkT=setTimeout(ocultar,snkU?4000:3200);}
+  function ocultar(){clearTimeout(snkT);snkU=null;if(snk)snk.classList.remove("on");document.body.classList.remove("ftk-snkon");}
   /* ---------- Mis pedidos (se guardan en este celular al enviar) ---------- */
   function leerPed(){try{return JSON.parse(localStorage.getItem("ftkMisPedidos")||"[]");}catch(e){return [];}}
   function guardarPedido(p){var L=leerPed();L.unshift(p);try{localStorage.setItem("ftkMisPedidos",JSON.stringify(L.slice(0,20)));}catch(e){}}
@@ -140,5 +163,5 @@
       return '<div class="ftk-card"><b>📍 '+esc(l.dir)+'</b><small>Villa Carlos Paz</small><div style="margin-top:8px;font-size:14px">🕐 '+esc(l.h)+'</div>'+
         '<a class="ftk-btn sec" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Cómo llegar</a></div>';}).join("")});}
   window.FTKNAV={V:V,init:function(t){if(!dr)montar();marcar(t||"");},marcar:marcar,sheet:sheet,cerrarSheet:cerrarSheet,abierto:function(){return !!(sh&&sh.classList.contains("on"));},
-    abrirMenu:abrirMenu,cerrarMenu:cerrarMenu,itemsHtml:itemsHtml,guardarPedido:guardarPedido,badge:pintarBadge,onTab:null,onFav:null};
+    abrirMenu:abrirMenu,cerrarMenu:cerrarMenu,itemsHtml:itemsHtml,guardarPedido:guardarPedido,snack:snack,badge:pintarBadge,onTab:null,onFav:null};
 })();
