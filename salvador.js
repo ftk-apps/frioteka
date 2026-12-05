@@ -19,7 +19,7 @@
     7:["ok","¡Listo! Este es tu menú. Tocá un plato para cambiarlo, sacarle algo o ver el paso a paso."],
     8:["guino","Mirá: cada plato te sale {prom}. Una vianda en la zona sale entre $5.000 y $7.000 😉"],
     9:["freezer","Lo que te sobra de los paquetes queda en el freezer. La semana que viene arrancamos con eso y gastás menos."],
-    10:["explica","Este es tu pedido, todo con código. Si ya tenés algo en casa, tocá \"Ya lo tengo\". {envio}"],
+    10:["explica","Este es tu pedido, todo con código. Si ya tenés algo en casa, tocá \"Ya lo tengo\". Desde $70.000 el envío es gratis."],
     11:["ok","¿Te gustó un plato? Guardalo en favoritos y te lo vuelvo a ofrecer."],
     12:["saluda","Cualquier cosa me tocás acá abajo. ¡A cocinar!"]
   };

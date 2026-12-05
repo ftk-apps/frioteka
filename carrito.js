@@ -31,15 +31,16 @@
     Object.keys(c.combos).forEach(function(k){var cb=c.combos[k];if(!(cb.cant>0))return;var pc=precioCombo(cb);
       combos.push({k:k,n:cb.n,cant:cb.cant,p:pc.p,sub:pc.p*cb.cant,estimado:pc.est,pp:cb.pp||0,suma:pc.suma,items:cb.items.map(function(it){return {c:it.c,n:it.n,q:it.q,p:precioItem(it),src:it.src};})});t+=pc.p*cb.cant;n+=cb.cant;});
     return {cong:cong,alm:alm,ats:ats,combos:combos,atsInfo:c.ats,total:t,n:Math.round(n*100)/100};}
-  /* envío gratis: los miércoles en compras de más de $60.000, sumando TODO el pedido (Banchi 04/12) */
-  var ENVIO_MIN_MIERC=60000;
+  /* ENVÍO (Banchi 05/12, REGLAS 13 de Chef): gratis desde $70.000 de pedido dentro de Villa Carlos Paz, todos los días.
+     Debajo se cobra "envío y armado" $5.000. Más lejos, se cobra la diferencia del repartidor. Suma TODO el pedido. */
+  var ENVIO_GRATIS=70000,ENVIO_COSTO=5000;
   function esMiercoles(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"})).getDay()===3;}
   function fmt(n){return "$"+Math.round(n).toLocaleString("es-AR");}
+  function envio(t){return !t||t>=ENVIO_GRATIS?0:ENVIO_COSTO;}
   function avisoEnvio(t){if(!t)return null;
-    if(!esMiercoles())return {tx:"🚚 Envío gratis solo los miércoles, en compras de más de "+fmt(ENVIO_MIN_MIERC)+" (suma todo tu pedido)"};
-    return t>ENVIO_MIN_MIERC?{ok:1,tx:"🚚 ¡Envío gratis desbloqueado! (miércoles)"}:{tx:"Te faltan "+fmt(ENVIO_MIN_MIERC-t)+" para el envío gratis de hoy"};}
+    return t>=ENVIO_GRATIS?{ok:1,tx:"🚚 ¡Envío gratis! (dentro de Villa Carlos Paz)"}:{tx:"🚚 Te faltan "+fmt(ENVIO_GRATIS-t)+" para el envío gratis. Si no, el envío y armado es "+fmt(ENVIO_COSTO)+"."};}
   window.FTKCAR={
-    leer:leer,guardar:guardar,resumen:resumen,avisoEnvio:avisoEnvio,fmt:fmt,
+    leer:leer,guardar:guardar,resumen:resumen,avisoEnvio:avisoEnvio,envio:envio,ENVIO_GRATIS:ENVIO_GRATIS,fmt:fmt,
     setCong:function(obj){var c=leer();c.cong={};for(var k in obj)if(obj[k]>0)c.cong[k]=obj[k];guardar(c);},
     getCong:function(){return JSON.parse(JSON.stringify(leer().cong));},
     setAlm:function(obj){var c=leer();c.alm=obj||{};guardar(c);},

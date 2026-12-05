@@ -747,7 +747,7 @@ function salvHook(){if(!window.SALVADOR)return;try{
   if(VISTA==="quiz"){var t=PREG[PASO].t;if(/Cuántos|planificar|días/i.test(t))SALVADOR.paso(3);else if(/gust|dieta|comés|carne/i.test(t))SALVADOR.paso(4);else if(/cocinás|aparat|horno/i.test(t))SALVADOR.paso(5);return;}
   if(VISTA==="presu"){SALVADOR.paso(6);return;}
   if(VISTA==="sem"&&ST.plan&&ST.plan.length){var R=resumen();if(!SALVADOR.paso(7))if(!SALVADOR.paso(8,{prom:fmt(R.prom)}))if(R.F.length)SALVADOR.paso(9);return;}
-  if(VISTA==="lista"){SALVADOR.paso(10,{envio:""});return;}
+  if(VISTA==="lista"){SALVADOR.paso(10);return;}
   if(VISTA==="receta"){if(!SALVADOR.paso(11))SALVADOR.paso(12);return;}
   if(VISTA==="cocina"&&COOK===0){var v=RECV.id?slotDe(RECV.id).v:RECV.v,n=v.n.toLowerCase(),ap=(v.ap||[]).join(" ");
     var tip=/milanesa|rebozad|formitas|medall/.test(n)?"Van directo del freezer, no las descongeles.":/pasta|fideo|ravio|ñoqui|tallar/.test(n)?"Guardá un chorrito del agua de los fideos: liga la salsa.":

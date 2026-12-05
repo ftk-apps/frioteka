@@ -238,8 +238,7 @@ function calc(){var u=0,t=0;Object.keys(ped).forEach(function(k){var p=prods[k];
 function avisoEnvio(t,u){
   if(!u)return null;
   if(esMay()) return t>=ENVIO_CAJA?{ok:1,tx:"🚚 ¡Envío gratis desbloqueado!"}:{tx:"Te faltan "+fmt(ENVIO_CAJA-t)+" para el envío gratis ("+fmt(ENVIO_CAJA)+")"};
-  if(!esMiercoles()) return {tx:"🚚 Envío gratis solo los miércoles, en compras de más de "+fmt(ENVIO_MIN_MIERC)};
-  return envioMinOk(t)?{ok:1,tx:"🚚 ¡Envío gratis desbloqueado! (miércoles)"}:{tx:"Te faltan "+fmt(ENVIO_MIN_MIERC-t)+" para el envío gratis de hoy"};
+  return FTKCAR.avisoEnvio(t);/* minorista: regla única de la tienda (carrito.js, Banchi 05/12) */
 }
 function totales(){var r=calc();var may=esMay();if(!may){var RT=FTKCAR.resumen();r={u:RT.n,t:RT.total};}var b=$("badge");b.textContent=r.u;b.style.display=r.u?"flex":"none";
   $("cantTxt").textContent=r.u?(r.u+(may?(r.u>1?" cajas":" caja"):(r.u>1?" productos":" producto"))+(may?" · Ver pedido →":" · Ver mi pedido →")):"Tu pedido está vacío";
