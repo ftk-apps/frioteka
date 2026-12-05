@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205i"></script>
-<script src="salvador.js?v=20261205i"></script>
-<script src="nav.js?v=20261205i"></script>
+<script src="carrito.js?v=20261205j"></script>
+<script src="salvador.js?v=20261205j"></script>
+<script src="nav.js?v=20261205j"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -255,7 +255,7 @@ function marco(){var may=esMay();
   $("modoTxt").style.display=may?"inline-block":"none";
   var fijos=may?'<button class="mit" data-ir="destmay"><i>⭐</i>Destacados mayoristas<span>›</span></button>':'<button class="mit" data-ir="ofertas"><i>🔥</i>Ofertas del mes<span>›</span></button><button class="mit" data-ir="masvendidos"><i>⭐</i>Más vendidos<span>›</span></button>';
   $("mItems").innerHTML='<button class="mit dest" data-modo="'+(may?"min":"may")+'"><i>'+(may?"🛒":"📦")+'</i>'+(may?"Volver a compra minorista":"Compra mayorista (por caja)")+'<span>›</span></button>'+
-    '<div class="mtit">'+(may?"Compra mayorista":"Congelados")+'</div>'+(may?'':'<a class="mit" href="almacen-nuevo.html?v=20261205i"><i>🧂</i>Ir a Almacén<span>›</span></a>')+fijos+(may?'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido por caja<span>›</span></button>':'')+'<div class="mtit">Familias</div>'+
+    '<div class="mtit">'+(may?"Compra mayorista":"Congelados")+'</div>'+(may?'':'<a class="mit" href="almacen-nuevo.html?v=20261205j"><i>🧂</i>Ir a Almacén<span>›</span></a>')+fijos+(may?'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido por caja<span>›</span></button>':'')+'<div class="mtit">Familias</div>'+
     secciones.filter(function(s){return ["ofertas","masvendidos","destmay"].indexOf(s.id)<0;}).map(function(s){return '<button class="mit" data-ir="'+s.id+'"><i>'+s.ic+'</i>'+s.t+'<span>›</span></button>';}).join("")+
     '<div class="mtit">Más</div>'+(window.FTKNAV?FTKNAV.itemsHtml():'');
   setTimeout(medir,0);}
@@ -288,7 +288,7 @@ function hoja(){var ks=Object.keys(ped);var r=totales();var may=esMay();var prev
     '<button class="wa" id="bWa">Enviar pedido por WhatsApp</button>'
     :'<div class="vacio">Todavía no agregaste productos.<br>Tocá + en lo que quieras llevar.</div>';
   Object.keys(prev).forEach(function(i){if($(i))$(i).value=prev[i];});}
-function verPed(){if(!esMay()){location.href="pedido-nuevo.html?v=20261205i";return;}hoja();abrir("hoja",true);}
+function verPed(){if(!esMay()){location.href="pedido-nuevo.html?v=20261205j";return;}hoja();abrir("hoja",true);}
 
 /* ===== Envío: mismo mensaje, mismo número y mismo pendiente en Firebase que cliente.html ===== */
 function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
