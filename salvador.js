@@ -2,7 +2,7 @@
    SALVADOR, el chef de FRIOTEKA (Chef 05/12, OK de Banchi).
    Personaje, poses, tour de 12 globitos y frases: TODO CLAUDE\CHEF\PERSONAJE_CHEF.xlsx
    Va abajo a la derecha, con globito; se puede cerrar y vuelve solo cuando hay algo útil.
-   Imágenes: img/salvador/chef-<pose>.png (las genera Banchi). Hasta que estén: ícono 👨‍🍳.
+   Imágenes: img/salvador/chef-<pose>.webp (las 7 de Chef/Banchi 05/12, achicadas a 300 px, ~5 KB c/u). Si no cargan: ícono 👨‍🍳.
    Poses: saluda, explica, piensa, ok, cocina, freezer, guino.
    ============================================================ */
 (function(){
@@ -30,15 +30,15 @@
     ".salv-x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:16px;color:#888;width:26px;height:26px;cursor:pointer}"+
     ".salv-bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.salv-bt button{border:0;border-radius:999px;padding:7px 12px;font:inherit;font-weight:800;font-size:13px;background:#FDEBEC;color:#D90812;cursor:pointer}"+
     ".salv-off{display:block;border:0;background:none;color:#999;font:inherit;font-size:11px;font-weight:700;margin-top:6px;padding:0;cursor:pointer}"+
-    ".salv-i{width:58px;height:58px;border-radius:50%;background:#fff;border:3px solid #D90812;box-shadow:0 4px 14px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;overflow:hidden;padding:0}"+
-    ".salv-i img{width:100%;height:100%;object-fit:cover}";
+    ".salv-i{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid #D90812;box-shadow:0 4px 14px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;overflow:hidden;padding:0}"+
+    ".salv-i img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.3);transform-origin:50% 20%}";
   var root,bub,ico,ultimo=null,timer=null,sinImg=false;try{sinImg=sessionStorage.getItem("ftkSalvSinImg")==="1";}catch(e){}
   function montar(){if(root)return;var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
     root=document.createElement("div");root.className="salv";root.innerHTML='<div class="salv-b" hidden></div><button class="salv-i" aria-label="Salvador, el chef de FRIOTEKA"></button>';
     document.body.appendChild(root);bub=root.firstChild;ico=root.lastChild;pose("saluda");
     ico.onclick=function(){if(!bub.hidden){bub.hidden=true;return;}if(ultimo)mostrar(ultimo,true);else mostrar({t:"¿Te ayudo? Si no sabés qué comer, te tiro 3 ideas en \"¿Qué comemos hoy?\".",p:"piensa"},true);};}
   function pose(p){if(!ico)return;if(sinImg){ico.textContent="👨‍🍳";return;}
-    ico.innerHTML='<img alt="" src="img/salvador/chef-'+p+'.png">';ico.firstChild.onerror=function(){sinImg=true;try{sessionStorage.setItem("ftkSalvSinImg","1");}catch(e){}ico.textContent="👨‍🍳";};}
+    ico.innerHTML='<img alt="" src="img/salvador/chef-'+p+'.webp">';ico.firstChild.onerror=function(){sinImg=true;try{sessionStorage.setItem("ftkSalvSinImg","1");}catch(e){}ico.textContent="👨‍🍳";};}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function mostrar(m,forzar){montar();if(st.off&&!forzar)return;ultimo=m;pose(m.p||"explica");
     bub.innerHTML='<small>Salvador, el chef de FRIOTEKA</small>'+esc(m.t)+(m.b&&m.b.length?'<div class="salv-bt">'+m.b.map(function(x,i){return '<button data-i="'+i+'">'+esc(x.t)+'</button>';}).join("")+'</div>':'')+
