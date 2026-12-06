@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261206f"></script>
-<script src="salvador.js?v=20261206f"></script>
-<script src="nav.js?v=20261206f"></script>
+<script src="carrito.js?v=20261206g"></script>
+<script src="salvador.js?v=20261206g"></script>
+<script src="nav.js?v=20261206g"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -212,6 +212,9 @@ var ESPIGA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" 
 var CAR={};(function(){var a=FTKCAR.getAlm();for(var k in a)CAR[k]=a[k].cant;})();
 Object.keys(CAR).forEach(function(k){if(!PX[k])delete CAR[k];});
 var FP="transferencia",FOTOS={};try{FOTOS=JSON.parse(localStorage.getItem("ftkAlmFotos"))||{};}catch(e){}
+/* fotos propias (Banchi 06/12): fotos/alm/<código>.jpg; mandan sobre las de internet */
+(function(){try{var x=new XMLHttpRequest();x.open("GET","fotos/alm/lista.json?v="+Date.now(),false);x.send();
+  if(x.status===200)JSON.parse(x.responseText).fotos.forEach(function(c){FOTOS[c]="fotos/alm/"+c+".jpg?v=20261206";});}catch(e){}})();
 var FAM=FAMS[0],SUB="",MARCA="",TAM="",MI={};
 function guardar(){var o={};Object.keys(CAR).forEach(function(k){var p=PX[k];if(p)o[k]={c:k,n:p.nom,p:p.precio,kilo:!!p.kilo,cant:CAR[k]};});FTKCAR.setAlm(o);}
 
@@ -295,7 +298,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("button,[da
   if(t.dataset.t!=null){FAM=t.dataset.t;SUB="";MARCA="";TAM="";$("q").value="";pintar();window.scrollTo(0,0);t=document.querySelector('.tab.on');if(t)t.scrollIntoView({inline:"center",block:"nearest"});return;}
   if(t.dataset.sub!=null){SUB=t.dataset.sub;MARCA="";TAM="";pintar();window.scrollTo(0,0);return;}
   if(t.dataset.p){FP=t.dataset.p;document.querySelectorAll(".pago").forEach(function(b){b.classList.toggle("on",b.dataset.p===FP);});return;}
-  if(t.id==="bVer"||t.id==="bCarro"){location.href="pedido-nuevo.html?v=20261206f";return;}
+  if(t.id==="bVer"||t.id==="bCarro"){location.href="pedido-nuevo.html?v=20261206g";return;}
   if(t.id==="bCerrar"){abrir(false);return;}
   if(t.id==="bEnviar"){enviar();return;}
   if(t.id==="bOtro"){$("listo").classList.remove("on");return;}});
