@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261206a"></script>
-<script src="salvador.js?v=20261206a"></script>
-<script src="nav.js?v=20261206a"></script>
+<script src="carrito.js?v=20261206b"></script>
+<script src="salvador.js?v=20261206b"></script>
+<script src="nav.js?v=20261206b"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -83,6 +83,11 @@ a{color:inherit;text-decoration:none}
 .cod{font-size:12px;color:var(--gris);margin-top:2px}
 .tag{display:inline-block;background:var(--rosa);color:var(--rojo2);font-weight:800;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px}
 .tag.mv{background:#FFF1CC;color:#7A5200}
+/* Oferta / Destacado en mostaza (Chef 05/12: acento solo en lo que tiene que destacar; texto oscuro) */
+.etq{display:inline-block;background:#E0A526;color:#1F1F1F;font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;border-radius:999px;padding:1px 8px;margin-bottom:3px}
+.row.dest{box-shadow:inset 4px 0 0 #E0A526}
+.sellos{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.sello{font-size:11px;font-weight:700;background:#F4F2EF;border-radius:6px;padding:1px 6px;color:#444}
+.pinfo{font-size:11.5px;color:#6F6F6F;font-weight:600;margin-top:3px;line-height:1.35}
 .pre{font-size:17px;font-weight:800;margin-top:3px}
 .pre.of{color:var(--rojo2)}
 .pre small{font-size:12px;color:var(--gris);font-weight:600}
@@ -195,7 +200,9 @@ var SINTACC="Sin TACC";
 var FAMS=(D.familias||[]).filter(function(f){return PRODS.some(function(p){return p.fam===f;});});
 PRODS.forEach(function(p){if(FAMS.indexOf(p.fam)<0)FAMS.push(p.fam);});
 if(PRODS.some(function(p){return p.sinTacc;}))FAMS.splice(Math.min(6,FAMS.length),0,SINTACC);
-var EMO={"Lácteos y huevos":"🥛","Fiambres y quesos":"🧀","Panificación":"🍞","Tapas y masas":"🥟","Fideos secos":"🍝","Arroces y polentas":"🍚","Salsas":"🍅","Aderezos":"🥫","Condimentos":"🧂","Encurtidos":"🫒","Despensa":"🛒","Galletitas, tostadas y grisines":"🍪","Dulces para untar":"🍯","Infusiones":"🧉","Snacks":"🥨","Bebidas sin alcohol":"🥤","Bebidas con alcohol":"🍷","Sin TACC":"🌾"};
+var EMO={"Lácteos y huevos":"🥛","Fiambres y quesos":"🧀","Panificación":"🍞","Tapas y masas":"🥟","Fideos secos":"🍝","Arroces y polentas":"🍚","Salsas":"🍅","Aderezos":"🥫","Condimentos":"🧂","Encurtidos":"🫒","Despensa":"🛒","Galletitas, tostadas y grisines":"🍪","Dulces para untar":"🍯","Infusiones":"🧉","Snacks":"🥨","Bebidas sin alcohol":"🥤","Bebidas con alcohol":"🍷","Sin TACC":"🌾","Limpieza":"🧽"};
+/* sellos de Precios almacén (PRECIOS ALMACEN-0021) */
+var SELLO={"⭐":"Premium","🌾":"Sin TACC","✡":"Kosher","💪":"Alto en proteínas","🤝":"Precio amigo","🍳":"Para tus recetas","⚠":"Exceso (octógonos)"};
 /* orden de subfamilias: galletitas saladas primero, después las dulces (pedido de Banchi) */
 var SUBORD=["Saladas","Tostadas y grisines","Dulces"];
 var ESPIGA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#1B5E20" stroke-width="2"/><path d="M12 19V7" stroke="#C88A12" stroke-width="1.6"/><g fill="#E0A526"><ellipse cx="10" cy="9" rx="1.7" ry="1" transform="rotate(-40 10 9)"/><ellipse cx="14" cy="9" rx="1.7" ry="1" transform="rotate(40 14 9)"/><ellipse cx="10" cy="12" rx="1.7" ry="1" transform="rotate(-40 10 12)"/><ellipse cx="14" cy="12" rx="1.7" ry="1" transform="rotate(40 14 12)"/><ellipse cx="10" cy="15" rx="1.7" ry="1" transform="rotate(-40 10 15)"/><ellipse cx="14" cy="15" rx="1.7" ry="1" transform="rotate(40 14 15)"/><ellipse cx="12" cy="6" rx="1" ry="1.6"/></g><path d="M5 5L19 19" stroke="#C62828" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -213,7 +220,8 @@ function enFam(p,f){return f===SINTACC?p.sinTacc:p.fam===f;}
 function tamNum(t){var m=/([\d.,]+)\s*(kg|g|L|ml)/.exec(t||"");if(!m)return 1e9;var v=parseFloat(m[1].replace(",","."));return /kg|L/.test(m[2])?v*1000:v;}
 function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i;});}
 function fila(p){var c=CAR[p.cod]||0;
-  return '<div class="row"><div class="ph" data-foto="'+esc(p.cod)+'">'+fotoHtml(p)+'</div><div class="info"><div class="nom">'+esc(p.nom)+'</div><div class="cod">Cód. '+esc(p.cod)+(p.sinTacc?'<span class="stacc">'+ESPIGA+'Sin TACC</span>':'')+(p.fam==="Bebidas con alcohol"?'<span class="tag mv">+18</span>':'')+'</div><div class="pre">'+precioTxt(p)+'</div></div>'+
+  var sel=p.sellos?Object.keys(SELLO).filter(function(k){return p.sellos.indexOf(k)>=0&&k!=="🌾";}).map(function(k){return '<span class="sello" title="'+SELLO[k]+'">'+k+' '+SELLO[k]+'</span>';}).join(""):"";
+  return '<div class="row'+(p.etq?' dest':'')+'"><div class="ph" data-foto="'+esc(p.cod)+'">'+fotoHtml(p)+'</div><div class="info">'+(p.etq?'<span class="etq">'+esc(p.etq)+'</span>':'')+'<div class="nom">'+esc(p.nom)+'</div><div class="cod">Cód. '+esc(p.cod)+(p.sinTacc?'<span class="stacc">'+ESPIGA+'Sin TACC</span>':'')+(p.fam==="Bebidas con alcohol"?'<span class="tag mv">+18</span>':'')+'</div>'+(sel?'<div class="sellos">'+sel+'</div>':'')+(p.info?'<div class="pinfo">'+esc(p.info)+'</div>':'')+'<div class="pre">'+precioTxt(p)+'</div></div>'+
     '<div class="ctl">'+(c?'<button class="b men" data-m="'+esc(p.cod)+'" aria-label="Sacar uno">−</button><span class="cant">'+cantTxt(p,c)+'</span>':'')+'<button class="b mas" data-s="'+esc(p.cod)+'" aria-label="Agregar">+</button></div></div>';}
 function pintar(){
   var q=$("q").value.trim().toLowerCase(),h="";
@@ -240,6 +248,7 @@ function pintar(){
   if(FAM==="Bebidas con alcohol")h+='<div class="mas18"><b>+18</b>Prohibida la venta de bebidas alcohólicas a menores de 18 años.</div>';
   var grupos=SUB?[SUB]:subs;
   grupos.forEach(function(g){var G=L.filter(function(p){return (FAM===SINTACC?p.fam:p.sub)===g;});if(!G.length)return;
+    G.sort(function(a,b){return (b.etq?1:0)-(a.etq?1:0);});/* ofertas y destacados primero */
     h+='<section class="sec"><h2>'+(EMO[FAM===SINTACC?g:FAM]||"🛒")+' '+esc(g)+' <span>'+G.length+'</span></h2>'+G.map(fila).join("")+'</section>';});
   $("lista").innerHTML=h||'<div class="vacio">No hay productos con ese filtro.</div>';
   barra();observar();}
@@ -281,7 +290,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("button,[da
   if(t.dataset.t!=null){FAM=t.dataset.t;SUB="";MARCA="";TAM="";$("q").value="";pintar();window.scrollTo(0,0);t=document.querySelector('.tab.on');if(t)t.scrollIntoView({inline:"center",block:"nearest"});return;}
   if(t.dataset.sub!=null){SUB=t.dataset.sub;MARCA="";TAM="";pintar();window.scrollTo(0,0);return;}
   if(t.dataset.p){FP=t.dataset.p;document.querySelectorAll(".pago").forEach(function(b){b.classList.toggle("on",b.dataset.p===FP);});return;}
-  if(t.id==="bVer"||t.id==="bCarro"){location.href="pedido-nuevo.html?v=20261206a";return;}
+  if(t.id==="bVer"||t.id==="bCarro"){location.href="pedido-nuevo.html?v=20261206b";return;}
   if(t.id==="bCerrar"){abrir(false);return;}
   if(t.id==="bEnviar"){enviar();return;}
   if(t.id==="bOtro"){$("listo").classList.remove("on");return;}});
