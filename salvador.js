@@ -18,7 +18,7 @@
     6:["explica","Movés la barrita y te digo qué menú sale con esa plata. Lo que ves es lo que pagás en caja."],
     7:["ok","¡Listo! Este es tu menú. Tocá un plato para cambiarlo, sacarle algo o ver el paso a paso."],
     8:["guino","Mirá: cada plato te sale {prom}. Una vianda en la zona sale entre {vmin} y {vmax} 😉"],
-    9:["freezer","Lo que te sobra de los paquetes queda en el freezer. La semana que viene arrancamos con eso y gastás menos."],
+    9:["freezer","Lo que te sobra de los paquetes queda en el freezer. La semana que viene te armo el menú con eso y gastás menos."],
     10:["explica","Este es tu pedido, todo con código. Si ya tenés algo en casa, tocá \"Ya lo tengo\"."],
     11:["ok","¿Te gustó un plato? Guardalo en favoritos y te lo vuelvo a ofrecer."],
     12:["saluda","Cualquier cosa me tocás acá abajo. ¡A cocinar!"]
@@ -27,10 +27,10 @@
      cambian frase e imagen; pantalla que no está en la hoja = sin globito. Frases tal cual las escribió Chef. */
   var PANT={
     "Entrada a Armá tu semana":["saluda","¡Hola! Soy Salvador. Vos decime qué te gusta y yo te armo la semana. ¿Dale?"],
-    "¿Cuántos comen en casa?":["explica","¿Para cuántos cocinamos? Así compramos justo, ni de más ni de menos."],
+    "¿Cuántos comen en casa?":["explica","¿Para cuántos cocino? Así te compro justo, ni de más ni de menos."],
     "¿Hay chicos?":["piensa","¿Hay bajitos en la mesa? Les guardo algo que les guste."],
-    "¿Qué querés planificar?":["explica","¿Almorzás en casa, cenás o las dos? Contame y lo armamos."],
-    "Marcá tus días":["explica","Avisame qué días te parecen en la semana y lo armamos."],
+    "¿Qué querés planificar?":["explica","¿Almorzás en casa, cenás o las dos? Contame y te lo armo."],
+    "Marcá tus días":["explica","Avisame qué días querés y te armo la semana."],
     "¿Tenés poco tiempo?":["guino","¿Llegás con la lengua afuera? Tranqui, te tiro cosas que salen en un ratito."],
     "¿Comés de todo?":["piensa","Es tu momento: decí lo que te gusta y lo hacemos."],
     "¿Qué platos te gustan más?":["ok","¿Carne, pollo, pastas? Tocá lo que más te tira y le doy con eso."],
@@ -39,11 +39,11 @@
     "¿Con qué cocinás?":["cocina","Tocá lo que tenés en tu cocina, decime con qué lo calentás y te tiro la mejor opción."],
     "¿Cuánto querés gastar?":["explica","Acordate que es el pedido completo: siempre sobra algo, que va al freezer y te adelanta la semana que viene."],
     "Armando el menú (carga)":["cocina","Bancame un toque que estoy picando la cebolla…"],
-    "Menú listo":["ok","¡Ahí está tu semana! Si algo no te cierra, tocalo y lo cambiamos."],
+    "Menú listo":["ok","¡Ahí está tu semana! Si algo no te cierra, tocalo y te lo cambio."],
     "Plato abierto / paso a paso":["guino","Leelo todo antes de arrancar y prendé el horno primero, hacé caso."],
     "Pedido":["explica","Esto es lo que te llevás. Si algo ya lo tenés en casa, sacalo."],
     "Pedido enviado":["ok","¡Listo el pollo! Mañana te pregunto cómo te salió."],
-    "¿Qué comemos hoy?":["piensa","¿Cuántos son hoy? Decime y te tiro 3 ideas para ya."],
+    "¿Qué comemos hoy?":["piensa","¿Cuántos son hoy? Decime y te tiro 5 ideas para ya."],
     "Combo Salvador":["guino","¿Cumple o juntada? Acá tenés todo armado, solo elegís."]
   };
   var pantAct=null;
@@ -60,7 +60,7 @@
   function montar(){if(root)return;var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
     root=document.createElement("div");root.className="salv";root.innerHTML='<div class="salv-b" hidden></div><button class="salv-i" aria-label="Salvador, el chef de FRIOTEKA"></button>';
     document.body.appendChild(root);bub=root.firstChild;ico=root.lastChild;pose("saluda");
-    ico.onclick=function(){if(!bub.hidden){bub.hidden=true;return;}if(ultimo)mostrar(ultimo,true);else mostrar({t:"¿Te ayudo? Si no sabés qué comer, te tiro 3 ideas en \"¿Qué comemos hoy?\".",p:"piensa"},true);};}
+    ico.onclick=function(){if(!bub.hidden){bub.hidden=true;return;}if(ultimo)mostrar(ultimo,true);else mostrar({t:"¿Te ayudo? Si no sabés qué comer, te tiro 5 ideas en \"¿Qué comemos hoy?\".",p:"piensa"},true);};}
   function pose(p){if(!ico)return;if(sinImg){ico.textContent="👨‍🍳";return;}
     ico.innerHTML='<img alt="" src="img/salvador/chef-'+p+'.webp">';ico.firstChild.onerror=function(){sinImg=true;try{sessionStorage.setItem("ftkSalvSinImg","1");}catch(e){}ico.textContent="👨‍🍳";};}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
