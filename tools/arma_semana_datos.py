@@ -30,6 +30,7 @@ for r in wb["PIEZAS"].iter_rows(min_row=2, values_only=True):
     m = r[col["Minutos"]]
     z["min"] = int(m) if isinstance(m, (int, float)) else None
     z["dieta"] = str(r[col["Dieta"]] or z.get("dieta") or "")
+D["pieces"]["PRE03"]["alerg"] = "Leche · Mostaza"  # Chef 06/12: ahora lleva crema
 for r in wb["PLATOS_UNICOS"].iter_rows(min_row=2, values_only=True):
     if r[0] in D["pieces"]:
         D["pieces"][r[0]]["min"] = int(r[3]) if isinstance(r[3], (int, float)) else None
@@ -46,7 +47,7 @@ if "PLATOS" in wb.sheetnames:
         n = str(r[cp["Plato"]] or "").strip()
         if not n:
             continue
-        ps = [x.strip() for x in str(r[cp["Piezas"]]).split("+") if x.strip()]
+        ps = [x.strip() for x in str(r[cp["Piezas"]]).split("+") if x.strip() and x.strip() != "ARZ"]
         if any(x not in D["pieces"] for x in ps):
             faltan.append(n); continue
         v = viejos.get(n, {})
@@ -60,6 +61,42 @@ if "PLATOS" in wb.sheetnames:
     print("platos de RECETAS", len(nuevos), "· nuevos", sum(1 for c in nuevos if c["n"] not in viejos),
           "· sacados", len(set(viejos) - {c["n"] for c in nuevos}), "· sin pieza", faltan)
     D["combos"] = nuevos
+
+# Chef 06/12 (OK Banchi): RECETAS.xlsx es más nuevo que PRUEBA.html.
+#  - Paso a paso, consejos y aparato de cada pieza salen de la hoja RECETAS cuando tiene esa pieza (ej. verduras VER01-05 con hervor corto).
+#  - "A la mostaza" (PRE03) es con salsa: ingredientes de PIEZAS_INGREDIENTES (crema de leche + mostaza + cebolla, en sartén).
+#  - ARZ "Para el arroz (sugerido)" (LEEME 05/12): manteca SYS 8 g (puesta), aceite de oliva Il Olivo 1067 7 ml o mayonesa Cada Día 15 g por persona.
+#    No va en la lista de platos: la app lo suma sola a todo plato con arroz blanco (BAS01), como el queso rallado.
+HR0 = [c.value for c in wb["RECETAS"][1]]
+cr0 = {h: i for i, h in enumerate(HR0)}
+for r in wb["RECETAS"].iter_rows(min_row=2, values_only=True):
+    pid = str(r[0] or "")
+    if pid in D["pieces"] and r[cr0["Paso a paso"]]:
+        z = D["pieces"][pid]
+        z["ps"] = str(r[cr0["Paso a paso"]]).strip()
+        z["cj"] = str(r[cr0["Consejos de cocina"]] or "").strip()
+        if r[cr0["Aparato"]]:
+            z["ap"] = str(r[cr0["Aparato"]])
+def ings_de(pid):
+    G = {}
+    for r in wb["PIEZAS_INGREDIENTES"].iter_rows(min_row=2, values_only=True):
+        if r[0] != pid or not r[4]:
+            continue
+        g = G.setdefault(r[2], {"i": r[2], "o": [], "nota": None})
+        o = next((x for x in g["o"] if x["nv"] == r[3]), None)
+        if not o:
+            o = {"nv": r[3], "cs": []}; g["o"].append(o)
+        o["cs"].append({"c": str(r[4]), "q": float(r[6])})
+    return list(G.values())
+z = D["pieces"]["PRE03"]
+z["ings"] = ings_de("PRE03")
+z["dieta"] = "Vegetariana"  # lleva crema de leche
+D["pieces"]["ARZ"] = {"t": "Agregado", "n": "Para el arroz (sugerido)", "ap": "", "keto": "No", "tacc": False, "carne": None,
+    "dieta": "Vegetariana", "alerg": "Leche · Huevo", "estilo": "", "min": None, "nut": [57, 0.1, 6.5, 0, 0, 1], "ver": False,
+    "ings": [{"i": "Para el arroz", "o": [{"nv": "Manteca", "cs": [{"c": "7798344910286", "q": 8}]},
+                                          {"nv": "Aceite de oliva", "cs": [{"c": "1067", "q": 7}]},
+                                          {"nv": "Mayonesa", "cs": [{"c": "7791866000572", "q": 15}]}], "nota": None}],
+    "ps": "Al arroz recién hecho sumale la manteca (o el aceite de oliva o la mayonesa) y mezclá.", "cj": ""}
 
 # pasos de las recetas: por N° (1..13) o por ID de preparación (PRE10..)
 HR = [c.value for c in wb["RECETAS"][1]]

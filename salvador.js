@@ -19,7 +19,7 @@
     7:["ok","¡Listo! Este es tu menú. Tocá un plato para cambiarlo, sacarle algo o ver el paso a paso."],
     8:["guino","Mirá: cada plato te sale {prom}. Una vianda en la zona sale entre {vmin} y {vmax} 😉"],
     9:["freezer","Lo que te sobra de los paquetes queda en el freezer. La semana que viene arrancamos con eso y gastás menos."],
-    10:["explica","Este es tu pedido, todo con código. Si ya tenés algo en casa, tocá \"Ya lo tengo\". Desde $70.000 el envío es gratis."],
+    10:["explica","Este es tu pedido, todo con código. Si ya tenés algo en casa, tocá \"Ya lo tengo\"."],
     11:["ok","¿Te gustó un plato? Guardalo en favoritos y te lo vuelvo a ofrecer."],
     12:["saluda","Cualquier cosa me tocás acá abajo. ¡A cocinar!"]
   };
@@ -34,6 +34,7 @@
     "¿Tenés poco tiempo?":["guino","¿Llegás con la lengua afuera? Tranqui, te tiro cosas que salen en un ratito."],
     "¿Comés de todo?":["piensa","Es tu momento: decí lo que te gusta y lo hacemos."],
     "¿Qué platos te gustan más?":["ok","¿Carne, pollo, pastas? Tocá lo que más te tira y le doy con eso."],
+    "¿Qué carnes comés?":["piensa","¿Vaca, pollo, cerdo o pescado? Marcá lo que va, y lo que no, ni lo traigo."],
     "¿Alguna alergia o restricción?":["piensa","¿Te cuidás de algo? Tocá de qué te tenés que cuidar y ni lo nombro."],
     "¿Con qué cocinás?":["cocina","Tocá lo que tenés en tu cocina, decime con qué lo calentás y te tiro la mejor opción."],
     "¿Cuánto querés gastar?":["explica","Acordate que es el pedido completo: siempre sobra algo, que va al freezer y te adelanta la semana que viene."],
@@ -41,7 +42,6 @@
     "Menú listo":["ok","¡Ahí está tu semana! Si algo no te cierra, tocalo y lo cambiamos."],
     "Plato abierto / paso a paso":["guino","Leelo todo antes de arrancar y prendé el horno primero, hacé caso."],
     "Pedido":["explica","Esto es lo que te llevás. Si algo ya lo tenés en casa, sacalo."],
-    "Falta poco para envío gratis":["guino","¡Estás a $X de que te lo llevemos gratis! ¿Sumamos algo para el freezer?"],
     "Pedido enviado":["ok","¡Listo el pollo! Mañana te pregunto cómo te salió."],
     "¿Qué comemos hoy?":["piensa","¿Cuántos son hoy? Decime y te tiro 3 ideas para ya."],
     "Combo Salvador":["guino","¿Cumple o juntada? Acá tenés todo armado, solo elegís."]

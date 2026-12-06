@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261205m"></script>
-<script src="salvador.js?v=20261205m"></script>
-<script src="nav.js?v=20261205m"></script>
+<script src="carrito.js?v=20261206a"></script>
+<script src="salvador.js?v=20261206a"></script>
+<script src="nav.js?v=20261206a"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -172,7 +172,7 @@ var MAS_VENDIDOS=[1150,1557,1158,3523,1156,1521,3605,1154,3440,1548];
 /* ENVÍO GRATIS (confirmado 19/11/2026): minorista solo los miércoles en compras de más de $60.000; mayorista (por caja) desde $150.000 */
 var ENVIO_CAJA=150000, ENVIO_MIN_MIERC=60000;
 function esMiercoles(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"})).getDay()===3;}
-function envioMinOk(t){return esMiercoles()&&t>ENVIO_MIN_MIERC;}
+function envioMinOk(t){return false;}/* minorista: sin "miércoles más de $60.000" (Chef 06/12, regla 11.15: un solo total) */
 
 var CAT={"HAMBURGUESAS Y MEDALLONES":["🍔","Hamburguesas"],"MILANESAS Y REBOZADOS":["🍗","Milanesas"],"EMPANADAS":["🥟","Empanadas"],"PIZZAS":["🍕","Pizzas"],"TARTAS Y TORTILLAS":["🥧","Tartas"],"PASTAS":["🍝","Pastas"],"COMIDAS LISTAS":["🍱","Comidas listas"],"PESCADOS":["🐟","Pescados"],"CARNES":["🥩","Carnes y pollo"],"PAPAS":["🍟","Papas"],"FINGER FOOD":["🧆","Finger food"],"PANIFICACION":["🥐","Panificación"],"HELADOS Y POSTRES":["🍦","Helados y postres"],"SALUDABLES":["🥗","Saludables"],"SIN GLUTEN":["🌾","Sin gluten"],"FRUTAS Y VERDURAS":["🥦","Frutas y verduras"]};
 /* Sin la familia "al por mayor" (a propósito) */
@@ -252,11 +252,11 @@ function cambia(k,d){ped[k]=(ped[k]||0)+d;if(ped[k]<=0)delete ped[k];if(!esMay()
 
 function marco(){var may=esMay();
   $("tabs").innerHTML=secciones.map(function(s,i){return '<button class="tab'+(i?"":" on")+'" data-ir="'+s.id+'">'+s.tab+'</button>';}).join("");
-  $("promo").innerHTML=may?'<div><b>Compra mayorista</b><small>Por caja cerrada · envío gratis desde $150.000</small></div><div class="pc" aria-hidden="true">📦</div>':'<div><b>Envío gratis los miércoles</b><small>En compras mayores a $60.000</small></div><div class="pc" aria-hidden="true">🚚</div>';
+  $("promo").innerHTML=may?'<div><b>Compra mayorista</b><small>Por caja cerrada · envío gratis desde $150.000</small></div><div class="pc" aria-hidden="true">📦</div>':'<div><b>Un solo total, sin sorpresas</b><small>Pagás por transferencia y coordinamos la entrega</small></div><div class="pc" aria-hidden="true">🧾</div>';
   $("modoTxt").style.display=may?"inline-block":"none";
   var fijos=may?'<button class="mit" data-ir="destmay"><i>⭐</i>Destacados mayoristas<span>›</span></button>':'<button class="mit" data-ir="ofertas"><i>🔥</i>Ofertas del mes<span>›</span></button><button class="mit" data-ir="masvendidos"><i>⭐</i>Más vendidos<span>›</span></button>';
   $("mItems").innerHTML='<button class="mit dest" data-modo="'+(may?"min":"may")+'"><i>'+(may?"🛒":"📦")+'</i>'+(may?"Volver a compra minorista":"Compra mayorista (por caja)")+'<span>›</span></button>'+
-    '<div class="mtit">'+(may?"Compra mayorista":"Congelados")+'</div>'+(may?'':'<a class="mit" href="almacen-nuevo.html?v=20261205m"><i>🧂</i>Ir a Almacén<span>›</span></a>')+fijos+(may?'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido por caja<span>›</span></button>':'')+'<div class="mtit">Familias</div>'+
+    '<div class="mtit">'+(may?"Compra mayorista":"Congelados")+'</div>'+(may?'':'<a class="mit" href="almacen-nuevo.html?v=20261206a"><i>🧂</i>Ir a Almacén<span>›</span></a>')+fijos+(may?'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido por caja<span>›</span></button>':'')+'<div class="mtit">Familias</div>'+
     secciones.filter(function(s){return ["ofertas","masvendidos","destmay"].indexOf(s.id)<0;}).map(function(s){return '<button class="mit" data-ir="'+s.id+'"><i>'+s.ic+'</i>'+s.t+'<span>›</span></button>';}).join("")+
     '<div class="mtit">Más</div>'+(window.FTKNAV?FTKNAV.itemsHtml():'');
   setTimeout(medir,0);}
@@ -289,7 +289,7 @@ function hoja(){var ks=Object.keys(ped);var r=totales();var may=esMay();var prev
     '<button class="wa" id="bWa">Enviar pedido por WhatsApp</button>'
     :'<div class="vacio">Todavía no agregaste productos.<br>Tocá + en lo que quieras llevar.</div>';
   Object.keys(prev).forEach(function(i){if($(i))$(i).value=prev[i];});}
-function verPed(){if(!esMay()){location.href="pedido-nuevo.html?v=20261205m";return;}hoja();abrir("hoja",true);}
+function verPed(){if(!esMay()){location.href="pedido-nuevo.html?v=20261206a";return;}hoja();abrir("hoja",true);}
 
 /* ===== Envío: mismo mensaje, mismo número y mismo pendiente en Firebase que cliente.html ===== */
 function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
