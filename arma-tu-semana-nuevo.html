@@ -218,6 +218,7 @@ body{background:var(--bg)}
 .swb{position:absolute;inset:0;display:flex;align-items:center;padding:0 22px;font-weight:800;font-size:15px;gap:8px;opacity:0}
 .rtl{display:inline-block;margin-left:6px;background:var(--mostaza);color:var(--txt);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;font-family:Nunito,sans-serif;vertical-align:middle}
 .salvd{display:flex;gap:8px;align-items:flex-start;margin:0 4px 8px;background:#fff;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.06)}.salvd span{font-size:18px;line-height:1}
+.pz11{display:block}.pz11 b{display:inline}
 .perf{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:2px}.hoyc.dest{border:2px solid var(--mostaza);background:#FFF8E6}.hoyc.dest .perf{display:inline-block;background:var(--mostaza);color:var(--txt);border-radius:999px;padding:2px 10px}
 .vino{margin:8px 0 4px;font-size:13.5px;font-weight:700;line-height:1.35}.vino small{display:block;color:var(--gris);font-size:11px;font-weight:700}
 .swb.r{background:var(--rojo);color:#fff;justify-content:flex-start}.swb.l{background:var(--mostaza);color:var(--txt);justify-content:flex-end}
@@ -860,10 +861,11 @@ function pintarReceta(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,k
         (x.p==="ARZ"&&!off?'<div class="meta">🍚 Para tu arroz te sugiero manteca; si preferís, elegí aceite de oliva o mayonesa, o sacalo.</div>':'')+
         (o.length>1&&!off?'<select data-sel="'+esc(x.k)+'" aria-label="Marca de '+esc(x.g.i)+'">'+o.map(function(op,i){return '<option value="'+i+'"'+(i===j?" selected":"")+'>'+esc(nvTxt(op.nv))+' · '+esc(op.cs.map(function(c){return lindo(PR[c.c].n);}).join(" + "))+' · '+fmt(optCost(op)*mult)+'</option>';}).join("")+'</select>':'')+
         '</div><button class="x2" data-off="'+esc(x.k)+'">'+(off?"Volver a poner":"Sacar")+'</button></div>';});});
+  h+='</div>';
   var OG=otrasGuar(v,eligible(kind==="p"?filtros():filtros(true)));
   if(OG.length&&!(s&&s.sobra))h+='<div class="card"><h3>¿Otra guarnición?</h3><div class="meta" style="margin:-4px 0 8px">Te puse la más económica. Si preferís, cambiala:</div><div class="fils">'+
     OG.slice(0,8).map(function(w){var ws={v:w,sel:{},off:defOff(w)};return '<button class="fil" data-guar="'+esc(w.n)+'">'+esc(w.n.replace(claveNombre(v),"").replace(/^ con /,"con ")||w.n)+' · '+fmt(slotCost(ws))+'</button>';}).join("")+'</div></div>';
-  h+='</div>'+(vinoHtml(v)?'<div class="card">'+vinoHtml(v)+'</div>':'');
+  h+=(vinoHtml(v)?'<div class="card">'+vinoHtml(v)+'</div>':'');
   if(ST.nut)h+='<div class="card"><h3>Por porción (aprox.)</h3><div class="kpis" style="margin:0"><div class="kpi"><b>'+nut[0]+'</b><span>kcal</span></div><div class="kpi"><b>'+nut[1]+' g</b><span>proteínas</span></div><div class="kpi"><b>'+nut[2]+' g</b><span>grasas</span></div><div class="kpi"><b>'+nut[3]+' g</b><span>carbohidr.</span></div></div></div>';
   if(ps){h+='<div class="card"><h3>Paso a paso</h3>'+(ps.n!==v.n?'<div class="meta" style="margin:-4px 0 6px">Receta: '+esc(ps.n)+'</div>':'')+ps.pasos.map(function(p,i){return '<div class="paso"><b>'+(i+1)+'</b><p>'+esc(p)+'</p></div>';}).join("")+'</div>';
     if(ps.consejos)h+='<div class="card"><h3>👩‍🍳 Consejos</h3><div style="font-size:14px;line-height:1.5">'+esc(ps.consejos)+'</div></div>';
@@ -1034,8 +1036,8 @@ function pintarHoy(m,pie){$("tit").innerHTML="¿Qué comemos hoy?<small>FRIOTEKA
 /* precio en la voz de Salvador (REGLAS 11.20.1): qué comprás, cuánto pagás, cuánto te queda cada plato y para cuántos te alcanza */
 function paqTxt(c,q){var p=PR[c],nm=lindo(p.n).replace(/\s+x?\s*[\d.,]+\s*(kg|grs?|g|u|un|cc|ml|lts?|l)?\.?\s*$/i,"").toLowerCase();
   if(p.kilo)return gr(compra(c,neto(c,q)||q))+" de "+nm;var n=Math.round(compra(c,neto(c,q)||q)/p.k);return (n===1?"un paquete":n+" paquetes")+" de "+nm;}
-function precioTxt(x){return 'Comprás '+esc(lista(x.compras))+': <b>pagás '+fmt(x.pagas)+'</b>, pero <b>cada plato te queda en '+fmt(x.plato)+'</b>. Te alcanza para '+x.rinde+' plato'+(x.rinde>1?"s":"")+
-  (x.rinde>x.pp||x.sobra.length?'; lo que sobra va al freezer.':'.');}
+function precioTxt(x){return '<span class="pz11">Comprás '+esc(lista(x.compras))+': <b>pagás '+fmt(x.pagas)+'</b>, pero <b>cada plato te queda en '+fmt(x.plato)+'</b>. Te alcanza para '+x.rinde+' plato'+(x.rinde>1?"s":"")+
+  (x.rinde>x.pp||x.sobra.length?'; lo que sobra va al freezer.':'.')+'</span>';}
 /* ---------- Vino sugerido (REGLAS 11.17, Banchi 06/12): solo sugerencia, nunca se suma solo; no en platos de chicos ----------
    VINOS: cuando Chef pase códigos y precios (CHEF-P69) se completa {c:"código"} por tipo y aparece "Sumalo $X" (lo toca el cliente). */
 var VINOS={tinto:null,blanco:null,rosado:null,joven:null};
