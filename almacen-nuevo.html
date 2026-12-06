@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261206b"></script>
-<script src="salvador.js?v=20261206b"></script>
-<script src="nav.js?v=20261206b"></script>
+<script src="carrito.js?v=20261206c"></script>
+<script src="salvador.js?v=20261206c"></script>
+<script src="nav.js?v=20261206c"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -87,6 +87,8 @@ a{color:inherit;text-decoration:none}
 .etq{display:inline-block;background:#E0A526;color:#1F1F1F;font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;border-radius:999px;padding:1px 8px;margin-bottom:3px}
 .row.dest{box-shadow:inset 4px 0 0 #E0A526}
 .sellos{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.sello{font-size:11px;font-weight:700;background:#F4F2EF;border-radius:6px;padding:1px 6px;color:#444}
+.mi{border:0;background:none;padding:6px 0 0;font:inherit;font-size:12.5px;font-weight:800;color:var(--rojo);cursor:pointer;display:block}
+.mid{margin-top:4px;background:#F4F2EF;border-radius:10px;padding:6px 8px}
 .pinfo{font-size:11.5px;color:#6F6F6F;font-weight:600;margin-top:3px;line-height:1.35}
 .pre{font-size:17px;font-weight:800;margin-top:3px}
 .pre.of{color:var(--rojo2)}
@@ -210,7 +212,7 @@ var ESPIGA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" 
 var CAR={};(function(){var a=FTKCAR.getAlm();for(var k in a)CAR[k]=a[k].cant;})();
 Object.keys(CAR).forEach(function(k){if(!PX[k])delete CAR[k];});
 var FP="transferencia",FOTOS={};try{FOTOS=JSON.parse(localStorage.getItem("ftkAlmFotos"))||{};}catch(e){}
-var FAM=FAMS[0],SUB="",MARCA="",TAM="";
+var FAM=FAMS[0],SUB="",MARCA="",TAM="",MI={};
 function guardar(){var o={};Object.keys(CAR).forEach(function(k){var p=PX[k];if(p)o[k]={c:k,n:p.nom,p:p.precio,kilo:!!p.kilo,cant:CAR[k]};});FTKCAR.setAlm(o);}
 
 function precioTxt(p){return p.kilo?fmt(p.precio)+' <small>el kilo · se vende de a 250 g</small>':fmt(p.precio);}
@@ -221,7 +223,9 @@ function tamNum(t){var m=/([\d.,]+)\s*(kg|g|L|ml)/.exec(t||"");if(!m)return 1e9;
 function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i;});}
 function fila(p){var c=CAR[p.cod]||0;
   var sel=p.sellos?Object.keys(SELLO).filter(function(k){return p.sellos.indexOf(k)>=0&&k!=="🌾";}).map(function(k){return '<span class="sello" title="'+SELLO[k]+'">'+k+' '+SELLO[k]+'</span>';}).join(""):"";
-  return '<div class="row'+(p.etq?' dest':'')+'"><div class="ph" data-foto="'+esc(p.cod)+'">'+fotoHtml(p)+'</div><div class="info">'+(p.etq?'<span class="etq">'+esc(p.etq)+'</span>':'')+'<div class="nom">'+esc(p.nom)+'</div><div class="cod">Cód. '+esc(p.cod)+(p.sinTacc?'<span class="stacc">'+ESPIGA+'Sin TACC</span>':'')+(p.fam==="Bebidas con alcohol"?'<span class="tag mv">+18</span>':'')+'</div>'+(sel?'<div class="sellos">'+sel+'</div>':'')+(p.info?'<div class="pinfo">'+esc(p.info)+'</div>':'')+'<div class="pre">'+precioTxt(p)+'</div></div>'+
+  return '<div class="row'+(p.etq?' dest':'')+'"><div class="ph" data-foto="'+esc(p.cod)+'">'+fotoHtml(p)+'</div><div class="info">'+(p.etq?'<span class="etq">'+esc(p.etq)+'</span>':'')+'<div class="nom">'+esc(p.nom)+'</div><div class="cod">Cód. '+esc(p.cod)+(p.sinTacc?'<span class="stacc">'+ESPIGA+'Sin TACC</span>':'')+(p.fam==="Bebidas con alcohol"?'<span class="tag mv">+18</span>':'')+'</div>'+/* a la vista solo: nombre, oferta, código, sin TACC y precio. Sellos e info van en "Más info" (Banchi 06/12) */
+    '<div class="pre">'+precioTxt(p)+'</div>'+((sel||p.info)?'<button class="mi" data-mi="'+esc(p.cod)+'" aria-expanded="'+(MI[p.cod]?'true':'false')+'">'+(MI[p.cod]?'▴ Menos info':'▾ Más info')+'</button>'+
+    (MI[p.cod]?'<div class="mid">'+(sel?'<div class="sellos">'+sel+'</div>':'')+(p.info?'<div class="pinfo">'+esc(p.info)+'</div>':'')+'</div>':''):'')+'</div>'+
     '<div class="ctl">'+(c?'<button class="b men" data-m="'+esc(p.cod)+'" aria-label="Sacar uno">−</button><span class="cant">'+cantTxt(p,c)+'</span>':'')+'<button class="b mas" data-s="'+esc(p.cod)+'" aria-label="Agregar">+</button></div></div>';}
 function pintar(){
   var q=$("q").value.trim().toLowerCase(),h="";
@@ -285,12 +289,13 @@ function enviar(){var nom=$("fNom").value.trim(),dir=$("fDir").value.trim(),tel=
   window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(m),"_blank");
   $("listoTot").textContent="Total "+fmt(T.t);CAR={};guardar();abrir(false);pintar();$("listo").classList.add("on");}
 document.addEventListener("click",function(e){var t=e.target.closest("button,[data-t]");if(!t)return;
+  if(t.dataset.mi){var k=t.dataset.mi;MI[k]=!MI[k];var y=scrollY;pintar();scrollTo(0,y);return;}
   if(t.dataset.s){cambiar(t.dataset.s,1);return;}
   if(t.dataset.m){cambiar(t.dataset.m,-1);return;}
   if(t.dataset.t!=null){FAM=t.dataset.t;SUB="";MARCA="";TAM="";$("q").value="";pintar();window.scrollTo(0,0);t=document.querySelector('.tab.on');if(t)t.scrollIntoView({inline:"center",block:"nearest"});return;}
   if(t.dataset.sub!=null){SUB=t.dataset.sub;MARCA="";TAM="";pintar();window.scrollTo(0,0);return;}
   if(t.dataset.p){FP=t.dataset.p;document.querySelectorAll(".pago").forEach(function(b){b.classList.toggle("on",b.dataset.p===FP);});return;}
-  if(t.id==="bVer"||t.id==="bCarro"){location.href="pedido-nuevo.html?v=20261206b";return;}
+  if(t.id==="bVer"||t.id==="bCarro"){location.href="pedido-nuevo.html?v=20261206c";return;}
   if(t.id==="bCerrar"){abrir(false);return;}
   if(t.id==="bEnviar"){enviar();return;}
   if(t.id==="bOtro"){$("listo").classList.remove("on");return;}});
