@@ -30,6 +30,68 @@ for r in wb["PIEZAS"].iter_rows(min_row=2, values_only=True):
     m = r[col["Minutos"]]
     z["min"] = int(m) if isinstance(m, (int, float)) else None
     z["dieta"] = str(r[col["Dieta"]] or z.get("dieta") or "")
+# Chef 06/12 parte 2 (OK Banchi): RECETAS.xlsx manda también en las piezas.
+#  - Piezas nuevas (GON, CAC01, PRE27-29, VER06-07, BAS17, SAL17…) se arman enteras desde PIEZAS + PIEZAS_INGREDIENTES + RECETAS.
+#  - En las que ya estaban, cada ingrediente que cambió de nombre o es nuevo ("Grasa para cocinar (aceite o manteca)" con Manteca,
+#    "Limón o jugo de limón" con Molto/Marolio/Minerva, crema de "A la mostaza"…) se toma de RECETAS; lo que no cambió queda como en PRUEBA
+#    (conserva "tenés en casa" y "se puede sacar"). BAS07 queda como en PRUEBA (allá las pastas están agrupadas para la app).
+#  - Nombre, etiquetas y comida de cada pieza: de PIEZAS (ej. "Revuelto de brócoli").
+from collections import defaultdict, OrderedDict
+RI = defaultdict(list)
+for r in wb["PIEZAS_INGREDIENTES"].iter_rows(min_row=2, values_only=True):
+    if r[0]:
+        RI[r[0]].append(r)
+def tam_de(nom):
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(kg|k\b|g|gr|grs|ml|cc|l|lt)\b", str(nom).lower())
+    if not m:
+        return None
+    v = float(m.group(1).replace(",", "."))
+    return v * 1000 if m.group(2) in ("kg", "k", "l", "lt") else v
+def grupos_de(pid):
+    G = OrderedDict()
+    for r in RI[pid]:
+        if not r[4] or not isinstance(r[6], (int, float)):
+            continue
+        g = G.setdefault(r[2], OrderedDict())
+        nv = str(r[3] or "Única")
+        if nv in g and str(r[4]) not in [c["c"] for c in g[nv]]:
+            nv = nv + " · " + str(r[5]).title()[:40]  # alternativas con la misma etiqueta: cada producto es una opción
+        g.setdefault(nv, []).append({"c": str(r[4]), "q": float(r[6])})
+        c = str(r[4])
+        if c not in D["prods"]:
+            D["prods"][c] = {"n": str(r[5]), "p": 0, "k": tam_de(r[5]) or 0, "f": "RECETAS"}
+    return [{"i": i, "o": [{"nv": nv, "cs": cs} for nv, cs in g.items()], "nota": None} for i, g in G.items()]
+HP0 = [c.value for c in wb["PIEZAS"][1]]
+cq = {h: i for i, h in enumerate(HP0)}
+nuevas, cambiadas = [], []
+for r in wb["PIEZAS"].iter_rows(min_row=2, values_only=True):
+    pid = r[0]
+    if not pid:
+        continue
+    et = str(r[cq["Etiquetas"]] or "")
+    if pid not in D["pieces"]:
+        num = lambda h: float(r[cq[h]]) if isinstance(r[cq[h]], (int, float)) else 0
+        D["pieces"][pid] = {"t": str(r[cq["Tipo"]]), "n": str(r[cq["Nombre"]]), "ap": str(r[cq["Aparato"]] or ""),
+            "keto": str(r[cq["Keto"]] or "No"), "tacc": "Sin TACC" in et, "carne": str(r[cq["Carne"]] or "—"),
+            "dieta": str(r[cq["Dieta"]] or ""), "nut": [num("kcal"), num("Proteínas g"), num("Grasas g"), num("Carbohidratos g"), num("Fibra g"), num("Sodio mg")],
+            "ver": str(r[cq["Tipo"]]) == "Verdura", "ps": "", "cj": "", "ings": grupos_de(pid),
+            "alerg": "" if str(r[cq["Contiene (alérgenos)"]] or "—").strip() in ("—", "-") else str(r[cq["Contiene (alérgenos)"]]),
+            "estilo": str(r[cq["Estilo"]] or ""), "min": int(r[cq["Minutos"]]) if isinstance(r[cq["Minutos"]], (int, float)) else None}
+        nuevas.append(pid)
+    else:
+        z = D["pieces"][pid]
+        z["n"] = str(r[cq["Nombre"]] or z["n"])
+        if pid != "BAS07" and RI[pid]:
+            nuevo = grupos_de(pid)
+            viejo = {g["i"]: g for g in z["ings"]}
+            if [g["i"] for g in nuevo] != [g["i"] for g in z["ings"] if not g.get("casa")]:
+                z["ings"] = [viejo.get(g["i"], g) for g in nuevo] + [g for g in z["ings"] if g.get("casa") and g["i"] not in [x["i"] for x in nuevo]]
+                cambiadas.append(pid)
+    z = D["pieces"][pid]
+    z["et"] = [x.strip() for x in et.split("·") if x.strip()]
+    z["com"] = str(r[cq["Comida"]] or "")
+print("piezas nuevas", nuevas, "· con ingredientes al día", len(cambiadas))
+
 D["pieces"]["PRE03"]["alerg"] = "Leche · Mostaza"  # Chef 06/12: ahora lleva crema
 for r in wb["PLATOS_UNICOS"].iter_rows(min_row=2, values_only=True):
     if r[0] in D["pieces"]:
@@ -88,9 +150,7 @@ def ings_de(pid):
             o = {"nv": r[3], "cs": []}; g["o"].append(o)
         o["cs"].append({"c": str(r[4]), "q": float(r[6])})
     return list(G.values())
-z = D["pieces"]["PRE03"]
-z["ings"] = ings_de("PRE03")
-z["dieta"] = "Vegetariana"  # lleva crema de leche
+D["pieces"]["PRE03"]["dieta"] = "Vegetariana"  # lleva crema de leche
 D["pieces"]["ARZ"] = {"t": "Agregado", "n": "Para el arroz (sugerido)", "ap": "", "keto": "No", "tacc": False, "carne": None,
     "dieta": "Vegetariana", "alerg": "Leche · Huevo", "estilo": "", "min": None, "nut": [57, 0.1, 6.5, 0, 0, 1], "ver": False,
     "ings": [{"i": "Para el arroz", "o": [{"nv": "Manteca", "cs": [{"c": "7798344910286", "q": 8}]},
