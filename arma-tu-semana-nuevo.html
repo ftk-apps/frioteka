@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261206d"></script>
-<script src="combos.js?v=20261206d"></script>
-<script src="salvador.js?v=20261206d"></script>
-<script src="nav.js?v=20261206d"></script>
+<script src="carrito.js?v=20261206e"></script>
+<script src="combos.js?v=20261206e"></script>
+<script src="salvador.js?v=20261206e"></script>
+<script src="nav.js?v=20261206e"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -62,6 +62,13 @@ h1,h2,.ff{font-family:"Fredoka One",sans-serif;font-weight:400}
 .op .e{font-size:24px}
 .op small{display:block;font-weight:600;color:var(--gris);font-size:12px}
 .op.on{border-color:var(--rojo);background:var(--rosa)}
+/* cielos de "¿Qué querés planificar?" (Banchi 06/12): día, noche con estrellas, día y noche, amanecer y atardecer */
+.op.cielo-dia{background:linear-gradient(120deg,#FFF6D8 0%,#D6EEFF 70%);border-color:#CFE4F5}
+.op.cielo-noche{background:radial-gradient(1.2px 1.2px at 22% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 48% 70%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 66% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 82% 58%,#fff 99%,transparent),radial-gradient(1.2px 1.2px at 92% 28%,#fff 99%,transparent),radial-gradient(1px 1px at 35% 80%,#ffffffcc 99%,transparent),linear-gradient(120deg,#1E2A5A 0%,#3B2F6B 100%);color:#fff;border-color:#2C3570}
+.op.cielo-noche small{color:#D9DCF2}
+.op.cielo-ac{background:radial-gradient(1px 1px at 78% 30%,#fff 99%,transparent),radial-gradient(1.3px 1.3px at 90% 64%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 72%,#ffffffcc 99%,transparent),linear-gradient(100deg,#FFF6D8 0%,#D6EEFF 42%,#4A5A9A 72%,#1E2A5A 100%);border-color:#CFE4F5}
+.op.cielo-desa{background:linear-gradient(100deg,#FFD9E2 0%,#FFE8C7 45%,#FFC9A6 70%,#E7A1B8 100%);border-color:#F3C7CF;opacity:.75}
+.op.cielo-dia.on,.op.cielo-noche.on,.op.cielo-ac.on{border-color:var(--rojo);border-width:3px;box-shadow:0 4px 14px rgba(217,8,18,.18)}
 .op.on::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--rojo);font-weight:800}
 .cnt{background:#fff;border-radius:18px;padding:18px;text-align:center;margin-bottom:12px}
 .cnt .row{display:flex;align-items:center;justify-content:center;gap:22px}
@@ -335,8 +342,8 @@ var PREG=[
   h:function(){return cnt("chicos",S.chicos,S.chicos?"de los "+S.pers+", "+(S.chicos>1?"son chicos":"es chico"):"Sin chicos");}},
  {t:"¿Qué querés planificar?",s:"Podés cambiarlo cuando quieras.",ok:function(){return !!S.plan;},
   /* una opción arriba de la otra, con sol y luna (Banchi 06/12) */
-  h:function(){return '<div class="opts" role="radiogroup">'+[["ac","☀️🌙","Almuerzos y cenas","Las dos comidas del día"],["a","☀️","Solo almuerzos","Al mediodía"],["c","🌙","Solo cenas","A la noche"]].map(function(x){return '<button class="op'+(S.plan===x[0]?" on":"")+'" data-k="plan" data-v="'+x[0]+'" role="radio" aria-checked="'+(S.plan===x[0])+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'<small>'+x[3]+'</small></span></button>';}).join("")+
-   '<div class="op" style="opacity:.55;cursor:default"><span class="e">☕</span><span>Desayunos y meriendas<small>Muy pronto: estamos preparando las recetas</small></span></div></div>';}},
+  h:function(){return '<div class="opts" role="radiogroup">'+[["ac","☀️🌙","Almuerzos y cenas","Las dos comidas del día","cielo-ac"],["a","☀️","Solo almuerzos","Al mediodía","cielo-dia"],["c","🌙","Solo cenas","A la noche","cielo-noche"]].map(function(x){return '<button class="op '+x[4]+(S.plan===x[0]?" on":"")+'" data-k="plan" data-v="'+x[0]+'" role="radio" aria-checked="'+(S.plan===x[0])+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'<small>'+x[3]+'</small></span></button>';}).join("")+
+   '<div class="op cielo-desa" style="cursor:default"><span class="e">☕</span><span>Desayunos y meriendas<small>Muy pronto: estamos preparando las recetas</small></span></div></div>';}},
  {t:"Marcá tus días",s:"Solo planificamos los días que marques.",ok:function(){return S.dias.some(Boolean);},
   h:function(){return '<div class="dias">'+DL.map(function(d,i){return '<button class="dia'+(S.dias[i]?" on":"")+'" data-dia="'+i+'">'+d+'</button>';}).join("")+'</div><div class="sub" style="text-align:center;margin-top:14px">'+nSlots()+' comida'+(nSlots()>1?"s":"")+' en la semana</div>';}},
  {t:"¿Tenés poco tiempo?",s:"Si es que sí, te damos platos de menos de 20 minutos o listos para calentar.",ok:function(){return !!S.poco;},
@@ -852,7 +859,7 @@ function hoyIdx(){return (new Date().getDay()+6)%7;}
 var SALUDOS=["¡Arrancó la semana! ¿Qué cocinamos?","Martes: buen día para ordenar la semana","Mitad de semana, ¿cómo venimos?","Jueves: ya casi es finde","¡Viernes! Hoy te podés dar un gusto","Sábado tranqui: cocinemos rico","Domingo: armemos la semana que viene"];
 function saludo(){return SALUDOS[hoyIdx()];}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261206d">❄ Congelados</a><a href="almacen-nuevo.html?v=20261206d">🧂 Almacén</a><a href="combos-nuevo.html?v=20261206d">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261206e">❄ Congelados</a><a href="almacen-nuevo.html?v=20261206e">🧂 Almacén</a><a href="combos-nuevo.html?v=20261206e">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -871,7 +878,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261206d";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261206e";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
