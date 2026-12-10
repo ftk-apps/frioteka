@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#D90812">
 <title>❄ FRIOTEKA — Hacé tu pedido</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -38,7 +39,7 @@ window._guardarPendienteCliente = async function(pend){
 body.may{--rojo:#1565C0;--rojo2:#0D47A1;--rosa:#E3EEFB}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Nunito,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);max-width:520px;margin:0 auto;padding-bottom:120px;min-height:100vh;transition:background .2s}
-button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit;touch-action:manipulation}
 a{color:inherit;text-decoration:none}
 .hdr{position:sticky;top:0;z-index:30;background:var(--rojo);color:#fff;padding:10px 14px 12px;border-radius:0 0 18px 18px}
 .top{display:flex;align-items:center;justify-content:space-between}
@@ -48,7 +49,7 @@ a{color:inherit;text-decoration:none}
 .badge{position:absolute;top:2px;right:0;background:#fff;color:var(--rojo);font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 4px}
 .modo{display:inline-block;margin-top:4px;background:#fff;color:var(--rojo2);font-size:12px;font-weight:800;border-radius:10px;padding:2px 10px}
 .buscar{margin-top:8px;background:#fff;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--gris)}
-.buscar input{flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:10px 0;background:none;color:var(--txt);min-width:0}
+.buscar input{flex:1;border:0;outline:none;font:inherit;font-size:16px;padding:10px 0;background:none;color:var(--txt);min-width:0}
 .tabs{position:sticky;top:112px;z-index:25;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;padding:7px 14px;border-radius:20px;background:#fff;border:1px solid var(--linea);font-size:14px;font-weight:700;color:#444;white-space:nowrap}
@@ -82,10 +83,10 @@ a{color:inherit;text-decoration:none}
 .aviso{font-size:12px;font-weight:700;color:#555;text-align:center;margin-bottom:6px;display:none}
 .aviso.ok{color:#1B7D33}
 .verped{width:100%;background:var(--rojo);color:#fff;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px}
-.verped.off{background:#D8D3CD}
+.verped.off{background:#D8D3CD;color:#555}
 .velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 .velo.on{opacity:1;pointer-events:auto}
-.menu{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:330px;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:16px 14px 30px}
+.menu{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:330px;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 30px}
 .menu.on{transform:none}
 .mcab{background:var(--rojo);border-radius:18px;color:#fff;text-align:center;padding:18px 12px}
 .mlogo{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--rojo);font-family:"Fredoka One",sans-serif;font-size:17px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
@@ -99,7 +100,10 @@ a{color:inherit;text-decoration:none}
 .hoja.on{transform:translate(-50%,0)}
 .hcab{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#fff;border-radius:22px 22px 0 0;border-bottom:1px solid var(--linea)}
 .hcab h3{font-family:"Fredoka One",sans-serif;font-weight:400;font-size:20px;color:var(--rojo2)}
-.hcuerpo{overflow-y:auto;padding:12px 14px 24px}
+.hcuerpo{overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 24px}
+.buscar:focus-within{box-shadow:0 0 0 3px rgba(217,8,18,.35)}
+.buscar input:focus-visible{outline:none}
+button:focus-visible,a:focus-visible,.campo input:focus-visible{outline:3px solid #1B5FD6;outline-offset:2px}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:10px 4px}
 .campo{margin-top:10px}
 .campo label{font-size:13px;font-weight:700;color:#555;display:block;margin-bottom:4px}
@@ -112,6 +116,9 @@ a{color:inherit;text-decoration:none}
 .pie p{font-size:14px;line-height:1.45;color:#444}
 .waof{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:#1F9D55;color:#fff;border-radius:14px;padding:13px 18px;font-weight:800;font-size:15px;width:100%}
 .err{color:#B3261E;font-size:13px;font-weight:700;margin-top:8px;display:none}
+.campo .ferr{color:#B3261E;font-size:13px;font-weight:700;margin-top:4px;display:none}
+.campo.mal input{border:2px solid #B3261E}.campo.mal .ferr{display:block}
+.listo .sec2{margin-top:10px;background:none;color:#fff;border:2px solid #fff}
 .listo{position:fixed;inset:0;z-index:60;background:var(--rojo);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 .listo.on{display:flex}
 .listo .big{font-size:64px;margin-bottom:12px}
@@ -138,23 +145,24 @@ body:not(.may) .bar,body:not(.may) #bCarro{display:none!important}
 <main id="lista"></main>
 <div class="bar"><div class="aviso" id="aviso"></div><button class="verped off" id="bVer"><span id="cantTxt">Tu pedido está vacío</span><span id="totTxt">$0</span></button></div>
 <div class="velo" id="velo"></div>
-<aside class="menu" id="menu" aria-label="Menú">
+<aside class="menu" id="menu" aria-label="Menú" inert aria-hidden="true">
   <div class="mcab"><div class="mlogo">FTK</div><b>¡Hola!</b><small>Hacemos simples tus comidas</small></div>
   <div id="mItems"></div>
 </aside>
-<section class="hoja" id="hoja" aria-label="Tu pedido">
+<section class="hoja" id="hoja" aria-label="Tu pedido" inert aria-hidden="true">
   <div class="hcab"><h3>Tu pedido</h3><button class="ico" id="bCerrar" style="color:#555" aria-label="Cerrar">✕</button></div>
   <div class="hcuerpo" id="hCuerpo"></div>
 </section>
 <div class="listo" id="listo">
-  <div class="big">🎉</div>
-  <h3>¡Pedido enviado!</h3>
   <p id="listoNom" style="font-weight:800"></p>
   <p id="listoTot"></p>
-  <p><b>¡Gracias por tu compra! 🙌</b></p>
-  <p>📦 Enseguida un asesor de <b>FRIOTEKA</b> se pone en contacto con vos para coordinar la transferencia y la entrega.</p>
-  <p style="font-size:14px;opacity:.8">Acordate de tocar <b>Enviar</b> en el WhatsApp que se abrió.</p>
-  <button id="bListo">Volver al catálogo</button>
+  <div id="listoPre"><h3>¿Ya lo mandaste?</h3>
+    <p>Se abrió WhatsApp con tu pedido. Tocá <b>Enviar</b> ahí y después confirmalo acá.</p>
+    <button id="bSiMande">Sí, ya lo mandé</button><br><button class="sec2" id="bVolverPed">Volver a mi pedido</button></div>
+  <div id="listoPost" style="display:none"><div class="big">🎉</div><h3>¡Pedido enviado!</h3>
+    <p><b>¡Gracias por tu compra! 🙌</b></p>
+    <p>📦 Enseguida un asesor de <b>FRIOTEKA</b> se pone en contacto con vos para coordinar la transferencia y la entrega.</p>
+    <button id="bListo">Volver al catálogo</button></div>
 </div>
 <script>
 (function(){
@@ -227,7 +235,7 @@ function fila(k){var p=prods[k];if(!p)return "";var n=ped[k]||0;var may=esMay();
     (p.det&&!may?'<div class="cod">'+esc(p.det)+'</div>':"")+
     (may?'<div class="cod">'+cajaTxt(p)+'</div>':"")+
     '<div class="pre'+(of?" of":"")+'">'+fmt(precio(p))+(may?" <small>/ caja</small>":p.kg?" <small>/ kg</small>":"")+'</div></div>'+
-    '<div class="ctl">'+(n?'<button class="b men" data-m="'+k+'" aria-label="Quitar uno">−</button><span class="cant">'+n+'</span>':"")+'<button class="b mas" data-a="'+k+'" aria-label="Agregar">+</button></div></div>';}
+    '<div class="ctl">'+(n?'<button class="b men" data-m="'+k+'" aria-label="Quitar uno de '+esc(p.n)+'">−</button><span class="cant">'+n+'</span>':"")+'<button class="b mas" data-a="'+k+'" aria-label="Agregar '+esc(p.n)+'">+</button></div></div>';}
 
 function render(){var t=q.trim().toLowerCase();var h="";
   if(t){var r=Object.keys(prods).filter(function(k){var p=prods[k];if(esMay()?!vendeMay(k):false)return false;return p.n.toLowerCase().indexOf(t)>=0||p.raw.toLowerCase().indexOf(t)>=0||String(p.c).indexOf(t)>=0;});
@@ -261,11 +269,12 @@ function marco(){var may=esMay();
     '<div class="mtit">Más</div>'+(window.FTKNAV?FTKNAV.itemsHtml():'');
   setTimeout(medir,0);}
 function cambiarModo(m){MODO=m;document.body.classList.toggle("may",m==="may");ped=PED[m];q="";$("q").value="";armar();marco();render();abrir("menu",false);if($("hoja").classList.contains("on"))hoja();window.scrollTo({top:0});}
-function abrir(el,on){$(el).classList.toggle("on",on);$("velo").classList.toggle("on",$("menu").classList.contains("on")||$("hoja").classList.contains("on"));document.body.style.overflow=$("hoja").classList.contains("on")?"hidden":"";}
+function abrir(el,on){$(el).classList.toggle("on",on);$(el).inert=!on;$(el).setAttribute("aria-hidden",on?"false":"true");$("velo").classList.toggle("on",$("menu").classList.contains("on")||$("hoja").classList.contains("on"));document.body.style.overflow=$("hoja").classList.contains("on")?"hidden":"";}
 function marcarTab(id){var on=null;document.querySelectorAll(".tab").forEach(function(b){var s=b.dataset.ir===id;b.classList.toggle("on",s);if(s)on=b;});if(on){var tb=$("tabs");tb.scrollTo({left:on.offsetLeft-tb.clientWidth/2+on.offsetWidth/2,behavior:"smooth"});}}
 var bloqueo=0;
 function ir(id){abrir("menu",false);if(q){q="";$("q").value="";render();}if(id==="top"){window.scrollTo({top:0,behavior:"smooth"});marcarTab(secciones[0]&&secciones[0].id);return;}
-  bloqueo=Date.now();setTimeout(function(){var e=$(id);if(e)e.scrollIntoView({behavior:"smooth"});},30);marcarTab(id);}
+  bloqueo=Date.now();setTimeout(function(){var e=$(id);if(e)e.scrollIntoView({behavior:"smooth"});},30);marcarTab(id);
+  try{history.replaceState(null,"","#"+id);}catch(x){}}
 /* Pestañas fijas debajo del encabezado y pestaña activa según lo que se ve */
 var altoHdr=112;
 function medir(){altoHdr=$("hdr").offsetHeight;$("tabs").style.top=altoHdr+"px";var off=altoHdr+$("tabs").offsetHeight+6;document.querySelectorAll(".sec").forEach(function(s){s.style.scrollMarginTop=off+"px";});}
@@ -280,12 +289,12 @@ function hoja(){var ks=Object.keys(ped);var r=totales();var may=esMay();var prev
   $("hCuerpo").innerHTML=ks.length?ks.map(fila).join("")+
     '<div class="tot"><span>Total'+(may?" mayorista":"")+'</span><span>'+fmt(r.t)+'</span></div>'+
     (a?'<div class="cod" style="padding:0 4px;font-weight:700;color:'+(a.ok?"#1B7D33":"#555")+'">'+a.tx+'</div>':"")+
-    '<div class="campo"><label for="fNom">Nombre *</label><input id="fNom" autocomplete="name" placeholder="Tu nombre completo"></div>'+
+    '<div class="campo" id="cNom"><label for="fNom">Nombre *</label><input id="fNom" autocomplete="name" placeholder="Tu nombre completo" aria-describedby="eNom"><div class="ferr" id="eNom">Falta tu nombre.</div></div>'+
     (may?'<div class="campo"><label for="fNeg">Negocio</label><input id="fNeg" placeholder="Nombre del negocio (opcional)"></div>':"")+
-    '<div class="campo"><label for="fDir">Dirección *</label><input id="fDir" autocomplete="street-address" placeholder="Calle y número"></div>'+
-    '<div class="campo"><label for="fTel">Teléfono *</label><input id="fTel" type="tel" autocomplete="tel" placeholder="Tu número de WhatsApp"></div>'+
+    '<div class="campo" id="cDir"><label for="fDir">Dirección *</label><input id="fDir" autocomplete="street-address" placeholder="Calle y número" aria-describedby="eDir"><div class="ferr" id="eDir">Falta la dirección de entrega.</div></div>'+
+    '<div class="campo" id="cTel"><label for="fTel">Teléfono *</label><input id="fTel" type="tel" autocomplete="tel" placeholder="Tu número de WhatsApp" aria-describedby="eTel"><div class="ferr" id="eTel">Falta tu teléfono, para coordinar la entrega.</div></div>'+
     '<div class="campo"><label>Forma de pago *</label><div class="pagos">'+[["transferencia","🏦 Transferencia"]].map(function(x){return '<button class="pago'+(pago===x[0]?" on":"")+'" data-pago="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><small style="display:block;font-weight:700;color:#6F6F6F;margin-top:6px">El pago es solo por transferencia.</small></div>'+
-    '<div class="err" id="err">Completá '+(may?"nombre, dirección, teléfono":"nombre, dirección")+' y forma de pago.</div>'+
+    '<div class="err" id="err" role="alert"></div>'+
     '<button class="wa" id="bWa">Enviar pedido por WhatsApp</button>'
     :'<div class="vacio">Todavía no agregaste productos.<br>Tocá + en lo que quieras llevar.</div>';
   Object.keys(prev).forEach(function(i){if($(i))$(i).value=prev[i];});}
@@ -313,14 +322,21 @@ function enviarMay(nombre,negocio,dir,tel,fpago){var r=calc();var m="📦 *PEDID
   m+="\n💰 *TOTAL: "+fmt(r.t)+"*";if(r.t>=ENVIO_CAJA)m+="\n🚚 Envío gratis";
   var f=fecha();var pend={id:Date.now(),origen:"cliente-web-mayorista",fecha:f.fecha,hora:f.hora,cliente:nombre,negocio:negocio,dir:dir,tel:tel,fpago:fpago,total:r.t,items:items,estado:"pendiente"};
   return {m:m,pend:pend,t:r.t};}
+var ENVIO=null;/* pedido abierto en WhatsApp, esperando que el cliente confirme que lo mandó */
 function enviar(){var may=esMay();function v(i){return $(i)?$(i).value.trim():"";}
-  var nombre=v("fNom"),dir=v("fDir"),tel=v("fTel"),neg=v("fNeg"),fpago=PAGO[MODO];
-  if(!calc().t||!nombre||!dir||!fpago||(may&&!tel)){$("err").style.display="block";return;}
-  var o=may?enviarMay(nombre,neg,dir,tel,fpago):enviarMin(nombre,dir,tel,fpago);
-  if(window._guardarPendienteCliente)window._guardarPendienteCliente(o.pend);
-  window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(o.m),"_blank");
-  abrir("hoja",false);PED[MODO]={};ped=PED[MODO];PAGO[MODO]="transferencia";$("hCuerpo").innerHTML="";render();
-  $("listoNom").textContent="Hola, "+nombre+" 👋";$("listoTot").textContent="Total del pedido: "+fmt(o.t);$("listo").classList.add("on");}
+  var nombre=v("fNom"),dir=v("fDir"),tel=v("fTel"),neg=v("fNeg"),fpago=PAGO[MODO],falta=[];
+  [["cNom",nombre,"nombre"],["cDir",dir,"dirección"],["cTel",tel,"teléfono"]].forEach(function(x){var c=$(x[0]);if(c)c.classList.toggle("mal",!x[1]);if(!x[1])falta.push(x[2]);});
+  if(!fpago)falta.push("forma de pago");
+  if(!calc().t||falta.length){var e=$("err");e.textContent=calc().t?"Te falta completar: "+falta.join(", ")+".":"Tu pedido está vacío.";e.style.display="block";
+    var pri=document.querySelector(".campo.mal input");if(pri)pri.focus();return;}
+  ENVIO=may?enviarMay(nombre,neg,dir,tel,fpago):enviarMin(nombre,dir,tel,fpago);ENVIO.nombre=nombre;
+  window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(ENVIO.m),"_blank");
+  /* el carrito NO se vacía todavía: primero el cliente confirma que tocó Enviar en WhatsApp */
+  $("listoNom").textContent="Hola, "+nombre+" 👋";$("listoTot").textContent="Total del pedido: "+fmt(ENVIO.t);
+  $("listoPre").style.display="block";$("listoPost").style.display="none";$("listo").classList.add("on");$("bSiMande").focus();}
+function confirmarEnvio(){if(!ENVIO)return;if(window._guardarPendienteCliente)window._guardarPendienteCliente(ENVIO.pend);
+  abrir("hoja",false);PED[MODO]={};ped=PED[MODO];PAGO[MODO]="transferencia";$("hCuerpo").innerHTML="";render();ENVIO=null;
+  $("listoPre").style.display="none";$("listoPost").style.display="block";$("bListo").focus();}
 
 /* ===== Eventos ===== */
 document.addEventListener("click",function(e){
@@ -333,13 +349,17 @@ document.addEventListener("click",function(e){
   else if(a.dataset.ped){abrir("menu",false);verPed();}
   else if(a.dataset.pago){PAGO[MODO]=a.dataset.pago;document.querySelectorAll(".pago").forEach(function(b){b.classList.toggle("on",b.dataset.pago===PAGO[MODO]);});if($("err"))$("err").style.display="none";}
   else if(a.id==="bWa")enviar();});
-document.addEventListener("input",function(e){if(e.target.id==="q"){q=e.target.value;render();}else if($("err"))$("err").style.display="none";});
+document.addEventListener("input",function(e){if(e.target.id==="q"){q=e.target.value;render();}else{if($("err"))$("err").style.display="none";var cm=e.target.closest(".campo");if(cm&&e.target.value.trim())cm.classList.remove("mal");}});
 $("bMenu").onclick=function(){abrir("menu",true);};
 $("velo").onclick=function(){abrir("menu",false);abrir("hoja",false);};
 $("bCerrar").onclick=function(){abrir("hoja",false);};
 $("bVer").onclick=verPed;$("bCarro").onclick=verPed;
 $("bListo").onclick=function(){$("listo").classList.remove("on");window.scrollTo({top:0});};
+$("bSiMande").onclick=confirmarEnvio;
+$("bVolverPed").onclick=function(){ENVIO=null;$("listo").classList.remove("on");};
 armar();marco();render();
+/* link directo a una sección: cliente-nuevo.html#ofertas, #masvendidos, #<familia> */
+(function(){var h=decodeURIComponent((location.hash||"").slice(1));if(h&&$(h)&&secciones.some(function(x){return x.id===h;}))setTimeout(function(){ir(h);},120);})();
 /* al volver de otra página (Almacén, Mi pedido…), releer el carrito único */
 window.addEventListener("pageshow",function(){var c=FTKCAR.getCong();PED.min={};for(var k in c)if(prods[k])PED.min[k]=c[k];if(!esMay()){ped=PED.min;render();}});
 })();
