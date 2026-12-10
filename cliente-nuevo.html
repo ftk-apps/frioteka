@@ -74,7 +74,7 @@ a{color:inherit;text-decoration:none}
 .pre.of{color:var(--rojo2)}
 .pre small{font-size:12px;color:var(--gris);font-weight:600}
 .ctl{display:flex;align-items:center;gap:6px;flex:none}
-.b{width:38px;height:38px;border-radius:10px;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.b{width:44px;height:44px;border-radius:10px;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .b.mas{background:var(--rojo);color:#fff}
 .b.men{border:1.5px solid var(--rojo);color:var(--rojo)}
 .cant{min-width:20px;text-align:center;font-weight:800}
@@ -127,7 +127,12 @@ button:focus-visible,a:focus-visible,.campo input:focus-visible{outline:3px soli
 .listo button{margin-top:22px;background:#fff;color:var(--rojo);border-radius:14px;padding:14px 30px;font-weight:800;font-size:16px}
 #togoZoom{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:500;padding:20px}
 #togoZoom img{max-width:100%;max-height:100%;border-radius:12px}
-@media (prefers-reduced-motion:reduce){.menu,.hoja,.velo{transition:none}}
+.b,.tab,.mit,.verped,.pago,.wa,.waof,.listo button,.zoombtn{transition:transform .08s,filter .08s}
+.b:active,.listo button:active{transform:scale(.92)}
+.tab:active,.mit:active,.verped:active,.pago:active,.wa:active,.waof:active{filter:brightness(.9);transform:scale(.98)}
+.zoombtn{display:block;width:100%;height:100%;padding:0;cursor:zoom-in}
+#togoZoom .zcerrar{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;background:#fff;color:#1F1F1F;font-size:22px;font-weight:800}
+@media (prefers-reduced-motion:reduce){.menu,.hoja,.velo,.b,.tab,.mit,.verped,.pago,.wa,.waof,.listo button{transition:none}}
 body:not(.may) .bar,body:not(.may) #bCarro{display:none!important}
 </style>
 </head>
@@ -229,7 +234,7 @@ function armar(){
 function $(id){return document.getElementById(id);}
 
 function fila(k){var p=prods[k];if(!p)return "";var n=ped[k]||0;var may=esMay();var cod=Number(p.c);var of=!may&&!p.togo&&OFERTAS.indexOf(cod)>=0;var mv=!may&&!p.togo&&MAS_VENDIDOS.indexOf(cod)>=0;
-  var foto=p.togo?'<img class="togo" loading="lazy" src="'+p.img+'" alt="" data-zoom="'+p.big+'">':'<img loading="lazy" src="'+p.img+'" alt="" onerror="this.parentNode.innerHTML=\'❄\'">';
+  var foto=p.togo?'<button class="zoombtn" data-zoom="'+p.big+'" data-zn="'+esc(p.n)+'" aria-label="Ver foto grande de '+esc(p.n)+'"><img class="togo" loading="lazy" src="'+p.img+'" alt=""></button>':'<img loading="lazy" src="'+p.img+'" alt="" onerror="this.parentNode.innerHTML=\'❄\'">';
   return '<div class="row"><div class="ph">'+foto+'</div><div class="info"><div class="nom">'+esc(p.n)+'</div>'+
     '<div class="cod">Cód. '+p.c+(of?'<span class="tag">Oferta</span>':mv?'<span class="tag mv">Top</span>':"")+'</div>'+
     (p.det&&!may?'<div class="cod">'+esc(p.det)+'</div>':"")+
@@ -269,7 +274,10 @@ function marco(){var may=esMay();
     '<div class="mtit">Más</div>'+(window.FTKNAV?FTKNAV.itemsHtml():'');
   setTimeout(medir,0);}
 function cambiarModo(m){MODO=m;document.body.classList.toggle("may",m==="may");ped=PED[m];q="";$("q").value="";armar();marco();render();abrir("menu",false);if($("hoja").classList.contains("on"))hoja();window.scrollTo({top:0});}
-function abrir(el,on){$(el).classList.toggle("on",on);$(el).inert=!on;$(el).setAttribute("aria-hidden",on?"false":"true");$("velo").classList.toggle("on",$("menu").classList.contains("on")||$("hoja").classList.contains("on"));document.body.style.overflow=$("hoja").classList.contains("on")?"hidden":"";}
+var focoAntes={};
+function abrir(el,on){var estaba=$(el).classList.contains("on");$(el).classList.toggle("on",on);$(el).inert=!on;$(el).setAttribute("aria-hidden",on?"false":"true");
+  if(on&&!estaba){focoAntes[el]=document.activeElement;setTimeout(function(){var p=$(el).querySelector(el==="hoja"?"#bCerrar":".mit");if(p)p.focus({preventScroll:true});},60);}
+  else if(!on&&estaba){var f=focoAntes[el];focoAntes[el]=null;if(f&&f.focus&&document.contains(f)&&!$(el).contains(f))f.focus({preventScroll:true});}$("velo").classList.toggle("on",$("menu").classList.contains("on")||$("hoja").classList.contains("on"));document.body.style.overflow=$("hoja").classList.contains("on")?"hidden":"";}
 function marcarTab(id){var on=null;document.querySelectorAll(".tab").forEach(function(b){var s=b.dataset.ir===id;b.classList.toggle("on",s);if(s)on=b;});if(on){var tb=$("tabs");tb.scrollTo({left:on.offsetLeft-tb.clientWidth/2+on.offsetWidth/2,behavior:"smooth"});}}
 var bloqueo=0;
 function ir(id){abrir("menu",false);if(q){q="";$("q").value="";render();}if(id==="top"){window.scrollTo({top:0,behavior:"smooth"});marcarTab(secciones[0]&&secciones[0].id);return;}
@@ -338,9 +346,19 @@ function confirmarEnvio(){if(!ENVIO)return;if(window._guardarPendienteCliente)wi
   abrir("hoja",false);PED[MODO]={};ped=PED[MODO];PAGO[MODO]="transferencia";$("hCuerpo").innerHTML="";render();ENVIO=null;
   $("listoPre").style.display="none";$("listoPost").style.display="block";$("bListo").focus();}
 
+/* ===== Visor de fotos TOGO: botón ✕, toque afuera o Escape para cerrar; el foco vuelve a la foto ===== */
+var zoomDe=null;
+function abrirZoom(z){var tz=$("togoZoom");
+  if(!tz){tz=document.createElement("div");tz.id="togoZoom";tz.setAttribute("role","dialog");tz.setAttribute("aria-modal","true");
+    tz.innerHTML='<button class="zcerrar" aria-label="Cerrar foto">✕</button><img alt="">';
+    tz.onclick=function(ev){if(ev.target.tagName!=="IMG")cerrarZoom();};document.body.appendChild(tz);}
+  zoomDe=z;var im=tz.querySelector("img");im.src=z.dataset.zoom;im.alt=z.dataset.zn||"";tz.setAttribute("aria-label","Foto de "+(z.dataset.zn||"producto"));
+  tz.style.display="flex";tz.querySelector(".zcerrar").focus();}
+function cerrarZoom(){var tz=$("togoZoom");if(!tz||tz.style.display==="none")return false;tz.style.display="none";if(zoomDe)zoomDe.focus();zoomDe=null;return true;}
+
 /* ===== Eventos ===== */
 document.addEventListener("click",function(e){
-  var z=e.target.closest("[data-zoom]");if(z){var tz=$("togoZoom");if(!tz){tz=document.createElement("div");tz.id="togoZoom";tz.onclick=function(){tz.style.display="none";};tz.appendChild(document.createElement("img"));document.body.appendChild(tz);}tz.firstChild.src=z.dataset.zoom;tz.style.display="flex";return;}
+  var z=e.target.closest("[data-zoom]");if(z){abrirZoom(z);return;}
   var a=e.target.closest("[data-a],[data-m],[data-ir],[data-ped],[data-pago],[data-modo],#bWa");if(!a)return;
   if(a.dataset.a){cambia(a.dataset.a,1);render();if($("hoja").classList.contains("on"))hoja();}
   else if(a.dataset.m){cambia(a.dataset.m,-1);render();if($("hoja").classList.contains("on"))hoja();}
@@ -351,6 +369,8 @@ document.addEventListener("click",function(e){
   else if(a.id==="bWa")enviar();});
 document.addEventListener("input",function(e){if(e.target.id==="q"){q=e.target.value;render();}else{if($("err"))$("err").style.display="none";var cm=e.target.closest(".campo");if(cm&&e.target.value.trim())cm.classList.remove("mal");}});
 $("bMenu").onclick=function(){abrir("menu",true);};
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(cerrarZoom())return;
+  if($("hoja").classList.contains("on")){abrir("hoja",false);return;}if($("menu").classList.contains("on"))abrir("menu",false);});
 $("velo").onclick=function(){abrir("menu",false);abrir("hoja",false);};
 $("bCerrar").onclick=function(){abrir("hoja",false);};
 $("bVer").onclick=verPed;$("bCarro").onclick=verPed;
