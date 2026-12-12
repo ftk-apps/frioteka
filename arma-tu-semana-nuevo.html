@@ -242,6 +242,7 @@ body{background:var(--bg)}
 .rtl{display:inline-block;margin-left:6px;background:var(--mostaza);color:var(--txt);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;font-family:Nunito,sans-serif;vertical-align:middle}
 .salvd{display:flex;gap:8px;align-items:flex-start;margin:0 4px 8px;background:#fff;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.06)}.salvd span{font-size:18px;line-height:1}
 .pz11{display:block}.pz11 b{display:inline}
+.detc{margin-top:6px;font-size:13px;font-weight:600}.detc summary{cursor:pointer;color:var(--rojo);font-weight:800;list-style:none;display:inline-block;padding:4px 10px;border-radius:999px;background:var(--rosa)}.detc summary::-webkit-details-marker{display:none}.detc summary::after{content:" ▾"}.detc[open] summary::after{content:" ▴"}.detc[open]{line-height:1.4}
 .perf{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:2px}.hoyc.dest{border:2px solid var(--mostaza);background:#FFF8E6}.hoyc.dest .perf{display:inline-block;background:var(--mostaza);color:var(--txt);border-radius:999px;padding:2px 10px}
 .vino{margin:8px 0 4px;font-size:13.5px;font-weight:700;line-height:1.35}.vino small{display:block;color:var(--gris);font-size:11px;font-weight:700}
 .swb.r{background:var(--rojo);color:#fff;justify-content:flex-start}.swb.l{background:var(--mostaza);color:var(--txt);justify-content:flex-end}
@@ -1231,7 +1232,7 @@ function pintarHoy(m,pie){$("tit").innerHTML="¿Qué comemos hoy?<small>FRIOTEKA
   O.forEach(function(r){var v=r.v,x=v._hoy,P=HOY_PERF[r.k],ds=r.k===dest;
     h+='<div class="pl hoyc'+(ds?" dest":"")+'" data-ver="'+esc(v.n)+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="perf">'+P[0]+' '+esc(P[1])+'</div><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,null)+
     '<div class="trio precio">'+precioTxt(x)+'</div>'+
-    (r.k!=="chicos"?vinoHtml(v):'')+
+    (r.k!=="chicos"&&vinoHtml(v)?'<details class="detc"><summary>🍷 Para tomar</summary>'+vinoHtml(v)+'</details>':'')+/* Banchi 12/12: también plegado */
     '<button class="quiero" data-quierohoy="'+esc(v.n)+'">＋ Lo quiero</button></div></div>';});
   if(O.length)h+='<button class="cam" id="bOtrasHoy" style="margin:4px">🔀 Otras ideas</button>';
   m.innerHTML=h;}
@@ -1239,8 +1240,9 @@ function pintarHoy(m,pie){$("tit").innerHTML="¿Qué comemos hoy?<small>FRIOTEKA
 /* precio en la voz de Salvador (REGLAS 11.20.1): qué comprás, cuánto pagás, cuánto te queda cada plato y para cuántos te alcanza */
 function paqTxt(c,q){var p=PR[c],nm=lindo(p.n).replace(/\s+x?\s*[\d.,]+\s*(kg|grs?|g|u|un|cc|ml|lts?|l)?\.?\s*$/i,"").toLowerCase();
   if(p.kilo)return gr(compra(c,neto(c,q)||q))+" de "+nm;var n=Math.round(compra(c,neto(c,q)||q)/p.k);return (n===1?"un paquete":n+" paquetes")+" de "+nm;}
-function precioTxt(x){return '<span class="pz11">Comprás '+esc(lista(x.compras))+': <b>pagás '+fmt(x.pagas)+'</b>, pero <b>cada plato te queda en '+fmt(x.plato)+'</b>. Te alcanza para '+x.rinde+' plato'+(x.rinde>1?"s":"")+
-  (x.rinde>x.pp||x.sobra.length?'; lo que sobra va al freezer.':'.')+'</span>';}
+/* Banchi 12/12: lo que se compra va plegado en "Detalle de compra"; se abre solo si lo tocás */
+function precioTxt(x){return '<span class="pz11"><b>Pagás '+fmt(x.pagas)+'</b> · cada plato te queda en <b>'+fmt(x.plato)+'</b> · te alcanza para '+x.rinde+' plato'+(x.rinde>1?"s":"")+'</span>'+
+  '<details class="detc"><summary>🛒 Detalle de compra</summary>Comprás '+esc(lista(x.compras))+(x.rinde>x.pp||x.sobra.length?'. Lo que sobra va al freezer.':'.')+'</details>';}
 /* ---------- Vino sugerido (REGLAS 11.17, Banchi 06/12): solo sugerencia, nunca se suma solo; no en platos de chicos ----------
    VINOS: cuando Chef pase códigos y precios (CHEF-P69) se completa {c:"código"} por tipo y aparece "Sumalo $X" (lo toca el cliente). */
 var VINOS={tinto:null,blanco:null,rosado:null,joven:null};
@@ -1287,6 +1289,7 @@ function cambiar(i){deshacerPar(i);var E=poolDe(eligible(filtros()),ST.plan[i]),
   for(var d2=1;d2<=E.length;d2++){var c2=E[(cur+d2+E.length)%E.length];if((!used[c2.n]&&(!usedP[c2.pro]||d2>E.length/2))||E.length<=ST.plan.length){ST.plan[i]=nuevoSlot(c2,ST.plan[i]);break;}}}
 function repintarQuieto(){var y=window.scrollY;pintar();window.scrollTo(0,y);}
 document.addEventListener("click",function(e){
+  if(e.target.closest("summary"))return;/* abrir el detalle no abre la receta */
   var t=e.target.closest("button,[data-slot],[data-ver],[data-camto],[data-casi],g[data-ap]");if(!t)return;
   if(t.dataset.casi!=null){var cx1=XC&&XC.casi[+t.dataset.casi];if(cx1){RECV={v:cx1.v,desde:"sem",casi:+t.dataset.casi};irSheet("receta");}return;}
   if(t.dataset.ap){toggle(S.apar,t.dataset.ap);pintar();return;}
