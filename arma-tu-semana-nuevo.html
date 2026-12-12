@@ -415,7 +415,7 @@ var PREG=[
    '<label class="otra"><b>¿Otra alergia o algo que no comés? Escribilo</b><input id="otraIn" type="text" maxlength="60" placeholder="Ej.: maní, mariscos, cebolla" value="'+esc(S.otra||"")+'"></label>'+
    '<div class="sub otraAv">Saqué los platos que tienen ese ingrediente, pero revisá la etiqueta: algunos productos pueden tener trazas.</div>';}},
  {t:"¿Qué carnes comés?",s:"Lo que no marques no entra en el plan.",ok:function(){return true;},skip:function(){return S.dieta==="veg"||S.dieta==="vgn";},
-  h:function(){var ic={Vaca:"🥩",Cerdo:"🍖",Pollo:"🍗",Pescado:"🐟",Vegetariano:"🥗"};return '<div class="opts g2">'+CARNES.concat("Vegetariano").filter(function(c){return !(S.dieta==="scr"&&(c==="Vaca"||c==="Cerdo"));}).map(function(c){return op("carnes",c,ic[c],CARNE_TXT[c],c==="Vegetariano"?"Medallones, milanesas de soja, omelettes":"",S.carnes.indexOf(c)>=0);}).join("")+'</div>';}},
+  h:function(){var ic={Vaca:"🥩",Cerdo:"🍖",Pollo:"🍗",Pescado:"🐟",Vegetariano:"🥗"};return '<div class="opts g2">'+CARNES.concat("Vegetariano").filter(function(c){return !(S.dieta==="scr"&&(c==="Vaca"||c==="Cerdo"));}).map(function(c){return op("carnes",c,ic[c],CARNE_TXT[c],c==="Vegetariano"?"Medallones, milanesas de soja, omelettes":c==="Pescado"?"Incluye atún, mariscos y pescados de río":"",S.carnes.indexOf(c)>=0);}).join("")+'</div>';}},
  {t:"¿Con qué cocinás?",s:"Tocá lo que tenés en tu cocina: te muestro solo los platos que podés hacer.",ok:function(){return S.apar.length>0;},
   h:function(){return '<div class="coc">'+cocina()+'</div><div class="opts g2">'+[["Hornallas","🔥"],["Horno","♨️"],["Microondas","📻"],["Freidora","🍟"]].map(function(x){return op("apar",x[0],x[1],x[0]==="Freidora"?"Air fryer":x[0],"",S.apar.indexOf(x[0])>=0);}).join("")+'</div>';}}
 ];
@@ -604,7 +604,7 @@ var MILA_P=/^PRO(06|12|14)$/,MILAV_P=/^PRO(19|20|25|26|28)$/;
 function esMila(v){return v.p.some(function(p){return MILA_P.test(p);});}
 function esMilaV(v){return v.p.some(function(p){return MILAV_P.test(p);});}
 function vegSem(){return S.dieta==="veg"||S.dieta==="vgn";}
-function okSlot(sl,i,v,d){if(d&&d.sobra)return true;var car=carneOf(v.p),g=guarDe(v),sp=soloPescado(),np=0,ng=0,npro=0,tp=tipoDe(v),nt=0,nc=0,mv=esMilaV(v)&&!vegSem(),nmv=0;
+function okSlot(sl,i,v,d){if(d&&d.sobra)return true;var car=carneOf(v.p),g=guarDe(v),sp=soloPescado(),np=0,ng=0,npro=0,tp=tipoDe(v),nt=0,nc=0,mv=esMilaV(v),nmv=0;
   for(var j=0;j<sl.length;j++){if(j===i||!sl[j]||sl[j].sobra)continue;var w=sl[j].v,cj=carneOf(w.p),gj=guarDe(w);
     if(w.n===v.n)return false;
     if(mv&&esMilaV(w))nmv++;
@@ -616,7 +616,7 @@ function okSlot(sl,i,v,d){if(d&&d.sobra)return true;var car=carneOf(v.p),g=guarD
     if(sl[j].dia===d.dia){if(cj===car&&!sp&&NTIPOS>1)return false;if(g&&gj===g)return false;}
     if(Math.abs(j-i)===1&&g&&gj===g)return false;}
   if(npro>=2)return false;
-  if(nmv>=1)return false;
+  if(nmv>=(vegSem()?2:1))return false;/* vegetariano: hasta 2 milanesas vegetales, para que haya variedad */
   if(tp!=="cocinar"&&nt>=2)return false;
   if(NTIPOS>1&&nc>=Math.max(2,Math.ceil(NSLOT/3),Math.ceil(NSLOT/NTIPOS)+1))return false;
   if(car==="Pescado"&&np>=2&&!sp)return false;
@@ -638,6 +638,13 @@ function prepDe(c){var x=c.p.filter(function(p){return /^PRE/.test(p);})[0];retu
    - lo que el cliente ya vio en semanas anteriores sale menos; "Otra semana" no repite la anterior (salvo favoritos)
    - arranca con platos de unos 20 minutos; los de cocción larga son la excepción (el día de olla) */
 var EXCL_SEM={};
+/* ---------- Franjas de precio (Chef 12/12, ALGORITMO POR CAPAS): dentro de cada tipo de plato (pollo, cerdo, vaca, pescado, vegetariano, pasta…)
+   los platos se parten en 3 franjas por lo que cuesta la porción: barata, intermedia y cara. El monto que eligió el cliente marca la franja
+   (cerca del mínimo → barata; en el medio → intermedia; cerca del máximo → cara) y adentro de la franja se SORTEA. ---------- */
+var TIER={},TIER_T=null;
+function franjas(E){TIER={};var G={};E.forEach(function(v){var k=eyQ(v);(G[k]=G[k]||[]).push(v);});
+  Object.keys(G).forEach(function(k){var L=G[k].slice().sort(function(a,b){return a.cmin-b.cmin;}),n=L.length;L.forEach(function(v,i){TIER[v.n]=n<3?1:Math.min(2,Math.floor(i*3/n));});});}
+function pesoFranja(c){if(TIER_T==null||TIER[c.n]==null)return 1;var d=Math.abs(TIER[c.n]-TIER_T);return d===0?3:d===1?1:0.3;}
 function guarPieza(v){var g=v.p.filter(function(p){return /^(BAS|VER)/.test(p);});return g.length?g.join("+"):"";}
 function pesoPlato(c,i,def,ctx){var w=1,fav=ST.fav.indexOf(c.n)>=0;
   if(fav)w*=2.5;w*=1+Math.max(0,c.gusto||0)*0.5;
@@ -647,6 +654,7 @@ function pesoPlato(c,i,def,ctx){var w=1,fav=ST.fav.indexOf(c.n)>=0;
   if(ctx.pro&&ctx.pro[c.pro])w*=0.35;/* el mismo corte, menos */
   if(esMilaV(c)&&!vegSem())w*=0.25;/* las de soja salían siempre por baratas */
   if(esMila(c)&&!ctx.mila)w*=1.8;
+  w*=pesoFranja(c);
   var gp=guarPieza(c),gg=guarDe(c);if(gp&&ctx.gp[gp])w*=0.05;else if(gg&&ctx.gcat[gg])w/=1+ctx.gcat[gg]*1.2;/* no repetir guarnición */
   if((c.min||0)>25&&!(def[i]&&def[i].rt==="olla"))w*=0.1;/* unos 20 minutos */
   var vis=(ST.vistos||{})[c.n];if(vis&&!fav)w*=vis>=2?0.12:0.3;/* ya lo vio */
@@ -687,7 +695,10 @@ function rango(E){var def=slotsDef(),L=build(E,def,null),keep=ST.plan;ST.plan=L;
 /* cuántas comidas alcanzan con B (para el aviso "con $X no llegás") */
 function alcanza(E,B){var def=slotsDef(true),k=def.length;while(k>0&&pedOf(build(E,def.slice(0,k),null))>B)k--;return k;}
 function armar(E){ST.plus={};var R=rango(E),B=ST.budget,def=slotsDef(),sl=null;
+  franjas(E);var pos=B==null||R.hi<=R.lo?0.5:(B-R.lo)/(R.hi-R.lo);TIER_T=pos<0.34?0:pos<0.67?1:2;
   if(B>R.lo*1.03)for(var tr=0;tr<6;tr++){var t1=build(E,def,B,true);if(t1.length===def.length&&pedOf(t1)<=B){sl=t1;break;}}
+  if(!sl&&Object.keys(EXCL_SEM).length){var E2=E.filter(function(c){return !EXCL_SEM[c.n]||ST.fav.indexOf(c.n)>=0;});if(E2.length>=def.length){var t2=build(E2,def,B);if(t2.length===def.length&&pedOf(t2)<=B)sl=t2;}
+    if(!sl)MSG="🔀 Con "+fmt(B)+" no me alcanza para una semana con platos distintos. Subí un poco el monto y te armo otra.";}
   if(!sl){sl=build(E,def,B);if(pedOf(sl)>B||B<=R.lo*1.03)sl=R.L.map(function(s){return nuevoSlot(s.v,s);});}
   /* marcas mejores, por producto: si el arroz se usa en 3 platos se cambia en los 3, mientras el pedido no pase el monto */
   var up=true,guard=0;while(up&&guard++<200){up=false;var cand={};
@@ -697,7 +708,7 @@ function armar(E){ST.plus={};var R=rango(E),B=ST.budget,def=slotsDef(),sl=null;
       tg.forEach(function(s){s.sel[c.k]=c.j+1;});var d=pedOf(sl)-base;tg.forEach(function(s){s.sel[c.k]=c.j;});opts.push({c:c,tg:tg,d:d});});
     opts.sort(function(a,b){return a.d-b.d;});
     for(var q=0;q<opts.length;q++){var o=opts[q];if(base+o.d<=B){o.tg.forEach(function(s){s.sel[o.c.k]=o.c.j+1;});up=true;break;}}}
-  ST.plan=sl;sincSobras();revisarMenu();asegurarMila(E,B);paqueteJusto(ST.plan);anotarVistos();EXCL_SEM={};}
+  ST.plan=sl;sincSobras();revisarMenu();asegurarMila(E,B);paqueteJusto(ST.plan);anotarVistos();EXCL_SEM={};TIER_T=null;}
 /* Chef 12/12: al menos UNA milanesa (carne, cerdo o pollo) en la semana, salvo vegetariano. Si no entra en la plata, se saca otro plato, nunca la milanesa */
 function asegurarMila(E,B,P0){var P=P0||ST.plan;if(!P||!P.length||vegSem()||P.some(function(s){return esMila(s.v);}))return;
   var M=E.filter(function(v){return esMila(v)&&tipoDe(v)==="cocinar";});if(!M.length)return;
@@ -785,7 +796,7 @@ function pedido(){var m=mapaDe(ST.plan,true),casa={},despCasa=[],usaFrz=[];
 /* ---------- pantallas ---------- */
 function usa(v){var u=[],F=filtros();v.p.forEach(function(p){var a=apOf(p);if(!a)return;var x=a.filter(function(y){return F.apar.indexOf(y)>=0;})[0];if(x&&u.indexOf(x)<0)u.push(x);});return u.map(function(x){return x==="Freidora"?"Air fryer":x;});}
 function codPrincipal(v){var c=null;v.p.some(function(p){return PZ[p].ings.some(function(g){if(g.o&&/^\d{4}$/.test(g.o[0].cs[0].c)&&PX[g.o[0].cs[0].c]){c=g.o[0].cs[0].c;return true;}});});return c;}
-function emo(v){var c=carneOf(v.pro);return {Pollo:"🍗",Vaca:"🥩",Cerdo:"🍖",Pescado:"🐟",Vegetariano:"🥗"}[c]||"🍽";}
+function emo(v){if(tipoDe(v)==="pastas")return "🍝";if(tipoDe(v)==="sopa")return "🍲";var c=carneOf(v.pro);return {Pollo:"🍗",Vaca:"🥩",Cerdo:"🍖",Pescado:"🐟",Vegetariano:"🥗"}[c]||"🍽";}
 /* fotos propias de los platos (Banchi 12/12, carpeta APP CLIENTE\fotos\MENUS): solo con el nombre exacto del plato; si no hay, la del producto principal */
 var FOTO_MENU={"Omelette de jamón y queso": "img/menus/omelette-de-jamon-y-queso.jpg", "Bondiola a la cacerola con arroz blanco": "img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg", "Costeleta de cerdo a la plancha con papas finitas air fryer y brócoli": "img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg", "Croquetas de atún con arroz blanco": "img/menus/croquetas-de-atun-con-arroz-blanco.jpg", "Hamburguesas al plato con papas finitas air fryer": "img/menus/hamburguesas-al-plato-con-papas-finitas.jpg", "Hamburguesas de pacú a caballo con puré de papa": "img/menus/hamburguesas-de-pacu-a-caballo-con-pure-de-papa.jpg", "Medallones de boga con ensalada de chauchas con huevo duro": "img/menus/medallones-de-boga-con-ensalada-de-chauchas-con-huevo-duro.jpg", "Medallones de calabaza, zanahoria y choclo Natufans con arroz con aceite de oliva": "img/menus/medallones-de-calabaza-zanahoria-y-choclo-natufans-con-arroz-con-aceite-de-oliva.jpg", "Medallones de espinaca Natufans con revuelto de chauchas": "img/menus/medallones-de-espinaca-natufans-con-revuelto-de-chauchas.jpg", "Medallones de lenteja con papas smile": "img/menus/medallones-de-lenteja-con-papas-smile.jpg", "Medallones de merluza con revuelto de brócoli": "img/menus/medallones-de-merluza-con-revuelto-de-brocoli.jpg", "Milanesas de soja con puré de papa": "img/menus/milanesas-de-soja-con-pure-de-papa.jpg", "Omelette de champiñones y queso": "img/menus/omelette-de-champinones-y-queso.jpg", "Omelette de espinaca y queso": "img/menus/omelette-de-espinaca-y-queso.jpg", "Omelette de queso": "img/menus/omelette-de-queso.jpg", "Omelette de zapallitos y queso": "img/menus/omelette-de-zapallitos-y-queso.jpg", "Pasta con salsa mixta": "img/menus/pasta-con-salsa-mixta.jpg", "Pata muslo al horno con arroz con manteca": "img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg", "Polenta con fileto": "img/menus/polenta-con-fileto.jpg", "Filet de pechuga a la mostaza con puré de papa": "img/menus/pollo-a-la-mostaza-con-pure-cremoso.jpg", "Bife de pechuga a la mostaza con puré de papa": "img/menus/pollo-a-la-mostaza-con-pure-cremoso.jpg", "Solomillo de cerdo a la mostaza con arroz con aceite de oliva": "img/menus/solomillo-de-cerdo-a-la-mostaza-con-arroz-con-aceite-de-oliva.jpg", "Sopa de fideos munición": "img/menus/sopa-de-fideos-municion.jpg", "Ñoquis con parisienne": "img/menus/noquis-a-la-parisienne.jpg", "Ñoquis con salsa blanca": "img/menus/noquis-con-salsa-blanca.jpg"};
 /* si no hay foto con el nombre exacto, sirve la del mismo plato con la misma familia de guarnición (ej. solomillo a la mostaza con arroz blanco usa la de "con arroz con aceite de oliva") */
@@ -915,9 +926,10 @@ function tipoDe(v){var ps=v.p,T=function(t){return ps.some(function(p){return PZ
   if(ps.some(function(p){return /^(BAS07|BAS08|BAS12|BAS13|PRE25|U02|U03|PAS_\d+)$/.test(p);}))return "pastas";
   return "cocinar";}
 function guarDe(v){var ps=v.p;
-  if(ps.some(function(p){return /^BAS(01|10|11)$/.test(p)||p==="PRE21"||p==="PRE23";}))return "arroz";
+  if(ps.some(function(p){return /^BAS(01|10|11|16|17)$/.test(p)||p==="PRE21"||p==="PRE23";}))return "arroz";/* 12/12: el integral (BAS17) y el arroz con huevo (BAS16) también son arroz */
   if(ps.some(function(p){return /^BAS0[2-5]$/.test(p);}))return "papas";
-  if(ps.some(function(p){return p==="BAS06"||p==="BAS09"||p==="PRE12"||p==="PRE20";}))return "pure";
+  if(ps.some(function(p){return p==="BAS06"||p==="BAS09"||p==="BAS14"||p==="PRE12"||p==="PRE20";}))return "pure";
+  if(ps.indexOf("BAS15")>=0)return "verdura";
   if(ps.some(function(p){return PZ[p]&&PZ[p].t==="Verdura";}))return "verdura";
   return null;}
 function eligEn(n){for(var i=0;i<ST.elig.length;i++)if(ST.elig[i].v.n===n)return i;return -1;}
@@ -1391,7 +1403,7 @@ document.addEventListener("click",function(e){
   if(t.dataset.ver){var vn2=t.dataset.ver,i2=eligEn(vn2);if(i2>=0){RECV={id:"e"+i2,desde:"menu"};}else{var vx=null;eligible(filtros(true)).some(function(x){if(x.n===vn2){vx=x;return true;}});RECV={v:vx,desde:"menu"};}irSheet("receta");return;}
   if(t.dataset.ir){if(t.dataset.ir==="lista"){irSheet("lista");return;}VISTA=t.dataset.ir;pintar();return;}
   if(t.dataset.tab){TAB=t.dataset.tab;VISTA="sem";pintar();return;}
-  if(t.id==="bOtra"){EXCL_SEM={};(ST.plan||[]).forEach(function(s){EXCL_SEM[s.v.n]=1;});armar(eligible(filtros()));guardarTodo();pintar();scrollTo(0,0);avisa("Te armé una semana nueva, con la misma plata");return;}
+  if(t.id==="bOtra"){EXCL_SEM={};(ST.plan||[]).forEach(function(s){EXCL_SEM[s.v.n]=1;});armar(eligible(filtros()));guardarTodo();pintar();scrollTo(0,0);if(String(MSG).indexOf("🔀")!==0)avisa("Te armé una semana nueva, con la misma plata");return;}
   if(t.id==="bCero"||t.id==="bBorrar"){if(tieneAlgo()&&!confirm("¿Empezar de cero? Se borra tu semana, los platos elegidos y tus respuestas (tus favoritos y tu freezer quedan)."))return;FP="transferencia";MSEL=[];MFIL=[];var kf=ST.fav,kr=ST.rating,kz=ST.freezer,ku=ST.ult;ST=ST0();ST.fav=kf;ST.rating=kr;ST.freezer=kz;ST.ult=ku;S=ST.S;guardar();VISTA="inicio";PASO=0;pintar();return;}
   if(t.id==="bEnviar"){enviar();return;}
   if(t.id==="bAlCarro"){sumarAlCarrito();return;}
