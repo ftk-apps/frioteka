@@ -10,7 +10,7 @@
    Un botón con atributo data-nav-menu abre el menú.
    ============================================================ */
 (function(){
-  var V="20261212c",WA="5493541613373";
+  var V="20261212d",WA="5493541613373";
   var TABS=[["inicio","🏠","Inicio","tienda-nuevo.html"],["ats","📅","Armá tu semana","arma-tu-semana-nuevo.html"],
     ["hoy","🍽","¿Qué comemos hoy?","arma-tu-semana-nuevo.html#hoy"],["combo","🎉","Combo Salvador","combos-nuevo.html"],["pedido","🛒","Mi pedido","pedido-nuevo.html"]];
   /* Locales: al público siempre por dirección (nunca por número) */
@@ -99,7 +99,7 @@
       if(k==="fav"){cerrarMenu();if(FTKNAV.onFav&&FTKNAV.onFav()===true)return;location.href="arma-tu-semana-nuevo.html?v="+V+"#favoritos";return;}});
     /* ¿hay un botón grande fijo abajo? Salvador sube para no taparlo */
     /* se revisa en el próximo cuadro (sin bucles: solo cambia la clase si hace falta) */
-    var pend=false;function revisar(){pend=false;var fh=0,f=[].some.call(document.querySelectorAll(".foot,.bar"),function(x){var r=x.getBoundingClientRect();var ok=r.height>0&&getComputedStyle(x).display!=="none"&&x.children.length&&!x.closest(".ftk-sh");if(ok)fh=Math.max(fh,Math.round(r.height));return ok;});
+    var pend=false;function revisar(){pend=false;var fh=0,f=false;[].forEach.call(document.querySelectorAll(".foot,.bar"),function(x){var r=x.getBoundingClientRect();var ok=r.height>=30&&r.top>window.innerHeight/2&&getComputedStyle(x).display!=="none"&&x.children.length&&!x.closest(".ftk-sh");if(ok){f=true;fh=Math.max(fh,Math.round(r.height));}});
       /* alto real del botón de abajo: Salvador y el aviso se ponen arriba de él */
       var fv=fh?fh+"px":"";if(document.body.style.getPropertyValue("--footH")!==fv){if(fv)document.body.style.setProperty("--footH",fv);else document.body.style.removeProperty("--footH");}
       [].forEach.call(document.body.children,function(pb){if(pb.tagName==="DIV"&&!pb.dataset.ftkMov&&pb.style.position==="fixed"&&/precios/i.test(pb.textContent)){pb.dataset.ftkMov=1;pb.style.bottom="calc(var(--navH) + 3px)";}});

@@ -48,8 +48,8 @@
   };
   var pantAct=null;
   var DIA=["Domingo de promo y de pastas. ¿Fideos con tuco?","¡Arrancamos la semana! ¿Te armo el menú?","Martes de promo 🔥 ¿Ya viste lo de hoy?","Mitad de semana. ¿Cómo vas con el freezer?","Jueves: ¿algo rápido para la cena?","¡Viernes! Hoy es un lindo día para una picadita 😄","Sábado: hoy se cocina con tiempo. ¿Algo de olla?"];
-  var css=".salv{position:fixed;right:max(12px,calc(50vw - 248px));bottom:92px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:300px;font-family:Nunito,sans-serif}"+
-    ".salv-b{background:#fff;border-radius:18px 18px 4px 18px;box-shadow:0 6px 22px rgba(0,0,0,.18);padding:12px 32px 12px 14px;font-size:14px;font-weight:700;line-height:1.4;color:#1F1F1F;position:relative}"+
+  var css=".salv{position:fixed;right:max(12px,calc(50vw - 248px));bottom:92px;z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:300px;font-family:Nunito,sans-serif}"+
+    ".salv-b,.salv-i{pointer-events:auto}.salv-b{background:#fff;border-radius:18px 18px 4px 18px;box-shadow:0 6px 22px rgba(0,0,0,.18);padding:12px 32px 12px 14px;font-size:14px;font-weight:700;line-height:1.4;color:#1F1F1F;position:relative}"+
     ".salv-b small{display:block;color:#D90812;font-weight:800;font-size:11px;margin-bottom:2px}"+
     ".salv-x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:16px;color:#888;width:26px;height:26px;cursor:pointer}"+
     ".salv-bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.salv-bt button{border:0;border-radius:999px;padding:7px 12px;font:inherit;font-weight:800;font-size:13px;background:#FDEBEC;color:#D90812;cursor:pointer}"+
