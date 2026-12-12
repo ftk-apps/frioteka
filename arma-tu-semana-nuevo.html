@@ -150,8 +150,26 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
 .listo{text-align:center;padding:40px 10px}
 .listo .e{font-size:60px}
 .vacio{text-align:center;color:var(--gris);padding:30px 10px;font-weight:600}
-.ini{width:100%;background:#fff;border:2px solid var(--linea);border-radius:20px;padding:20px 16px;display:flex;gap:14px;align-items:center;text-align:left;margin-bottom:12px}
-.ini .e{font-size:40px}
+/* Banchi 12/12: "difuminado" = foto de fondo en zoom que se difumina hacia el blanco del texto; con movimiento para que sea más vivo */
+.ini{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:118px;border:0;border-radius:20px;padding:18px 16px;margin-bottom:12px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.10);text-align:left;width:100%;
+  opacity:0;transform:translateY(14px);animation:entIn .5s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .15s,box-shadow .15s}
+.ini:nth-of-type(2){animation-delay:.08s}.ini:nth-of-type(3){animation-delay:.16s}.ini:nth-of-type(4){animation-delay:.24s}
+.ini::before{content:"";position:absolute;inset:-6%;z-index:-2;background:var(--foto) var(--pos,70%) center/cover no-repeat;animation:fotoZoom 14s ease-in-out infinite alternate}
+.ini::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff 0%,#fff 36%,rgba(255,255,255,.78) 52%,rgba(255,255,255,0) 80%)}
+.ini:active{transform:scale(.97);box-shadow:0 0 0 3px var(--rojo)}
+.ini .ir{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--rojo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.25);animation:irLate 2.4s ease-in-out infinite}
+@keyframes entIn{to{opacity:1;transform:none}}
+@keyframes fotoZoom{from{transform:scale(1)}to{transform:scale(1.12) translateX(-2%)}}
+@keyframes irLate{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(4px)}90%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.ini,.ini::before,.ini .ir{animation:none;opacity:1;transform:none}}
+/* "difuminado" chiquito en ¿Qué querés? (Banchi 12/12) */
+.op.dif{position:relative;overflow:hidden;isolation:isolate;min-height:74px;border:0;box-shadow:0 2px 10px rgba(0,0,0,.10);font-size:16px;opacity:0;animation:entIn .45s cubic-bezier(.2,.8,.2,1) forwards}
+.op.dif::before{content:"";position:absolute;inset:-8%;z-index:-2;background:var(--foto) 80% center/cover no-repeat;transition:transform .4s}
+.op.dif::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff 0%,#fff 30%,rgba(255,255,255,.7) 55%,rgba(255,255,255,0) 95%)}
+.op.dif:active::before{transform:scale(1.15)}.op.dif:active{transform:scale(.96)}
+.op.dif:nth-child(2){animation-delay:.05s}.op.dif:nth-child(3){animation-delay:.1s}.op.dif:nth-child(4){animation-delay:.15s}.op.dif:nth-child(5){animation-delay:.2s}.op.dif:nth-child(6){animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){.op.dif{animation:none;opacity:1}}
+.ini .e{display:none}.ini>span:not(.ir){max-width:60%}
 .ini b{display:block;font-family:"Fredoka One";font-weight:400;font-size:21px;color:var(--rojo)}
 .ini small{display:block;color:var(--gris);font-weight:600;font-size:14px;margin-top:2px}
 .op.mini{min-height:50px;padding:10px;font-size:14px}
@@ -803,8 +821,8 @@ function pintarBase(){
     m.innerHTML=entradas()+pvCard()+'<div class="q"><h2>'+saludo()+'</h2><div class="sub">Te decimos qué cocinar con productos FRIOTEKA y cuánto gastás.</div></div>'+
       (ST.ult&&ST.respondio?'<div class="opts g2" style="margin-bottom:10px"><button class="op mini" id="bComoAntes"><span class="e">🔁</span><span>Como la semana pasada<small>Los mismos platos</small></span></button><button class="op mini" id="bNuevoMismo"><span class="e">✨</span><span>Menú nuevo con lo mismo<small>Mismas respuestas y monto</small></span></button></div>':'')+
       frzBanner()+
-      '<button class="ini" id="bIniQ"><span class="e">🍳</span><span><b>Armala vos</b><small>Contestás unas preguntas, elegís cuánto gastar y yo te armo las comidas.</small></span></button>'+
-      '<button class="ini" id="bIniM"><span class="e">🍽</span><span><b>Elijo yo qué comer</b><small>¿Qué tenés ganas de comer hoy? Mirá los platos y elegí.</small></span></button>';return;}
+      '<button class="ini" id="bIniQ" style="--foto:url(img/inicio/armala.jpg?v=1);--pos:15%"><span class="e">🍳</span><span><b>Armala vos</b><small>Contestás unas preguntas, elegís cuánto gastar y yo te armo las comidas.</small></span><span class="ir" aria-hidden="true">›</span></button>'+
+      '<button class="ini" id="bIniM" style="--foto:url(img/inicio/elijo.jpg?v=1)"><span class="e">🍽</span><span><b>Elijo yo qué comer</b><small>¿Qué tenés ganas de comer hoy? Mirá los platos y elegí.</small></span><span class="ir" aria-hidden="true">›</span></button>';return;}
   $("tit").innerHTML=(TAB==="menu"?"Elijo yo":TAB==="pre"?"Mis respuestas":"Tu semana")+"<small>FRIOTEKA</small>";$("bAtras").style.visibility=TAB==="sem"?"hidden":"visible";
   pie.innerHTML=(TAB==="menu"&&ST.elig.length?'<div class="foot"><button class="big" data-ir="lista">🛒 Ver pedido · '+ST.elig.length+' plato'+(ST.elig.length>1?"s":"")+' elegido'+(ST.elig.length>1?"s":"")+'</button></div>':'');
   if(TAB==="sem")pintarSemana(m);else if(TAB==="menu")pintarMenu(m);else pintarPrefs(m);}
@@ -885,7 +903,7 @@ function eligEn(n){for(var i=0;i<ST.elig.length;i++)if(ST.elig[i].v.n===n)return
    Arriba: 5 sugeridos variados (algunos de Combo Salvador); si ya eligió qué quiere, los sugeridos son de eso. Sin la lista larga.
    Un paso con una sola opción no se pregunta. */
 var EY=[];/* elecciones: [{k,v}] */
-var EY_Q=[["Pollo","🍗","Pollo"],["Cerdo","🍖","Cerdo"],["Vaca","🥩","Carne de ternera"],["Pescado","🐟","Pescado"],["pastas","🍝","Pastas"],["Vegetariano","🥗","Vegetariano"]];
+var EY_Q=[["Pollo","🍗","Pollo","q-pollo"],["Cerdo","🍖","Cerdo","q-cerdo"],["Vaca","🥩","Carne de ternera","q-ternera"],["Pescado","🐟","Pescado","q-pescado"],["pastas","🍝","Pastas","q-pastas"],["Vegetariano","🥗","Vegetariano","q-veg"]];
 var EY_OTRAS=[["sopa","🍲","Sopas"],["listo","🔥","Platos listos"],["picada","🧀","Picaditas"]];
 var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","Braseado"],["rapido","⚡","Algo rápido"]];
 var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Puré"],["ensalada","🥗","Ensaladas"],["calabaza","🎃","Calabaza"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];
@@ -970,7 +988,7 @@ function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<d
   if(!q){var S5=eySugeridos(E);
     if(S5.length)h+=eySugHtml(S5);
     h+='<div class="q" style="margin-top:14px"><h2>¿Qué querés?</h2><div class="sub">Armalo vos, paso a paso.</div></div><div class="opts g2">'+
-      EY_Q.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="op mini" data-eyk="q" data-eyx="'+x[0]+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'</span></button>':'';}).join("")+'</div>'+
+      EY_Q.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="op mini dif" data-eyk="q" data-eyx="'+x[0]+'" style="--foto:url(img/inicio/'+x[3]+'.jpg?v=1)"><span>'+x[2]+'<small>'+n+' platos</small></span></button>':'';}).join("")+'</div>'+
       '<div class="dlab">También</div><div class="fils" style="flex-wrap:wrap">'+EY_OTRAS.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="fil" data-eyk="q" data-eyx="'+x[0]+'">'+x[1]+' '+x[2]+'</button>':'';}).join("")+'</div>';}
   else if(P.k){var st=EY_PASOS[P.k],tt=typeof st.t==="function"?st.t():st.t;
     if(EY.length===1&&q!=="pastas"){var S6=eySugeridos(E);if(S6.length)h+=eySugHtml(S6);}
