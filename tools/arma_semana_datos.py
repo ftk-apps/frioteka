@@ -90,6 +90,11 @@ for r in wb["PIEZAS"].iter_rows(min_row=2, values_only=True):
     z = D["pieces"][pid]
     z["et"] = [x.strip() for x in et.split("·") if x.strip()]
     z["com"] = str(r[cq["Comida"]] or "")
+    # Chef 12/12: franja de precio de cada pieza (Barata/Intermedia/Cara) y cocciones de cada proteína para "Elijo yo"
+    if "Franja de precio" in cq:
+        z["fr"] = {"Barata": 0, "Intermedia": 1, "Cara": 2}.get(str(r[cq["Franja de precio"]] or "").strip())
+    if "Cocción (Elijo yo)" in cq and r[cq["Cocción (Elijo yo)"]]:
+        z["coc"] = [x.strip() for x in str(r[cq["Cocción (Elijo yo)"]]).split("·") if x.strip()]
 print("piezas nuevas", nuevas, "· con ingredientes al día", len(cambiadas))
 
 D["pieces"]["PRE03"]["alerg"] = "Leche · Mostaza"  # Chef 06/12: ahora lleva crema
