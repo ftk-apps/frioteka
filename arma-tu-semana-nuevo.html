@@ -479,8 +479,11 @@ function filtros(menu){var f={keto:S.dieta==="keto",tacc:false/* Sin TACC en esp
   if(f.veg)f.carnes=["Vegetariano"];else if(S.dieta==="scr")f.carnes=S.carnes.filter(function(c){return c!=="Vaca"&&c!=="Cerdo";}).concat("Vegetariano");else f.carnes=S.carnes.filter(function(c){return c!=="Vegetariano";}).concat("Vegetariano");
   if(menu){f.rap=MFIL.indexOf("rap")>=0;if(MFIL.indexOf("keto")>=0)f.keto=true;if(MFIL.indexOf("frei")>=0)f.frei=true;}
   return f;}
+/* platos sacados hasta que haya el producto (Banchi 12/12: todavía no hay curry) */
+var FUERA_P={PRE09:1};
 function variant(c,F){
   var ps=c.p.slice(),drop={},name=c.n;(c.drop||[]).forEach(function(d){drop[d]=1;});
+  if(ps.some(function(p){return FUERA_P[p];}))return null;
   if(ps.some(function(p){return !PZ[p]||PZ[p].sinPrecio;}))return null;
   if(c.kids&&!F.kids&&!/^PIC/.test(ps[0]))return null;/* formitas de merluza: solo si hay chicos o en picadas */
   if(F.carnes.indexOf(carneOf(ps))<0)return null;
