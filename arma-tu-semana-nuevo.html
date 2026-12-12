@@ -940,7 +940,9 @@ var EY_Q=[["Pollo","🍗","Pollo","q-pollo"],["Cerdo","🍖","Cerdo","q-cerdo"],
 var EY_OTRAS=[["sopa","🍲","Sopas"],["listo","🔥","Platos listos"],["picada","🧀","Picaditas"]];
 var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","Braseado"],["rapido","⚡","Algo rápido"]];
 var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés"],["ensalada","🥗","Ensaladas"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
-var SALSA_PRE=/^PRE(02|03|07|09|10|11|17|32|33)$/;
+var SALSA_PRE=/^PRE(02|03|09|10|11|17|32|33)$/;
+/* Chef 12/12 19 h: coberturas de milanesas y medallones — "¿Le sumás algo arriba?" (sin nada, a la napolitana, gratinada, a la suiza) */
+var COB_PRE=/^PRE(07|31|34)$/;function eyCob(v){var x="sin";v.p.some(function(p){if(COB_PRE.test(p)){x=p;return true;}});return x;}
 function eyQ(v){var t=tipoDe(v);if(t!=="cocinar")return t;return carneOf(v.p);}
 function eyCoc(v){var o={},ps=v.p;
   ps.forEach(function(p){var z=PZ[p];if(!z)return;
@@ -948,7 +950,7 @@ function eyCoc(v){var o={},ps=v.p;
       if(/Horno/.test(ap)&&!/^PRE(02|03|04|09|11|13|17|27)$/.test(p))o.horno=1;
       if(/Freidora|Air fryer/.test(ap)&&!/^PRE(02|03|09|11|17)$/.test(p))o.airfryer=1;
       if(/^PRE(04|05|13|14|16|26|27|28|32|33)$/.test(p))o.plancha=1;
-      if(/^PRE(02|09|10|11|17|23|30)$/.test(p))o.braseado=1;if(p==="PRE31")o.horno=1;}
+      if(/^PRE(02|09|10|11|17|23|30)$/.test(p))o.braseado=1;if(COB_PRE.test(p))o.horno=1;}
     else if(z.t==="Plato completo"){var n=z.n.toLowerCase();if(/horno/.test(n))o.horno=1;if(/air fryer/.test(n))o.airfryer=1;if(/omelette|tortilla|plancha|ajillo|salteado/.test(n))o.plancha=1;if(/braseado|cacerola|guiso|cazuela/.test(n))o.braseado=1;}});
   if(v.listo||(v.min||0)<=20)o.rapido=1;
   /* Chef 12/12: cada proteína dice cómo se puede cocinar (columna "Cocción (Elijo yo)"); se respeta */
@@ -968,6 +970,7 @@ var EY_PASOS={
   sal:{t:function(){return eyVal("q")==="pastas"?"¿Con qué salsa?":"¿Con salsa o sin?";},s:"Te muestro las que van con lo que elegiste.",dyn:eySal,nom:function(k){return k==="sin"?"Sin salsa":k==="PRE25"?"Gratinada al horno":PZ[k]&&PZ[k].t==="Plato único"?PZ[k].n.replace(/^.*? con /,"Con "):PZ[k]?PZ[k].n:k;}},
   fam:{t:"¿Con qué acompañás?",s:"Elegí el tipo de guarnición.",ops:function(){return EY_FAM;},f:function(v,k){return !!eyFam(v)[k];}},
   g:{t:"¿Cuál de estas?",s:"Afinemos la guarnición.",dyn:eyGuar,nom:function(k){return k;}},
+  cob:{t:"¿Le sumás algo arriba?",s:"Para la milanesa o el medallón.",dyn:eyCob,nom:function(k){return {sin:"Sin nada",PRE07:"A la napolitana",PRE31:"Gratinada",PRE34:"A la suiza"}[k]||k;}},
   arz:{t:"¿Qué arroz?",s:"Después le sumás lo que quieras.",dyn:function(v){return arrozDe(v);},nom:function(k){return {blanco:"Arroz blanco",integral:"Arroz integral",otro:"Arroz con huevo y arvejas"}[k]||k;}}};
 /* ---------- Arroz a tu gusto (Banchi 12/12): elegís el arroz y le sumás lo que quieras ----------
    Se arma con las piezas que ya están en RECETAS (Chef): manteca o aceite de oliva (arroz con manteca / con aceite de oliva), arvejas, choclo, ensalada primavera y brócoli.
@@ -992,7 +995,7 @@ function arxPlatos(L,sel){var out={},nuevos=[];
   if(nuevos.length){ST.dyn=(ST.dyn||[]).concat(nuevos).slice(-60);guardar();}
   return Object.keys(out).map(function(k){return out[k];});}
 function eyVal(k){for(var i=0;i<EY.length;i++)if(EY[i].k===k)return EY[i].v;return null;}
-function eyOrden(){var q=eyVal("q");if(!q)return ["q"];if(q==="pastas")return ["q","pro","sal"];if(q==="sopa"||q==="listo"||q==="picada")return ["q"];return eyVal("fam")==="arroz"?["q","coc","pro","sal","fam","arz","arx"]:["q","coc","pro","sal","fam","g"];}
+function eyOrden(){var q=eyVal("q");if(!q)return ["q"];if(q==="pastas")return ["q","pro","sal"];if(q==="sopa"||q==="listo"||q==="picada")return ["q"];return eyVal("fam")==="arroz"?["q","coc","pro","cob","sal","fam","arz","arx"]:["q","coc","pro","cob","sal","fam","g"];}
 function eyPasa(v,c){if(c.k==="q")return eyQ(v)===c.v;if(c.k==="arx")return true;var P=EY_PASOS[c.k];return P.dyn?P.dyn(v)===c.v:P.f(v,c.v);}
 function eyPool(E,hasta){return E.filter(function(v){for(var i=0;i<EY.length&&(hasta==null||i<hasta);i++)if(!eyPasa(v,EY[i]))return false;return true;});}
 /* opciones de un paso sobre lo que queda: [clave, emoji, texto, cantidad] (solo las que tienen platos) */
