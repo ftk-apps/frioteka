@@ -253,6 +253,7 @@ body{background:var(--bg)}
 .franja a i{font-style:normal;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.55);border-radius:999px;padding:1px 6px}
 @keyframes franja{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.franja{overflow-x:auto;scrollbar-width:none}.franja::-webkit-scrollbar{display:none}.franja .fz{animation:none}.franja .fz .dup{display:none}}
+.salvph{background:#FBEDEA}.salvph img{object-fit:contain!important;padding:6%}
 </style>
 </head>
 <body>
@@ -509,7 +510,7 @@ function variant(c,F){
   if(ps.length===1&&/^MAR0[89]$/.test(ps[0]))return null;
   if(ps.indexOf("PRE27")>=0&&!gu.length)return null;
   if(gu.length===1&&gu[0]==="VER02")return null;
-  var v={n:name,base:c.n,p:ps,drop:drop,rec:!!c.rec,keto:F.keto,pro:(PZ[ps[0]].t==="Salsa"&&ps[1])?ps[1]:ps[0],r:c.r||null,listo:listo,es:c.es||[],kids:!!c.kids};
+  var v={n:name,base:c.n,f:c.f||null,p:ps,drop:drop,rec:!!c.rec,keto:F.keto,pro:(PZ[ps[0]].t==="Salsa"&&ps[1])?ps[1]:ps[0],r:c.r||null,listo:listo,es:c.es||[],kids:!!c.kids};
   if(F.sinVeg&&carneOf(ps)==="Vegetariano"&&tipoDe(v)==="cocinar")return null;
   var nut=nutOf(v,null);v.kcal=nut[0];v.prot=nut[1];
   if(F.tacc&&!ps.every(function(p){return PZ[p].tacc;}))return null;
@@ -794,14 +795,17 @@ var FOTO_MENU={"Omelette de jamón y queso": "img/menus/omelette-de-jamon-y-ques
 /* si no hay foto con el nombre exacto, sirve la del mismo plato con la misma familia de guarnición (ej. solomillo a la mostaza con arroz blanco usa la de "con arroz con aceite de oliva") */
 function famFoto(n){var i=n.indexOf(" con ");if(i<0)return null;var r=n.slice(i+5).toLowerCase(),f=/^arroz/.test(r)?"arroz":/^pur[eé]/.test(r)?"pure":/^papas/.test(r)?"papas":null;return f?n.slice(0,i)+"|"+f:null;}
 var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k&&!FOTO_FAM[k])FOTO_FAM[k]=FOTO_MENU[n];});
-function fotoUrl(v){return FOTO_MENU[v.n]||FOTO_FAM[famFoto(v.n)]||(FOTO_PASTA.test(v.n)?FOTO_MENU[v.n.replace(FOTO_PASTA,"Pasta con ")]:null)||null;}
+/* Chef 12/12: las fotos van agrupadas por lo que se ve en el plato (CHEF\FOTOS_AGRUPADAS.xlsx): cada plato trae su N° de foto (v.f)
+   y D2.fotos dice qué archivo tiene ese N°. Si hay más de una, se elige siempre la misma para el mismo plato. Sin foto: Salvador. */
+function fotoUrl(v){var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg",rapido:"img/menus/omelette-de-queso.jpg"},
   fam:{arroz:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",papas:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",pure:"img/menus/pollo-a-la-mostaza-con-pure-cremoso.jpg",ensalada:"img/menus/medallones-de-boga-con-ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/menus/medallones-de-merluza-con-revuelto-de-brocoli.jpg"}};
 function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
   return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
 function foto(v,cl){var fm=fotoUrl(v);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
-  var c=codPrincipal(v);return '<div class="'+cl+'">'+(c?'<img src="'+img(c)+'" alt="" onerror="this.parentNode.textContent=\''+emo(v)+'\'">':emo(v))+'</div>';}
+  /* plato todavía sin foto: Salvador cocinando (Chef 12/12: nunca un hueco vacío) */
+  return '<div class="'+cl+' salvph"><img src="img/salvador/chef-cocina.webp" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';}
 function chipsPlato(v,s){var h='<div class="chips">';if(s&&s.sc)h+='<span class="chip">😌 Día sin cocinar</span>';if(s&&s.doble)h+='<span class="chip">🍲 Porción doble: lo que sobra va al freezer</span>';if(s&&s.sobra)h+='<span class="chip">😌 Sobró de ayer: solo calentás</span>';if(v.listo)h+='<span class="chip">🔥 Plato listo, solo calentar</span>';if(v.rec)h+='<span class="chip">⭐ Te la recomiendo</span>';if(v.keto)h+='<span class="chip g">Keto</span>';
   h+='<span class="chip gr">Se hace en: '+esc(usa(v).join(" + "))+'</span>';if(ST.nut){var n=nutOf(v,s?s.off:null);h+='<span class="chip gr">'+n[0]+' kcal</span><span class="chip gr">'+n[1]+' g proteína</span>';}return h+'</div>';}
 function hayEspecial(){return S.dieta==="keto"||S.alerg.indexOf("tacc")>=0||(ST.nut&&ST.cal)||MFIL.indexOf("keto")>=0||MFIL.indexOf("tacc")>=0;}

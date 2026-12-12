@@ -12,6 +12,7 @@ import json, re, sys
 import openpyxl
 
 prueba, recetas, almacen, salida = sys.argv[1:5]
+fotos_xlsx = sys.argv[5] if len(sys.argv) > 5 else None  # CHEF\FOTOS_AGRUPADAS.xlsx (opcional)
 
 s = open(prueba, encoding="utf-8").read()
 blob = re.findall(r"<script[^>]*>(.*?)</script>", s, re.S)[0]
@@ -215,6 +216,25 @@ if all(any(p in con_ps for p in c["p"]) for c in D["combos"]):
         pasos[k]["consejos"] = ""
 out = {"fuente": "piezas y combinaciones: CHEF\\PRUEBA_ARMA_TU_SEMANA.html · alérgenos, estilo y pasos: APP CLIENTE\\datos\\RECETAS.xlsx · almacén: almacen.json (sistema t051 + ALMACEN_APP)",
        "pieces": D["pieces"], "combos": D["combos"], "prodsChef": prods, "almacen": alm, "pasos": pasos}
+# Chef 12/12: fotos agrupadas por lo que se ve en el plato (FOTOS_AGRUPADAS.xlsx): cada plato lleva "f" (N° de foto)
+# y "fotos" dice qué archivo(s) de img/menus tiene cada N° (los que ya están hechos y subidos)
+if fotos_xlsx:
+    import unicodedata, os
+    def _slug(n):
+        t = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower()
+        return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    wf = openpyxl.load_workbook(fotos_xlsx, read_only=True, data_only=True)
+    fotos = {}
+    for r in list(wf["FOTOS"].iter_rows(values_only=True))[1:]:
+        if r[0] and r[4]:
+            ar = ["img/menus/" + _slug(n.strip()) + ".jpg" for n in str(r[4]).split(" · ") if n.strip()]
+            ar = [a for a in ar if os.path.exists(os.path.join(os.path.dirname(salida) or ".", a)) or os.path.exists(a)]
+            if ar: fotos[str(int(r[0]))] = ar
+    pf = {str(r[0]): int(r[1]) for r in list(wf["PLATO_FOTO"].iter_rows(values_only=True))[1:] if r[0] and r[1]}
+    for c in out["combos"]:
+        if c["n"] in pf: c["f"] = pf[c["n"]]
+    out["fotos"] = fotos
+    print("fotos: platos con N°", sum(1 for c in out["combos"] if "f" in c), "· N° con archivo", len(fotos))
 json.dump(out, open(salida, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("piezas", len(D["pieces"]), "combinaciones", len(D["combos"]), "con receta", sum(1 for c in D["combos"] if c.get("r")),
       "productos", len(prods), "almacén", len(alm), "pasos", len(pasos))
