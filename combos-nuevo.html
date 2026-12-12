@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261212d"></script>
-<script src="combos.js?v=20261212d"></script>
-<script src="salvador.js?v=20261212d"></script>
-<script src="nav.js?v=20261212d"></script>
+<script src="carrito.js?v=20261212e"></script>
+<script src="combos.js?v=20261212e"></script>
+<script src="salvador.js?v=20261212e"></script>
+<script src="nav.js?v=20261212e"></script>
 <style>
 :root{--mostaza:#E0A526;--rojo:#D90812;--rosa:#FDEBEC;--bg:#F4F2EF;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE;--verde:#1E8E3E}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .est{display:inline-block;background:#FFF4D6;color:#7a4b00;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle}
 .quiero{background:var(--rojo);color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;font-size:15px;white-space:nowrap}
 .ctl{display:flex;align-items:center;gap:8px}
-.b{width:40px;height:40px;border-radius:50%;background:var(--rosa);color:var(--rojo);font-size:22px;font-weight:800}
+.b{width:44px;height:44px;border-radius:50%;background:var(--rosa);color:var(--rojo);font-size:22px;font-weight:800}
 .cant{min-width:26px;text-align:center;font-weight:800;font-size:16px}
 .sec{font-size:12px;font-weight:800;color:var(--rojo);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 2px}
 .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
@@ -58,6 +58,7 @@ a{color:inherit;text-decoration:none}
 .big{display:flex;justify-content:space-between;width:100%;background:var(--rojo);color:#fff;border-radius:16px;padding:16px 18px;font-weight:800;font-size:17px}
 .big.off{background:#bbb}
 .envio{font-size:12px;font-weight:700;color:var(--gris);text-align:center;margin-bottom:6px}
+.cbcod{font-size:12px;color:var(--gris);font-weight:700;margin:-2px 0 4px}.ahorro{display:inline-block;margin-left:8px;background:#E6F6EA;color:#1C7C3A;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px;vertical-align:middle}.suelto{font-size:12px;color:var(--gris);font-weight:700}
 </style>
 </head>
 <body>
@@ -66,7 +67,7 @@ a{color:inherit;text-decoration:none}
   <div class="tabs"><button class="tab on" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="evento">Modo evento</button></div>
 </header>
 <main class="wrap" id="main"></main>
-<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261212d"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
+<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261212e"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
 <script>
 /* ============================================================
    COMBO SALVADOR (Chef 05/12, OK de Banchi): todo lo que es combo armado.
@@ -78,11 +79,11 @@ var fmt=FTKCAR.fmt;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 /* promos y combos: combos.js (lo comparte con la franja de promos de Armá tu semana) */
 var armar=FTKCOMBOS.armar,PROMOS=FTKCOMBOS.PROMOS,COMBOS=FTKCOMBOS.COMBOS;
-function cardCombo(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,precio:d.precio,pp:d.pp,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(d.id);
-  return '<div class="cb'+(FOCO===d.id?' foco':'')+'" id="'+d.id+'"><span class="etq">'+(d.id.charAt(0)==="p"?"Promo":"Combo")+'</span><h3>'+d.e+' '+esc(d.n)+'</h3><div class="pitch">'+esc(d.pitch)+'</div>'+
+function cardCombo(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,cod:d.cod||null,precio:d.precio,suelto:d.suelto||0,pp:d.pp,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(d.id);
+  return '<div class="cb'+(FOCO===d.id?' foco':'')+'" id="'+d.id+'"><span class="etq">'+(d.id.charAt(0)==="p"?"Promo":"Combo")+'</span><h3>'+d.e+' '+esc(d.n)+'</h3>'+(d.cod?'<div class="cbcod">Cód. '+esc(d.cod)+'</div>':'')+'<div class="pitch">'+esc(d.pitch)+'</div>'+
    it.map(function(x){return '<div class="it"><span>'+esc(x.n)+'<small>Cód. '+esc(x.c)+'</small></span><span>x'+x.q+'</span></div>';}).join("")+
-   '<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+'<div class="pp">'+(d.pp?'Para '+d.pp+' · '+fmt(pc.p/d.pp)+' por persona':'')+'</div></div>'+
-   (k?'<div class="ctl"><button class="b" data-cb="'+d.id+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant">'+k+'</span><button class="b" data-cb="'+d.id+'" data-d="1" aria-label="Sumar uno">+</button></div>':'<button class="quiero" data-cb="'+d.id+'" data-d="1">＋ Lo quiero</button>')+'</div></div>';}
+   '<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+(!pc.est&&d.suelto>pc.p?'<span class="ahorro">Ahorrás '+fmt(d.suelto-pc.p)+'</span><div class="suelto">Suelto: <s>'+fmt(d.suelto)+'</s></div>':'')+'<div class="pp">'+(d.pp?'Para '+d.pp+' · '+fmt(pc.p/d.pp)+' por persona':'')+'</div></div>'+
+   (k?'<div class="ctl"><button class="b" data-cb="'+d.id+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant" aria-live="polite">'+k+'</span><button class="b" data-cb="'+d.id+'" data-d="1" aria-label="Sumar uno">+</button></div>':'<button class="quiero" data-cb="'+d.id+'" data-d="1">＋ Lo quiero</button>')+'</div></div>';}
 
 /* ---------- Modo evento: ocasión + personas → picadita + principal + postre con cantidades justas ---------- */
 var EV={oc:"cumple",n:10,papas:"smile"};
@@ -124,7 +125,7 @@ function defDe(id){return FTKCOMBOS.def(id);}
 document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||t.closest(".salv"))return;var y=scrollY;
   if(t.dataset.tab){TAB=t.dataset.tab;pintar();scrollTo(0,0);
     if(TAB==="evento"&&window.SALVADOR)SALVADOR.unaVez("evento","Decime qué festejás y cuántos son: yo calculo todo para que no falte nada 🎉","piensa");return;}
-  if(t.dataset.cb){var id=t.dataset.cb,d=defDe(id),it=armar(d.l);FTKCAR.addCombo(id,{n:d.n,precio:d.precio,pp:d.pp,items:it},+t.dataset.d);
+  if(t.dataset.cb){var id=t.dataset.cb,d=defDe(id),it=armar(d.l);FTKCAR.addCombo(id,{n:d.n,cod:d.cod||null,precio:d.precio,suelto:d.suelto||0,pp:d.pp,items:it},+t.dataset.d);
     if(+t.dataset.d>0&&FTKCAR.cantCombo(id)===1&&window.SALVADOR)SALVADOR.decir("¡Buena elección! Ya está en tu pedido. ¿Le sumás algo de almacén?","ok");pintar();scrollTo(0,y);return;}
   if(t.dataset.oc){EV.oc=t.dataset.oc;if(EV.oc==="infantil"&&EV.n>15)EV.n=10;pintar();scrollTo(0,y);return;}
   if(t.dataset.n){EV.n=Math.max(2,Math.min(80,EV.n+(+t.dataset.n)));pintar();scrollTo(0,y);return;}

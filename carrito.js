@@ -28,8 +28,9 @@
     Object.keys(c.alm).forEach(function(k){var a=c.alm[k];if(!a||!(a.cant>0)||!(a.p>0))return;
       alm.push({k:k,c:k,n:a.n,cant:a.cant,unid:a.kilo?"kg":"u",p:a.p,sub:a.p*a.cant,kilo:!!a.kilo});t+=a.p*a.cant;n+=a.kilo?1:a.cant;});
     if(c.ats&&c.ats.rows)c.ats.rows.forEach(function(r){ats.push(r);t+=r.sub;n+=r.unid==="kg"?1:r.cant;});
-    Object.keys(c.combos).forEach(function(k){var cb=c.combos[k];if(!(cb.cant>0))return;var pc=precioCombo(cb);
-      combos.push({k:k,n:cb.n,cant:cb.cant,p:pc.p,sub:pc.p*cb.cant,estimado:pc.est,pp:cb.pp||0,suma:pc.suma,items:cb.items.map(function(it){return {c:it.c,n:it.n,q:it.q,p:precioItem(it),src:it.src};})});t+=pc.p*cb.cant;n+=cb.cant;});
+    Object.keys(c.combos).forEach(function(k){var cb=c.combos[k];if(!(cb.cant>0))return;
+      var D=window.FTKCOMBOS&&FTKCOMBOS.def(k);if(D){cb.precio=D.precio;cb.cod=D.cod||null;cb.n=D.n;cb.suelto=D.suelto||0;}var pc=precioCombo(cb);
+      combos.push({k:k,cod:cb.cod||null,suelto:cb.suelto||0,n:cb.n,cant:cb.cant,p:pc.p,sub:pc.p*cb.cant,estimado:pc.est,pp:cb.pp||0,suma:pc.suma,items:cb.items.map(function(it){return {c:it.c,n:it.n,q:it.q,p:precioItem(it),src:it.src};})});t+=pc.p*cb.cant;n+=cb.cant;});
     return {cong:cong,alm:alm,ats:ats,combos:combos,atsInfo:c.ats,total:t,n:Math.round(n*100)/100};}
   function fmt(n){return "$"+Math.round(n).toLocaleString("es-AR");}
   /* (Chef 06/12, REGLAS 11.15, OK Banchi) el cliente ve UN solo total: los productos. El envío no se suma ni aparece como línea aparte; se coordina con el asesor */
