@@ -65,6 +65,13 @@ a{color:inherit;text-decoration:none}
 .ph{width:64px;height:64px;border-radius:10px;background:var(--rosa);flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--rojo);font-size:24px}
 .ph img{width:100%;height:100%;object-fit:contain;background:#fff}
 .ph img.togo{object-fit:cover;cursor:zoom-in}
+/* Banchi 12/12: "difuminado" también en la lista de congelados: la foto del producto grande a la izquierda, que se difumina hacia el texto */
+.row{position:relative;overflow:hidden;isolation:isolate;min-height:96px;padding:10px 10px 10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.row>.ph{position:absolute;left:0;top:0;bottom:0;width:40%;height:auto;border-radius:0;background:#fff;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
+.row>.ph img{object-fit:cover;transform:scale(1.15);transition:transform .5s}
+.row>.ph img.togo{object-fit:cover}
+.row:active>.ph img{transform:scale(1.3)}
+.row>.info{margin-left:36%;text-shadow:0 0 6px #fff,0 0 2px #fff}
 .info{flex:1;min-width:0}
 .nom{font-size:14px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cod{font-size:12px;color:var(--gris);margin-top:2px}
