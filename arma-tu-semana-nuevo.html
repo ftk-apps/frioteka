@@ -794,7 +794,13 @@ var FOTO_MENU={"Omelette de jamón y queso": "img/menus/omelette-de-jamon-y-ques
 /* si no hay foto con el nombre exacto, sirve la del mismo plato con la misma familia de guarnición (ej. solomillo a la mostaza con arroz blanco usa la de "con arroz con aceite de oliva") */
 function famFoto(n){var i=n.indexOf(" con ");if(i<0)return null;var r=n.slice(i+5).toLowerCase(),f=/^arroz/.test(r)?"arroz":/^pur[eé]/.test(r)?"pure":/^papas/.test(r)?"papas":null;return f?n.slice(0,i)+"|"+f:null;}
 var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k&&!FOTO_FAM[k])FOTO_FAM[k]=FOTO_MENU[n];});
-function foto(v,cl){var fm=FOTO_MENU[v.n]||FOTO_FAM[famFoto(v.n)]||(FOTO_PASTA.test(v.n)?FOTO_MENU[v.n.replace(FOTO_PASTA,"Pasta con ")]:null);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
+function fotoUrl(v){return FOTO_MENU[v.n]||FOTO_FAM[famFoto(v.n)]||(FOTO_PASTA.test(v.n)?FOTO_MENU[v.n.replace(FOTO_PASTA,"Pasta con ")]:null)||null;}
+/* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
+var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg",rapido:"img/menus/omelette-de-queso.jpg"},
+  fam:{arroz:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",papas:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",pure:"img/menus/pollo-a-la-mostaza-con-pure-cremoso.jpg",ensalada:"img/menus/medallones-de-boga-con-ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/menus/medallones-de-merluza-con-revuelto-de-brocoli.jpg"}};
+function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
+  return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
+function foto(v,cl){var fm=fotoUrl(v);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
   var c=codPrincipal(v);return '<div class="'+cl+'">'+(c?'<img src="'+img(c)+'" alt="" onerror="this.parentNode.textContent=\''+emo(v)+'\'">':emo(v))+'</div>';}
 function chipsPlato(v,s){var h='<div class="chips">';if(s&&s.sc)h+='<span class="chip">😌 Día sin cocinar</span>';if(s&&s.doble)h+='<span class="chip">🍲 Porción doble: lo que sobra va al freezer</span>';if(s&&s.sobra)h+='<span class="chip">😌 Sobró de ayer: solo calentás</span>';if(v.listo)h+='<span class="chip">🔥 Plato listo, solo calentar</span>';if(v.rec)h+='<span class="chip">⭐ Te la recomiendo</span>';if(v.keto)h+='<span class="chip g">Keto</span>';
   h+='<span class="chip gr">Se hace en: '+esc(usa(v).join(" + "))+'</span>';if(ST.nut){var n=nutOf(v,s?s.off:null);h+='<span class="chip gr">'+n[0]+' kcal</span><span class="chip gr">'+n[1]+' g proteína</span>';}return h+'</div>';}
@@ -933,7 +939,7 @@ var EY=[];/* elecciones: [{k,v}] */
 var EY_Q=[["Pollo","🍗","Pollo","q-pollo"],["Cerdo","🍖","Cerdo","q-cerdo"],["Vaca","🥩","Carne de ternera","q-ternera"],["Pescado","🐟","Pescado","q-pescado"],["pastas","🍝","Pastas","q-pastas"],["Vegetariano","🥗","Vegetariano","q-veg"]];
 var EY_OTRAS=[["sopa","🍲","Sopas"],["listo","🔥","Platos listos"],["picada","🧀","Picaditas"]];
 var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","Braseado"],["rapido","⚡","Algo rápido"]];
-var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Puré"],["ensalada","🥗","Ensaladas"],["calabaza","🎃","Calabaza"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];
+var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés"],["ensalada","🥗","Ensaladas"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
 var SALSA_PRE=/^PRE(02|03|07|09|10|11|17|32|33)$/;
 function eyQ(v){var t=tipoDe(v);if(t!=="cocinar")return t;return carneOf(v.p);}
 function eyCoc(v){var o={},ps=v.p;
@@ -952,8 +958,7 @@ function eySal(v){var x=null;v.p.some(function(p){if(PZ[p]&&(PZ[p].t==="Salsa"||
 function pastaTipo(v){var ps=v.p,x=null;ps.some(function(p){if(/^PAS\d\d$/.test(p)){x=p;return true;}});if(x)return x;
   if(ps.indexOf("BAS08")>=0)return "BAS08";if(ps.some(function(p){return /^(BAS12|BAS13|PRE25)$/.test(p);}))return "polenta";if(ps.indexOf("U03")>=0)return "PAS11";if(ps.indexOf("U02")>=0)return "PAS07";return "otra";}
 function eyFam(v){var o={};
-  v.p.forEach(function(p){if(/^BAS(01|10|11|16|17)$/.test(p))o.arroz=1;else if(/^BAS0[2-5]$/.test(p))o.papas=1;else if(p==="BAS09"||p==="PRE12"||p==="PRE20")o.pure=1;else if(p==="BAS14"){o.pure=1;o.calabaza=1;}
-    else if(p==="BAS06")o.calabaza=1;else if(p==="BAS15"||p==="VER06"||p==="VER07"||p==="AGR03")o.ensalada=1;else if(/^VER0[1-5]$/.test(p))o.verdura=1;});
+  v.p.forEach(function(p){if(/^BAS(01|10|11|16|17)$/.test(p))o.arroz=1;else if(/^BAS0[2-5]$/.test(p))o.papas=1;else if(p==="BAS09"||p==="PRE12"||p==="PRE20"||p==="BAS14"||p==="BAS06")o.pure=1;else if(p==="BAS15"||p==="VER06"||p==="VER07"||p==="AGR03")o.ensalada=1;else if(/^VER0[1-5]$/.test(p))o.verdura=1;});
   if(!Object.keys(o).length)o.solo=1;return o;}
 function eyGuar(v){var g=v.p.filter(function(p){return /^(BAS|VER|AGR)/.test(p)&&!/^BAS(07|08|12|13)$/.test(p);}).map(function(p){return PZ[p].n.replace(/\s*\(.*\)$/,"");});
   if(!g.length)return "Va solo";return g[0]+(g.length>1?" con "+lista(g.slice(1).map(minus)):"");}
@@ -1052,17 +1057,19 @@ function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<d
   if(!q){var S5=eySugeridos(E);
     if(S5.length)h+=eySugHtml(S5);
     h+='<div class="q" style="margin-top:14px"><h2>¿Qué querés?</h2><div class="sub">Armalo vos, paso a paso.</div></div><div class="opts g2">'+
-      EY_Q.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="op mini dif" data-eyk="q" data-eyx="'+x[0]+'" style="--foto:url(img/inicio/'+x[3]+'.jpg?v=1)"><span>'+x[2]+'<small>'+n+' platos</small></span></button>':'';}).join("")+'</div>'+
+      EY_Q.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="op mini dif" data-eyk="q" data-eyx="'+x[0]+'" style="--foto:url(img/inicio/'+x[3]+'.jpg?v=1)"><span>'+x[2]+'</span></button>':'';}).join("")+'</div>'+
       '<div class="dlab">También</div><div class="fils" style="flex-wrap:wrap">'+EY_OTRAS.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="fil" data-eyk="q" data-eyx="'+x[0]+'">'+x[1]+' '+x[2]+'</button>':'';}).join("")+'</div>';}
   else if(P.k==="arx"){var ops=ARX.filter(function(x){return arxOk(x[0],P.L);});
     h+='<div class="q" style="margin-top:10px"><h2>¿Le sumás algo al arroz?</h2><div class="sub">Marcá todo lo que quieras (o nada) y tocá "Ver mi plato".</div></div><div class="opts g2">'+
-      ops.map(function(x){var on=EYARX.indexOf(x[0])>=0;return '<button class="op mini'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'</span></button>';}).join("")+'</div>'+
+      ops.map(function(x){var on=EYARX.indexOf(x[0])>=0,z=PZ[x[0]],c=null;if(z&&z.ings)z.ings.some(function(g){if(g.o&&g.o[0]&&/^\d{4}$/.test(g.o[0].cs[0].c)&&PX[g.o[0].cs[0].c]){c=g.o[0].cs[0].c;return true;}});
+        return c?'<button class="op mini dif'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'" style="--foto:url('+img(c)+')"><span>'+x[2]+'</span></button>':'<button class="op mini'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'</span></button>';}).join("")+'</div>'+
       (arxOk("AGR05",P.L)?'':'<div class="meta" style="margin:6px 4px 10px">Muy pronto: lentejas.</div>')+'<div style="height:8px"></div><button class="big" id="bArxOk">Ver mi plato 🍽</button>';}
   else if(P.k){var st=EY_PASOS[P.k],tt=typeof st.t==="function"?st.t():st.t;
     if(EY.length===1&&q!=="pastas"){var S6=eySugeridos(E);if(S6.length)h+=eySugHtml(S6);}
     h+='<div class="q" style="margin-top:10px"><h2>'+tt+'</h2><div class="sub">'+st.s+'</div></div><div class="opts'+(P.o.length>3?" g2":"")+'">'+
-      P.o.map(function(o){var sub=o[3]+' plato'+(o[3]>1?"s":"");if(P.k==="pro"&&q==="pastas"){sub=o[0]==="polenta"?"Con salsa":PASTA_FRESCA.test(o[0])?"Fresca, congelada":"Seca";}if(P.k==="coc"){var r=eyRecom(P.L,o[0]);if(r.length)sub='👨‍🍳 '+lista(r);}
-        return '<button class="op mini" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'">'+(o[1]?'<span class="e">'+o[1]+'</span>':'')+'<span>'+esc(o[2])+'<small>'+esc(sub)+'</small></span></button>';}).join("")+'</div>';}
+      P.o.map(function(o){var sub="";/* Banchi 12/12: sin "N platos" (dato interno) */if(P.k==="pro"&&q==="pastas"){sub=o[0]==="polenta"?"Con salsa":PASTA_FRESCA.test(o[0])?"Fresca, congelada":"Seca";}if(P.k==="coc"){var r=eyRecom(P.L,o[0]);if(r.length)sub='👨‍🍳 '+lista(r);}
+        var fo=fotoOpc(P.k,o[0],P.L);if(fo)return '<button class="op mini dif" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'" style="--foto:url('+fo+'?v=1)"><span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
+        return '<button class="op mini" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'">'+(o[1]?'<span class="e">'+o[1]+'</span>':'')+'<span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';}).join("")+'</div>';}
   else{var L=P.L.slice().sort(function(a,b){return (b.rec-a.rec)||(a.cmin-b.cmin);});
     if(eyVal("arx")!=null){var NN=arxPlatos(P.L,String(eyVal("arx")).split(",").filter(Boolean)),EE=eligible(filtros(true));L=EE.filter(function(v){return NN.indexOf(v.n)>=0;});}
     h+='<div class="q" style="margin-top:10px"><h2>'+(L.length===1?"¡Este es tu plato!":"Elegí tu plato")+'</h2><div class="sub">'+(L.length?'Mirá la receta y sumalo al pedido.':'No quedó ningún plato con todo eso: tocá una de tus elecciones de arriba para cambiarla.')+'</div></div>'+L.slice(0,8).map(eyCard).join("");
