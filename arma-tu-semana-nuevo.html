@@ -481,9 +481,12 @@ function filtros(menu){var f={keto:S.dieta==="keto",tacc:false/* Sin TACC en esp
   return f;}
 /* platos sacados hasta que haya el producto (Banchi 12/12: todavía no hay curry) */
 var FUERA_P={PRE09:1};
+/* combinaciones que no van: las empanadas son plato solo, sin guarnición (Banchi 12/12) */
+var FUERA_N={"Empanadas de atún con revuelto de brócoli y chauchas":1};
 function variant(c,F){
   var ps=c.p.slice(),drop={},name=c.n;(c.drop||[]).forEach(function(d){drop[d]=1;});
   if(ps.some(function(p){return FUERA_P[p];}))return null;
+  if(FUERA_N[c.n])return null;
   if(ps.some(function(p){return !PZ[p]||PZ[p].sinPrecio;}))return null;
   if(c.kids&&!F.kids&&!/^PIC/.test(ps[0]))return null;/* formitas de merluza: solo si hay chicos o en picadas */
   if(F.carnes.indexOf(carneOf(ps))<0)return null;
