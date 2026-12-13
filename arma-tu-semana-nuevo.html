@@ -908,7 +908,7 @@ function pintarSemana(m){
   var h=(MSG?'<div class="aviso ok">'+MSG+'</div>':'')+pvCard()+
     '<div class="seg" role="tablist" aria-label="Vista del menú"><button data-mvis="sem" class="'+(ST.mvis!=="lista"?"on":"")+'">Semana</button><button data-mvis="lista" class="'+(ST.mvis==="lista"?"on":"")+'">Lista</button></div>'+
     '<div class="tot"><div class="t1">Pagás</div><div class="t2">'+fmt(P.total)+'</div><div class="t3"><b>Son '+R.platos+' platos</b> · cada plato te queda en <b>'+fmt(R.prom)+'</b></div>'+
-    (R.F.length?'<div class="t3">🧊 Y te quedan en el freezer '+esc(lista(R.F.map(function(x){return x.txt;})))+'.</div>':'')+
+    (R.F.length?'<details class="detc"><summary>🧊 ¿Qué te queda en el freezer después de cocinar los '+R.platos+' platos?</summary>'+esc(lista(R.F.map(function(x){return x.txt;})))+'.</details>':'')+/* Banchi 13/12: plegado, se abre si quiere saber */
     '<div class="t3">'+esc(txtPlatos(R).replace(/^Son \d+ platos: /,""))+'</div>'+
     '<div class="vs"><div><b>'+fmt(R.prom)+'</b><span>tu plato</span></div><div><b>'+fmt(VIANDA.min)+'–'+fmt(VIANDA.max).replace("$ ","")+'</b><span>una vianda de la zona</span></div>'+(R.dias?'<div><b>'+fmt(R.porDia)+'</b><span>por día</span></div><div><b>'+fmt(R.porPers)+'</b><span>por persona por día</span></div>':'')+'</div>'+
     (R.ahorro>0?'<div class="t3">💚 Esta semana ahorrás <b>'+fmt(R.ahorro)+'</b> contra comprar viandas.</div>':'')+'</div>'+frzBanner()+
