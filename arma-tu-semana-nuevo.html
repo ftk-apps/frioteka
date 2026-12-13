@@ -254,6 +254,7 @@ body{background:var(--bg)}
 @keyframes franja{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.franja{overflow-x:auto;scrollbar-width:none}.franja::-webkit-scrollbar{display:none}.franja .fz{animation:none}.franja .fz .dup{display:none}}
 .mitad{position:relative}.mitad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mitad .mia{clip-path:inset(0 50% 0 0)}.mitad .mib{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 54%);mask-image:linear-gradient(90deg,transparent 46%,#000 54%)}
+.rn p{margin:0;font-size:15px;line-height:1.5}.rn h3{margin-bottom:6px}.tipS{background:#FFF6DD}.ofs{display:flex;flex-wrap:wrap;gap:8px}.cookt{font-family:'Fredoka One',cursive;color:var(--rojo);font-size:20px;margin:4px 2px 6px}
 .salvph{background:#FBEDEA}.salvph img{object-fit:contain!important;padding:6%}
 </style>
 </head>
@@ -1141,7 +1142,9 @@ function pintarReceta(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,k
     OG.slice(0,8).map(function(w){var ws={v:w,sel:{},off:defOff(w)};return '<button class="fil" data-guar="'+esc(w.n)+'">'+esc(w.n.replace(claveNombre(v),"").replace(/^ con /,"con ")||w.n)+' · '+fmt(slotCost(ws))+'</button>';}).join("")+'</div></div>';
   h+=(vinoHtml(v)?'<div class="card">'+vinoHtml(v)+'</div>':'');
   if(ST.nut)h+='<div class="card"><h3>Por porción (aprox.)</h3><div class="kpis" style="margin:0"><div class="kpi"><b>'+nut[0]+'</b><span>kcal</span></div><div class="kpi"><b>'+nut[1]+' g</b><span>proteínas</span></div><div class="kpi"><b>'+nut[2]+' g</b><span>grasas</span></div><div class="kpi"><b>'+nut[3]+' g</b><span>carbohidr.</span></div></div></div>';
-  if(ps){h+='<div class="card"><h3>Paso a paso</h3>'+(ps.n!==v.n?'<div class="meta" style="margin:-4px 0 6px">Receta: '+esc(ps.n)+'</div>':'')+ps.pasos.map(function(p,i){return '<div class="paso"><b>'+(i+1)+'</b><p>'+esc(p)+'</p></div>';}).join("")+'</div>';
+  if(ps&&ps.nuevo){h+=recetaNueva(v,ps);
+    h+='<div class="card"><h3>Para tener en cuenta</h3><div style="font-size:14px;line-height:1.5">'+(ps.alerg?'<b>Contiene:</b> '+esc(ps.alerg)+'<br>':'')+(ps.dura?'<b>Cuánto dura:</b> '+esc(ps.dura):'')+'</div></div>';}
+  else if(ps){h+='<div class="card"><h3>Paso a paso</h3>'+(ps.n!==v.n?'<div class="meta" style="margin:-4px 0 6px">Receta: '+esc(ps.n)+'</div>':'')+ps.pasos.map(function(p,i){return '<div class="paso"><b>'+(i+1)+'</b><p>'+esc(p)+'</p></div>';}).join("")+'</div>';
     if(ps.consejos)h+='<div class="card"><h3>👩‍🍳 Consejos</h3><div style="font-size:14px;line-height:1.5">'+esc(ps.consejos)+'</div></div>';
     h+='<div class="card"><h3>Para tener en cuenta</h3><div style="font-size:14px;line-height:1.5">'+(ps.alerg?'<b>Contiene:</b> '+esc(ps.alerg)+'<br>':'')+(ps.dura?'<b>Cuánto dura:</b> '+esc(ps.dura):'')+'</div></div>';}
   else{var al=v.p.map(function(p){return PZ[p].alerg;}).filter(Boolean);h+='<div class="card"><h3>Paso a paso</h3><div style="font-size:14px;color:var(--gris);font-weight:600">Esta combinación todavía no tiene el paso a paso escrito. Lo está preparando FRIOTEKA.</div>'+(al.length?'<div style="font-size:14px;margin-top:8px"><b>Contiene:</b> '+esc(al.join(" · "))+'</div>':'')+'</div>';}
@@ -1200,7 +1203,22 @@ function enviar(){var val=function(i){return $(i).value.trim();};var nombre=val(
 
 /* ================= VERSIÓN 2: partes nuevas ================= */
 /* paso a paso del plato = pasos de sus piezas (preparación + guarnición), Chef 05/12 CHEF-0017 */
-function pasosDe(v){var base=D2.pasos[v.r]||null,segs=v.p.map(function(p){return PZ[p];}).filter(function(z){return z&&z.ps;});
+/* formato nuevo de receta (Chef 13/12, OK Banchi): la pieza que trae "et" manda; si ninguna lo trae, sigue el paso a paso de siempre */
+function etapa(x){var m=/^\s*(\d+)\s*[·.\-]\s*([^:]+):\s*([\s\S]*)$/.exec(x);return m?{t:m[1]+" · "+m[2].trim(),x:m[3].trim()}:{t:"",x:x};}
+function otrasDe(v,of){var out=[],vis={};vis[v.n]=1;(of||[]).forEach(function(id){var w=null;[true,false].some(function(mismo){return D2.combos.some(function(c){if(c.p.indexOf(id)<0&&c.n.indexOf(id)<0)return false;if(mismo&&c.p.indexOf(v.pro)<0)return false;var x=variant(c,filtros());if(x&&!vis[x.n]){w=x;return true;}return false;});});if(w){vis[w.n]=1;out.push(w);}});return out;}
+function recetaFin(v,ps){var h="";
+  if(ps.op)h+='<div class="card rn"><h3>➕ Opcional</h3><p>'+esc(ps.op)+'</p></div>';
+  if(ps.tip)h+='<div class="card rn tipS"><h3>💡 El tip de Salvador</h3><p>'+esc(ps.tip)+'</p></div>';
+  if(ps.lc)h+='<div class="card rn"><h3>✅ Está listo cuando…</h3><p>'+esc(ps.lc)+'</p></div>';
+  var O=otrasDe(v,ps.of);if(O.length)h+='<div class="card rn"><h3>Otras formas de hacerlo</h3><div class="ofs">'+O.map(function(w){return '<button class="cam" data-ver="'+esc(w.n)+'">'+esc(w.n.lastIndexOf(" con ")>0?w.n.slice(0,w.n.lastIndexOf(" con ")):w.n)+'</button>';}).join("")+'</div></div>';
+  return h;}
+function recetaNueva(v,ps){var h="";
+  if(ps.pq)h+='<div class="card rn"><h3>😋 Por qué sale rico</h3><p>'+esc(ps.pq)+'</p></div>';
+  h+='<div class="card rn"><h3>Paso a paso</h3>'+ps.etapas.map(function(e,i){return '<div class="paso"><b>'+(i+1)+'</b><p>'+(e.t?'<strong>'+esc(e.t.replace(/^\d+\s*·\s*/,""))+'</strong><br>':'')+esc(e.x)+'</p></div>';}).join("")+'</div>';
+  return h+recetaFin(v,ps);}
+function pasosDe(v){var zn=null;v.p.some(function(p){var z=PZ[p];if(z&&z.et&&z.et.length&&!/^PRO/.test(p)){zn=z;return true;}return false;});if(!zn)v.p.some(function(p){var z=PZ[p];if(z&&z.et&&z.et.length){zn=z;return true;}return false;});
+  if(zn){var E=zn.et.map(etapa),b0=D2.pasos[v.r]||null;return {nuevo:1,n:v.n,pq:zn.pq||"",etapas:E,pasos:E.map(function(e){return e.x;}),op:zn.op||"",tip:zn.tip||"",lc:zn.lc||"",of:zn.of||[],consejos:"",dura:b0?b0.dura:"",casa:b0?b0.casa:"",alerg:b0?b0.alerg:"",min:v.min,dif:b0?b0.dif:""};}
+  var base=D2.pasos[v.r]||null,segs=v.p.map(function(p){return PZ[p];}).filter(function(z){return z&&z.ps;});
   if(!segs.length)return base&&base.pasos&&base.pasos.length?base:null;
   var pasos=[];segs.forEach(function(z){var L=String(z.ps).split("\n").map(function(x){return x.replace(/^\s*\d+[\.\)]\s*/,"").trim();}).filter(Boolean);if(segs.length>1&&L.length)L[0]=z.n+": "+L[0];pasos=pasos.concat(L);});
   var cj=segs.map(function(z){return z.cj;}).filter(Boolean).join(" ");
@@ -1332,7 +1350,10 @@ function pintarCocina(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,p
   var N=ps.pasos.length;COOK=Math.max(0,Math.min(N-1,COOK));
   var tips=String(ps.consejos||"").split(/(?<=\.)\s+/).filter(Boolean),tip=COOK<tips.length?tips[COOK]:"";
   m.innerHTML='<div class="cookn">Paso '+(COOK+1)+' de '+N+'</div><div class="bar2"><i style="width:'+((COOK+1)/N*100)+'%"></i></div>'+
+    (ps.nuevo&&COOK===0&&ps.pq?'<div class="aviso">😋 '+esc(ps.pq)+'</div>':'')+
+    (ps.nuevo&&ps.etapas[COOK].t?'<div class="cookt">'+esc(ps.etapas[COOK].t)+'</div>':'')+
     '<div class="cookp">'+esc(ps.pasos[COOK])+'</div>'+(tip?'<div class="aviso">👩‍🍳 '+esc(tip)+'</div>':'')+
+    (ps.nuevo&&COOK===N-1?recetaFin(v,ps):'')+
     (COOK===N-1?'<div class="card" style="text-align:center"><b>¡Listo! ¿Cómo te salió?</b><div class="stars">'+[1,2,3,4,5].map(function(k){return '<button data-star="'+k+'" data-plato="'+esc(v.n)+'">'+((ST.rating[v.n]||0)>=k?"★":"☆")+'</button>';}).join("")+'</div></div>':'');
   pie.innerHTML='<div class="foot" style="display:flex;gap:8px"><button class="big sec" id="bCookAnt"'+(COOK?'':' disabled')+'>‹ Anterior</button><button class="big" id="bCookSig">'+(COOK<N-1?"Siguiente ›":"Terminar")+'</button></div>';}
 

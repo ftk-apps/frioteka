@@ -139,10 +139,17 @@ HR0 = [c.value for c in wb["RECETAS"][1]]
 cr0 = {h: i for i, h in enumerate(HR0)}
 for r in wb["RECETAS"].iter_rows(min_row=2, values_only=True):
     pid = str(r[0] or "")
-    if pid in D["pieces"] and r[cr0["Paso a paso"]]:
+    nuevo = "Pasos por etapas" in cr0 and r[cr0["Pasos por etapas"]]
+    if pid in D["pieces"] and (r[cr0["Paso a paso"]] or nuevo):
         z = D["pieces"][pid]
-        z["ps"] = str(r[cr0["Paso a paso"]]).strip()
+        z["ps"] = str(r[cr0["Paso a paso"]] or "").strip()
         z["cj"] = str(r[cr0["Consejos de cocina"]] or "").strip()
+        # formato nuevo de receta (Chef 13/12, OK Banchi): por qué sale rico, etapas con título, opcional, tip, listo cuando, otras formas
+        if nuevo:
+            g = lambda h: str(r[cr0[h]] or "").strip() if h in cr0 else ""
+            z["et"] = [x.strip() for x in str(r[cr0["Pasos por etapas"]]).split("\n") if x.strip()]
+            z["pq"], z["op"], z["tip"], z["lc"] = g("Por qué sale rico"), g("Opcional"), g("Tip de Salvador"), g("Está listo cuando")
+            z["of"] = [x.strip() for x in g("Otras formas").split("·") if x.strip()]
         if r[cr0["Aparato"]]:
             z["ap"] = str(r[cr0["Aparato"]])
 def ings_de(pid):
