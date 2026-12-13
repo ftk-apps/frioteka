@@ -927,8 +927,8 @@ function pintarPresu(m,pie){$("tit").innerHTML="¿Cuánto querés gastar?<small>
   $("bin").onchange=function(){var v=+String(this.value).replace(/\D/g,"");ST.budget=Math.min(R.hi,v||R.lo);pintar();};
   $("bSug").onclick=function(){ST.budget=sug;pintar();};}
 
-function platoCard(s,i,kind){var v=s.v,c=slotCost(s)*(kind==="e"?1:1);
-  return '<div class="sw" data-sw="'+kind+'" data-i="'+i+'"><div class="swb r">🗑 Sacar</div>'+(kind==="p"?'<div class="swb l">Cambiar 🔄</div>':'')+'<div class="pl" data-slot="'+kind+i+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="meta">'+(kind==="e"?"Elegido · para "+s.pp+" persona"+(s.pp>1?"s":""):esc(s.com||""))+'</div><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,s)+
+function platoCard(s,i,kind){var v=s.v,c=slotCost(s)*(kind==="e"?1:1),FP0=fondoPlato(v);
+  return '<div class="sw" data-sw="'+kind+'" data-i="'+i+'"><div class="swb r">🗑 Sacar</div>'+(kind==="p"?'<div class="swb l">Cambiar 🔄</div>':'')+'<div class="pl'+FP0.c+'" data-slot="'+kind+i+'"'+FP0.s+'>'+FP0.i+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="meta">'+(kind==="e"?"Elegido · para "+s.pp+" persona"+(s.pp>1?"s":""):esc(s.com||""))+'</div><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,s)+
    '<div class="meta">'+(s.sobra?"Ya viene en el pedido de ayer · ":(v.min?"⏱ "+v.min+" min · ":""))+fmt(c)+' el plato (1 persona)'+aprox(v)+'</div>'+
    (kind==="e"?'<div class="ep"><button data-ep="'+i+'" data-d="-1">−</button><span>'+s.pp+' persona'+(s.pp>1?"s":"")+'</span><button data-ep="'+i+'" data-d="1">+</button><button class="sacar" data-saca="'+i+'">Sacar</button></div>':'<button class="cam" data-cam="'+i+'">🔄 Cambiar plato</button> <button class="cam" style="color:var(--gris);margin-left:10px" data-sacap="'+i+'">🗑 Sacar</button>'+
    ((carneOf(v.p)==="Cerdo"||carneOf(v.p)==="Vaca")&&S.carnes.indexOf("Pollo")>=0&&S.dieta!=="veg"&&S.dieta!=="vgn"?' <button class="cam" data-apollo="'+i+'">¿No querés '+(carneOf(v.p)==="Cerdo"?"cerdo":"carne")+'? Te lo cambio por pollo</button>':''))+
@@ -1087,8 +1087,11 @@ function eySugeridos(E){var q=eyVal("q"),key=(q||"")+"|"+E.length;if(EY_SUG&&EY_
       var C=L.filter(function(v){return !us[v.n]&&!pros[v.pro]&&eyQ(v)===g&&(q||!tipos[g]);});if(!C.length)return;
       var v=guarBarata(azarPeso(C),E);if(us[v.n])return;toma(v);});}
   EY_SUG={key:key,o:o.slice(0,5)};return EY_SUG.o;}
-function eyCard(v){var i=eligEn(v.n),pr=promoDe(v);
-  return '<div class="pl" data-ver="'+esc(v.n)+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,null)+(pr?'<div class="chips"><span class="chip g">🎉 Va con Combo Salvador: '+esc(pr)+'</span></div>':'')+
+/* Banchi 13/12: el mismo difuminado del plato de fondo en todas las tarjetas de plato */
+function fondoPlato(v){var fb=mitDe(v)&&D2.mit?mitUrl(v,0):fotoUrl(v),fb2=mitDe(v)&&D2.mit?mitUrl(v,1):fb;if(!fb)return {c:"",s:"",i:""};
+  return {c:" hoyf",s:' style="--fb:url('+fb+');--fb2:url('+fb2+')"',i:'<i class="hoyfa" aria-hidden="true"></i><i class="hoyfb" aria-hidden="true"></i>'};}
+function eyCard(v){var FP0=fondoPlato(v);var i=eligEn(v.n),pr=promoDe(v);
+  return '<div class="pl'+FP0.c+'" data-ver="'+esc(v.n)+'"'+FP0.s+'>'+FP0.i+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,null)+(pr?'<div class="chips"><span class="chip g">🎉 Va con Combo Salvador: '+esc(pr)+'</span></div>':'')+
     '<div class="meta">'+(v.min?"⏱ "+v.min+" min · ":"")+'<span style="color:var(--rojo)">Ver receta ›</span>'+aprox(v)+'</div>'+
     /* Banchi 13/12: como en ¿Qué comemos hoy?: antes de sumarlo ves qué pagás, qué comés, qué te queda y el detalle de compra */
     (function(){try{var x=precioPlato(v,i>=0?ST.elig[i].pp:(S.pers||2));return '<div class="trio precio" style="margin-top:6px">'+precioTxt(x)+'</div>'+(vinoHtml(v)?'<details class="detc"><summary>🥤 Para tomar</summary>'+vinoHtml(v)+'</details>':'')+postreHtml();}catch(e){return '<div class="meta"><b>'+fmt(v.cmin)+'</b> el plato (1 persona)</div>';}})()+
