@@ -808,7 +808,7 @@ var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k
 function fotoUrl(v){var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[1]]+".jpg":null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg",rapido:"img/menus/omelette-de-queso.jpg"},
-  fam:{arroz:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",papas:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",pure:"img/menus/pollo-a-la-mostaza-con-pure-cremoso.jpg",ensalada:"img/menus/medallones-de-boga-con-ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/menus/medallones-de-merluza-con-revuelto-de-brocoli.jpg"}};
+  fam:{arroz:"img/mitades/arroz-blanco.jpg",papas:"img/mitades/papas-finitas.jpg",pure:"img/mitades/pure-de-papa.jpg",ensalada:"img/mitades/ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/mitades/revuelto-de-brocoli.jpg"}};
 function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
   return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
 /* Banchi 12-13/12: plato en dos mitades — mitad izquierda del principal + mitad derecha de la guarnición (fotos normalizadas en img/mitades/) */
@@ -956,7 +956,7 @@ var EY=[];/* elecciones: [{k,v}] */
 var EY_Q=[["Pollo","🍗","Pollo","q-pollo"],["Cerdo","🍖","Cerdo","q-cerdo"],["Vaca","🥩","Carne de ternera","q-ternera"],["Pescado","🐟","Pescado","q-pescado"],["pastas","🍝","Pastas","q-pastas"],["Vegetariano","🥗","Vegetariano","q-veg"]];
 var EY_OTRAS=[["sopa","🍲","Sopas"],["listo","🔥","Platos listos"],["picada","🧀","Picaditas"]];
 var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","Braseado"],["rapido","⚡","Algo rápido"]];
-var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés"],["ensalada","🥗","Ensaladas"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
+var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés: de papa, de calabaza o mixto"],["ensalada","🥗","Ensaladas"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
 var SALSA_PRE=/^PRE(02|03|09|10|11|17|32|33)$/;
 /* Chef 12/12 19 h: coberturas de milanesas y medallones — "¿Le sumás algo arriba?" (sin nada, a la napolitana, gratinada, a la suiza) */
 var COB_PRE=/^PRE(07|31|34)$/;function eyCob(v){var x="sin";v.p.some(function(p){if(COB_PRE.test(p)){x=p;return true;}});return x;}
