@@ -805,15 +805,17 @@ function famFoto(n){var i=n.indexOf(" con ");if(i<0)return null;var r=n.slice(i+
 var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k&&!FOTO_FAM[k])FOTO_FAM[k]=FOTO_MENU[n];});
 /* Chef 12/12: las fotos van agrupadas por lo que se ve en el plato (CHEF\FOTOS_AGRUPADAS.xlsx): cada plato trae su N° de foto (v.f)
    y D2.fotos dice qué archivo tiene ese N°. Si hay más de una, se elige siempre la misma para el mismo plato. Sin foto: Salvador. */
-function fotoUrl(v){var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return v.m&&D2.mit?"img/mitades/"+D2.mit[v.m[1]]+".jpg":null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
+function fotoUrl(v){var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[1]]+".jpg":null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg",rapido:"img/menus/omelette-de-queso.jpg"},
   fam:{arroz:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",papas:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",pure:"img/menus/pollo-a-la-mostaza-con-pure-cremoso.jpg",ensalada:"img/menus/medallones-de-boga-con-ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/menus/medallones-de-merluza-con-revuelto-de-brocoli.jpg"}};
 function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
   return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
 /* Banchi 12-13/12: plato en dos mitades — mitad izquierda del principal + mitad derecha de la guarnición (fotos normalizadas en img/mitades/) */
-function mitUrl(v,i){return v.m&&D2.mit?"img/mitades/"+D2.mit[v.m[i]]+".jpg":null;}
-function foto(v,cl){if(v.m&&D2.mit)return '<div class="'+cl+' mitad"><img class="mia" src="'+mitUrl(v,0)+'" alt="" loading="lazy"><img class="mib" src="'+mitUrl(v,1)+'" alt="" loading="lazy"></div>';
+/* platos guardados de antes (semana ya armada) no traen v.m: se busca por nombre */
+var MIT_N=null;function mitDe(v){if(v.m)return v.m;if(!D2.mit)return null;if(!MIT_N){MIT_N={};D2.combos.forEach(function(c){if(c.m)MIT_N[c.n]=c.m;});}var m=v.n===(v.base||v.n)?MIT_N[v.n]:null;if(m)v.m=m;return m||null;}
+function mitUrl(v,i){return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[i]]+".jpg":null;}
+function foto(v,cl){if(mitDe(v)&&D2.mit)return '<div class="'+cl+' mitad"><img class="mia" src="'+mitUrl(v,0)+'" alt="" loading="lazy"><img class="mib" src="'+mitUrl(v,1)+'" alt="" loading="lazy"></div>';
   var fm=fotoUrl(v);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
   /* plato todavía sin foto: Salvador cocinando (Chef 12/12: nunca un hueco vacío) */
   return '<div class="'+cl+' salvph"><img src="img/salvador/chef-cocina.webp" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';}
@@ -991,6 +993,12 @@ var EY_PASOS={
    Se arma con las piezas que ya están en RECETAS (Chef): manteca o aceite de oliva (arroz con manteca / con aceite de oliva), arvejas, choclo, ensalada primavera y brócoli.
    Huevo, lentejas y espinaca esperan la receta de Chef. Solo sale lo que tiene precio. */
 var ARX=[["manteca","🧈","Manteca"],["oliva","🫒","Aceite de oliva"],["AGR07","🍋","Al limón"],["AGR04","🥚","Huevo revuelto"],["AGR01","🟢","Arvejas"],["AGR02","🌽","Choclo"],["AGR05","🟤","Lentejas"],["AGR06","🥬","Espinaca"],["AGR03","🥕","Ensalada primavera"],["VER01","🥦","Brócoli"]];
+/* Banchi 13/12: las opciones sin producto con foto también llevan difuminado */
+var ARX_FOTO={manteca:"img/mitades/arroz-blanco.jpg",oliva:"fotos/alm/7798078731102.jpg",AGR07:"fotos/alm/7798138554023.jpg",AGR04:"img/mitades/arroz-con-huevo-y-arvejas.jpg"};
+/* arroz a tu gusto: foto en dos mitades = principal del plato + el arroz que más se le parece */
+function arxMit(b,base,adds){var mb=mitDe(b);if(!mb||!D2.mit)return null;var s=base==="BAS17"?"arroz-integral":"arroz-blanco";
+  if(adds.indexOf("AGR04")>=0)s="arroz-con-huevo-y-arvejas";else if(adds.indexOf("AGR03")>=0)s="arroz-con-ensalada-primavera";else if(adds.indexOf("AGR01")>=0)s="arroz-con-arvejas";else if(adds.indexOf("AGR02")>=0)s="arroz-con-choclo";else if(adds.indexOf("VER01")>=0)s="arroz-blanco-y-brocoli";
+  var gi=D2.mit.indexOf(s);return gi>=0?[mb[0],gi]:null;}
 var EYARX=[];/* lo que va marcando en "¿Le sumás algo?" */
 function arrozDe(v){var p=v.p;if(p.indexOf("BAS17")>=0)return "integral";if(p.indexOf("BAS16")>=0)return "otro";if(p.some(function(x){return /^BAS(01|10|11)$/.test(x);}))return "blanco";return "-";}
 function arxOk(k,L){var bl=eyVal("arz")==="blanco"||(!eyVal("arz")&&(L||[]).some(function(v){return arrozDe(v)==="blanco";}));if(k==="manteca")return PZ.BAS10&&!PZ.BAS10.sinPrecio&&bl;if(k==="oliva")return PZ.BAS11&&!PZ.BAS11.sinPrecio&&bl;return PZ[k]&&!PZ[k].sinPrecio;}
@@ -1002,10 +1010,11 @@ function arxPlatos(L,sel){var out={},nuevos=[];
     var base=g[0],adds=[];
     if(arz==="blanco"&&sel.indexOf("manteca")>=0)base="BAS10";else if(arz==="blanco"&&sel.indexOf("oliva")>=0)base="BAS11";
     sel.forEach(function(x){if(/^(AGR|VER)/.test(x))adds.push(x);});
-    var cab=b.base||b.n,ix=cab.lastIndexOf(" con arroz"),nom=(ix>0?cab.slice(0,ix):claveNombre(b))+" con "+minus(PZ[base].n)+(adds.length?" con "+lista(adds.map(function(x){return minus(PZ[x].n);})):"");
+    var cab=b.base||b.n,ix=cab.lastIndexOf(" con arroz"),adds2=adds.filter(function(x){return x!=="AGR07";}),nom=(ix>0?cab.slice(0,ix):claveNombre(b))+" con "+minus(PZ[base].n)+(adds.indexOf("AGR07")>=0?" al limón":"")+(adds2.length?" con "+lista(adds2.map(function(x){return minus(PZ[x].n);})):"");
     var ps=b.p.filter(function(p){return !/^(BAS|VER|AGR|ARZ)/.test(p);}).concat([base],adds);
     var c0=null;D2.combos.some(function(c){if(c.n===nom){c0=c;return true;}});
     if(!c0){c0={n:nom,p:ps,rec:false,drop:[],es:b.es||[],dyn:1};D2.combos.push(c0);nuevos.push({n:nom,p:ps,es:b.es||[]});}
+    if(!c0.m){c0.m=arxMit(b,base,adds);if(c0.m&&MIT_N)MIT_N[nom]=c0.m;}
     out[k]=nom;});
   if(nuevos.length){ST.dyn=(ST.dyn||[]).concat(nuevos).slice(-60);guardar();}
   return Object.keys(out).map(function(k){return out[k];});}
@@ -1080,7 +1089,7 @@ function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<d
   else if(P.k==="arx"){var ops=ARX.filter(function(x){return arxOk(x[0],P.L);});
     h+='<div class="q" style="margin-top:10px"><h2>¿Le sumás algo al arroz?</h2><div class="sub">Marcá todo lo que quieras (o nada) y tocá "Ver mi plato".</div></div><div class="opts g2">'+
       ops.map(function(x){var on=EYARX.indexOf(x[0])>=0,z=PZ[x[0]],c=null;if(z&&z.ings)z.ings.some(function(g){if(g.o&&g.o[0]&&/^\d{4}$/.test(g.o[0].cs[0].c)&&PX[g.o[0].cs[0].c]){c=g.o[0].cs[0].c;return true;}});
-        return c?'<button class="op mini dif'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'" style="--foto:url('+img(c)+')"><span>'+x[2]+'</span></button>':'<button class="op mini'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'</span></button>';}).join("")+'</div>'+
+        var fu=c?img(c):ARX_FOTO[x[0]];return fu?'<button class="op mini dif'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'" style="--foto:url('+fu+')"><span>'+x[2]+'</span></button>':'<button class="op mini'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'</span></button>';}).join("")+'</div>'+
       (arxOk("AGR05",P.L)?'':'<div class="meta" style="margin:6px 4px 10px">Muy pronto: lentejas.</div>')+'<div style="height:8px"></div><button class="big" id="bArxOk">Ver mi plato 🍽</button>';}
   else if(P.k){var st=EY_PASOS[P.k],tt=typeof st.t==="function"?st.t():st.t;
     if(EY.length===1&&q!=="pastas"){var S6=eySugeridos(E);if(S6.length)h+=eySugHtml(S6);}
