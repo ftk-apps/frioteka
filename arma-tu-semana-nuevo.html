@@ -1438,7 +1438,7 @@ document.addEventListener("click",function(e){
   if(e.target.closest("summary"))return;/* abrir el detalle no abre la receta */
   var t=e.target.closest("button,[data-slot],[data-ver],[data-camto],[data-casi],g[data-ap]");if(!t)return;
   if(t.dataset.casi!=null){var cx1=XC&&XC.casi[+t.dataset.casi];if(cx1){RECV={v:cx1.v,desde:"sem",casi:+t.dataset.casi};irSheet("receta");}return;}
-  if(t.dataset.ap){toggle(S.apar,t.dataset.ap);pintar();return;}
+  if(t.dataset.ap){toggle(S.apar,t.dataset.ap);repintarQuieto();return;}/* Banchi 13/12: que la pantalla no salte al tocar */
   if(t.tagName==="BUTTON"&&!t.dataset.pvx)MSG="";
   if(t.dataset.c==="hoyp"){HOY.pp=Math.max(1,Math.min(12,HOY.pp+(+t.dataset.d)));repintarQuieto();return;}
   if(t.dataset.guar){var gn=t.dataset.guar,gv=null,kd=RECV&&RECV.id?RECV.id.charAt(0):null,gi=RECV&&RECV.id?+RECV.id.slice(1):-1;
@@ -1472,7 +1472,7 @@ document.addEventListener("click",function(e){
     else S[k]=v;
     if(k==="dieta"&&v==="scr")S.carnes=S.carnes.filter(function(c){return c!=="Vaca"&&c!=="Cerdo";});
     if(k==="dieta"&&(v==="todo"||v==="keto")&&!S.carnes.length)S.carnes=CARNES.concat("Vegetariano");
-    ST.budget=null;ST.maxCom=null;pintar();return;}
+    ST.budget=null;ST.maxCom=null;if(/^(gustos|alerg|carnes|apar)$/.test(k))repintarQuieto();else pintar();return;}
   if(t.dataset.c){var c=t.dataset.c;S[c]=Math.max(c==="pers"?1:0,Math.min(c==="pers"?12:c==="sc"?S.dias.filter(Boolean).length:S.pers,(S[c]||0)+(+t.dataset.d)));if(S.chicos>S.pers)S.chicos=S.pers;ST.budget=null;ST.maxCom=null;pintar();return;}
   if(t.dataset.dia!=null){S.dias[+t.dataset.dia]=S.dias[+t.dataset.dia]?0:1;ST.budget=null;ST.maxCom=null;pintar();return;}
   if(t.id==="bSig"){if(PASO>=PREG.length-1){ST.respondio=true;VISTA="presu";}else PASO=sig(1);pintar();return;}
