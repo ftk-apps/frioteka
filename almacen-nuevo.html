@@ -146,8 +146,8 @@ a{color:inherit;text-decoration:none}
 /* Banchi 13/12: "difuminado" también en el almacén: la foto del producto grande a la izquierda, que se difumina hacia el texto */
 .row{position:relative;overflow:hidden;isolation:isolate;min-height:104px;padding:10px 10px 10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .row>.ph{position:absolute;left:0;top:0;bottom:0;width:40%;height:auto;border-radius:0;background:#fff;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
-.row>.ph img{object-fit:cover;object-position:center 35%;transform:scale(1.08);transition:transform .5s}
-.row:active>.ph img{transform:scale(1.2)}
+.row>.ph img{object-fit:contain;object-position:center;transform:scale(.92);filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));transition:transform .5s}
+.row:active>.ph img{transform:scale(1)}
 .row>.ph .emo{font-size:40px;opacity:.55}
 .row>.info{margin-left:36%;text-shadow:0 0 6px #fff,0 0 2px #fff}
 @media (prefers-reduced-motion:reduce){.row>.ph img{transition:none}}
@@ -222,7 +222,7 @@ Object.keys(CAR).forEach(function(k){if(!PX[k])delete CAR[k];});
 var FP="transferencia",FOTOS={};try{FOTOS=JSON.parse(localStorage.getItem("ftkAlmFotos"))||{};}catch(e){}
 /* fotos propias (Banchi 06/12): fotos/alm/<código>.jpg; mandan sobre las de internet */
 (function(){try{var x=new XMLHttpRequest();x.open("GET","fotos/alm/lista.json?v="+Date.now(),false);x.send();
-  if(x.status===200)JSON.parse(x.responseText).fotos.forEach(function(c){FOTOS[c]="fotos/alm/"+c+".jpg?v=20261213";});}catch(e){}})();
+  if(x.status===200)JSON.parse(x.responseText).fotos.forEach(function(c){FOTOS[c]="fotos/alm/"+c+".jpg?v=20261213b";});}catch(e){}})();
 var FAM=FAMS[0],SUB="",MARCA="",TAM="",MI={};
 function guardar(){var o={};Object.keys(CAR).forEach(function(k){var p=PX[k];if(p)o[k]={c:k,n:p.nom,p:p.precio,kilo:!!p.kilo,cant:CAR[k]};});FTKCAR.setAlm(o);}
 
