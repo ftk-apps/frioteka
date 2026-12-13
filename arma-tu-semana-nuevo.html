@@ -942,8 +942,8 @@ function pintarSemana(m){
     (function(){var come=R.prom*R.platos,queda=P.total-come;return queda>=500?'<div class="t3 pzl"><div><span>🍽 Lo que comés esta semana</span><b>'+fmt(come)+'</b></div><div><span>🧊 Te queda guardado para la semana que viene</span><b>'+fmt(queda)+'</b></div></div>':'';})()+
     (R.F.length?'<details class="detc"><summary>🧊 ¿Qué te queda en el freezer después de cocinar los '+R.platos+' platos?</summary><div class="dcl">'+R.F.map(function(x){return '<div><span>✔ '+esc(x.txt)+'</span></div>';}).join("")+'</div></details>':'')+/* Banchi 13/12: plegado, se abre si quiere saber */
     '<div class="t3">'+esc(txtPlatos(R).replace(/^Son \d+ platos: /,""))+'</div>'+
-    '<div class="vs"><div><b>'+fmt(R.prom)+'</b><span>tu plato</span></div><div><b>'+fmt(VIANDA.min)+'–'+fmt(VIANDA.max).replace("$ ","")+'</b><span>una vianda de la zona</span></div>'+(R.dias?'<div><b>'+fmt(R.porDia)+'</b><span>por día</span></div><div><b>'+fmt(R.porPers)+'</b><span>por persona por día</span></div>':'')+'</div>'+
-    (R.ahorro>0?'<div class="t3">💚 Esta semana ahorrás <b>'+fmt(R.ahorro)+'</b> contra comprar viandas.</div>':'')+'</div>'+frzBanner()+
+    '<div class="vs"><div><b>'+fmt(R.prom)+'</b><span>tu plato</span></div>'+/* Banchi 13/12: sin comparar con viandas de la zona (no tenemos el precio seguro) */(R.dias?'<div><b>'+fmt(R.porDia)+'</b><span>por día</span></div><div><b>'+fmt(R.porPers)+'</b><span>por persona por día</span></div>':'')+'</div>'+
+    '</div>'+frzBanner()+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 8px"><button class="cam" data-tab="menu">🍽 Elijo yo qué comer</button><button class="cam" data-tab="pre">⚙️ Mis respuestas</button></div>';
   h+='<button class="nutb'+(ST.nut?" on":"")+'" id="bNut">'+(ST.nut?"Calorías y proteínas: se muestran (tocá para ocultar)":"¿Te interesan las calorías y proteínas?")+'</button>';
   if(ST.nut)h+='<div class="fils" id="cal">'+[[0,"Sin tope"],[500,"Hasta 500 kcal"],[600,"Hasta 600"],[700,"Hasta 700"],[850,"Hasta 850"]].map(function(x){return '<button class="fil'+(ST.cal===x[0]?" on":"")+'" data-cal="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><div class="meta" style="margin:0 4px 8px">Tope de calorías por comida. Cambia los platos de la semana.</div>';
@@ -1417,7 +1417,7 @@ function pvCard(){var u=ST.ult;if(!u)return "";var dd=Math.floor((Date.now()-u.f
   var plan=u.plan||[];
   function nombre(i){var x=plan.filter(function(s){return s.dia===i;})[0];return x?x.n:null;}
   if(dd>=15&&!ST.pv.vuelve)c={k:"vuelve",h:'👋 Hace rato que no armás tu semana. ¿Te animás a una receta nueva? Te tiro ideas.',b:'<button class="cam" data-ir="hoy">Ver ideas para hoy</button>'};
-  else if(dd>=7&&!ST.pv.fin)c={k:"fin",h:'🎉 Terminaste tu semana'+(u.ahorro>0?': ahorraste <b>'+fmt(u.ahorro)+'</b> contra comprar viandas':'')+'.'+(frzOn()?' Y te queda comida en el freezer.':''),b:'<button class="cam" id="bNuevoMismo">¿Te armo la próxima con eso?</button>'};
+  else if(dd>=7&&!ST.pv.fin)c={k:"fin",h:'🎉 Terminaste tu semana.'+(frzOn()?' Y te queda comida en el freezer.':''),b:'<button class="cam" id="bNuevoMismo">¿Te armo la próxima con eso?</button>'};
   else if(dd>=1&&dd<7){var ay=nombre((hi+6)%7);if(ay&&!ST.rating[ay]&&!ST.pv["r"+ay])c={k:"r"+ay,h:'⭐ ¿Cómo te salió <b>'+esc(ay)+'</b>? Puntualo:',b:'<div class="stars">'+[1,2,3,4,5].map(function(k){return '<button data-star="'+k+'" data-plato="'+esc(ay)+'">☆</button>';}).join("")+'</div>'};
     if(!c){var ma=plan.filter(function(s){return s.dia===(hi+1)%7;})[0];if(ma&&!ST.pv["f"+ma.n]){var pr=null;(PZ[(eligible(filtrosAbiertos()).filter(function(v){return v.n===ma.n;})[0]||{pro:""}).pro]||{ings:[]}).ings.some(function(g){var cc=g.o&&g.o[0].cs[0].c;if(cc&&PR[cc]&&PR[cc].src==="cong"){pr=lindo(PR[cc].n);return true;}});
       if(pr)c={k:"f"+ma.n,h:'🧊 Mañana toca <b>'+esc(ma.n)+'</b>: sacá '+esc(pr.toLowerCase())+' del freezer esta noche y pasalo a la heladera.',b:''};}}}

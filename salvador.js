@@ -17,7 +17,7 @@
     5:["explica","¿Tenés horno, air fryer, microondas? Te armo recetas que puedas hacer con lo que tenés."],
     6:["explica","Movés la barrita y te digo qué menú sale con esa plata. Lo que ves es lo que pagás en caja."],
     7:["ok","¡Listo! Este es tu menú. Tocá un plato para cambiarlo, sacarle algo o ver el paso a paso."],
-    8:["guino","Mirá: cada plato te sale {prom}. Una vianda en la zona sale entre {vmin} y {vmax} 😉"],
+    8:["guino","Mirá: cada plato te sale {prom} 😉"],
     9:["freezer","Lo que te sobra de los paquetes queda en el freezer. La semana que viene te armo el menú con eso y gastás menos."],
     10:["explica","Este es tu pedido, todo con código. Si ya tenés algo en casa, tocá \"Ya lo tengo\"."],
     11:["ok","¿Te gustó un plato? Guardalo en favoritos y te lo vuelvo a ofrecer."],
