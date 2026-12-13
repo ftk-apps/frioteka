@@ -969,7 +969,7 @@ function eyCoc(v){var o={},ps=v.p;
       if(/^PRE(03|04|05|13|14|16|26|27|28|32|33)$/.test(p))o.plancha=1;/* PRE03 a la mostaza también a la plancha (Banchi 13/12) */
       if(/^PRE(02|09|10|11|17|23|30)$/.test(p))o.braseado=1;if(COB_PRE.test(p))o.horno=1;}
     else if(z.t==="Plato completo"){var n=z.n.toLowerCase();if(/horno/.test(n))o.horno=1;if(/air fryer/.test(n))o.airfryer=1;if(/omelette|tortilla|plancha|ajillo|salteado/.test(n))o.plancha=1;if(/braseado|cacerola|guiso|cazuela/.test(n))o.braseado=1;}});
-  if(v.listo||(v.min||0)<=20)o.rapido=1;
+  if(v.listo||(v.min||0)<=20||(ps.some(function(p){return COB_PRE.test(p);})&&(v.min||0)<=30))o.rapido=1;/* Banchi 13/12: en 'rápido' la milanesa también va a la napolitana o a la suiza */
   /* Chef 12/12: cada proteína dice cómo se puede cocinar (columna "Cocción (Elijo yo)"); se respeta */
   var C=PZ[v.pro]&&PZ[v.pro].coc;if(C&&C.length){var M={"Al horno":"horno","Air fryer":"airfryer","A la plancha":"plancha","Braseado / olla":"braseado","Rápido":"rapido"},ok={};C.forEach(function(x){if(M[x])ok[M[x]]=1;});Object.keys(o).forEach(function(k){if(!ok[k])delete o[k];});}
   return o;}
