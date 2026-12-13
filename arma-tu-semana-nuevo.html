@@ -931,7 +931,9 @@ function platoCard(s,i,kind){var v=s.v,c=slotCost(s)*(kind==="e"?1:1);
   return '<div class="sw" data-sw="'+kind+'" data-i="'+i+'"><div class="swb r">🗑 Sacar</div>'+(kind==="p"?'<div class="swb l">Cambiar 🔄</div>':'')+'<div class="pl" data-slot="'+kind+i+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="meta">'+(kind==="e"?"Elegido · para "+s.pp+" persona"+(s.pp>1?"s":""):esc(s.com||""))+'</div><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,s)+
    '<div class="meta">'+(s.sobra?"Ya viene en el pedido de ayer · ":(v.min?"⏱ "+v.min+" min · ":""))+fmt(c)+' el plato (1 persona)'+aprox(v)+'</div>'+
    (kind==="e"?'<div class="ep"><button data-ep="'+i+'" data-d="-1">−</button><span>'+s.pp+' persona'+(s.pp>1?"s":"")+'</span><button data-ep="'+i+'" data-d="1">+</button><button class="sacar" data-saca="'+i+'">Sacar</button></div>':'<button class="cam" data-cam="'+i+'">🔄 Cambiar plato</button> <button class="cam" style="color:var(--gris);margin-left:10px" data-sacap="'+i+'">🗑 Sacar</button>'+
-   ((carneOf(v.p)==="Cerdo"||carneOf(v.p)==="Vaca")&&S.carnes.indexOf("Pollo")>=0&&S.dieta!=="veg"&&S.dieta!=="vgn"?' <button class="cam" data-apollo="'+i+'">¿No querés '+(carneOf(v.p)==="Cerdo"?"cerdo":"carne")+'? Te lo cambio por pollo</button>':''))+'</div></div></div>';}
+   ((carneOf(v.p)==="Cerdo"||carneOf(v.p)==="Vaca")&&S.carnes.indexOf("Pollo")>=0&&S.dieta!=="veg"&&S.dieta!=="vgn"?' <button class="cam" data-apollo="'+i+'">¿No querés '+(carneOf(v.p)==="Cerdo"?"cerdo":"carne")+'? Te lo cambio por pollo</button>':''))+
+   /* Banchi 13/12: en cada plato de la semana, también la bebida y el postrecito */
+   (vinoHtml(v)?'<details class="detc"><summary>🥤 Para tomar</summary>'+vinoHtml(v)+'</details>':'')+postreHtml(i+(kind==="e"?7:0))+'</div></div></div>';}
 function pintarSemana(m){
   var hayPlan=!!(ST.plan&&ST.plan.length);
   if(!hayPlan&&!ST.elig.length){m.innerHTML='<div class="vacio">Todavía no tenés platos.<br><br><button class="big" id="bIniQ">🍳 Armala vos</button><div style="height:10px"></div><button class="big sec" data-tab="menu">🍽 Elijo yo qué comer</button></div>';return;}
@@ -956,7 +958,6 @@ function pintarSemana(m){
   var dAnt=-1;
   if(ST.mvis==="lista"){if(hayPlan)h+='<div class="card" style="padding:6px 12px">'+ST.plan.map(function(s,i){return '<div class="li" data-slot="p'+i+'" style="cursor:pointer"><div class="x"><span class="meta">'+esc(DIAS[s.dia]+" · "+(s.com||""))+'</span><br>'+esc(s.v.n)+'</div><b style="white-space:nowrap">'+fmt(slotCost(s))+' ›</b></div>';}).join("")+'</div>';}
   else (ST.plan||[]).forEach(function(s,i){if(s.dia!==dAnt){var rk=ritmoDe(s.dia);h+='<div class="dlab">'+DIAS[s.dia]+(rk?' <span class="rtl">'+RT_TXT[rk][0]+'</span>':'')+'</div>'+(rk?'<div class="salvd"><span>👨‍🍳</span>'+esc(RT_TXT[rk][1])+'</div>':'');dAnt=s.dia;}h+=platoCard(s,i,"p");});
-  if(hayPlan)h+='<div class="card" style="padding:8px 14px">'+postreHtml()+'</div>';
   if(R.F.length){h+='<details class="card frzd" style="font-size:14px;font-weight:600"><summary>🧊 Lo que te queda en el freezer</summary>'+R.F.map(function(x){return '<div>• '+esc(x.txt)+' <span class="meta">cód. '+esc(x.c)+'</span></div>';}).join("")+'<div class="meta" style="margin-top:6px">Son congelados: no se tiran. La semana que viene te armo el menú con esto y gastás menos.</div></details>';}
   if(R.X.casi.length){h+='<div class="dlab">➕ Sumando una sola cosa, te sale otro plato</div>';
     R.X.casi.forEach(function(x,i){var pl2=R.platos+S.pers,t2=P.total+x.miss.cost;h+='<div class="pl" data-casi="'+i+'" role="button" tabindex="0" aria-label="Ver la receta de '+esc(x.v.n)+'" style="cursor:pointer">'+foto(x.v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(x.v.n)+'</div><div class="meta">Usás '+esc(lindo(PR[x.fk].n).replace(/\s+x\s*[\d.,]+\s*(kg|gr?|u|un)?\.?\s*$/i,"").toLowerCase())+' que te sobra y sumás '+esc(x.miss.i.toLowerCase())+' por '+fmt(x.miss.cost)+'. Pagás '+fmt(t2)+' y te salen '+pl2+' platos a '+fmt(t2/pl2)+' cada uno.</div><button class="cam" data-casi="'+i+'">Ver receta y sumarlo ›</button></div></div>';});}
@@ -1388,10 +1389,10 @@ function vinoDe(v){if(!v||v.kids||etDe(v,/Para chicos/))return null;var n=sinTil
   return null;}
 /* ---------- Postrecito (Banchi 13/12): de HELADOS Y POSTRES de congelados; solo sugerencia, se suma con un toque ---------- */
 var POSTRES=[["3311","Bombón escocés x8",8],["3319","Pote helado Sapé 3 chocolates 500 g",4],["3297","Torta helada Chocotorta",8],["3329","Frutillas bañadas en chocolate blanco",4],["3377","Pote Lamantovida sabor flan 300 g",2],["3385","Torta bomba de dulce de leche",8],["3313","Bombón suizo x8",8],["3320","Pote helado Sapé súper dulce de leche 500 g",4]];
-function postres(){var o=[];POSTRES.forEach(function(x){var p=PX[x[0]];if(!p||!(p.precioMinorista>0))return;if(!PR[x[0]])PR[x[0]]={n:x[1],p:p.precioMinorista,k:1,src:"cong",kilo:false,paso:0,cat:"HELADOS Y POSTRES"};o.push({c:x[0],n:x[1],p:p.precioMinorista,rinde:x[2]});});
-  var d=new Date().getDate();return o.length?o.slice(d%o.length).concat(o.slice(0,d%o.length)).slice(0,3):[];}
+function postres(off){var o=[];POSTRES.forEach(function(x){var p=PX[x[0]];if(!p||!(p.precioMinorista>0))return;if(!PR[x[0]])PR[x[0]]={n:x[1],p:p.precioMinorista,k:1,src:"cong",kilo:false,paso:0,cat:"HELADOS Y POSTRES"};o.push({c:x[0],n:x[1],p:p.precioMinorista,rinde:x[2]});});
+  var d=new Date().getDate()+(off||0)*3;return o.length?o.slice(d%o.length).concat(o.slice(0,d%o.length)).slice(0,3):[];}
 try{postres();}catch(e){}/* que PR tenga los postres desde el arranque (para el pedido) */
-function postreHtml(){var L=postres();if(!L.length)return "";
+function postreHtml(off){var L=postres(off);if(!L.length)return "";
   return '<details class="detc"><summary>🍨 ¿Un postrecito?</summary><div class="dcl">'+L.map(function(x){var ya=ST.plus&&ST.plus[x.c];return '<div><span>'+esc(x.n)+'<br><small class="meta">Alcanza para '+x.rinde+' · cód. '+x.c+'</small></span>'+(ya?'<b>✔ Sumado</b>':'<button class="cam" data-postre="'+x.c+'">Sumalo '+fmt(x.p)+'</button>')+'</div>';}).join("")+'</div></details>';}
 /* Banchi 13/12: "Para tomar" con alcohol (vino, solo mayores de 18) y sin alcohol (Terma, soda, agua con gas) */
 function vinoHtml(v){var w=vinoDe(v),soloChicos=S.chicos>=S.pers&&S.pers>0,p=w?VINOS[w.k]:null,pr=p&&PR[p.c];
