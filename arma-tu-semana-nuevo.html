@@ -487,6 +487,7 @@ function variant(c,F){
   var ps=c.p.slice(),drop={},name=c.n;(c.drop||[]).forEach(function(d){drop[d]=1;});
   if(ps.some(function(p){return FUERA_P[p];}))return null;
   if(FUERA_N[c.n])return null;
+  if(/con papas [^,]*? y (brócoli|revuelto de chauchas)$/i.test(c.n))return null; /* Banchi 13/12: las papas no van con brócoli ni chauchas */
   if(ps.some(function(p){return !PZ[p]||PZ[p].sinPrecio;}))return null;
   if(c.kids&&!F.kids&&!/^PIC/.test(ps[0]))return null;/* formitas de merluza: solo si hay chicos o en picadas */
   if(F.carnes.indexOf(carneOf(ps))<0)return null;
