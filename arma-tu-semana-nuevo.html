@@ -1094,7 +1094,7 @@ function eyCard(v){var FP0=fondoPlato(v);var i=eligEn(v.n),pr=promoDe(v);
   return '<div class="pl'+FP0.c+'" data-ver="'+esc(v.n)+'"'+FP0.s+'>'+FP0.i+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,null)+(pr?'<div class="chips"><span class="chip g">🎉 Va con Combo Salvador: '+esc(pr)+'</span></div>':'')+
     '<div class="meta">'+(v.min?"⏱ "+v.min+" min · ":"")+'<span style="color:var(--rojo)">Ver receta ›</span>'+aprox(v)+'</div>'+
     /* Banchi 13/12: como en ¿Qué comemos hoy?: antes de sumarlo ves qué pagás, qué comés, qué te queda y el detalle de compra */
-    (function(){try{var x=precioPlato(v,i>=0?ST.elig[i].pp:(S.pers||2));return '<div class="trio precio" style="margin-top:6px">'+precioTxt(x)+'</div>'+(vinoHtml(v)?'<details class="detc"><summary>🥤 Para tomar</summary>'+vinoHtml(v)+'</details>':'')+postreHtml();}catch(e){return '<div class="meta"><b>'+fmt(v.cmin)+'</b> el plato (1 persona)</div>';}})()+
+    (function(){try{var x=i>=0?precioPlato(v,ST.elig[i].pp,ST.elig[i]):precioPlato(v,S.pers||2,(RECV&&RECV.s&&RECV.s.v.n===v.n)?RECV.s:null);return '<div class="trio precio" style="margin-top:6px">'+precioTxt(x)+'</div>'+(vinoHtml(v)?'<details class="detc"><summary>🥤 Para tomar</summary>'+vinoHtml(v)+'</details>':'')+postreHtml();}catch(e){return '<div class="meta"><b>'+fmt(v.cmin)+'</b> el plato (1 persona)</div>';}})()+
     (i>=0?'<div class="ep"><button data-ep="'+i+'" data-d="-1">−</button><span>'+ST.elig[i].pp+' persona'+(ST.elig[i].pp>1?"s":"")+'</span><button data-ep="'+i+'" data-d="1">+</button><button class="sacar" data-saca="'+i+'">Sacar</button></div>':'<button class="quiero" data-quiero="'+esc(v.n)+'">＋ Sumar al pedido</button>')+'</div></div>';}
 function eySugHtml(L){return '<div class="dlab">⭐ Salvador te sugiere <span style="text-transform:none;font-weight:700">· deslizá</span></div><div class="sugs">'+L.map(function(v){var i=eligEn(v.n),pr=promoDe(v);
   return '<div class="sug" data-ver="'+esc(v.n)+'">'+foto(v,"ph")+(pr?'<span class="chip g">🎉 Combo Salvador</span>':'')+'<div class="nm">'+esc(v.n)+'</div><div class="meta"><b>'+fmt(v.cmin)+'</b> el plato</div>'+
@@ -1163,6 +1163,8 @@ function pintarReceta(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,k
    '<div style="display:flex;gap:8px;margin:0 2px 10px;flex-wrap:wrap"><button class="cam" id="bFav">'+(fv?"❤️ Me gusta (guardado)":"🤍 Me gustó, guardalo")+'</button>'+(ps?'<button class="cam" id="bCook">👩‍🍳 Hoy cocinás esto</button>':'')+'</div>'+
    (taccOn()?'<div class="aviso">🌾 Sin TACC: cociná con utensilios limpios, sin mezclar con harinas.</div>':'')+
    '<div class="kpis"><div class="kpi"><b>'+(v.min||"—")+'</b><span>minutos</span></div><div class="kpi"><b>'+fmt(slotCost(s)).replace("$ ","$")+'</b><span>el plato (1 persona)'+aprox(v)+'</span></div><div class="kpi"><b>'+String(Math.round(mult*10)/10).replace(".",",")+'</b><span>porciones</span></div><div class="kpi"><b>'+fmt(slotCost(s)*mult).replace("$ ","$")+'</b><span>los '+String(Math.round(mult*10)/10).replace(".",",")+' platos</span></div></div>';
+  /* Banchi 13/12: en la receta también, qué pagás; cambia al momento si sacás un ingrediente (no en los platos de la semana: ahí se compra todo junto) */
+  if(kind!=="p"){try{h+='<div class="card trio precio">'+precioTxt(precioPlato(v,mult,s))+'</div>';}catch(e){}}
   h+='<div class="card"><h3>Ingredientes</h3><div class="meta" style="margin:-4px 0 6px">Cantidades para '+String(Math.round(mult*10)/10).replace(".",",")+' porciones. Podés sacar cualquier ingrediente o cambiar la marca.</div>';
   v.p.forEach(function(p){var z=PZ[p];h+='<div class="pz">'+esc(z.t)+': '+esc(z.n)+'</div>';
     ings(v).filter(function(x){return x.p===p;}).forEach(function(x){
@@ -1331,7 +1333,7 @@ function hoyOrden(){return HOY.ti==="ratito"?["sencillo","apuro","pasta","chicos
 function azarPeso(L,extra){var w=L.map(function(v){return (1+Math.max(0,v.gusto||0)*0.6+(ST.fav.indexOf(v.n)>=0?1.5:0))*(extra?extra(v):1);}),t=w.reduce(function(a,b){return a+b;},0),r=Math.random()*t;
   for(var i=0;i<L.length;i++){r-=w[i];if(r<=0)return L[i];}return L[L.length-1];}
 /* cuánto pagás, cuánto comés y qué te queda, para un plato y N personas (¿Qué comemos hoy? y Elijo yo) */
-function precioPlato(v,pp){var s={v:v,sel:{},off:defOff(v),_pp:pp};paqueteJusto(null,[s]);
+function precioPlato(v,pp,s0){/* s0: lo que el cliente sacó o cambió en la receta (Banchi 13/12: si saca la leche, baja lo que paga) */var s={v:v,sel:s0?s0.sel:{},off:s0?s0.off.slice():defOff(v),_pp:pp};paqueteJusto(null,[s]);
     var m=usoDe(s,pp),t=pedM(m),uno=usoDe(s,1),L=[],C=[],rinde=Infinity;
     for(var c in m){if(excl(c)||!PR[c])continue;var b=compraTot(c,m[c]),q=b-m[c];C.push({t:paqTxt(c,m[c]),p:pc(c,b)});
       if(uno[c]>0)rinde=Math.min(rinde,Math.floor(b/uno[c]+1e-6));
@@ -1361,7 +1363,7 @@ function pintarHoy(m,pie){$("tit").innerHTML="¿Qué comemos hoy?<small>FRIOTEKA
   var O=hoyOpciones(),dest=hoyOrden()[0];
   if(!O.length)h+='<div class="vacio">Con tus respuestas no encontré platos para hoy. Probá cambiando algo en ⚙️ Mis respuestas.</div>';
   else h+='<div class="salvd"><span>👨‍🍳</span>'+esc(dest==="tiempo"?"¿Tenés tiempo? Te propongo algo para disfrutar cocinando, y otras 4 ideas.":dest==="sencillo"?"Con un ratito te alcanza: te dejo primero algo sencillo, y otras 4 ideas.":"Te tiro 5 ideas para hoy. La primera te saca del apuro.")+'</div>';
-  O.forEach(function(r){var v=r.v,x=v._hoy,P=HOY_PERF[r.k],ds=r.k===dest;
+  O.forEach(function(r){var v=r.v,x=(RECV&&RECV.s&&RECV.s.v.n===v.n)?precioPlato(v,v._hoy.pp,RECV.s):v._hoy,P=HOY_PERF[r.k],ds=r.k===dest;
     /* Banchi 13/12: de fondo, la foto del plato grande y difuminada, para que la tarjeta tenga textura */
     var fb=mitDe(v)&&D2.mit?mitUrl(v,0):fotoUrl(v),fb2=mitDe(v)&&D2.mit?mitUrl(v,1):null;
     h+='<div class="pl hoyc'+(ds?" dest":"")+(fb?' hoyf':'')+'" data-ver="'+esc(v.n)+'"'+(fb?' style="--fb:url('+fb+')'+(fb2?';--fb2:url('+fb2+')':';--fb2:url('+fb+')')+'"':'')+'>'+(fb?'<i class="hoyfa" aria-hidden="true"></i><i class="hoyfb" aria-hidden="true"></i>':'')+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="perf">'+P[0]+' '+esc(P[1])+'</div><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,null)+
