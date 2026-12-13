@@ -7,6 +7,9 @@ f,mf=sys.argv[1],sys.argv[2]
 D=json.load(open(f));M=json.load(open(mf));P=D['pieces']
 pasta=lambda p:p.startswith('PAS') or p=='BAS08' or 'polenta' in P[p]['n'].lower()
 L=sorted(set(M['P'].values())|set(M['G'].values()));I={s:i for i,s in enumerate(L)};n=0
+# Banchi 13/12: se dice "arroz blanco con chauchas", no "arroz blanco y revuelto de chauchas"
+for c in D['combos']:
+  c['n']=c['n'].replace('arroz blanco y revuelto de chauchas','arroz blanco con chauchas')
 for c in D['combos']:
   c.pop('m',None);ps=c['p'];nm=c['n']
   if any(pasta(p) for p in ps):continue
