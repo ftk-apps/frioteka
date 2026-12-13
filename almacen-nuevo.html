@@ -196,7 +196,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 var D={productos:[],fecha:""};
 (function(){try{var x=new XMLHttpRequest();x.open("GET","almacen.json?v="+Date.now(),false);x.send();if(x.status===200){D=JSON.parse(x.responseText);try{localStorage.setItem("ftkAlmDat",x.responseText);}catch(e){}}}catch(e){}
   if(!D.productos.length){try{D=JSON.parse(localStorage.getItem("ftkAlmDat"))||D;}catch(e){}}})();
-var PRODS=D.productos.filter(function(p){return !p.soloGestion&&p.precio>0;});
+var PRODS=D.productos.filter(function(p){return !p.soloGestion&&!p.fuera&&p.precio>0;});
 var PX={};PRODS.forEach(function(p){PX[p.cod]=p;});
 var SINTACC="Sin TACC";
 var FAMS=(D.familias||[]).filter(function(f){return PRODS.some(function(p){return p.fam===f;});});

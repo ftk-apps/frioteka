@@ -11,7 +11,7 @@
   var ALM=null;
   function alm(){if(ALM)return ALM;ALM={};
     try{var x=new XMLHttpRequest();x.open("GET","almacen.json?v="+Date.now(),false);x.send();
-      if(x.status===200)JSON.parse(x.responseText).productos.forEach(function(p){ALM[p.cod]=p;});}catch(e){}
+      if(x.status===200)JSON.parse(x.responseText).productos.forEach(function(p){if(!p.fuera)ALM[p.cod]=p;});}catch(e){}
     return ALM;}
   function lindo(n){return String(n).toLowerCase().replace(/^paq\.?\s*/,"").replace(/\b\w/,function(c){return c.toUpperCase();});}
   /* componente: c = código, q = cantidad. Primero congelados; almacén se carga solo si hace falta */

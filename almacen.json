@@ -3388,7 +3388,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"fuera": true
 },
 {
 "cod": "7798138551596",
@@ -3415,7 +3416,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"fuera": true
 },
 {
 "cod": "7798138551558",
@@ -3873,7 +3875,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "29/11/2026"
+"fecha": "29/11/2026",
+"fuera": true
 },
 {
 "cod": "7797470004586",
@@ -4115,7 +4118,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"fuera": true
 },
 {
 "cod": "7798316700808",
@@ -4143,7 +4147,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"fuera": true
 },
 {
 "cod": "7797470004562",
@@ -4156,7 +4161,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"fuera": true
 },
 {
 "cod": "7797470004715",
@@ -4169,7 +4175,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"fuera": true
 },
 {
 "cod": "7797470005491",
@@ -4182,7 +4189,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"fuera": true
 },
 {
 "cod": "7797470005514",

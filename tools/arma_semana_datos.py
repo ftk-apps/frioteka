@@ -200,7 +200,7 @@ for c in D["combos"]:
 alm = {}
 usados = set(D["prods"])  # solo el almacén que usan las recetas (archivo más liviano)
 for p in json.load(open(almacen, encoding="utf-8"))["productos"]:
-    if p.get("precio", 0) > 0 and str(p["cod"]) in usados:
+    if p.get("precio", 0) > 0 and not p.get("fuera") and str(p["cod"]) in usados:
         alm[str(p["cod"])] = {"n": p["nom"], "p": float(p["precio"]), "f": p.get("fecha", ""), "kilo": bool(p.get("kilo")), "app": "Sí"}
 # Chef 05/12 (CHEF-0027, OK de Banchi): polentas y leche Plenty sin precio en las apps -> precio de RECETAS "a confirmar"
 #   hasta que Precios almacén las dé de alta. Ningún otro producto lleva precio propio.
