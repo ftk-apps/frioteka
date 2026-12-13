@@ -317,6 +317,8 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
 (function(){try{var z=PZ.PAS02;if(!z||PR["7798138555518"]||!window.FTKCOMBOS)return;var lu=FTKCOMBOS.comp("7790070336385",1);if(!(lu&&lu.p>0))return;
   PR["7790070336385"]={n:"Fideos Lucchetti Spaguetti x 500 g",p:lu.p,k:500,src:"alm",kilo:false,paso:0,cat:"ALMACÉN"};
   z.ings.forEach(function(g){if(g.o&&g.o.some(function(o){return o.cs[0].c==="7798138555518";}))g.o.push({nv:"Lucchetti",cs:[{c:"7790070336385",q:g.o[0].cs[0].q}]});});}catch(e){}})();
+/* Banchi 13/12: el filet de boga viene en piezas de ~1 kg: se compra la pieza entera (lo que no se come queda en el freezer) */
+(function(){if(PR["1700"])PR["1700"].paso=1000;})();
 /* Banchi 13/12: el pacú despinado es un medio pacú por persona (~400 g), no 200 g. Se saca cuando Chef recargue RECETAS */
 (function(){var z=PZ.PRO32;if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1714"||c.c==="1728")c.q=Math.max(c.q,400);});});});})();
 /* Banchi 13/12: puré mixto como opción en todos los platos que van con puré de papa. El puré instantáneo usa las mismas marcas que el puré de papa (BAS09) */
