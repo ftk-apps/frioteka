@@ -1022,7 +1022,7 @@ function eyPaso(E){var ord=eyOrden(),L=eyPool(E);
 function eyRecom(L,k){var c={};L.filter(function(v){return eyCoc(v)[k];}).forEach(function(v){c[v.pro]=(c[v.pro]||0)+1;});
   return Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,2).map(function(p){return minus(PZ[p].n.replace(/\s*\(.*\)$/,""));});}
 /* Combo Salvador: platos que llevan productos de una promo o un combo */
-var PROMO_C=null;function promoDe(v){if(!PROMO_C){PROMO_C={};try{var F=window.FTKCOMBOS;if(F)F.PROMOS.concat(F.COMBOS).forEach(function(x){x.l.forEach(function(r){if(/^\d{4}$/.test(String(r[0])))PROMO_C[String(r[0])]=x.n;});});}catch(e){}}
+var PROMO_C=null;function promoDe(v){if(!PROMO_C){PROMO_C={};try{var F=window.FTKCOMBOS;if(F)F.PROMOS.concat(F.COMBOS).forEach(function(x){x.l.forEach(function(r){if(/^\d{4}$/.test(String(r[0])))PROMO_C[String(r[0])]=x.n+(x.pp?' (para '+x.pp+')':'');});});}catch(e){}}
   var u=usoDe({v:v,sel:{},off:defOff(v)},1);for(var c in u)if(PROMO_C[c])return PROMO_C[c];return null;}
 var EY_SUG=null;
 function eySugeridos(E){var q=eyVal("q"),key=(q||"")+"|"+E.length;if(EY_SUG&&EY_SUG.key===key)return EY_SUG.o;
@@ -1453,7 +1453,7 @@ porHash();limpiarHash();window.addEventListener("hashchange",function(){if(porHa
   var L=FTKCOMBOS.PROMOS.map(function(d){var pc=FTKCOMBOS.precio(d);return pc?{d:d,pc:pc}:null;}).filter(Boolean);
   if(!L.length)return;
   var V=window.FTKNAV?FTKNAV.V:"";
-  var it=L.map(function(x){return '<a href="combos-nuevo.html?v='+V+'#'+x.d.id+'">'+x.d.e+' '+esc(x.d.n)+' · '+fmt(x.pc.p)+(x.pc.est?' <i>estimado</i>':'')+'</a>';}).join("");
+  var it=L.map(function(x){return '<a href="combos-nuevo.html?v='+V+'#'+x.d.id+'">'+x.d.e+' '+esc(x.d.n)+(x.d.pp?' · para '+x.d.pp:'')+' · '+fmt(x.pc.p)+(x.pc.est?' <i>estimado</i>':'')+'</a>';}).join("");
   fr.innerHTML='<div class="fz">'+it+'<span class="dup" aria-hidden="true">'+it.replace(/<a /g,'<a tabindex="-1" ')+'</span></div>';
   fr.dataset.ok=1;fr.hidden=VISTA==="cocina";
   /* velocidad pareja (unos 35 px por segundo), sin importar cuántas promos haya */
