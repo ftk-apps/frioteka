@@ -537,8 +537,8 @@ function variant(c,F){
   if(!ps.every(function(p){var x=apOf(p);return !x||x.some(function(y){return F.apar.indexOf(y)>=0;});}))return null;
   if(F.frei&&!ps.some(function(p){var x=apOf(p);return x&&x.indexOf("Freidora")>=0;}))return null;
   v.min=Math.max.apply(null,ps.map(function(p){return PZ[p].min||0;}));
-  /* Chef 13/12 (próxima carga): pacú al horno 20 min, no los 40 del horno genérico. Se saca cuando Chef recargue RECETAS */
-  if(ps.indexOf("PRO32")>=0&&ps.indexOf("PRE01")>=0)v.min=Math.max(20,Math.max.apply(null,ps.filter(function(p){return p!=="PRE01";}).map(function(p){return PZ[p].min||0;})));
+  /* Banchi 13/12: pescado al horno (pacú, filet de merluza, tararira, boga) tarda poco: 15 min; el plato tarda lo que la guarnición si es más. Se saca cuando Chef recargue RECETAS */
+  if(ps.indexOf("PRE01")>=0&&ps.some(function(p){return /^PRO(16|32|33|34)$/.test(p);}))v.min=Math.max(15,Math.max.apply(null,ps.filter(function(p){return p!=="PRE01";}).map(function(p){return PZ[p].min||0;})));
   if(F.rap&&v.min>30)return null;
   if(F.poco&&!(listo||v.min<20))return null;/* 11.12 poco tiempo: menos de 20 min o listo para calentar */
   v.cmin=costOf(v,{},"min");v.cmax=costOf(v,{},"max");
