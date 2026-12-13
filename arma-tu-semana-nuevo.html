@@ -1349,7 +1349,7 @@ function pintarHoy(m,pie){$("tit").innerHTML="¿Qué comemos hoy?<small>FRIOTEKA
   O.forEach(function(r){var v=r.v,x=v._hoy,P=HOY_PERF[r.k],ds=r.k===dest;
     h+='<div class="pl hoyc'+(ds?" dest":"")+'" data-ver="'+esc(v.n)+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="perf">'+P[0]+' '+esc(P[1])+'</div><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,null)+
     '<div class="trio precio">'+precioTxt(x)+'</div>'+
-    (r.k!=="chicos"&&vinoHtml(v)?'<details class="detc"><summary>🍷 Para tomar</summary>'+vinoHtml(v)+'</details>':'')+/* Banchi 12/12: también plegado */
+    (r.k!=="chicos"&&vinoHtml(v)?'<details class="detc"><summary>🥤 Para tomar</summary>'+vinoHtml(v)+'</details>':'')+/* Banchi 12/12: también plegado */
     '<button class="quiero" data-quierohoy="'+esc(v.n)+'">＋ Lo quiero</button></div></div>';});
   if(O.length)h+='<button class="cam" id="bOtrasHoy" style="margin:4px">🔀 Otras ideas</button>';
   m.innerHTML=h;}
@@ -1373,8 +1373,11 @@ function vinoDe(v){if(!v||v.kids||etDe(v,/Para chicos/))return null;var n=sinTil
   if(c==="Pollo"||/crema|cuatro quesos|salsa blanca|tarta/.test(n))return {k:"rosado",t:"un blanco o un rosado suave (Chardonnay o rosado)"};
   if(c==="Cerdo")return {k:"tinto",t:"un tinto Malbec"};
   return null;}
-function vinoHtml(v){var w=vinoDe(v);if(!w||S.chicos>=S.pers&&S.pers>0)return "";var p=VINOS[w.k],pr=p&&PR[p.c];
-  return '<div class="vino">🍷 Para acompañar te sugiero '+esc(w.t)+'.'+(pr?' <button class="cam" data-vino="'+esc(p.c)+'">Sumalo '+fmt(pr.p)+'</button>':'')+'<small>Solo para mayores de 18.</small></div>';}
+/* Banchi 13/12: "Para tomar" con alcohol (vino, solo mayores de 18) y sin alcohol (Terma, soda, agua con gas) */
+function vinoHtml(v){var w=vinoDe(v),soloChicos=S.chicos>=S.pers&&S.pers>0,p=w?VINOS[w.k]:null,pr=p&&PR[p.c];
+  var sin=w&&w.k==="blanco"?"agua con gas con limón o un Terma pomelo con soda":"un Terma con soda bien frío o agua con gas con limón";
+  return '<div class="vino">'+(w&&!soloChicos?'<div>🍷 <b>Con alcohol:</b> '+esc(w.t)+'.'+(pr?' <button class="cam" data-vino="'+esc(p.c)+'">Sumalo '+fmt(pr.p)+'</button>':'')+' <small>Solo para mayores de 18.</small></div>':'')+
+    '<div style="margin-top:6px">🥤 <b>Sin alcohol:</b> '+esc(sin)+'.</div></div>';}
 
 /* ---------- Hoy cocinás esto: pasos grandes, un consejo por paso (V2 7.2 y 7.6) ---------- */
 function pintarCocina(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,ps=pasosDe(v);if(!ps){irSheet("receta");return;}
