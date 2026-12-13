@@ -253,6 +253,7 @@ body{background:var(--bg)}
 .franja a i{font-style:normal;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.55);border-radius:999px;padding:1px 6px}
 @keyframes franja{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.franja{overflow-x:auto;scrollbar-width:none}.franja::-webkit-scrollbar{display:none}.franja .fz{animation:none}.franja .fz .dup{display:none}}
+.mitad{position:relative}.mitad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mitad .mia{clip-path:inset(0 50% 0 0)}.mitad .mib{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 54%);mask-image:linear-gradient(90deg,transparent 46%,#000 54%)}
 .salvph{background:#FBEDEA}.salvph img{object-fit:contain!important;padding:6%}
 </style>
 </head>
@@ -517,7 +518,7 @@ function variant(c,F){
   if(ps.length===1&&/^MAR0[89]$/.test(ps[0]))return null;
   if(ps.indexOf("PRE27")>=0&&!gu.length)return null;
   if(gu.length===1&&gu[0]==="VER02")return null;
-  var v={n:name,base:c.n,f:c.f||null,p:ps,drop:drop,rec:!!c.rec,keto:F.keto,pro:(PZ[ps[0]].t==="Salsa"&&ps[1])?ps[1]:ps[0],r:c.r||null,listo:listo,es:c.es||[],kids:!!c.kids};
+  var v={n:name,base:c.n,f:c.f||null,m:(name===c.n&&c.m)||null,p:ps,drop:drop,rec:!!c.rec,keto:F.keto,pro:(PZ[ps[0]].t==="Salsa"&&ps[1])?ps[1]:ps[0],r:c.r||null,listo:listo,es:c.es||[],kids:!!c.kids};
   if(F.sinVeg&&carneOf(ps)==="Vegetariano"&&tipoDe(v)==="cocinar")return null;
   var nut=nutOf(v,null);v.kcal=nut[0];v.prot=nut[1];
   if(F.tacc&&!ps.every(function(p){return PZ[p].tacc;}))return null;
@@ -804,13 +805,16 @@ function famFoto(n){var i=n.indexOf(" con ");if(i<0)return null;var r=n.slice(i+
 var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k&&!FOTO_FAM[k])FOTO_FAM[k]=FOTO_MENU[n];});
 /* Chef 12/12: las fotos van agrupadas por lo que se ve en el plato (CHEF\FOTOS_AGRUPADAS.xlsx): cada plato trae su N° de foto (v.f)
    y D2.fotos dice qué archivo tiene ese N°. Si hay más de una, se elige siempre la misma para el mismo plato. Sin foto: Salvador. */
-function fotoUrl(v){var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
+function fotoUrl(v){var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return v.m&&D2.mit?"img/mitades/"+D2.mit[v.m[1]]+".jpg":null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg",rapido:"img/menus/omelette-de-queso.jpg"},
   fam:{arroz:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",papas:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",pure:"img/menus/pollo-a-la-mostaza-con-pure-cremoso.jpg",ensalada:"img/menus/medallones-de-boga-con-ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/menus/medallones-de-merluza-con-revuelto-de-brocoli.jpg"}};
 function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
   return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
-function foto(v,cl){var fm=fotoUrl(v);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
+/* Banchi 12-13/12: plato en dos mitades — mitad izquierda del principal + mitad derecha de la guarnición (fotos normalizadas en img/mitades/) */
+function mitUrl(v,i){return v.m&&D2.mit?"img/mitades/"+D2.mit[v.m[i]]+".jpg":null;}
+function foto(v,cl){if(v.m&&D2.mit)return '<div class="'+cl+' mitad"><img class="mia" src="'+mitUrl(v,0)+'" alt="" loading="lazy"><img class="mib" src="'+mitUrl(v,1)+'" alt="" loading="lazy"></div>';
+  var fm=fotoUrl(v);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
   /* plato todavía sin foto: Salvador cocinando (Chef 12/12: nunca un hueco vacío) */
   return '<div class="'+cl+' salvph"><img src="img/salvador/chef-cocina.webp" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';}
 function chipsPlato(v,s){var h='<div class="chips">';if(s&&s.sc)h+='<span class="chip">😌 Día sin cocinar</span>';if(s&&s.doble)h+='<span class="chip">🍲 Porción doble: lo que sobra va al freezer</span>';if(s&&s.sobra)h+='<span class="chip">😌 Sobró de ayer: solo calentás</span>';if(v.listo)h+='<span class="chip">🔥 Plato listo, solo calentar</span>';if(v.rec)h+='<span class="chip">⭐ Te la recomiendo</span>';if(v.keto)h+='<span class="chip g">Keto</span>';
