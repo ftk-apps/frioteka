@@ -166,7 +166,9 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
 .op.dif{position:relative;overflow:hidden;isolation:isolate;min-height:74px;border:0;box-shadow:0 2px 10px rgba(0,0,0,.10);font-size:16px;opacity:0;animation:entIn .45s cubic-bezier(.2,.8,.2,1) forwards}
 .op.dif::before{content:"";position:absolute;inset:-8%;z-index:-2;background:var(--foto) 80% center/cover no-repeat;transition:transform .4s}
 .op.dif::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff 0%,#fff 30%,rgba(255,255,255,.7) 55%,rgba(255,255,255,0) 95%)}
-.op.dif:active::before{transform:scale(1.15)}.op.dif:active{transform:scale(.96)}
+.op.dif:active::before{transform:scale(1.15)}
+.difL::before{transform:scaleX(-1);background-position:20% center}.difL:active::before{transform:scaleX(-1) scale(1.15)}
+.dif.on{box-shadow:0 0 0 3px var(--rojo),0 4px 14px rgba(217,8,18,.2)}.dif.on>span:last-child::after{content:"  ✓";color:var(--rojo);font-weight:900}.op.dif:active{transform:scale(.96)}
 .op.dif:nth-child(2){animation-delay:.05s}.op.dif:nth-child(3){animation-delay:.1s}.op.dif:nth-child(4){animation-delay:.15s}.op.dif:nth-child(5){animation-delay:.2s}.op.dif:nth-child(6){animation-delay:.25s}
 @media (prefers-reduced-motion:reduce){.op.dif{animation:none;opacity:1}}
 .ini .e{display:none}.ini>span:not(.ir){max-width:60%}
@@ -315,6 +317,12 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
 (function(){try{var z=PZ.PAS02;if(!z||PR["7798138555518"]||!window.FTKCOMBOS)return;var lu=FTKCOMBOS.comp("7790070336385",1);if(!(lu&&lu.p>0))return;
   PR["7790070336385"]={n:"Fideos Lucchetti Spaguetti x 500 g",p:lu.p,k:500,src:"alm",kilo:false,paso:0,cat:"ALMACÉN"};
   z.ings.forEach(function(g){if(g.o&&g.o.some(function(o){return o.cs[0].c==="7798138555518";}))g.o.push({nv:"Lucchetti",cs:[{c:"7790070336385",q:g.o[0].cs[0].q}]});});}catch(e){}})();
+/* Banchi 13/12: puré mixto como opción en todos los platos que van con puré de papa. El puré instantáneo usa las mismas marcas que el puré de papa (BAS09) */
+(function(){try{var a=PZ.BAS14,b=PZ.BAS09;if(!a||!b)return;var pb=null;b.ings.forEach(function(g){if(/pur/i.test(g.i))pb=g;});
+  if(pb)a.ings.forEach(function(g){if(/pur/i.test(g.i)){var ya={};g.o.forEach(function(o){ya[o.cs[0].c]=1;});pb.o.forEach(function(o){if(!ya[o.cs[0].c])g.o.push(JSON.parse(JSON.stringify(o)));});}});
+  var mi=D2.mit?D2.mit.indexOf("pure-mixto"):-1,hay={};D2.combos.forEach(function(c){hay[c.n]=1;});
+  D2.combos.slice().forEach(function(c){if(c.p.indexOf("BAS09")<0||c.n.indexOf("puré de papa")<0)return;var n=c.n.replace("puré de papa","puré mixto");if(hay[n])return;
+    var x=JSON.parse(JSON.stringify(c));x.n=n;x.p=c.p.map(function(p){return p==="BAS09"?"BAS14":p;});if(c.m&&mi>=0){x.m=[c.m[0],mi];delete x.f;}if(x.r==="BAS09")x.r="BAS14";D2.combos.push(x);hay[n]=1;});}catch(e){}})();
 /* regla 3.9: solo opciones con precio; si un ingrediente queda sin ninguna: despensa → "tenés que tener en casa", si no, la pieza no sale */
 var DESP_RE=/(^|\s)SAL (FINA|GRUESA|ENTREFINA)|^SAL\b|ACEITE|LA CANASTA|CALDO|AZ[UÚ]CAR|MAYONESA|KETCHUP|MOSTAZA|SALSA DE SOJA|PAN RALLADO|^HAR(\.|INA)/;
 Object.keys(PZ).forEach(function(id){var z=PZ[id];(z.ings||[]).forEach(function(g){if(g.casa||!g.o)return;
@@ -813,7 +821,9 @@ function fotoUrl(v){var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg",rapido:"img/menus/omelette-de-queso.jpg"},
   fam:{arroz:"img/mitades/arroz-blanco.jpg",papas:"img/mitades/papas-finitas.jpg",pure:"img/mitades/pure-de-papa.jpg",ensalada:"img/mitades/ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/mitades/revuelto-de-brocoli.jpg"}};
-function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
+/* Banchi 13/12: en "¿Cómo lo cocinás?", el corte y "¿Le sumás algo arriba?" se ve el principal (mitad izquierda); en las guarniciones, la guarnición */
+var OPC_PRI={coc:1,pro:1,cob:1,sal:1},OPC_GUA={fam:1,g:1,arz:1};
+function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=OPC_PRI[k]&&mitDe(v)?mitUrl(v,0):OPC_GUA[k]&&mitDe(v)?mitUrl(v,1):fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
   return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
 /* Banchi 12-13/12: plato en dos mitades — mitad izquierda del principal + mitad derecha de la guarnición (fotos normalizadas en img/mitades/) */
 /* platos guardados de antes (semana ya armada) no traen v.m: se busca por nombre */
@@ -1099,7 +1109,7 @@ function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<d
     if(EY.length===1&&q!=="pastas"){var S6=eySugeridos(E);if(S6.length)h+=eySugHtml(S6);}
     h+='<div class="q" style="margin-top:10px"><h2>'+tt+'</h2><div class="sub">'+st.s+'</div></div><div class="opts'+(P.o.length>3?" g2":"")+'">'+
       P.o.map(function(o){var sub="";/* Banchi 12/12: sin "N platos" (dato interno) */if(P.k==="pro"&&q==="pastas"){sub=o[0]==="polenta"?"Con salsa":PASTA_FRESCA.test(o[0])?"Fresca, congelada":"Seca";}if(P.k==="coc"){var r=eyRecom(P.L,o[0]);if(r.length)sub='👨‍🍳 '+lista(r);}
-        var fo=fotoOpc(P.k,o[0],P.L);if(fo)return '<button class="op mini dif" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'" style="--foto:url('+fo+'?v=1)"><span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
+        var fo=fotoOpc(P.k,o[0],P.L);if(fo)return '<button class="op mini dif'+(OPC_PRI[P.k]&&/\/mitades\//.test(fo)?' difL':'')+'" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'" style="--foto:url('+fo+'?v=1)"><span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
         return '<button class="op mini" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'">'+(o[1]?'<span class="e">'+o[1]+'</span>':'')+'<span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';}).join("")+'</div>';}
   else{var L=P.L.slice().sort(function(a,b){return (b.rec-a.rec)||(a.cmin-b.cmin);});
     if(eyVal("arx")!=null){var NN=arxPlatos(P.L,String(eyVal("arx")).split(",").filter(Boolean)),EE=eligible(filtros(true));L=EE.filter(function(v){return NN.indexOf(v.n)>=0;});}
