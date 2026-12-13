@@ -213,8 +213,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾",
+"info": "extra calcio con colágeno (flexibilidad y movimiento) · porción 200 ml (1 vaso) · 86 kcal · 9,5 g carb. · 7,7 g prot."
 },
 {
 "cod": "7790742333605",
@@ -226,8 +228,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾",
+"info": "✓ 0% lactosa · descremada, fácil digestión · porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 0 g lactosa · 6 g prot. · vitaminas A, B6, B9 y D"
 },
 {
 "cod": "7790742358509",
@@ -3104,7 +3108,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "porción 200 ml (1 vaso) · 54 kcal · 9,5 g carb. · 1,2 g prot."
 },
 {
 "cod": "7798138554023",
@@ -3117,7 +3122,9 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"sellos": "⭐",
+"info": "porción 200 ml (1 vaso) · 54 kcal · 9,5 g carb. · 1,2 g prot."
 },
 {
 "cod": "7793360123474",
@@ -3351,7 +3358,9 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"sellos": "⭐⚠",
+"info": "tipo reducción (vinagre de vino con mosto de uva) · porción 8 ml (1 cucharada) · 13 kcal · 3,3 g carb. · 0 g prot. · ⚠ exceso azúcares"
 },
 {
 "cod": "7798138554818",
@@ -3364,7 +3373,9 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"sellos": "⭐⚠",
+"info": "tipo reducción (vinagre de vino con mosto de uva) · porción 8 ml (1 cucharada) · 13 kcal · 3,3 g carb. · 0 g prot. · ⚠ exceso azúcares"
 },
 {
 "cod": "7798138551565",
@@ -3390,7 +3401,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"sellos": "⭐"
 },
 {
 "cod": "7798138551572",
@@ -3416,7 +3428,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "29/11/2026"
+"fecha": "29/11/2026",
+"sellos": "⭐"
 },
 {
 "cod": "7798078733465",
@@ -3428,8 +3441,10 @@
 "tam": "250 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾⚠",
+"info": "acidez 6% · porción 13 ml (1 cucharada) · 16 kcal · 3,8 g carb. · 0 g prot. · ⚠ exceso azúcares"
 },
 {
 "cod": "7790150432440",
@@ -3897,7 +3912,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "05/12/2026"
+"fecha": "05/12/2026",
+"info": "sal entrefina con especias para parrilla: pimienta, ajo en polvo, ají molido, condimento para pizza, orégano y nuez moscada"
 },
 {
 "cod": "614143438899",
@@ -3910,7 +3926,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "05/12/2026"
+"fecha": "05/12/2026",
+"info": "sal entrefina con especias para parrilla: pimienta, ajo en polvo, ají molido, condimento para pizza, orégano y nuez moscada"
 },
 {
 "cod": "7797470133187",
@@ -4054,7 +4071,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "porción 13 ml (1 cucharada) · 108 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7790070265333",
@@ -4066,8 +4084,10 @@
 "tam": "120 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾",
+"info": "rocío vegetal · porción 0,5 g · 0 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7790070012050",
@@ -4079,8 +4099,10 @@
 "tam": "900 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾",
+"info": "con vitamina E y omega 6 · porción 13 ml (1 cucharada) · 108 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798133605003",
@@ -4105,8 +4127,10 @@
 "tam": "900 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾",
+"info": "con omega 6 y omega 9 · porción 13 ml (1 cucharada) · 108 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798316700815",
@@ -4170,8 +4194,10 @@
 "tam": "900 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "29/11/2026"
+"sinTacc": true,
+"fecha": "29/11/2026",
+"sellos": "🌾",
+"info": "porción 13 ml (1 cucharada) · 106 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798138552821",
@@ -4184,7 +4210,9 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"sellos": "⭐",
+"info": "rocío vegetal de girasol · 0 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798138553699",
@@ -4197,7 +4225,9 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"sellos": "⭐",
+"info": "rocío vegetal sabor manteca · 0 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798138552616",
@@ -4209,8 +4239,10 @@
 "tam": "900 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "⭐🌾",
+"info": "porción 13 ml (1 cucharada) · 108 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7790272001005",
@@ -4222,8 +4254,10 @@
 "tam": "900 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾",
+"info": "primera prensada en frío · porción 13 ml (1 cucharada) · 105 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798078731102",
@@ -4235,8 +4269,10 @@
 "tam": "500 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾",
+"info": "✓ acidez menor a 0,5% · porción 13 ml (1 cucharada) · 106 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798078733526",
@@ -4248,8 +4284,10 @@
 "tam": "500 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "⭐🌾",
+"info": "✓ acidez menor a 0,25% · porción 13 ml (1 cucharada) · 105 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7790036020235",
@@ -4844,7 +4882,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "fuente de fibra · porción 50 g (⅓ taza) · 153 kcal · 30 g carb. · 6,9 g prot."
 },
 {
 "cod": "7790070562180",
@@ -4857,7 +4896,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "porción 50 g (⅓ taza) · 152 kcal · 33 g carb. · 4,9 g prot."
 },
 {
 "cod": "7792180139320",
@@ -4870,7 +4910,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "ultra refinada · porción 50 g (⅓ taza) · 168 kcal · 38 g carb. · 4,5 g prot."
 },
 {
 "cod": "7797470008270",
@@ -4909,7 +4950,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "porción 50 g (⅓ taza) · 160 kcal · 35 g carb. · 5 g prot."
 },
 {
 "cod": "7797470005668",
@@ -4922,7 +4964,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "porción 50 g (⅓ taza) · 167 kcal · 37 g carb. · 4,8 g prot."
 },
 {
 "cod": "7797470005675",
@@ -4935,7 +4978,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "porción 50 g (⅓ taza) · 167 kcal · 37 g carb. · 4,8 g prot."
 },
 {
 "cod": "7797470198315",
@@ -4986,8 +5030,10 @@
 "tam": "10 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "30/11/2026",
+"sellos": "🌾",
+"info": "levadura seca instantánea"
 },
 {
 "cod": "7798334587788",
@@ -5065,7 +5111,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "especial para pan casero, con levadura · porción 50 g (⅓ taza) · 180 kcal · 37 g carb. · 5,8 g prot."
 },
 {
 "cod": "7792180141941",
@@ -5078,7 +5125,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "para pizzas caseras, con masa madre · porción 50 g (⅓ taza) · 180 kcal · 37 g carb. · 5,8 g prot."
 },
 {
 "cod": "7792180004567",
@@ -5091,7 +5139,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "30/11/2026",
+"info": "especial para pizzas caseras, con levadura · porción 50 g (⅓ taza) · 180 kcal · 37 g carb. · 5,8 g prot."
 },
 {
 "cod": "7622201464882",
