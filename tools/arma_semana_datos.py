@@ -147,7 +147,7 @@ for r in wb["RECETAS"].iter_rows(min_row=2, values_only=True):
         # formato nuevo de receta (Chef 13/12, OK Banchi): por qué sale rico, etapas con título, opcional, tip, listo cuando, otras formas
         if nuevo:
             g = lambda h: str(r[cr0[h]] or "").strip() if h in cr0 else ""
-            z["et"] = [x.strip() for x in str(r[cr0["Pasos por etapas"]]).split("\n") if x.strip()]
+            z["eta"] = [x.strip() for x in str(r[cr0["Pasos por etapas"]]).split("\n") if x.strip()]
             z["pq"], z["op"], z["tip"], z["lc"] = g("Por qué sale rico"), g("Opcional"), g("Tip de Salvador"), g("Está listo cuando")
             z["of"] = [x.strip() for x in g("Otras formas").split("·") if x.strip()]
         if r[cr0["Aparato"]]:

@@ -1050,8 +1050,9 @@ function eyPaso(E){var ord=eyOrden(),L=eyPool(E);
 function eyRecom(L,k){var c={};L.filter(function(v){return eyCoc(v)[k];}).forEach(function(v){c[v.pro]=(c[v.pro]||0)+1;});
   return Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,2).map(function(p){return minus(PZ[p].n.replace(/\s*\(.*\)$/,""));});}
 /* Combo Salvador: platos que llevan productos de una promo o un combo */
-var PROMO_C=null;function promoDe(v){if(!PROMO_C){PROMO_C={};try{var F=window.FTKCOMBOS;if(F)F.PROMOS.concat(F.COMBOS).forEach(function(x){x.l.forEach(function(r){if(/^\d{4}$/.test(String(r[0])))PROMO_C[String(r[0])]=x.n+(x.pp?' (para '+x.pp+')':'');});});}catch(e){}}
-  var u=usoDe({v:v,sel:{},off:defOff(v)},1);for(var c in u)if(PROMO_C[c])return PROMO_C[c];return null;}
+var PROMO_C=null;function promoDe(v){if(!PROMO_C){PROMO_C=[];try{var F=window.FTKCOMBOS;if(F)F.PROMOS.concat(F.COMBOS).forEach(function(x){var cs=[];x.l.forEach(function(r){if(/^\d{4}$/.test(String(r[0])))cs.push(String(r[0]));});if(cs.length)PROMO_C.push({n:x.n+(x.pp?' (para '+x.pp+')':''),cs:cs});});}catch(e){}}
+  /* Banchi 13/12: solo si el plato usa TODO lo que trae el combo (milanesa con arroz no es "combo milanesa con papas") */
+  var u=usoDe({v:v,sel:{},off:defOff(v)},1);for(var i=0;i<PROMO_C.length;i++)if(PROMO_C[i].cs.every(function(c){return u[c];}))return PROMO_C[i].n;return null;}
 var EY_SUG=null;
 function eySugeridos(E){var q=eyVal("q"),key=(q||"")+"|"+E.length;if(EY_SUG&&EY_SUG.key===key)return EY_SUG.o;
   var L=E.filter(function(v){var t=tipoDe(v);return t==="cocinar"||t==="pastas";}),o=[],us={},pros={},tipos={};
@@ -1229,8 +1230,8 @@ function recetaNueva(v,ps){var h="";
   if(ps.pq)h+='<div class="card rn"><h3>😋 Por qué sale rico</h3><p>'+esc(ps.pq)+'</p></div>';
   h+='<div class="card rn"><h3>Paso a paso</h3>'+ps.etapas.map(function(e,i){return '<div class="paso"><b>'+(i+1)+'</b><p>'+(e.t?'<strong>'+esc(e.t.replace(/^\d+\s*·\s*/,""))+'</strong><br>':'')+esc(e.x)+'</p></div>';}).join("")+'</div>';
   return h+recetaFin(v,ps);}
-function pasosDe(v){var zn=null;v.p.some(function(p){var z=PZ[p];if(z&&z.et&&z.et.length&&!/^PRO/.test(p)){zn=z;return true;}return false;});if(!zn)v.p.some(function(p){var z=PZ[p];if(z&&z.et&&z.et.length){zn=z;return true;}return false;});
-  if(zn){var E=zn.et.map(etapa),b0=D2.pasos[v.r]||null;return {nuevo:1,n:v.n,pq:zn.pq||"",etapas:E,pasos:E.map(function(e){return e.x;}),op:zn.op||"",tip:zn.tip||"",lc:zn.lc||"",of:zn.of||[],consejos:"",dura:b0?b0.dura:"",casa:b0?b0.casa:"",alerg:b0?b0.alerg:"",min:v.min,dif:b0?b0.dif:""};}
+function pasosDe(v){var zn=null;v.p.some(function(p){var z=PZ[p];if(z&&z.eta&&z.eta.length&&!/^PRO/.test(p)){zn=z;return true;}return false;});if(!zn)v.p.some(function(p){var z=PZ[p];if(z&&z.eta&&z.eta.length){zn=z;return true;}return false;});
+  if(zn){var E=zn.eta.map(etapa),b0=D2.pasos[v.r]||null;return {nuevo:1,n:v.n,pq:zn.pq||"",etapas:E,pasos:E.map(function(e){return e.x;}),op:zn.op||"",tip:zn.tip||"",lc:zn.lc||"",of:zn.of||[],consejos:"",dura:b0?b0.dura:"",casa:b0?b0.casa:"",alerg:b0?b0.alerg:"",min:v.min,dif:b0?b0.dif:""};}
   var base=D2.pasos[v.r]||null,segs=v.p.map(function(p){return PZ[p];}).filter(function(z){return z&&z.ps;});
   if(!segs.length)return base&&base.pasos&&base.pasos.length?base:null;
   var pasos=[];segs.forEach(function(z){var L=String(z.ps).split("\n").map(function(x){return x.replace(/^\s*\d+[\.\)]\s*/,"").trim();}).filter(Boolean);if(segs.length>1&&L.length)L[0]=z.n+": "+L[0];pasos=pasos.concat(L);});
@@ -1439,12 +1440,12 @@ document.addEventListener("click",function(e){
     setTimeout(function(){var E=eligible(filtros());armar(E);ST.tengo=[];guardarTodo();VISTA="sem";TAB="sem";pintar();},1300);return;}
   if(t.id==="bAtras"){if(VISTA==="sem"&&TAB==="menu"&&(EY.length||MFIL.length)){if(MFIL.length)MFIL=[];else EY.pop();pintar();return;}if(VISTA==="sem"&&TAB!=="sem"){TAB="sem";pintar();return;}if(VISTA==="quiz"){if(PASO>0)PASO=sig(-1);else VISTA=tieneAlgo()?"sem":"inicio";}else if(VISTA==="presu"){VISTA="quiz";PASO=PREG.length-1;}else if(VISTA==="pedido")VISTA="lista";else if(VISTA==="cocina"){irSheet("receta");return;}else if(VISTA==="hoy")VISTA=tieneAlgo()?"sem":"inicio";else{if(VISTA==="receta"&&RECV&&RECV.desde)TAB=RECV.desde;VISTA="sem";}pintar();return;}
   if(t.id==="bIniQ"||t.id==="bRe"){VISTA="quiz";PASO=0;pintar();return;}
-  if(t.id==="bIniM"){VISTA="sem";TAB="menu";EY=[];MFIL=[];pintar();return;}
+  if(t.id==="bIniM"){VISTA="sem";TAB="menu";EY=[];MFIL=[];EYARX=[];pintar();return;}
   if(t.id==="bMonto"){VISTA="presu";pintar();return;}
   if(t.id==="bNut"){ST.nut=!ST.nut;if(!ST.nut&&ST.cal){ST.cal=0;rearmar();}guardarTodo();repintarQuieto();return;}
   if(t.dataset.cal!=null){ST.cal=+t.dataset.cal;if(ST.plan&&ST.plan.length)rearmar();guardarTodo();repintarQuieto();return;}
   if(t.dataset.eyk){var ek=t.dataset.eyk;EY=EY.filter(function(c){return c.k!==ek;});if(ek==="q")EY=[];EY.push({k:ek,v:t.dataset.eyx});if(ek!=="arz")EYARX=[];pintar();salvEy(ek,t.dataset.eyx);return;}
-  if(t.dataset.eyv!=null){EY=EY.slice(0,+t.dataset.eyv);pintar();return;}
+  if(t.dataset.eyv!=null){EY=EY.slice(0,+t.dataset.eyv);var ax0=eyVal("arx");EYARX=ax0?ax0.split(",").filter(Boolean):[];pintar();return;}
   if(t.id==="bEyCero"){EY=[];MFIL=[];EYARX=[];pintar();return;}
   if(t.dataset.arx){var ax=t.dataset.arx;toggle(EYARX,ax);if(ax==="manteca"&&EYARX.indexOf("oliva")>=0)toggle(EYARX,"oliva");if(ax==="oliva"&&EYARX.indexOf("manteca")>=0)toggle(EYARX,"manteca");repintarQuieto();return;}
   if(t.id==="bArxOk"){EY=EY.filter(function(c){return c.k!=="arx";});EY.push({k:"arx",v:EYARX.join(",")});pintar();if(window.SALVADOR)SALVADOR.decir(EYARX.length?"¡Así me gusta, un arroz bien completo! 🍚":"Arroz solo, simple y rico 🍚","ok");return;}
