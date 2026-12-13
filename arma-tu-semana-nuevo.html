@@ -1368,7 +1368,7 @@ function paqTxt(c,q){var p=PR[c],nm=lindo(p.n).replace(/\s+x?\s*[\d.,]+\s*(kg|gr
 /* Banchi 13/12: que cierre lo que pagás con lo que comés: pagás = lo que comés + lo que te queda guardado */
 function precioTxt(x){var n=x.pp||1,come=x.plato*n,queda=Math.max(0,x.pagas-come);
   /* Banchi 13/12: uno abajo del otro, bien simple. "Comés" = las personas que eligió (no lo que rinde la compra) */
-  return '<div class="pzl"><div><span>💳 Pagás</span><b>'+fmt(x.pagas)+'</b></div><div><span>🍽 Comés '+n+' plato'+(n>1?"s":"")+'</span><b>'+fmt(come)+'</b></div><div><span>👤 Cada plato</span><b>'+fmt(x.plato)+'</b></div>'+(queda>=100?'<div><span>🧊 Te queda guardado para otra comida'+(x.rinde>n?' (te alcanza para '+(x.rinde-n)+' plato'+(x.rinde-n>1?"s":"")+' más)':'')+'</span><b>'+fmt(queda)+'</b></div>':'')+'</div>'+
+  return '<div class="pzl"><div><span>💳 Pagás</span><b>'+fmt(x.pagas)+'</b></div><div><span>👤 Cada plato sale</span><b>'+fmt(x.plato)+'</b></div>'+(queda>=100?'<div><span>🧊 Te queda guardado para otra comida</span><b>'+fmt(queda)+'</b></div>':'')+'</div>'+
   '<details class="detc"><summary>🛒 Detalle de compra</summary><div class="dcl">'+x.compras.slice().sort(function(a,b){return b.p-a.p;}).map(function(y){return '<div><span>✔ '+esc(y.t)+'</span><b>'+fmt(y.p)+'</b></div>';}).join("")+'<div class="dct"><span>Total</span><b>'+fmt(x.pagas)+'</b></div></div>'+(x.rinde>x.pp||x.sobra.length?'<div class="meta">Lo que sobra va al freezer.</div>':'')+'</details>';}
 /* ---------- Vino sugerido (REGLAS 11.17, Banchi 06/12): solo sugerencia, nunca se suma solo; no en platos de chicos ----------
    VINOS: cuando Chef pase códigos y precios (CHEF-P69) se completa {c:"código"} por tipo y aparece "Sumalo $X" (lo toca el cliente). */
