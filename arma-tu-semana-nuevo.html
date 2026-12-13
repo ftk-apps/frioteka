@@ -1391,7 +1391,7 @@ function postreHtml(){var L=postres();if(!L.length)return "";
 function vinoHtml(v){var w=vinoDe(v),soloChicos=S.chicos>=S.pers&&S.pers>0,p=w?VINOS[w.k]:null,pr=p&&PR[p.c];
   var sin=w&&w.k==="blanco"?"agua con gas con limón o un Terma pomelo con soda":"un Terma con soda bien frío o agua con gas con limón";
   return '<div class="vino">'+(w&&!soloChicos?'<div>🍷 <b>Con alcohol:</b> '+esc(w.t)+'.'+(pr?' <button class="cam" data-vino="'+esc(p.c)+'">Sumalo '+fmt(pr.p)+'</button>':'')+' <small>Solo para mayores de 18.</small></div>':'')+
-    '<div style="margin-top:6px">🥤 <b>Sin alcohol:</b> '+esc(sin)+'.</div></div>';}
+    '<div style="margin-top:6px">🥤 <b>Sin alcohol:</b> '+esc(sin)+'.</div>'+(pr?'':'<div class="meta" style="margin-top:6px">🚧 En construcción: muy pronto vas a poder sumar la bebida a tu pedido desde acá.</div>')+'</div>';}
 
 /* ---------- Hoy cocinás esto: pasos grandes, un consejo por paso (V2 7.2 y 7.6) ---------- */
 function pintarCocina(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,ps=pasosDe(v);if(!ps){irSheet("receta");return;}
