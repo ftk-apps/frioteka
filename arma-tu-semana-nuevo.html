@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261213h"></script>
-<script src="combos.js?v=20261213h"></script>
-<script src="salvador.js?v=20261213h"></script>
-<script src="nav.js?v=20261213h"></script>
+<script src="carrito.js?v=20261213i"></script>
+<script src="combos.js?v=20261213i"></script>
+<script src="salvador.js?v=20261213i"></script>
+<script src="nav.js?v=20261213i"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -768,7 +768,7 @@ function extras(E){var L=sobras(),out=[],used={},pp=eq();(ST.plan||[]).forEach(f
     ings(c).forEach(function(x){if(!ok||x.g.casa||off.indexOf(x.k)>=0)return;var f=null;
       x.g.o.some(function(o){if(o.cs.every(function(cc){return disp(L,cc.c)>=cc.q*pp-1e-6;})){f=o;return true;}return false;});
       if(f){f.cs.forEach(function(cc){if(isFinite(disp(L,cc.c))){var vv=valor(cc.c,cc.q*pp);val+=vv;if(PR[cc.c]&&PR[cc.c].src==="cong"&&!esDesp(cc.c))fzv[cc.c]=(fzv[cc.c]||0)+vv;}});return;}
-      if(miss){ok=false;return;}var bo=null,bc=Infinity;
+      if(miss||/^PRO/.test(x.p)){ok=false;return;}/* Banchi 13/12: lo que falta nunca puede ser la carne o el principal (eso es comprar otro plato) */var bo=null,bc=Infinity;
       x.g.o.forEach(function(o){var cost=0,buy={};o.cs.forEach(function(cc){var need=Math.max(0,cc.q*pp-Math.max(0,disp(L,cc.c)));if(need>0){var b=compra(cc.c,need);buy[cc.c]=b;cost+=pc(cc.c,b);}});if(cost<bc){bc=cost;bo=buy;}});
       miss={i:x.g.i,cost:bc,buy:bo};});
     /* Banchi 13/12: tiene que usar de verdad lo que sobró en el freezer (no aceite/ajo de la despensa), y no repetir el mismo plato con otra pasta */
@@ -776,7 +776,9 @@ function extras(E){var L=sobras(),out=[],used={},pp=eq();(ST.plan||[]).forEach(f
     if(ok&&miss&&fk&&fmax>=500&&miss.cost>0&&miss.cost<=val)casi.push({v:c,miss:miss,fk:fk,usa:fmax});});
   casi.sort(function(a,b){return (a.miss.cost-a.usa)-(b.miss.cost-b.usa);});var ci=[],cn={},cf={},cs={};
   casi.forEach(function(x){var st=x.v.n.replace(/^\S+(\s+de\s+\S+)?\s+/,"");if(ci.length<3&&!cn[x.miss.i]&&!cf[x.fk]&&!cs[st]){cn[x.miss.i]=1;cf[x.fk]=1;cs[st]=1;ci.push(x);}});
-  return {out:out,casi:ci};}
+  return {out:out,casi:CASI_ON?ci:[]};}
+/* Banchi 13/12: "Sumando una sola cosa, te sale otro plato" en stand-by hasta revisarlo bien (sugería platos que no tenían que ver) */
+var CASI_ON=false;
 /* lo que queda en el freezer (V2 punto 4) */
 function cantTxt(c,q){var p=PR[c],nm=lindo(p.n).replace(/\s+x\s*[\d.,]+\s*(kg|gr?|u|un)?\.?\s*$/i,"");if(p.kilo)return gr(q)+" de "+nm;
   if(p.k<=24){var u=Math.floor(q+1e-6);return u+" de "+nm+" ("+u+" u.)";}
@@ -1246,7 +1248,7 @@ function hoyIdx(){return (new Date().getDay()+6)%7;}
 var SALUDOS=["¡Arrancó la semana! ¿Qué cocinamos?","Martes: buen día para ordenar la semana","Mitad de semana, ¿cómo venimos?","Jueves: ya casi es finde","¡Viernes! Hoy te podés dar un gusto","Sábado tranqui: cocinemos rico","Domingo: armemos la semana que viene"];
 function saludo(){return SALUDOS[hoyIdx()];}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261213h">❄ Congelados</a><a href="almacen-nuevo.html?v=20261213h">🧂 Almacén</a><a href="combos-nuevo.html?v=20261213h">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261213i">❄ Congelados</a><a href="almacen-nuevo.html?v=20261213i">🧂 Almacén</a><a href="combos-nuevo.html?v=20261213i">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1265,7 +1267,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261213h";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261213i";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
