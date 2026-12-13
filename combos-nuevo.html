@@ -59,6 +59,7 @@ a{color:inherit;text-decoration:none}
 .big.off{background:#bbb}
 .envio{font-size:12px;font-weight:700;color:var(--gris);text-align:center;margin-bottom:6px}
 .cbpp{display:inline-block;background:#FFF3D6;color:#7A4B00;font-weight:800;font-size:14px;border-radius:999px;padding:3px 11px;margin:2px 0 6px}
+.cpp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px;font-weight:800}.cpp .ctl{display:flex;align-items:center;gap:8px}.cppx{font-size:14px;font-weight:700;color:#1C7C3A;margin:4px 0}
 .cbcod{font-size:12px;color:var(--gris);font-weight:700;margin:-2px 0 4px}.ahorro{display:inline-block;margin-left:8px;background:#E6F6EA;color:#1C7C3A;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px;vertical-align:middle}.suelto{font-size:12px;color:var(--gris);font-weight:700}
 </style>
 </head>
@@ -80,11 +81,16 @@ var fmt=FTKCAR.fmt;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 /* promos y combos: combos.js (lo comparte con la franja de promos de Armá tu semana) */
 var armar=FTKCOMBOS.armar,PROMOS=FTKCOMBOS.PROMOS,COMBOS=FTKCOMBOS.COMBOS;
+/* ¿Para cuántos? (Banchi 13/12): cada promo trae su cantidad de personas; si el cliente pone más, la app calcula cuántas llevar */
+var PERS={};function persDe(d){return PERS[d.id]||d.pp||0;}function cuantas(d){var n=persDe(d);return d.pp&&n>d.pp?Math.ceil(n/d.pp):1;}
+function persHtml(d,pc){if(!d.pp)return "";var n=persDe(d),x=cuantas(d);
+  return '<div class="cpp"><span>¿Para cuántos?</span><span class="ctl"><button class="b" data-pq="'+d.id+'" data-pn="-1" aria-label="Menos personas">−</button><span class="cant" aria-live="polite">'+n+'</span><button class="b" data-pq="'+d.id+'" data-pn="1" aria-label="Más personas">+</button></span></div>'+
+    (x>1?'<div class="cppx">Para '+n+' personas te conviene llevar <b>'+x+'</b> · '+fmt(pc.p*x)+'</div>':'');}
 function cardCombo(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,cod:d.cod||null,precio:d.precio,suelto:d.suelto||0,pp:d.pp,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(d.id);
   return '<div class="cb'+(FOCO===d.id?' foco':'')+'" id="'+d.id+'"><span class="etq">'+(d.id.charAt(0)==="p"?"Promo":"Combo")+'</span><h3>'+d.e+' '+esc(d.n)+'</h3>'+(d.pp?'<div class="cbpp">👥 Para '+d.pp+' persona'+(d.pp>1?'s':'')+'</div>':'')+(d.cod?'<div class="cbcod">Cód. '+esc(d.cod)+'</div>':'')+'<div class="pitch">'+esc(d.pitch)+'</div>'+
    it.map(function(x){return '<div class="it"><span>'+esc(x.n)+'<small>Cód. '+esc(x.c)+'</small></span><span>x'+x.q+'</span></div>';}).join("")+
-   '<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+(!pc.est&&d.suelto>pc.p?'<span class="ahorro">Ahorrás '+fmt(d.suelto-pc.p)+'</span><div class="suelto">Suelto: <s>'+fmt(d.suelto)+'</s></div>':'')+'<div class="pp">'+(d.pp?fmt(pc.p/d.pp)+' por persona':'')+'</div></div>'+
-   (k?'<div class="ctl"><button class="b" data-cb="'+d.id+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant" aria-live="polite">'+k+'</span><button class="b" data-cb="'+d.id+'" data-d="1" aria-label="Sumar uno">+</button></div>':'<button class="quiero" data-cb="'+d.id+'" data-d="1">＋ Lo quiero</button>')+'</div></div>';}
+   (k?'':persHtml(d,pc))+'<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+(!pc.est&&d.suelto>pc.p?'<span class="ahorro">Ahorrás '+fmt(d.suelto-pc.p)+'</span><div class="suelto">Suelto: <s>'+fmt(d.suelto)+'</s></div>':'')+'<div class="pp">'+(d.pp?fmt(pc.p/d.pp)+' por persona':'')+'</div></div>'+
+   (k?'<div class="ctl"><button class="b" data-cb="'+d.id+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant" aria-live="polite">'+k+'</span><button class="b" data-cb="'+d.id+'" data-d="1" aria-label="Sumar uno">+</button></div>':'<button class="quiero" data-cb="'+d.id+'" data-d="'+cuantas(d)+'">＋ Lo quiero'+(cuantas(d)>1?' ('+cuantas(d)+')':'')+'</button>')+'</div></div>';}
 
 /* ---------- Modo evento: ocasión + personas → picadita + principal + postre con cantidades justas ---------- */
 var EV={oc:"cumple",n:10,papas:"smile"};
@@ -126,6 +132,7 @@ function defDe(id){return FTKCOMBOS.def(id);}
 document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||t.closest(".salv"))return;var y=scrollY;
   if(t.dataset.tab){TAB=t.dataset.tab;pintar();scrollTo(0,0);
     if(TAB==="evento"&&window.SALVADOR)SALVADOR.unaVez("evento","Decime qué festejás y cuántos son: yo calculo todo para que no falte nada 🎉","piensa");return;}
+  if(t.dataset.pq){var dq=defDe(t.dataset.pq);PERS[dq.id]=Math.max(1,Math.min(80,persDe(dq)+(+t.dataset.pn)));pintar();scrollTo(0,y);return;}
   if(t.dataset.cb){var id=t.dataset.cb,d=defDe(id),it=armar(d.l);FTKCAR.addCombo(id,{n:d.n,cod:d.cod||null,precio:d.precio,suelto:d.suelto||0,pp:d.pp,items:it},+t.dataset.d);
     if(+t.dataset.d>0&&FTKCAR.cantCombo(id)===1&&window.SALVADOR)SALVADOR.decir("¡Buena elección! Ya está en tu pedido. ¿Le sumás algo de almacén?","ok");pintar();scrollTo(0,y);return;}
   if(t.dataset.oc){EV.oc=t.dataset.oc;if(EV.oc==="infantil"&&EV.n>15)EV.n=10;pintar();scrollTo(0,y);return;}
