@@ -814,6 +814,8 @@ function pedido(){var m=mapaDe(ST.plan,true),casa={},despCasa=[],usaFrz=[];
 
 /* ---------- pantallas ---------- */
 function usa(v){var u=[],F=filtros();v.p.forEach(function(p){var a=apOf(p);if(!a)return;var x=a.filter(function(y){return F.apar.indexOf(y)>=0;})[0];if(x&&u.indexOf(x)<0)u.push(x);});return u.map(function(x){return x==="Freidora"?"Air fryer":x;});}
+/* Banchi 13/12: lo que va por peso (pescado, cortes) es un precio aproximado; lo envasado por unidad (medallones, milanesas en caja) no */
+function aprox(v){try{var z=PZ[v.pro];if(!z||!z.ings)return "";var k=z.ings.some(function(g){return g.o&&g.o[0]&&g.o[0].cs.some(function(c){return PR[c.c]&&PR[c.c].kilo;});});return k?" · aprox., va por peso":"";}catch(e){return "";}}
 function codPrincipal(v){var c=null;v.p.some(function(p){return PZ[p].ings.some(function(g){if(g.o&&/^\d{4}$/.test(g.o[0].cs[0].c)&&PX[g.o[0].cs[0].c]){c=g.o[0].cs[0].c;return true;}});});return c;}
 function emo(v){if(tipoDe(v)==="pastas")return "🍝";if(tipoDe(v)==="sopa")return "🍲";var c=carneOf(v.pro);return {Pollo:"🍗",Vaca:"🥩",Cerdo:"🍖",Pescado:"🐟",Vegetariano:"🥗"}[c]||"🍽";}
 /* fotos propias de los platos (Banchi 12/12, carpeta APP CLIENTE\fotos\MENUS): solo con el nombre exacto del plato; si no hay, la del producto principal */
@@ -866,7 +868,7 @@ function pintarCambiar(m,pie){var i=CAMI,sl=ST.plan[i];if(!sl){m.innerHTML="";pi
   E.sort(function(a,b){return (b.gusto||0)-(a.gusto||0);});E=E.slice(0,8);
   m.innerHTML='<div class="meta" style="margin:0 4px 10px">'+esc(DIAS[sl.dia]+" · "+(sl.com||""))+' · hoy tenés <b>'+esc(sl.v.n)+'</b>. Elegí por cuál lo cambiamos:</div>'+
     (E.length?E.map(function(v){var ns=nuevoSlot(v,sl);return '<div class="pl" data-camto="'+i+'|'+esc(v.n)+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(v.n)+'</div>'+
-      '<div class="meta">'+(v.min?"⏱ "+v.min+" min · ":"")+fmt(slotCost(ns))+' el plato (1 persona)</div></div></div>';}).join(""):'<div class="vacio">No encontré otro plato que respete tu semana. Probá con "Uno al azar".</div>');
+      '<div class="meta">'+(v.min?"⏱ "+v.min+" min · ":"")+fmt(slotCost(ns))+' el plato (1 persona)'+aprox(v)+'</div></div></div>';}).join(""):'<div class="vacio">No encontré otro plato que respete tu semana. Probá con "Uno al azar".</div>');
   pie.innerHTML='<div class="foot"><button class="big sec" data-camazar="'+i+'">🔀 Uno al azar</button></div>';}
 function pintarBase(){
   var fr=$("franja");if(fr&&fr.dataset.ok)fr.hidden=VISTA==="cocina";/* la franja no molesta mientras cocina */
@@ -919,7 +921,7 @@ function pintarPresu(m,pie){$("tit").innerHTML="¿Cuánto querés gastar?<small>
 
 function platoCard(s,i,kind){var v=s.v,c=slotCost(s)*(kind==="e"?1:1);
   return '<div class="sw" data-sw="'+kind+'" data-i="'+i+'"><div class="swb r">🗑 Sacar</div>'+(kind==="p"?'<div class="swb l">Cambiar 🔄</div>':'')+'<div class="pl" data-slot="'+kind+i+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="meta">'+(kind==="e"?"Elegido · para "+s.pp+" persona"+(s.pp>1?"s":""):esc(s.com||""))+'</div><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,s)+
-   '<div class="meta">'+(s.sobra?"Ya viene en el pedido de ayer · ":(v.min?"⏱ "+v.min+" min · ":""))+fmt(c)+' el plato (1 persona)</div>'+
+   '<div class="meta">'+(s.sobra?"Ya viene en el pedido de ayer · ":(v.min?"⏱ "+v.min+" min · ":""))+fmt(c)+' el plato (1 persona)'+aprox(v)+'</div>'+
    (kind==="e"?'<div class="ep"><button data-ep="'+i+'" data-d="-1">−</button><span>'+s.pp+' persona'+(s.pp>1?"s":"")+'</span><button data-ep="'+i+'" data-d="1">+</button><button class="sacar" data-saca="'+i+'">Sacar</button></div>':'<button class="cam" data-cam="'+i+'">🔄 Cambiar plato</button> <button class="cam" style="color:var(--gris);margin-left:10px" data-sacap="'+i+'">🗑 Sacar</button>'+
    ((carneOf(v.p)==="Cerdo"||carneOf(v.p)==="Vaca")&&S.carnes.indexOf("Pollo")>=0&&S.dieta!=="veg"&&S.dieta!=="vgn"?' <button class="cam" data-apollo="'+i+'">¿No querés '+(carneOf(v.p)==="Cerdo"?"cerdo":"carne")+'? Te lo cambio por pollo</button>':''))+'</div></div></div>';}
 function pintarSemana(m){
@@ -1077,7 +1079,7 @@ function eySugeridos(E){var q=eyVal("q"),key=(q||"")+"|"+E.length;if(EY_SUG&&EY_
   EY_SUG={key:key,o:o.slice(0,5)};return EY_SUG.o;}
 function eyCard(v){var i=eligEn(v.n),pr=promoDe(v);
   return '<div class="pl" data-ver="'+esc(v.n)+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(v.n)+'</div>'+chipsPlato(v,null)+(pr?'<div class="chips"><span class="chip g">🎉 Va con Combo Salvador: '+esc(pr)+'</span></div>':'')+
-    '<div class="meta">'+(v.min?"⏱ "+v.min+" min · ":"")+'<b>'+fmt(v.cmin)+'</b> el plato (1 persona) · <span style="color:var(--rojo)">Ver receta ›</span></div>'+
+    '<div class="meta">'+(v.min?"⏱ "+v.min+" min · ":"")+'<b>'+fmt(v.cmin)+'</b> el plato (1 persona)'+aprox(v)+' · <span style="color:var(--rojo)">Ver receta ›</span></div>'+
     (i>=0?'<div class="ep"><button data-ep="'+i+'" data-d="-1">−</button><span>'+ST.elig[i].pp+' persona'+(ST.elig[i].pp>1?"s":"")+'</span><button data-ep="'+i+'" data-d="1">+</button><button class="sacar" data-saca="'+i+'">Sacar</button></div>':'<button class="quiero" data-quiero="'+esc(v.n)+'">＋ Sumar al pedido</button>')+'</div></div>';}
 function eySugHtml(L){return '<div class="dlab">⭐ Salvador te sugiere <span style="text-transform:none;font-weight:700">· deslizá</span></div><div class="sugs">'+L.map(function(v){var i=eligEn(v.n),pr=promoDe(v);
   return '<div class="sug" data-ver="'+esc(v.n)+'">'+foto(v,"ph")+(pr?'<span class="chip g">🎉 Combo Salvador</span>':'')+'<div class="nm">'+esc(v.n)+'</div><div class="meta"><b>'+fmt(v.cmin)+'</b> el plato</div>'+
@@ -1145,7 +1147,7 @@ function pintarReceta(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,k
    (cxR?'<div class="salvd"><span>👨‍🍳</span>Con lo que te sobra de la semana, para este plato solo te falta '+esc(cxR.miss.i.toLowerCase())+' ('+fmt(cxR.miss.cost)+'). Tocá "Sumar al pedido" y te lo sumo.</div>':'')+
    '<div style="display:flex;gap:8px;margin:0 2px 10px;flex-wrap:wrap"><button class="cam" id="bFav">'+(fv?"❤️ Me gusta (guardado)":"🤍 Me gustó, guardalo")+'</button>'+(ps?'<button class="cam" id="bCook">👩‍🍳 Hoy cocinás esto</button>':'')+'</div>'+
    (taccOn()?'<div class="aviso">🌾 Sin TACC: cociná con utensilios limpios, sin mezclar con harinas.</div>':'')+
-   '<div class="kpis"><div class="kpi"><b>'+(v.min||"—")+'</b><span>minutos</span></div><div class="kpi"><b>'+fmt(slotCost(s)).replace("$ ","$")+'</b><span>el plato (1 persona)</span></div><div class="kpi"><b>'+String(Math.round(mult*10)/10).replace(".",",")+'</b><span>porciones</span></div><div class="kpi"><b>'+fmt(slotCost(s)*mult).replace("$ ","$")+'</b><span>los '+String(Math.round(mult*10)/10).replace(".",",")+' platos</span></div></div>';
+   '<div class="kpis"><div class="kpi"><b>'+(v.min||"—")+'</b><span>minutos</span></div><div class="kpi"><b>'+fmt(slotCost(s)).replace("$ ","$")+'</b><span>el plato (1 persona)'+aprox(v)+'</span></div><div class="kpi"><b>'+String(Math.round(mult*10)/10).replace(".",",")+'</b><span>porciones</span></div><div class="kpi"><b>'+fmt(slotCost(s)*mult).replace("$ ","$")+'</b><span>los '+String(Math.round(mult*10)/10).replace(".",",")+' platos</span></div></div>';
   h+='<div class="card"><h3>Ingredientes</h3><div class="meta" style="margin:-4px 0 6px">Cantidades para '+String(Math.round(mult*10)/10).replace(".",",")+' porciones. Podés sacar cualquier ingrediente o cambiar la marca.</div>';
   v.p.forEach(function(p){var z=PZ[p];h+='<div class="pz">'+esc(z.t)+': '+esc(z.n)+'</div>';
     ings(v).filter(function(x){return x.p===p;}).forEach(function(x){
