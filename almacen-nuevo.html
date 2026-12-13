@@ -143,6 +143,14 @@ a{color:inherit;text-decoration:none}
 #togoZoom img{max-width:100%;max-height:100%;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.menu,.hoja,.velo{transition:none}}
 .ph .emo{font-size:26px}
+/* Banchi 13/12: "difuminado" también en el almacén: la foto del producto grande a la izquierda, que se difumina hacia el texto */
+.row{position:relative;overflow:hidden;isolation:isolate;min-height:104px;padding:10px 10px 10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.row>.ph{position:absolute;left:0;top:0;bottom:0;width:40%;height:auto;border-radius:0;background:#fff;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
+.row>.ph img{object-fit:cover;object-position:center 35%;transform:scale(1.08);transition:transform .5s}
+.row:active>.ph img{transform:scale(1.2)}
+.row>.ph .emo{font-size:40px;opacity:.55}
+.row>.info{margin-left:36%;text-shadow:0 0 6px #fff,0 0 2px #fff}
+@media (prefers-reduced-motion:reduce){.row>.ph img{transition:none}}
 .hint{font-size:11px;color:var(--gris);font-weight:600}
 .nota{margin:6px 14px 0;background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;color:#555;font-weight:600}
 .lin{display:flex;justify-content:space-between;gap:8px;padding:8px 4px;border-bottom:1px solid var(--linea);font-size:14px}
