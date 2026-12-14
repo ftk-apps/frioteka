@@ -262,6 +262,7 @@ body{background:var(--bg)}
 .hoyf>.hoyfa,.hoyf>.hoyfb{position:absolute;z-index:-1;pointer-events:none;width:120%;aspect-ratio:1;top:-10%;right:-45%;border-radius:50%;background:var(--fb) center/cover no-repeat;opacity:.32;filter:blur(1.5px) saturate(1.1)}
 .hoyf>.hoyfa{clip-path:inset(0 50% 0 0)}.hoyf>.hoyfb{background-image:var(--fb2);-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 54%);mask-image:linear-gradient(90deg,transparent 46%,#000 54%)}
 .hoyf::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,250,240,.9) 0%,rgba(255,250,240,.45) 60%,rgba(255,250,240,0) 100%)}
+.chip.tg{background:#FFF4D6;color:#5C3D00;font-weight:800}
 </style>
 </head>
 <body>
@@ -851,7 +852,16 @@ function foto(v,cl){if(mitDe(v)&&D2.mit)return '<div class="'+cl+' mitad"><img c
   var fm=fotoUrl(v);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
   /* plato todavía sin foto: Salvador cocinando (Chef 12/12: nunca un hueco vacío) */
   return '<div class="'+cl+' salvph"><img src="img/salvador/chef-cocina.webp" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';}
+/* Banchi 14/12 (ideas Gousto/HelloFresh): etiquetas cortas en cada plato, máx. 3 */
+function tagsPlato(v){try{var ps=(v.p||[]).filter(function(p){return PZ[p];}),o=[];
+  if(!v.listo&&(v.min||0)>0&&v.min<=20)o.push('⚡ Rápido');
+  var n=nutOf(v,null);if(n&&n[1]>=40)o.push('💪 Mucha proteína');
+  if(ps.some(function(p){var e=PZ[p].et||[];return e.indexOf("Mucha verdura")>=0||PZ[p].ver;}))o.push('🥦 Con verdura');
+  if(ps.length&&!ps.some(function(p){return /pollo|carne|cerdo|pescado|mar|r[ií]o/i.test(PZ[p].carne||"");})&&!/jam[oó]n|panceta|at[uú]n|pollo|carne/i.test(v.n))o.push('🌱 Vegetariano');
+  if(ps.length&&ps.every(function(p){return PZ[p].tacc===true;}))o.push('🌾 Sin TACC');
+  return o.slice(0,3).map(function(x){return '<span class="chip tg">'+x+'</span>';}).join("");}catch(e){return "";}}
 function chipsPlato(v,s){var h='<div class="chips">';if(s&&s.sc)h+='<span class="chip">😌 Día sin cocinar</span>';if(s&&s.doble)h+='<span class="chip">🍲 Porción doble: lo que sobra va al freezer</span>';if(s&&s.sobra)h+='<span class="chip">😌 Sobró de ayer: solo calentás</span>';if(v.listo)h+='<span class="chip">🔥 Plato listo, solo calentar</span>';if(v.rec)h+='<span class="chip">⭐ Te la recomiendo</span>';if(v.keto)h+='<span class="chip g">Keto</span>';
+  h+=tagsPlato(v);
   h+='<span class="chip gr">Se hace en: '+esc(usa(v).join(" + "))+'</span>';if(ST.nut){var n=nutOf(v,s?s.off:null);h+='<span class="chip gr">'+n[0]+' kcal</span><span class="chip gr">'+n[1]+' g proteína</span>';}return h+'</div>';}
 function hayEspecial(){return S.dieta==="keto"||S.alerg.indexOf("tacc")>=0||(ST.nut&&ST.cal)||MFIL.indexOf("keto")>=0||MFIL.indexOf("tacc")>=0;}
 
