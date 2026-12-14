@@ -11,7 +11,7 @@
   function guardar(){try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}}
   var TOUR={
     1:["saluda","¡Hola! Soy Salvador, el chef de FRIOTEKA 👨‍🍳. Te ayudo a armar tus comidas de la semana con lo que vendemos, y te digo cuánto te sale cada plato."],
-    2:["explica","Acá elegís: congelados, almacén, combos o \"Armá tu semana\". Si no sabés qué comer, tocá \"¿Qué comemos hoy?\"."],
+    2:["explica","Acá elegís: congelados, almacén, combos o \"Armá tu semana\". Si no sabés qué comer, en \"Elijo yo\" te tiro 5 ideas."],
     3:["explica","Contame cuántas comidas querés y para cuántas personas. ¿Almuerzo, cena o las dos?"],
     4:["piensa","¿Qué te gusta más? ¿Comés de todo, sin TACC, vegetariano, keto? ¿Hay chicos? Así no te propongo nada que no va."],
     5:["explica","¿Tenés horno, air fryer, microondas? Te armo recetas que puedas hacer con lo que tenés."],
@@ -60,7 +60,7 @@
   function montar(){if(root)return;var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
     root=document.createElement("div");root.className="salv";root.innerHTML='<div class="salv-b" hidden></div><button class="salv-i" aria-label="Salvador, el chef de FRIOTEKA"></button>';
     document.body.appendChild(root);bub=root.firstChild;ico=root.lastChild;pose("saluda");
-    ico.onclick=function(){if(!bub.hidden){bub.hidden=true;return;}if(ultimo)mostrar(ultimo,true);else mostrar({t:"¿Te ayudo? Si no sabés qué comer, te tiro 5 ideas en \"¿Qué comemos hoy?\".",p:"piensa"},true);};}
+    ico.onclick=function(){if(!bub.hidden){bub.hidden=true;return;}if(ultimo)mostrar(ultimo,true);else mostrar({t:"¿Te ayudo? Si no sabés qué comer, te tiro 5 ideas en \"Elijo yo\".",p:"piensa"},true);};}
   function pose(p){if(!ico)return;if(sinImg){ico.textContent="👨‍🍳";return;}
     ico.innerHTML='<img alt="" src="img/salvador/chef-'+p+'.webp">';ico.firstChild.onerror=function(){sinImg=true;try{sessionStorage.setItem("ftkSalvSinImg","1");}catch(e){}ico.textContent="👨‍🍳";};}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}

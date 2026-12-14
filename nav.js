@@ -12,7 +12,7 @@
 (function(){
   var V="20261213v",WA="5493541613373";
   var TABS=[["inicio","🏠","Inicio","tienda-nuevo.html"],["ats","📅","Armá tu semana","arma-tu-semana-nuevo.html"],
-    ["hoy","🍽","¿Qué comemos hoy?","arma-tu-semana-nuevo.html#hoy"],["combo","🎉","Combo Salvador","combos-nuevo.html"],["pedido","🛒","Mi pedido","pedido-nuevo.html"]];
+    /* Banchi 13/12: "¿Qué comemos hoy?" sale de la barra: hacía lo mismo que las sugerencias de "Elijo yo" */["combo","🎉","Combo Salvador","combos-nuevo.html"],["pedido","🛒","Mi pedido","pedido-nuevo.html"]];
   /* Locales: al público siempre por dirección (nunca por número) */
   var LOCALES=[{dir:"Av. Ramón J. Cárcano 619",h:"Lunes a sábado de 9 a 15 y de 17 a 21:30 · Domingos y feriados de 10 a 14 y de 17 a 21"},
     {dir:"Av. San Martín 1211",h:"Lunes a sábado de 9:30 a 13:30 y de 17 a 21 · Domingos y feriados de 10 a 14"}];
