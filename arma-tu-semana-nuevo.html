@@ -990,7 +990,7 @@ function eligEn(n){for(var i=0;i<ST.elig.length;i++)if(ST.elig[i].v.n===n)return
 var EY=[];/* elecciones: [{k,v}] */
 var EY_Q=[["Pollo","🍗","Pollo","q-pollo"],["Cerdo","🍖","Cerdo","q-cerdo"],["Vaca","🥩","Carne de ternera","q-ternera"],["Pescado","🐟","Pescado","q-pescado"],["pastas","🍝","Pastas","q-pastas"],["Vegetariano","🥗","Vegetariano","q-veg"]];
 var EY_OTRAS=[["sopa","🍲","Sopas"],["listo","🔥","Platos listos"],["picada","🧀","Picaditas"]];
-var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","Braseado"],["disco","🥘","Al disco"],["rapido","⚡","Algo rápido"]];
+var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","Braseado"],["disco","🥘","Al disco"],["wok","🥢","Al wok"],["rapido","⚡","Algo rápido"]];
 var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés: de papa, de calabaza o mixto"],["ensalada","🥗","Ensaladas"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
 var SALSA_PRE=/^PRE(02|03|09|10|11|17|32|33)$/;
 /* Chef 12/12 19 h: coberturas de milanesas y medallones — "¿Le sumás algo arriba?" (sin nada, a la napolitana, gratinada, a la suiza) */
@@ -1008,7 +1008,9 @@ function eyCoc(v){var o={},ps=v.p;
   /* Chef 12/12: cada proteína dice cómo se puede cocinar (columna "Cocción (Elijo yo)"); se respeta */
   var C=PZ[v.pro]&&PZ[v.pro].coc;if(C&&C.length){var M={"Al horno":"horno","Air fryer":"airfryer","A la plancha":"plancha","Braseado / olla":"braseado","Rápido":"rapido"},ok={};C.forEach(function(x){if(M[x])ok[M[x]]=1;});Object.keys(o).forEach(function(k){if(!ok[k])delete o[k];});}
   /* Banchi 13/12: el pescado no va braseado; la paella y la cazuela de mariscos son 'al disco' */
-  if(carneOf(v.p)==="Pescado"){if(o.braseado||/paella|cazuela|disco/i.test(v.n)){delete o.braseado;if(/paella|cazuela|disco|marisc/i.test(v.n))o.disco=1;}}
+  if(carneOf(v.p)==="Pescado"){if(o.braseado||/paella|cazuela|disco/i.test(v.n)){delete o.braseado;if(/paella|cazuela|disco|marisc/i.test(v.n))o.disco=1;}
+    /* Banchi 14/12: langostinos y camarones (arroz salteado, al ajillo) van "al wok", no a la plancha */
+    if(/langostin|camar[oó]n|wok/i.test(v.n)&&!/ensalada/i.test(v.n)){for(var k0 in o)delete o[k0];o.wok=1;}}
   return o;}
 function eySal(v){var x=null;v.p.some(function(p){if(PZ[p]&&(PZ[p].t==="Salsa"||SALSA_PRE.test(p)||p==="PRE25"||/^U0[23]$/.test(p))){x=p;return true;}});return x||"sin";}
 function pastaTipo(v){var ps=v.p,x=null;ps.some(function(p){if(/^PAS\d\d$/.test(p)){x=p;return true;}});if(x)return x;
