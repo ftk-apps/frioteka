@@ -323,6 +323,8 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
   PR["7790070336385"]={n:"Fideos Lucchetti Spaguetti x 500 g",p:lu.p,k:500,src:"alm",kilo:false,paso:0,cat:"ALMACÉN"};
   z.ings.forEach(function(g){if(g.o&&g.o.some(function(o){return o.cs[0].c==="7798138555518";}))g.o.push({nv:"Lucchetti",cs:[{c:"7790070336385",q:g.o[0].cs[0].q}]});});}catch(e){}})();
 /* Banchi 13/12: el filet de boga viene en piezas de ~1 kg: se compra la pieza entera (lo que no se come queda en el freezer) */
+/* Banchi 14/12: el paquete de pata muslo (3 kg) trae 5: 1 pata muslo por persona = 600 g. Se saca cuando Chef recargue RECETAS */
+(function(){var z=PZ.PRO01;if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1150")c.q=600;});});});})();
 /* Banchi 14/12: la bondiola viene en piezas de 1 kg (o más): se compra la pieza entera */
 (function(){if(PR["1125"])PR["1125"].paso=1000;})();
 (function(){if(PR["1700"])PR["1700"].paso=1000;var z=PZ.PRO34;/* y cada persona come una mitad (~500 g) */if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1700"||c.c==="1724")c.q=Math.max(c.q,500);});});});})();
@@ -1361,7 +1363,9 @@ function precioPlato(v,pp,s0){/* s0: lo que el cliente sacó o cambió en la rec
       if(uno[c]>0)rinde=Math.min(rinde,Math.floor(b/uno[c]+1e-6));
       if(PR[c].src==="cong"&&q>=(PR[c].kilo?50:PR[c].k<=24?1:PR[c].k*0.15))L.push(cantTxt(c,q));}
     if(!isFinite(rinde)||rinde<pp)rinde=pp;
-    return {pagas:t,pp:pp,plato:slotCost(s),rinde:rinde,compras:C,sobra:L,sel:s.sel};}
+    /* Banchi 14/12: de dónde sale "cada plato": lo que usa 1 persona de cada cosa */
+    var U=[];for(var c2 in uno){if(!PR[c2]||!(uno[c2]>0))continue;U.push({t:cantTxt(c2,uno[c2]),p:valor(c2,uno[c2]),casa:excl(c2)});}U.sort(function(a,b){return b.p-a.p;});
+    return {pagas:t,pp:pp,plato:slotCost(s),rinde:rinde,compras:C,sobra:L,sel:s.sel,uso:U};}
 function hoyOpciones(){var pp=HOY.pp||S.pers||2,E=eligible(filtros(true)).filter(function(v){return tipoDe(v)!=="picada";});
   var dia=new Date().toDateString();if(HOY.dia!==dia){HOY.dia=dia;HOY.vistos={};HOY.cur=null;}
   var ix={};E.forEach(function(v){ix[v.n]=v;});
@@ -1403,7 +1407,7 @@ function paqTxt(c,q){var p=PR[c],nm=lindo(p.n).replace(/\s+x?\s*[\d.,]+\s*(kg|gr
 function precioTxt(x){var n=x.pp||1,come=x.plato*n,queda=Math.max(0,x.pagas-come);
   /* Banchi 13/12: uno abajo del otro, bien simple. "Comés" = las personas que eligió (no lo que rinde la compra) */
   return '<div class="pzl"><div><span>💳 Pagás</span><b>'+fmt(x.pagas)+'</b></div><div><span>👤 Cada plato sale</span><b>'+fmt(x.plato)+'</b></div>'+(queda>=100?'<div><span>🧊 Te queda guardado para otra comida</span><b>'+fmt(queda)+'</b></div>':'')+'</div>'+
-  '<details class="detc"><summary>🛒 Detalle de compra</summary><div class="dcl">'+x.compras.slice().sort(function(a,b){return b.p-a.p;}).map(function(y){return '<div><span>✔ '+esc(y.t)+'</span><b>'+fmt(y.p)+'</b></div>';}).join("")+'<div class="dct"><span>Total</span><b>'+fmt(x.pagas)+'</b></div></div>'+(x.rinde>x.pp||x.sobra.length?'<div class="meta">Lo que sobra va al freezer.</div>':'')+'</details>';}
+  (x.uso&&x.uso.length?'<details class="detc"><summary>🧮 ¿Cómo sale cada plato?</summary><div class="meta" style="margin:6px 0">Lo que usa 1 persona de cada cosa:</div><div class="dcl">'+x.uso.map(function(y){return '<div><span>• '+esc(y.t)+(y.casa?' <small>(lo tenés en casa)</small>':'')+'</span><b>'+fmt(y.p)+'</b></div>';}).join("")+'<div class="dct"><span>Cada plato</span><b>'+fmt(x.plato)+'</b></div></div></details>':'')+'<details class="detc"><summary>🛒 Detalle de compra</summary><div class="dcl">'+x.compras.slice().sort(function(a,b){return b.p-a.p;}).map(function(y){return '<div><span>✔ '+esc(y.t)+'</span><b>'+fmt(y.p)+'</b></div>';}).join("")+'<div class="dct"><span>Total</span><b>'+fmt(x.pagas)+'</b></div></div>'+(x.rinde>x.pp||x.sobra.length?'<div class="meta">Lo que sobra va al freezer.</div>':'')+'</details>';}
 /* ---------- Vino sugerido (REGLAS 11.17, Banchi 06/12): solo sugerencia, nunca se suma solo; no en platos de chicos ----------
    VINOS: cuando Chef pase códigos y precios (CHEF-P69) se completa {c:"código"} por tipo y aparece "Sumalo $X" (lo toca el cliente). */
 var VINOS={tinto:null,blanco:null,rosado:null,joven:null};
