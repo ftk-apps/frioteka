@@ -1031,7 +1031,7 @@ var EY_PASOS={
    Huevo, lentejas y espinaca esperan la receta de Chef. Solo sale lo que tiene precio. */
 var ARX=[["manteca","🧈","Manteca"],["oliva","🫒","Aceite de oliva"],["AGR07","🍋","Al limón"],["AGR04","🥚","Huevo revuelto"],["AGR01","🟢","Arvejas"],["AGR02","🌽","Choclo"],["AGR05","🟤","Lentejas"],["AGR06","🥬","Espinaca"],["AGR03","🥕","Ensalada primavera"],["VER01","🥦","Brócoli"]];
 /* Banchi 13/12: las opciones sin producto con foto también llevan difuminado */
-var ARX_FOTO={manteca:"img/mitades/arroz-blanco.jpg",oliva:"fotos/alm/7798078731102.jpg",AGR07:"fotos/alm/7798138554023.jpg",AGR04:"img/mitades/arroz-con-huevo-y-arvejas.jpg"};
+var ARX_FOTO={manteca:"img/mitades/arroz-blanco.jpg",oliva:"img/menus/aceite-de-oliva.jpg",AGR07:"fotos/alm/7798138554023.jpg",AGR04:"img/mitades/arroz-con-huevo-y-arvejas.jpg"};
 /* arroz a tu gusto: foto en dos mitades = principal del plato + el arroz que más se le parece */
 function arxMit(b,base,adds){var mb=mitDe(b);if(!mb||!D2.mit)return null;var s=base==="BAS17"?"arroz-integral":"arroz-blanco";
   if(adds.indexOf("AGR04")>=0)s="arroz-con-huevo-y-arvejas";else if(adds.indexOf("AGR03")>=0)s="arroz-con-ensalada-primavera";else if(adds.indexOf("AGR01")>=0)s="arroz-con-arvejas";else if(adds.indexOf("AGR02")>=0)s="arroz-con-choclo";else if(adds.indexOf("VER01")>=0)s="arroz-blanco-y-brocoli";
