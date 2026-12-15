@@ -840,7 +840,12 @@ var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k
    y D2.fotos dice qué archivo tiene ese N°. Si hay más de una, se elige siempre la misma para el mismo plato. Sin foto: Salvador. */
 /* Banchi 13/12: fotos enteras nuevas, por nombre exacto del plato (mandan sobre las agrupadas) */
 var FOTO_ENTERA={"Pastel de carne con puré de calabaza":"img/menus/pastel-de-carne-con-pure-de-calabaza.jpg","Pastel de carne con puré de papa":"img/menus/pastel-de-carne-con-pure-de-papa.jpg",/* Banchi 15/12 */"Empanadas de carne":"img/menus/empanadas-de-carne.jpg","Empanadas de jamón y queso":"img/menus/empanadas-de-jamon-y-queso.jpg","Empanadas de verdura":"img/menus/empanadas-de-verdura.jpg","Empanadas de pollo":"img/menus/empanadas-de-pollo.jpg"};
-function fotoUrl(v){if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[1]]+".jpg":null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
+/* Banchi 15/12: una foto para todos los platos de un tipo (ej. todos los ravioles con salsa rosa) */
+var FOTO_RX=[[/^Ravio(les|lón) .* con salsa rosa$/,"img/menus/ravioles-con-salsa-rosa.jpg"],
+ [/^Tallarines o mostacholes con crema de brócoli \((Tallarines|Spaghetti|Celentanos|Mostacholes|Tirabuzones|Moñitos|Fideos [^)]*)\)$/,"img/menus/tallarines-con-crema-de-brocoli.jpg"],
+ [/^Arroz con pollo/,"img/menus/arroz-con-pollo.jpg"],[/^Tarta casera de pollo y verdeo/,"img/menus/tarta-de-pollo-y-verdeo.jpg"]];
+function fotoEntera(v){if(!v||!v.n)return null;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(v.n))return FOTO_RX[i][1];return null;}
+function fotoUrl(v){var fe=fotoEntera(v);if(fe)return fe;var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[1]]+".jpg":null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg",rapido:"img/menus/omelette-de-queso.jpg"},
   fam:{arroz:"img/mitades/arroz-blanco.jpg",papas:"img/mitades/papas-finitas.jpg",pure:"img/mitades/pure-de-papa.jpg",ensalada:"img/mitades/ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/mitades/revuelto-de-brocoli.jpg"}};
@@ -850,7 +855,7 @@ function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(ey
   return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
 /* Banchi 12-13/12: plato en dos mitades — mitad izquierda del principal + mitad derecha de la guarnición (fotos normalizadas en img/mitades/) */
 /* platos guardados de antes (semana ya armada) no traen v.m: se busca por nombre */
-var MIT_N=null;function mitDe(v){if(v.m)return v.m;if(!D2.mit)return null;if(!MIT_N){MIT_N={};D2.combos.forEach(function(c){if(c.m)MIT_N[c.n]=c.m;});}var m=v.n===(v.base||v.n)?MIT_N[v.n]:null;if(m)v.m=m;return m||null;}
+var MIT_N=null;function mitDe(v){if(fotoEntera(v))return null;/* foto entera manda sobre las mitades */if(v.m)return v.m;if(!D2.mit)return null;if(!MIT_N){MIT_N={};D2.combos.forEach(function(c){if(c.m)MIT_N[c.n]=c.m;});}var m=v.n===(v.base||v.n)?MIT_N[v.n]:null;if(m)v.m=m;return m||null;}
 function mitUrl(v,i){return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[i]]+".jpg":null;}
 function foto(v,cl){if(mitDe(v)&&D2.mit)return '<div class="'+cl+' mitad"><img class="mia" src="'+mitUrl(v,0)+'" alt="" loading="lazy"><img class="mib" src="'+mitUrl(v,1)+'" alt="" loading="lazy"></div>';
   var fm=fotoUrl(v);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
