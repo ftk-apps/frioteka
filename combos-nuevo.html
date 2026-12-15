@@ -51,6 +51,11 @@ a{color:inherit;text-decoration:none}
 .op{background:#fff;border:2px solid var(--linea);border-radius:16px;padding:12px 6px;font-weight:800;font-size:13px;text-align:center}
 .op .e{display:block;font-size:28px;margin-bottom:4px}
 .op.on{border-color:var(--rojo);background:var(--rosa)}
+.paso{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px}.paso h4{margin:0 0 8px;font-size:15px;font-weight:800}
+.ch{display:grid;gap:6px}.ch button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:2px solid var(--linea);background:#fff;border-radius:12px;padding:10px 12px;font-weight:800;font-size:14px;min-height:48px}
+.ch button small{display:block;font-weight:600;color:#777;font-size:11px}.ch button b{white-space:nowrap}
+.hecho{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:8px;font-weight:800;font-size:14px}
+.hecho button{border:0;background:none;color:var(--rojo);font-weight:800;font-size:13px;min-height:44px}
 .cnt{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:800}
 .pills{display:flex;gap:6px;margin-bottom:12px}.pill{border:2px solid var(--linea);background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}.pill.on{border-color:var(--rojo);background:var(--rosa);color:var(--rojo)}
 .nota{font-size:12px;font-weight:600;color:var(--gris);margin:8px 4px 0;line-height:1.4}
@@ -66,7 +71,7 @@ a{color:inherit;text-decoration:none}
 <body>
 <header class="hdr">
   <div class="top"><button class="ico menub" data-nav-menu aria-label="Abrir menú" style="border:0;background:none;color:#fff;cursor:pointer;font:inherit;font-size:22px">☰</button><div class="logo">Combo Salvador<small>FRIOTEKA</small></div><span class="ico"></span></div>
-  <div class="tabs"><button class="tab on" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="evento">Modo evento</button></div>
+  <div class="tabs"><button class="tab on" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="arma">Armalo vos</button><button class="tab" data-tab="evento">Modo evento</button></div>
 </header>
 <main class="wrap" id="main"></main>
 <div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261215a"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
@@ -116,11 +121,60 @@ function pintarEvento(){var E=evento(),todos=[].concat(E.pic||[],E.pri||[],E.pos
    '<div class="nota">Bebidas aparte: las encontrás en Almacén. Las cantidades se calculan para que sobre poco y no falte nada.</div>';
   return {h:h,id:id,cb:cb};}
 
+
+/* ---------- Armalo vos (Banchi 15/12): Salvador te va preguntando y al final sale el combo armado ----------
+   Cada paso: lo que hace falta según las personas (nec) y cuánto rinde cada paquete (u). Todo con código.
+   Hamburguesas y panchos: 2 por persona (regla de Banchi). Precios: los de la lista de cada producto (estimado). */
+var AV={tipo:null,n:4,sel:{}};
+var AVT={
+ hamb:{e:"🍔",n:"Hamburguesas",pasos:[
+  {k:"pan",t:"¿Qué pan?",nec:function(n){return 2*n;},ops:[["7791708001248",4,"Para 4 hamburguesas"],["7791708001231",4,"Con sésamo · 4 panes"],["3333",4,"XL · 4 panes"],["3334",4,"De papa · 4 panes"],["2713",6,"Congelado · 6 panes"]]},
+  {k:"carne",t:"¿Qué hamburguesa?",nec:function(n){return 2*n;},ops:[["1548",2,"2 de 80 g"],["3440",2,"2 de 80 g"],["1505",2,"2 de 110 g, bien grandes"],["1521",2,"2 de 80 g"],["1520",2,"2 de 55 g, para chicos"],["1564",12,"Caja de 12 de 80 g"]]},
+  {k:"queso",t:"¿Con queso cheddar?",nec:function(n){return 2*n;},ops:[["1021",10,"10 fetas"],["no",0,"Sin queso"]]},
+  {k:"papas",t:"¿Con papas?",nec:function(n){return n;},ops:[["3053",3,"Bastón · rinde 3 personas"],["3041",3,"Smile, para chicos · rinde 3"],["3040",3,"Noisette · rinde 3"],["no",0,"Sin papas"]]}]},
+ pancho:{e:"🌭",n:"Panchos",pasos:[
+  {k:"pan",t:"¿Qué pan?",nec:function(n){return 2*n;},ops:[["7791708001378",6,"6 panes"]]},
+  {k:"salch",t:"¿Qué salchichas?",nec:function(n){return 2*n;},ops:[["7790079010828",6,"6 salchichas"],["7798164603122",6,"6 salchichas"],["7794110766040",6,"6 salchichas"],["7793893001966",6,"6 salchichas"],["7798254630182",6,"6 salchichas"]]},
+  {k:"papas",t:"¿Con papas?",nec:function(n){return n;},ops:[["3053",3,"Bastón · rinde 3 personas"],["3041",3,"Smile, para chicos · rinde 3"],["no",0,"Sin papas"]]}]},
+ pizza:{e:"🍕",n:"Pizzas",pasos:[
+  {k:"modo",t:"¿Pizza hecha o la armás vos?",nec:function(n){return Math.ceil(n/3);},ops:[["2449",1,"Hecha, muzzarella XG · 1 cada 3 personas"],["arma",0,"La armo yo con prepizza"]]},
+  {k:"pre",si:function(s){return s.modo==="arma";},t:"¿Qué prepizza?",nec:function(n){return Math.ceil(n/2);},ops:[["7791708001798",2,"Trae 2 · 1 pizza cada 2 personas"],["2151",1,"1 por paquete"]]},
+  {k:"queso",si:function(s){return s.modo==="arma";},t:"¿Qué queso?",nec:function(n){return Math.ceil(n/2);},ops:[["7792308000792",2,"500 g · alcanza para 2 pizzas"],["1030",4,"Cremoso por kilo · 1 kg cada 4 pizzas",0.5]]},
+  {k:"salsa",si:function(s){return s.modo==="arma";},t:"¿Qué salsa?",nec:function(n){return Math.ceil(n/2);},ops:[["7790580133153",2,"340 g · 2 pizzas"],["7798138553019",2,"340 g · 2 pizzas"],["7797470197929",1,"200 g · 1 pizza"]]}]},
+ tarta:{e:"🥧",n:"Tartas",pasos:[
+  {k:"tapa",t:"¿Qué tapa?",nec:function(n){return Math.ceil(n/4);},ops:[["7795293101338",1,"Criolla · 1 tarta, 1 cada 4 personas"],["7795293101314",1,"Hojaldre · 1 tarta, 1 cada 4 personas"]]},
+  {k:"rell",t:"¿De qué la hacés?",nec:function(n){return Math.ceil(n/4);},ops:[["3012",1,"Verdura · 600 g, 1 tarta"],["3013",1,"Zapallitos · 600 g, 1 tarta"]]}]}};
+var AVL={pan:"Pan",carne:"Hamburguesa",queso:"Queso",papas:"Papas",salch:"Salchichas",modo:"Pizza",pre:"Prepizza",salsa:"Salsa",tapa:"Tapa",rell:"Relleno"};
+function avPasos(){var T=AVT[AV.tipo];return T?T.pasos.filter(function(p){return !p.si||p.si(AV.sel);}):[];}
+/* cuántos paquetes: lo que hace falta dividido lo que rinde cada uno (por kilo: en medios kilos) */
+function avCant(p,o){if(!o[1])return 0;var nec=p.nec(AV.n);if(o[3])return Math.max(o[3],Math.ceil(nec/o[1]/o[3])*o[3]);return Math.ceil(nec/o[1]);}
+function avItems(){var L=[];avPasos().forEach(function(p){var c=AV.sel[p.k];if(!c||c==="no"||c==="arma")return;var o=p.ops.filter(function(x){return x[0]===c;})[0];if(o)L.push([c,avCant(p,o)]);});return armar(L);}
+function qTxt(x){return x.kilo?String(x.q).replace(".",",")+" kg":"x"+x.q;}
+function pintarArma(){var h='<div class="intro">Contame cuántos son y qué te gusta. Yo te voy preguntando y al final te armo el combo con todo lo justo.</div>',fin=false;
+  h+='<div class="opts" style="grid-template-columns:1fr 1fr">'+Object.keys(AVT).map(function(k){return '<button class="op'+(AV.tipo===k?" on":"")+'" data-avt="'+k+'"><span class="e">'+AVT[k].e+'</span>'+AVT[k].n+'</button>';}).join("")+'</div>';
+  if(!AV.tipo)return {h:h};
+  h+='<div class="cnt"><span>¿Cuántas personas son?</span><span class="ctl"><button class="b" data-avn="-1" aria-label="Menos personas">−</button><span class="cant" aria-live="polite">'+AV.n+'</span><button class="b" data-avn="1" aria-label="Más personas">+</button></span></div>';
+  var P=avPasos();
+  for(var i=0;i<P.length;i++){var p=P[i],c=AV.sel[p.k];
+    if(c){var o=p.ops.filter(function(x){return x[0]===c;})[0],cp=FTKCOMBOS.comp(c,1);
+      h+='<div class="hecho"><span>✔ '+AVL[p.k]+': '+esc(o[1]?(cp?cp.n:c):o[2])+'</span>'+(p.ops.length>1?'<button data-avc="'+p.k+'">Cambiar</button>':'')+'</div>';continue;}
+    var ops=p.ops.filter(function(o){return !o[1]||FTKCOMBOS.comp(o[0],1);});
+    h+='<div class="paso"><h4>'+esc(p.t)+'</h4><div class="ch">'+ops.map(function(o){var cp=o[1]?FTKCOMBOS.comp(o[0],1):null;
+      return '<button data-avs="'+p.k+'" data-avo="'+o[0]+'"><span>'+esc(cp?cp.n:o[2])+'<small>'+(cp?'Cód. '+esc(o[0])+' · '+esc(o[2]):'')+'</small></span>'+(cp?'<b>'+fmt(cp.p)+'</b>':'')+'</button>';}).join("")+'</div></div>';
+    return {h:h,q:p.t};}
+  var it=avItems();if(!it||!it.length)return {h:h};
+  var T=AVT[AV.tipo],id="av-"+AV.tipo+"-"+AV.n+"-"+P.map(function(p){return AV.sel[p.k];}).join("-"),nom=T.n+" para "+AV.n,cb={n:nom,precio:null,pp:AV.n,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(id);
+  h+='<div class="cb"><span class="etq">Tu combo</span><h3>'+T.e+' '+esc(nom)+'</h3>'+it.map(function(x){return '<div class="it"><span>'+esc(x.n)+'<small>Cód. '+esc(x.c)+'</small></span><span>'+qTxt(x)+'</span></div>';}).join("")+
+   '<div class="pr"><div><b>'+fmt(pc.p)+'</b><span class="est">estimado</span><div class="pp">'+fmt(pc.p/AV.n)+' por persona</div></div>'+
+   (k?'<div class="ctl"><span class="cant">✓</span><button class="quiero" data-avq="'+id+'" style="background:#888">Sacar</button></div>':'<button class="quiero" data-avsum="1">＋ Sumar al pedido</button>')+'</div></div>';
+  return {h:h,id:id,cb:cb,fin:true};}
+
 var TAB="promos";
 function pintar(){var m=document.getElementById("main"),h="";
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===TAB);});
   if(TAB==="promos")h='<div class="intro">Promos listas para sumar. Elegís, te llega y comés rico sin pensar.</div>'+PROMOS.map(cardCombo).join("");
   else if(TAB==="combos")h='<div class="intro">Combos armados para resolver una comida entera, con todo lo que hace falta.</div>'+COMBOS.map(cardCombo).join("");
+  else if(TAB==="arma")h=pintarArma().h;
   else h=pintarEvento().h;
   m.innerHTML=h;barra();}
 function barra(){var R=FTKCAR.resumen(),a=FTKCAR.avisoEnvio(R.total);
@@ -135,6 +189,14 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");i
   if(t.dataset.pq){var dq=defDe(t.dataset.pq);PERS[dq.id]=Math.max(1,Math.min(80,persDe(dq)+(+t.dataset.pn)));pintar();scrollTo(0,y);return;}
   if(t.dataset.cb){var id=t.dataset.cb,d=defDe(id),it=armar(d.l);FTKCAR.addCombo(id,{n:d.n,cod:d.cod||null,precio:d.precio,suelto:d.suelto||0,pp:d.pp,items:it},+t.dataset.d);
     if(+t.dataset.d>0&&FTKCAR.cantCombo(id)===1&&window.SALVADOR)SALVADOR.decir("¡Buena elección! Ya está en tu pedido. ¿Le sumás algo de almacén?","ok");pintar();scrollTo(0,y);return;}
+  /* Armalo vos */
+  if(t.dataset.avt){AV.tipo=t.dataset.avt;AV.sel={};pintar();var q1=pintarArma().q;if(q1&&window.SALVADOR)SALVADOR.decir("¡Dale! ¿Cuántos son? Después decime "+q1.replace(/^¿/,"").replace(/\?$/,"").toLowerCase(),"ok");return;}
+  if(t.dataset.avn){AV.n=Math.max(1,Math.min(60,AV.n+(+t.dataset.avn)));pintar();scrollTo(0,y);return;}
+  if(t.dataset.avs){AV.sel[t.dataset.avs]=t.dataset.avo;pintar();var r=pintarArma();if(window.SALVADOR){if(r.fin)SALVADOR.decir("¡Listo! Ahí tenés tu combo armado, con todo lo justo para "+AV.n+" 🎉","ok");else if(r.q)SALVADOR.decir(r.q,"piensa");}
+    var ult=document.querySelector(".paso")||document.querySelector("#main .cb");if(ult)ult.scrollIntoView({block:"center",behavior:"smooth"});return;}
+  if(t.dataset.avc){var Pc=avPasos(),ix=Pc.map(function(p){return p.k;}).indexOf(t.dataset.avc);Pc.slice(ix).forEach(function(p){delete AV.sel[p.k];});pintar();scrollTo(0,y);return;}
+  if(t.dataset.avsum){var ra=pintarArma();if(ra.id){FTKCAR.addCombo(ra.id,ra.cb,1);if(window.SALVADOR)SALVADOR.decir("¡Ya está en tu pedido! ¿Le sumás algo para tomar?","ok");}pintar();scrollTo(0,y);return;}
+  if(t.dataset.avq){FTKCAR.addCombo(t.dataset.avq,null,-99);pintar();scrollTo(0,y);return;}
   if(t.dataset.oc){EV.oc=t.dataset.oc;if(EV.oc==="infantil"&&EV.n>15)EV.n=10;pintar();scrollTo(0,y);return;}
   if(t.dataset.n){EV.n=Math.max(2,Math.min(80,EV.n+(+t.dataset.n)));pintar();scrollTo(0,y);return;}
   if(t.dataset.pa){EV.papas=t.dataset.pa;pintar();scrollTo(0,y);return;}

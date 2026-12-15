@@ -16,7 +16,7 @@
   function lindo(n){return String(n).toLowerCase().replace(/^paq\.?\s*/,"").replace(/\b\w/,function(c){return c.toUpperCase();});}
   /* componente: c = código, q = cantidad. Primero congelados; almacén se carga solo si hace falta */
   function comp(c,q){c=String(c);if(PX[c])return {c:c,n:lindo(PX[c].nombre),q:q,p:+PX[c].precioMinorista,src:"cong"};
-    var A=alm();if(A[c])return {c:c,n:A[c].nom,q:q,p:+A[c].precio,src:"alm"};return null;}
+    var A=alm();if(A[c])return {c:c,n:A[c].nom,q:q,p:+A[c].precio,src:"alm",kilo:!!A[c].kilo};return null;}
   function armar(lista){var it=[];for(var i=0;i<lista.length;i++){var x=comp(lista[i][0],lista[i][1]);if(!x||!(x.p>0))return null;if(x.q>0)it.push(x);}return it;}
   /* Precios oficiales (PRECIOS ALMACEN-0027, 12/12/2026): cargados en el sistema de 051 · Cárcano y 045 · San Martín con su código 92xx.
      "suelto" = lo que sale comprado suelto, según PRECIOS ALMACEN (para mostrar cuánto ahorra). Los precios los define SOLO Precios almacén: no se calculan acá.
