@@ -861,7 +861,7 @@ var FOTO_ENTERA={"Pastel de carne con puré de calabaza":"img/menus/pastel-de-ca
 /* Banchi 15/12: una foto para todos los platos de un tipo (ej. todos los ravioles con salsa rosa) */
 var FOTO_RX=[[/^Ravio(les|lón) .* con salsa rosa$/,"img/menus/ravioles-con-salsa-rosa.jpg"],
  [/^Tallarines o mostacholes con crema de brócoli \((Tallarines|Spaghetti|Celentanos|Mostacholes|Tirabuzones|Moñitos|Fideos [^)]*)\)$/,"img/menus/tallarines-con-crema-de-brocoli.jpg"],
- [/^Arroz con pollo/,"img/menus/arroz-con-pollo.jpg"],[/^Tarta casera de pollo y verdeo/,"img/menus/tarta-de-pollo-y-verdeo.jpg"]];
+ [/^Arroz con pollo/,"img/menus/arroz-con-pollo.jpg"],[/^(Paella|Arroz con mariscos)/,"img/menus/paella.jpg"],[/^Arroz con .* al wok$/,"img/menus/paella.jpg"],[/^Tarta casera de pollo y verdeo/,"img/menus/tarta-de-pollo-y-verdeo.jpg"]];
 /* Banchi 15/12: una foto de ravioles sirve para TODOS los ravioles (ricota, pollo, verdura, raviolón 4 quesos, raviolón de verdura): lo que cambia es la salsa.
    Si un raviol no tiene foto propia, usa la de cualquier raviol con la misma salsa. */
 var RAV_RE=/^Ravio(?:les|lón) de (?:ricota|pollo|verdura|4 quesos) (.+)$/,RAV=null;
@@ -875,7 +875,7 @@ var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jp
   fam:{arroz:"img/mitades/arroz-blanco.jpg",papas:"img/mitades/papas-finitas.jpg",pure:"img/mitades/pure-de-papa.jpg",ensalada:"img/mitades/ensalada-de-chauchas-con-huevo-duro.jpg",verdura:"img/mitades/revuelto-de-brocoli.jpg"}};
 /* Banchi 13/12: en "¿Cómo lo cocinás?", el corte y "¿Le sumás algo arriba?" se ve el principal (mitad izquierda); en las guarniciones, la guarnición */
 var OPC_PRI={coc:1,pro:1,cob:1,sal:1},OPC_GUA={fam:1,g:1,arz:1};
-function fotoOpc(k,x,L){var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=OPC_PRI[k]&&mitDe(v)?mitUrl(v,0):OPC_GUA[k]&&mitDe(v)?mitUrl(v,1):fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
+function fotoOpc(k,x,L){if(k==="coc"&&x==="disco"&&eyVal("q")==="Pescado")return "img/menus/paella.jpg";/* Banchi 15/12: foto del wok */var m=null,pr=null,g=null;(L||[]).some(function(v){if(eyPasa(v,{k:k,v:x})){m=OPC_PRI[k]&&mitDe(v)?mitUrl(v,0):OPC_GUA[k]&&mitDe(v)?mitUrl(v,1):fotoUrl(v);if(m)return true;if(!g)g=guarDe(v);if(!pr&&k==="pro"){var c=codPrincipal(v);if(c)pr=img(c);}}return false;});
   return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
 /* Banchi 12-13/12: plato en dos mitades — mitad izquierda del principal + mitad derecha de la guarnición (fotos normalizadas en img/mitades/) */
 /* platos guardados de antes (semana ya armada) no traen v.m: se busca por nombre */
