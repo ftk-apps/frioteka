@@ -338,6 +338,11 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
 /* Banchi 13/12: el filet de boga viene en piezas de ~1 kg: se compra la pieza entera (lo que no se come queda en el freezer) */
 /* Banchi 14/12: el paquete de pata muslo (3 kg) trae 5: 1 pata muslo por persona = 600 g. Se saca cuando Chef recargue RECETAS */
 (function(){var z=PZ.PRO01;if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1150")c.q=600;});});});})();
+/* Banchi 15/12: "anillas de calamar con limón y papas" era raro (las anillas no vienen rebozadas): va con RABAS (3515, ya rebozadas). Se saca cuando Chef recargue RECETAS */
+(function(){var z=PZ.MAR09;if(!z||!PR["3515"])return;z.n="Rabas";z.alerg="Mariscos · gluten";z.min=12;z.ap="Freidora · Horno";
+  z.ings=[{i:"Rabas",o:[{nv:"Única",cs:[{c:"3515",q:150}]}],nota:null}].concat(z.ings.filter(function(g){return /Lim[oó]n|Sal fina/.test(g.i);}));
+  z.ps="1. Las rabas van directo del freezer, sin descongelar.\n2. Air fryer a 200 °C 8 a 10 minutos, sacudiendo a la mitad (horno: 12 a 15 minutos a 220 °C, dando vuelta).\n3. Sal y limón al servir.";z.cj="En una sola capa quedan crocantes. Las papas, en otra tanda.";
+  D2.combos.forEach(function(c){if(c.p.indexOf("MAR09")>=0)c.n=c.n.replace(/^Anillas de calamar( rebozadas caseras)?/,"Rabas");});})();
 /* Banchi 14/12: la bondiola viene en piezas de 1 kg (o más): se compra la pieza entera */
 (function(){if(PR["1125"])PR["1125"].paso=1000;})();
 (function(){if(PR["1700"])PR["1700"].paso=1000;var z=PZ.PRO34;/* y cada persona come una mitad (~500 g) */if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1700"||c.c==="1724")c.q=Math.max(c.q,500);});});});})();
