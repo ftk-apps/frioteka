@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}
 /* mostaza (Chef 05/12): solo acento de las tarjetas y la etiqueta; texto oscuro encima */
 .cb{border-top:5px solid var(--mostaza)}
 .etq{display:inline-block;background:var(--mostaza);color:var(--txt);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
-.cb.foco{box-shadow:0 0 0 3px var(--mostaza);transition:box-shadow .3s}
+.sug.foco,.cb.foco{box-shadow:0 0 0 3px var(--mostaza);transition:box-shadow .3s}
 .cb h3{font-family:"Fredoka One";font-weight:400;font-size:21px;line-height:1.15}
 .cb .pitch{font-size:14px;font-weight:600;color:var(--gris);margin:4px 0 10px;line-height:1.4}
 .it{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;padding:5px 0;border-top:1px dashed var(--linea)}
@@ -76,7 +76,7 @@ a{color:inherit;text-decoration:none}
 <body>
 <header class="hdr">
   <div class="top"><button class="ico menub" data-nav-menu aria-label="Abrir menú" style="border:0;background:none;color:#fff;cursor:pointer;font:inherit;font-size:22px">☰</button><div class="logo">Combo Salvador<small>FRIOTEKA</small></div><span class="ico"></span></div>
-  <div class="tabs"><button class="tab on" data-tab="arma">Armalo vos</button><button class="tab" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="evento">Modo evento</button></div>
+  <div class="tabs"><button class="tab on" data-tab="arma">Armalo vos</button><button class="tab" data-tab="evento">Modo evento</button></div>
 </header>
 <main class="wrap" id="main"></main>
 <div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261215b"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
@@ -156,9 +156,9 @@ function avCant(p,o){if(!o[1])return 0;var nec=p.nec(AV.n);if(o[3])return Math.m
 function avItems(){var L=[];avPasos().forEach(function(p){var c=AV.sel[p.k];if(!c||c==="no"||c==="arma")return;var o=p.ops.filter(function(x){return x[0]===c;})[0];if(o)L.push([c,avCant(p,o)]);});return armar(L);}
 function qTxt(x){return x.kilo?String(x.q).replace(".",",")+" kg":"x"+x.q;}
 /* Banchi 15/12: al entrar, 5 sugerencias ya armadas (con su código 92xx y precio de Precios almacén); el resto lo arma uno */
-var SUG5=["p-hamb12","p-pizza","p-tarta","c-pasta","c-mila"];
-function sugHtml(){var L=SUG5.map(defDe).filter(Boolean).map(function(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,cod:d.cod||null,precio:d.precio,suelto:d.suelto||0,pp:d.pp,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(d.id);
-    return '<div class="sug"><span class="e">'+d.e+'</span><div class="nm">'+esc(d.n)+'</div><div class="mt">'+(d.cod?'Cód. '+esc(d.cod)+' · ':'')+'👥 Para '+d.pp+'</div><div class="pz">'+fmt(pc.p)+'</div>'+(!pc.est&&d.suelto>pc.p?'<div class="ah">Ahorrás '+fmt(d.suelto-pc.p)+'</div>':'')+
+var SUG5=["p-hamb12","p-pizza","p-tarta","c-pasta","c-mila"],SUGX=null;/* SUGX: la que viene del link (#p-… desde Armá tu semana) va primera */
+function sugHtml(){var L=(SUGX?[SUGX].concat(SUG5.filter(function(x){return x!==SUGX;})):SUG5).map(defDe).filter(Boolean).map(function(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,cod:d.cod||null,precio:d.precio,suelto:d.suelto||0,pp:d.pp,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(d.id);
+    return '<div class="sug'+(FOCO===d.id?' foco':'')+'" id="'+d.id+'"><span class="e">'+d.e+'</span><div class="nm">'+esc(d.n)+'</div><div class="mt">'+(d.cod?'Cód. '+esc(d.cod)+' · ':'')+'👥 Para '+d.pp+'</div><div class="pz">'+fmt(pc.p)+'</div>'+(!pc.est&&d.suelto>pc.p?'<div class="ah">Ahorrás '+fmt(d.suelto-pc.p)+'</div>':'')+
      (k?'<span class="chip">✓ En tu pedido</span>':'<button class="quiero" data-cb="'+d.id+'" data-d="1" aria-label="Sumar al pedido: '+esc(d.n)+'">＋ Sumar</button>')+'</div>';}).join("");
   return L?'<div class="sdl">⭐ Salvador te sugiere · deslizá</div><div class="sugs">'+L+'</div>':"";}
 function pintarArma(){var h=sugHtml()+'<div class="sdl">🧩 O armalo vos</div><div class="intro">Contame cuántos son y qué te gusta. Yo te voy preguntando y al final te armo el combo con todo lo justo.</div>',fin=false;
@@ -216,7 +216,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");i
 });
 /* #p-xxx o #c-xxx (desde la franja de promos): abre la pestaña y marca esa tarjeta */
 var FOCO="";
-function irHash(){var id=location.hash.replace("#","");if(!id||!FTKCOMBOS.def(id))return;TAB=id.charAt(0)==="c"?"combos":"promos";FOCO=id;pintar();
+function irHash(){var id=location.hash.replace("#","");if(!id||!FTKCOMBOS.def(id))return;TAB="arma";SUGX=id;FOCO=id;pintar();/* Banchi 15/12: sin pestañas Promos/Combos: la promo del link va primera en las sugerencias */
   var el=document.getElementById(id);if(el)el.scrollIntoView({block:"center"});
   setTimeout(function(){FOCO="";var e=document.getElementById(id);if(e)e.classList.remove("foco");},2500);
   history.replaceState(null,"",location.pathname+location.search);}
