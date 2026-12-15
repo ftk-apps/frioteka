@@ -1137,7 +1137,12 @@ function eySugeridos(E){var q=eyVal("q"),key=(q||"")+"|"+E.length;if(EY_SUG&&EY_
     grupos.forEach(function(g){if(o.length>=5)return;
       var C=L.filter(function(v){return !us[v.n]&&!pros[v.pro]&&eyQ(v)===g&&(q||!tipos[g]);});if(!C.length)return;
       var v=guarBarata(azarPeso(C),E);if(us[v.n])return;toma(v);});}
+  /* Banchi 15/12: las combinaciones de mariscos al wok también se sugieren (2 en Pescado, 1 al empezar) */
+  if(!q||q==="Pescado"){var F0=filtros(true),MS=MRX_SUG.slice().sort(function(){return Math.random()-0.5;}),cant=q?2:1,mv=[];
+    MS.some(function(x){var nm=mrxPlato(x[0],x[1]);if(!nm)return false;var c=D2.combos.filter(function(y){return y.n===nm;})[0],v=c&&variant(c,F0);if(v&&!us[v.n])mv.push(v);return mv.length>=cant;});
+    if(mv.length){if(q)o=o.slice(0,5-mv.length).concat(mv);else{var ip=-1;o.forEach(function(v,i){if(eyQ(v)==="Pescado")ip=i;});if(ip>=0)o[ip]=mv[0];else o=o.slice(0,4).concat(mv);}}}
   EY_SUG={key:key,o:o.slice(0,5)};return EY_SUG.o;}
+var MRX_SUG=[["MRA",["1719","1720"]],["PAS02",["1721"]],["MRA",["1729"]],["PAS04",["1719","1720","1721","3521"]],["PAS01",["1719"]],["MRA",["1720","3521"]]];
 /* Banchi 13/12: el mismo difuminado del plato de fondo en todas las tarjetas de plato */
 function fondoPlato(v){var fb=mitDe(v)&&D2.mit?mitUrl(v,0):fotoUrl(v),fb2=mitDe(v)&&D2.mit?mitUrl(v,1):fb;if(!fb)return {c:"",s:"",i:""};
   return {c:" hoyf",s:' style="--fb:url('+fb+');--fb2:url('+fb2+')"',i:'<i class="hoyfa" aria-hidden="true"></i><i class="hoyfb" aria-hidden="true"></i>'};}
