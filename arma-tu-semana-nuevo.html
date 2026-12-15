@@ -310,7 +310,20 @@ var D2={pieces:{},combos:[],prodsChef:{},almacen:{},pasos:{}};
 (function(){try{var x=new XMLHttpRequest();x.open("GET","arma-tu-semana-v2.json?v="+Date.now(),false);x.send();if(x.status===200){D2=JSON.parse(x.responseText);try{localStorage.setItem("ftkAts2Dat",x.responseText);}catch(e){}}}catch(e){}
   if(!D2.combos.length){try{D2=JSON.parse(localStorage.getItem("ftkAts2Dat"))||D2;}catch(e){}}})();
 var PZ=D2.pieces;
-try{(JSON.parse(localStorage.getItem("ftkAts2")||"{}").dyn||[]).forEach(function(c){if(c&&c.n&&c.p&&c.p.every(function(p){return PZ[p];})&&!D2.combos.some(function(x){return x.n===c.n;}))D2.combos.push({n:c.n,p:c.p,rec:false,drop:[],es:c.es||[],dyn:1});});}catch(e){}
+/* ---------- Mariscos al disco o al wok (Banchi 15/12): elegís arroz o pasta y le sumás los frutos de mar que quieras ----------
+   Piezas armadas acá hasta que Chef cargue las recetas: MRA = arroz para el wok; MRX_<códigos> = los mariscos elegidos (150 g por persona en total). */
+var MR_N={"1719":"langostinos","1720":"camarones","1721":"mejillones","3521":"anillas de calamar","1729":"cazuela de mariscos"};
+function mrxPieza(k){if(PZ[k])return PZ[k];
+  if(k==="MRA"){if(!PZ.BAS01)return null;var a=JSON.parse(JSON.stringify(PZ.BAS01));a.n="Arroz blanco";a.ps="1. Herví el arroz 15 minutos en agua con sal y colalo (si es del día anterior, mejor: se saltea más suelto).";return PZ.MRA=a;}
+  var m=/^MRX_([\d-]+)$/.exec(k);if(!m)return null;var cs=m[1].split("-").filter(function(c){return MR_N[c];});if(!cs.length)return null;var q=Math.round(150/cs.length);
+  var nom=cs.map(function(c){return MR_N[c];}),N=nom.length>1?nom.slice(0,-1).join(", ")+" y "+nom[nom.length-1]:nom[0];
+  var ings=cs.map(function(c){return {i:MR_N[c].charAt(0).toUpperCase()+MR_N[c].slice(1),o:[{nv:"Única",cs:[{c:c,q:q}]}],nota:null};}).concat([
+    {i:"Aceite de oliva",o:["7798078733526","7798133610007","1067"].filter(function(c,i){return typeof PR==="undefined"||!PR||PR[c];}).map(function(c,i){return {nv:i?"Otra marca":"Más barata",cs:[{c:c,q:10}]};}),nota:null},{i:"Ajo picado",o:[{nv:"Única",cs:[{c:"7798154092493",q:1}]}],nota:null},
+    {i:"Perejil",o:[{nv:"Única",cs:[{c:"7798154090413",q:0.5}]}],nota:null},{i:"Sal fina",o:[{nv:"Única",cs:[{c:"7797470004586",q:0.5}]}],nota:null}]);
+  return PZ[k]={t:"Proteína",n:N.charAt(0).toUpperCase()+N.slice(1)+" al wok",ap:"Hornallas",keto:"Sí",tacc:true,carne:"Pescado",dieta:"No vegetariana (mariscos)",nut:[180,28,6,3,0,600],ings:ings,ver:false,
+    ps:"1. Los mariscos van directo del freezer: no hace falta descongelarlos.\n2. En el disco o en un wok bien caliente, con el aceite de oliva, salteá el ajo 30 segundos.\n3. Sumá los mariscos y salteá a fuego fuerte 4 a 5 minutos, revolviendo (los mejillones y la cazuela, hasta que estén calientes).\n4. Sumá el arroz o la pasta ya cocidos, salteá 1 minuto más, sal y perejil arriba.",
+    cj:"Fuego fuerte y poco tiempo: los mariscos se ponen duros si se cocinan de más.",alerg:"Mariscos",estilo:"Especial",min:20,et:["Especial / fin de semana","De mar","Mucha proteína","Sin TACC"],com:"Almuerzo · Cena",fr:2,coc:["Rápido"]};}
+try{(JSON.parse(localStorage.getItem("ftkAts2")||"{}").dyn||[]).forEach(function(c){if(c&&c.p)c.p.forEach(function(p){if(/^MR/.test(p))mrxPieza(p);});if(c&&c.n&&c.p&&c.p.every(function(p){return PZ[p];})&&!D2.combos.some(function(x){return x.n===c.n;}))D2.combos.push({n:c.n,p:c.p,rec:false,drop:[],es:c.es||[],dyn:1});});}catch(e){}
 /* producto: precio de la app (congelados) > ALMACEN_APP > Chef (a confirmar) */
 var PR={},SINP={};
 Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D2.almacen[c];
@@ -1087,8 +1100,8 @@ function arxPlatos(L,sel){var out={},nuevos=[];
   if(nuevos.length){ST.dyn=(ST.dyn||[]).concat(nuevos).slice(-60);guardar();}
   return Object.keys(out).map(function(k){return out[k];});}
 function eyVal(k){for(var i=0;i<EY.length;i++)if(EY[i].k===k)return EY[i].v;return null;}
-function eyOrden(){var q=eyVal("q");if(!q)return ["q"];if(q==="pastas")return ["q","pro","sal"];if(q==="sopa"||q==="listo"||q==="picada")return ["q"];return eyVal("fam")==="arroz"?["q","coc","pro","cob","sal","fam","arz","arx"]:["q","coc","pro","cob","sal","fam","g"];}
-function eyPasa(v,c){if(c.k==="q")return eyQ(v)===c.v;if(c.k==="arx")return true;var P=EY_PASOS[c.k];return P.dyn?P.dyn(v)===c.v:P.f(v,c.v);}
+function eyOrden(){var q=eyVal("q");if(!q)return ["q"];if(q==="Pescado"&&eyVal("coc")==="disco")return eyVal("mb")==="listo"?["q","coc","mb"]:["q","coc","mb","mx"];if(q==="pastas")return ["q","pro","sal"];if(q==="sopa"||q==="listo"||q==="picada")return ["q"];return eyVal("fam")==="arroz"?["q","coc","pro","cob","sal","fam","arz","arx"]:["q","coc","pro","cob","sal","fam","g"];}
+function eyPasa(v,c){if(c.k==="q")return eyQ(v)===c.v;if(c.k==="arx"||c.k==="mb"||c.k==="mx")return true;var P=EY_PASOS[c.k];return P.dyn?P.dyn(v)===c.v:P.f(v,c.v);}
 function eyPool(E,hasta){return E.filter(function(v){for(var i=0;i<EY.length&&(hasta==null||i<hasta);i++)if(!eyPasa(v,EY[i]))return false;return true;});}
 /* opciones de un paso sobre lo que queda: [clave, emoji, texto, cantidad] (solo las que tienen platos) */
 function eyOpciones(k,L){var P=EY_PASOS[k],out=[];
@@ -1098,7 +1111,7 @@ function eyOpciones(k,L){var P=EY_PASOS[k],out=[];
   return out;}
 /* qué paso toca: el primero sin elegir que tenga más de una opción */
 function eyPaso(E){var ord=eyOrden(),L=eyPool(E);
-  for(var i=1;i<ord.length;i++){if(eyVal(ord[i])!=null)continue;if(ord[i]==="arx"){if(L.some(function(v){var a=arrozDe(v);return a==="blanco"||a==="integral";}))return {k:"arx",L:L,o:[]};continue;}var o=eyOpciones(ord[i],L);if(o.length>1)return {k:ord[i],L:L,o:o};}
+  for(var i=1;i<ord.length;i++){if(eyVal(ord[i])!=null)continue;if(ord[i]==="mb"||ord[i]==="mx")return {k:ord[i],L:L,o:[]};if(ord[i]==="arx"){if(L.some(function(v){var a=arrozDe(v);return a==="blanco"||a==="integral";}))return {k:"arx",L:L,o:[]};continue;}var o=eyOpciones(ord[i],L);if(o.length>1)return {k:ord[i],L:L,o:o};}
   return {k:null,L:L,o:[]};}
 /* Salvador recomienda cortes para cada forma de cocinar */
 function eyRecom(L,k){var c={};L.filter(function(v){return eyCoc(v)[k];}).forEach(function(v){c[v.pro]=(c[v.pro]||0)+1;});
@@ -1148,7 +1161,15 @@ function salvEy(k,v){if(!window.SALVADOR)return;var x=SALV_EY[k]&&SALV_EY[k][v];
   if(!x){var n=EY_PASOS[k]?minus(EY_PASOS[k].nom(v)):"";x=k==="pro"?["¡Buena elección! "+n.charAt(0).toUpperCase()+n.slice(1)+", riquísimo","ok"]:k==="sal"?(v==="sin"?["Sin salsa, para sentir el sabor de verdad","ok"]:["¡Con "+n+" queda espectacular!","cocina"]):k==="g"?["¡Listo! Mirá cómo te queda el plato 👇","ok"]:null;}
   if(x&&x[2]&&k==="q"&&v==="pastas"&&!eyPool(eligible(filtros(true))).some(function(w){return eySal(w)==="SAL07";}))x=[x[0].replace(/ ¿Y con salsa.*$/,""),x[1]];
   if(x)SALVADOR.decir(x[0],x[1],x[2]);}
-function eyTxt(c){if(c.k==="arx"){var t=String(c.v).split(",").filter(Boolean).map(function(k){var x=ARX.filter(function(y){return y[0]===k;})[0];return x?x[2]:k;});return t.length?"+ "+t.join(", "):"Solo";}var L=c.k==="q"?EY_Q.concat(EY_OTRAS):EY_PASOS[c.k].ops?EY_PASOS[c.k].ops():null;
+var MB=[["MRA","🍚","Arroz"],["PAS02","🍝","Spaghetti"],["PAS04","🍝","Mostacholes"],["PAS01","🍝","Tallarines"],["listo","🥘","Paella o cazuela, como vienen"]];
+var MXO=[["1719","🦐","Langostinos"],["1720","🦐","Camarones"],["1721","🦪","Mejillones"],["3521","🦑","Anillas de calamar"],["1729","🥘","Cazuela de mariscos (vienen mezclados)"]];
+var EYMRX=[];/* los frutos de mar que va marcando */
+/* arma el plato con la base y los mariscos elegidos y lo deja en la lista de platos (se ve, se suma y se guarda como cualquier otro) */
+function mrxPlato(b,cs){var key="MRX_"+cs.slice().sort().join("-"),pz=mrxPieza(key),pb=mrxPieza(b)||PZ[b];if(!pz||!pb)return null;
+  var nom=(b==="MRA"?"Arroz":pb.n.replace(/\s*secos?$/i,""))+" con "+pz.n.charAt(0).toLowerCase()+pz.n.slice(1),ps=[b,key];
+  if(!D2.combos.some(function(c){return c.n===nom;})){D2.combos.push({n:nom,p:ps,rec:false,drop:[],es:["Especial"],dyn:1});ST.dyn=(ST.dyn||[]).concat([{n:nom,p:ps,es:["Especial"]}]).slice(-60);guardar();}
+  return nom;}
+function eyTxt(c){if(c.k==="mb"){var b=MB.filter(function(y){return y[0]===c.v;})[0];return b?b[2]:c.v;}if(c.k==="mx"){var t2=String(c.v).split(",").filter(Boolean).map(function(k){return MR_N[k]||k;});return "+ "+t2.join(", ");}if(c.k==="arx"){var t=String(c.v).split(",").filter(Boolean).map(function(k){var x=ARX.filter(function(y){return y[0]===k;})[0];return x?x[2]:k;});return t.length?"+ "+t.join(", "):"Solo";}var L=c.k==="q"?EY_Q.concat(EY_OTRAS):EY_PASOS[c.k].ops?EY_PASOS[c.k].ops():null;
   if(L){var x=L.filter(function(y){return y[0]===c.v;})[0];return x?x[2]:c.v;}return EY_PASOS[c.k].nom(c.v);}
 function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<div style="height:70px"></div>':'';
   /* favoritos (desde el menú de abajo) */
@@ -1162,6 +1183,12 @@ function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<d
     h+='<div class="q" style="margin-top:14px"><h2>¿Qué querés?</h2><div class="sub">Armalo vos, paso a paso.</div></div><div class="opts g2">'+
       EY_Q.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="op mini dif" data-eyk="q" data-eyx="'+x[0]+'" style="--foto:url(img/inicio/'+x[3]+'.jpg?v=1)"><span>'+x[2]+'</span></button>':'';}).join("")+'</div>'+
       '<div class="dlab">También</div><div class="fils" style="flex-wrap:wrap">'+EY_OTRAS.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="fil" data-eyk="q" data-eyx="'+x[0]+'">'+x[1]+' '+x[2]+'</button>':'';}).join("")+'</div>';}
+  else if(P.k==="mb"){h+='<div class="q" style="margin-top:10px"><h2>¿Arroz o pasta?</h2><div class="sub">Después le sumás los frutos de mar que quieras.</div></div><div class="opts g2">'+
+      MB.filter(function(x){return x[0]==="listo"||mrxPieza(x[0])||PZ[x[0]];}).map(function(x){return '<button class="op mini" data-eyk="mb" data-eyx="'+x[0]+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'</span></button>';}).join("")+'</div>';}
+  else if(P.k==="mx"){var mo=MXO.filter(function(x){return PR[x[0]];});
+    h+='<div class="q" style="margin-top:10px"><h2>¿Qué frutos de mar le sumás?</h2><div class="sub">Marcá uno, varios o todos, y tocá "Ver mi plato".</div></div><div class="opts g2">'+
+      mo.map(function(x){var on=EYMRX.indexOf(x[0])>=0;return '<button class="op mini dif'+(on?" on":"")+'" data-mrx="'+x[0]+'" aria-pressed="'+on+'" style="--foto:url('+img(x[0])+')"><span>'+x[1]+' '+x[2]+'</span></button>';}).join("")+'</div>'+
+      '<div style="height:8px"></div><button class="big" id="bMrxOk"'+(EYMRX.length?'':' disabled')+'>Ver mi plato 🍽</button>';}
   else if(P.k==="arx"){var ops=ARX.filter(function(x){return arxOk(x[0],P.L);});
     h+='<div class="q" style="margin-top:10px"><h2>¿Le sumás algo al arroz?</h2><div class="sub">Marcá todo lo que quieras (o nada) y tocá "Ver mi plato".</div></div><div class="opts g2">'+
       ops.map(function(x){var on=EYARX.indexOf(x[0])>=0,z=PZ[x[0]],c=null;if(z&&z.ings)z.ings.some(function(g){if(g.o&&g.o[0]&&/^\d{4}$/.test(g.o[0].cs[0].c)&&PX[g.o[0].cs[0].c]){c=g.o[0].cs[0].c;return true;}});
@@ -1174,6 +1201,7 @@ function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<d
         var fo=fotoOpc(P.k,o[0],P.L);if(fo)return '<button class="op mini dif'+(OPC_PRI[P.k]&&/\/mitades\//.test(fo)?' difL':'')+'" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'" style="--foto:url('+fo+'?v=1)"><span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
         return '<button class="op mini" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'">'+(o[1]?'<span class="e">'+o[1]+'</span>':'')+'<span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';}).join("")+'</div>';}
   else{var L=P.L.slice().sort(function(a,b){return (b.rec-a.rec)||(a.cmin-b.cmin);});
+    if(eyVal("mx")){var nm=mrxPlato(eyVal("mb"),String(eyVal("mx")).split(",").filter(Boolean));EYMRX=[];L=nm?eligible(filtros(true)).filter(function(v){return v.n===nm;}):[];}
     if(eyVal("arx")!=null){var NN=arxPlatos(P.L,String(eyVal("arx")).split(",").filter(Boolean)),EE=eligible(filtros(true));L=EE.filter(function(v){return NN.indexOf(v.n)>=0;});}
     h+='<div class="q" style="margin-top:10px"><h2>'+(L.length===1?"¡Este es tu plato!":"Elegí tu plato")+'</h2><div class="sub">'+(L.length?'Mirá la receta y sumalo al pedido.':'No quedó ningún plato con todo eso: tocá una de tus elecciones de arriba para cambiarla.')+'</div></div>'+L.slice(0,8).map(eyCard).join("");
     if(L.length>8)h+='<div class="meta" style="text-align:center;margin:8px">Y '+(L.length-8)+' más: tocá arriba para afinar.</div>';}
@@ -1535,6 +1563,8 @@ document.addEventListener("click",function(e){
   if(t.dataset.eyv!=null){EY=EY.slice(0,+t.dataset.eyv);var ax0=eyVal("arx");EYARX=ax0?ax0.split(",").filter(Boolean):[];pintar();return;}
   if(t.id==="bEyCero"){EY=[];MFIL=[];EYARX=[];pintar();return;}
   if(t.dataset.arx){var ax=t.dataset.arx;toggle(EYARX,ax);if(ax==="manteca"&&EYARX.indexOf("oliva")>=0)toggle(EYARX,"oliva");if(ax==="oliva"&&EYARX.indexOf("manteca")>=0)toggle(EYARX,"manteca");repintarQuieto();return;}
+  if(t.dataset.mrx){toggle(EYMRX,t.dataset.mrx);repintarQuieto();return;}
+  if(t.id==="bMrxOk"){if(!EYMRX.length)return;EY=EY.filter(function(c){return c.k!=="mx";});EY.push({k:"mx",v:EYMRX.join(",")});pintar();if(window.SALVADOR)SALVADOR.decir("¡Qué lindo plato de mar! 🦐 Fuego fuerte y en pocos minutos está","cocina");return;}
   if(t.id==="bArxOk"){EY=EY.filter(function(c){return c.k!=="arx";});EY.push({k:"arx",v:EYARX.join(",")});pintar();if(window.SALVADOR)SALVADOR.decir(EYARX.length?"¡Así me gusta, un arroz bien completo! 🍚":"Arroz solo, simple y rico 🍚","ok");return;}
   if(t.dataset.fil){toggle(MFIL,t.dataset.fil);repintarQuieto();return;}
   if(t.dataset.quiero){var vn=t.dataset.quiero,f3=foto0(),yaEst=eligEn(vn)>=0;if(!yaEst){var E2=eligible(filtros(VISTA!=="receta"||TAB==="menu")).concat(eligible(filtrosAbiertos())),vv=null;E2.some(function(x){if(x.n===vn){vv=x;return true;}});
