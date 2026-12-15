@@ -4880,5 +4880,40 @@
 "despues": "min 9260 / may 7422, caja 10, por unidad"
 }
 ]
+},
+{
+"fecha": "15/12/2026",
+"hora": "08:35",
+"tipo": "Cambio de precios",
+"fuente": "Lista de pollos que mandó FRIOTEKA Adrián por WhatsApp (15/12 08:23)",
+"cargo": "Claude",
+"aprobo": "Banchi (15/12 08:32: 'cambialos únicamente los que usamos')",
+"resumen": "Sube el pollo. Solo los códigos que están en la lista de las apps; 1159 no se usa. Mayorista sin cambio",
+"cambios": [
+{
+"cod": 1150,
+"producto": "PATA MUSLO X 3KG",
+"antes": "min 9990",
+"despues": "min 10990"
+},
+{
+"cod": 1152,
+"producto": "PATA DESHUESADA X 1.5KG",
+"antes": "min 13999",
+"despues": "min 14199"
+},
+{
+"cod": 1157,
+"producto": "CAJA CUARTOS TRASEROS X 15KG",
+"antes": "min 46201",
+"despues": "min 50928"
+},
+{
+"cod": 1158,
+"producto": "FILET DE PECHUGA x 1KG",
+"antes": "min 9990",
+"despues": "min 10190"
+}
+]
 }
 ]
