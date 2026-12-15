@@ -51,6 +51,11 @@ a{color:inherit;text-decoration:none}
 .op{background:#fff;border:2px solid var(--linea);border-radius:16px;padding:12px 6px;font-weight:800;font-size:13px;text-align:center}
 .op .e{display:block;font-size:28px;margin-bottom:4px}
 .op.on{border-color:var(--rojo);background:var(--rosa)}
+.sdl{font-size:12px;font-weight:800;color:var(--rojo);text-transform:uppercase;letter-spacing:.5px;margin:2px 2px 6px}
+.sugs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 4px 10px;margin:0 -4px 6px;scrollbar-width:none}.sugs::-webkit-scrollbar{display:none}
+.sug{flex:0 0 58%;scroll-snap-align:start;background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.sug .e{font-size:30px;line-height:1}.sug .nm{font-weight:800;font-size:14px;line-height:1.2}.sug .mt{font-size:11px;font-weight:700;color:#777}.sug .pz{font-size:18px;font-weight:900}.sug .ah{font-size:11px;font-weight:800;color:#1a7f37}
+.sug .quiero{margin-top:auto;min-height:44px}.sug .chip{margin-top:auto;font-size:12px;font-weight:800;color:#1a7f37}
 .paso{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px}.paso h4{margin:0 0 8px;font-size:15px;font-weight:800}
 .ch{display:grid;gap:6px}.ch button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:2px solid var(--linea);background:#fff;border-radius:12px;padding:10px 12px;font-weight:800;font-size:14px;min-height:48px}
 .ch button small{display:block;font-weight:600;color:#777;font-size:11px}.ch button b{white-space:nowrap}
@@ -71,7 +76,7 @@ a{color:inherit;text-decoration:none}
 <body>
 <header class="hdr">
   <div class="top"><button class="ico menub" data-nav-menu aria-label="Abrir menú" style="border:0;background:none;color:#fff;cursor:pointer;font:inherit;font-size:22px">☰</button><div class="logo">Combo Salvador<small>FRIOTEKA</small></div><span class="ico"></span></div>
-  <div class="tabs"><button class="tab on" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="arma">Armalo vos</button><button class="tab" data-tab="evento">Modo evento</button></div>
+  <div class="tabs"><button class="tab on" data-tab="arma">Armalo vos</button><button class="tab" data-tab="promos">Promos</button><button class="tab" data-tab="combos">Combos</button><button class="tab" data-tab="evento">Modo evento</button></div>
 </header>
 <main class="wrap" id="main"></main>
 <div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261215a"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
@@ -150,7 +155,13 @@ function avPasos(){var T=AVT[AV.tipo];return T?T.pasos.filter(function(p){return
 function avCant(p,o){if(!o[1])return 0;var nec=p.nec(AV.n);if(o[3])return Math.max(o[3],Math.ceil(nec/o[1]/o[3])*o[3]);return Math.ceil(nec/o[1]);}
 function avItems(){var L=[];avPasos().forEach(function(p){var c=AV.sel[p.k];if(!c||c==="no"||c==="arma")return;var o=p.ops.filter(function(x){return x[0]===c;})[0];if(o)L.push([c,avCant(p,o)]);});return armar(L);}
 function qTxt(x){return x.kilo?String(x.q).replace(".",",")+" kg":"x"+x.q;}
-function pintarArma(){var h='<div class="intro">Contame cuántos son y qué te gusta. Yo te voy preguntando y al final te armo el combo con todo lo justo.</div>',fin=false;
+/* Banchi 15/12: al entrar, 5 sugerencias ya armadas (con su código 92xx y precio de Precios almacén); el resto lo arma uno */
+var SUG5=["p-hamb12","p-pizza","p-tarta","c-pasta","c-mila"];
+function sugHtml(){var L=SUG5.map(defDe).filter(Boolean).map(function(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,cod:d.cod||null,precio:d.precio,suelto:d.suelto||0,pp:d.pp,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(d.id);
+    return '<div class="sug"><span class="e">'+d.e+'</span><div class="nm">'+esc(d.n)+'</div><div class="mt">'+(d.cod?'Cód. '+esc(d.cod)+' · ':'')+'👥 Para '+d.pp+'</div><div class="pz">'+fmt(pc.p)+'</div>'+(!pc.est&&d.suelto>pc.p?'<div class="ah">Ahorrás '+fmt(d.suelto-pc.p)+'</div>':'')+
+     (k?'<span class="chip">✓ En tu pedido</span>':'<button class="quiero" data-cb="'+d.id+'" data-d="1" aria-label="Sumar al pedido: '+esc(d.n)+'">＋ Sumar</button>')+'</div>';}).join("");
+  return L?'<div class="sdl">⭐ Salvador te sugiere · deslizá</div><div class="sugs">'+L+'</div>':"";}
+function pintarArma(){var h=sugHtml()+'<div class="sdl">🧩 O armalo vos</div><div class="intro">Contame cuántos son y qué te gusta. Yo te voy preguntando y al final te armo el combo con todo lo justo.</div>',fin=false;
   h+='<div class="opts" style="grid-template-columns:1fr 1fr">'+Object.keys(AVT).map(function(k){return '<button class="op'+(AV.tipo===k?" on":"")+'" data-avt="'+k+'"><span class="e">'+AVT[k].e+'</span>'+AVT[k].n+'</button>';}).join("")+'</div>';
   if(!AV.tipo)return {h:h};
   h+='<div class="cnt"><span>¿Cuántas personas son?</span><span class="ctl"><button class="b" data-avn="-1" aria-label="Menos personas">−</button><span class="cant" aria-live="polite">'+AV.n+'</span><button class="b" data-avn="1" aria-label="Más personas">+</button></span></div>';
@@ -169,7 +180,7 @@ function pintarArma(){var h='<div class="intro">Contame cuántos son y qué te g
    (k?'<div class="ctl"><span class="cant">✓</span><button class="quiero" data-avq="'+id+'" style="background:#888">Sacar</button></div>':'<button class="quiero" data-avsum="1">＋ Sumar al pedido</button>')+'</div></div>';
   return {h:h,id:id,cb:cb,fin:true};}
 
-var TAB="promos";
+var TAB="arma";
 function pintar(){var m=document.getElementById("main"),h="";
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===TAB);});
   if(TAB==="promos")h='<div class="intro">Promos listas para sumar. Elegís, te llega y comés rico sin pensar.</div>'+PROMOS.map(cardCombo).join("");
