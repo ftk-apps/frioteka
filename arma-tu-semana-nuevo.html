@@ -844,7 +844,13 @@ var FOTO_ENTERA={"Pastel de carne con puré de calabaza":"img/menus/pastel-de-ca
 var FOTO_RX=[[/^Ravio(les|lón) .* con salsa rosa$/,"img/menus/ravioles-con-salsa-rosa.jpg"],
  [/^Tallarines o mostacholes con crema de brócoli \((Tallarines|Spaghetti|Celentanos|Mostacholes|Tirabuzones|Moñitos|Fideos [^)]*)\)$/,"img/menus/tallarines-con-crema-de-brocoli.jpg"],
  [/^Arroz con pollo/,"img/menus/arroz-con-pollo.jpg"],[/^Tarta casera de pollo y verdeo/,"img/menus/tarta-de-pollo-y-verdeo.jpg"]];
-function fotoEntera(v){if(!v||!v.n)return null;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(v.n))return FOTO_RX[i][1];return null;}
+/* Banchi 15/12: una foto de ravioles sirve para TODOS los ravioles (ricota, pollo, verdura, raviolón 4 quesos, raviolón de verdura): lo que cambia es la salsa.
+   Si un raviol no tiene foto propia, usa la de cualquier raviol con la misma salsa. */
+var RAV_RE=/^Ravio(?:les|lón) de (?:ricota|pollo|verdura|4 quesos) (.+)$/,RAV=null;
+function ravFoto(v){var m=RAV_RE.exec(v.n);if(!m)return null;var own=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(own&&own.length)return null;
+  if(!RAV){RAV={"al ajillo":"img/menus/ravioles-de-ricota-al-ajillo.jpg","con crema de choclo":"img/menus/ravioles-de-ricota-con-crema-de-choclo.jpg","con parisienne":"img/menus/ravioles-de-ricota-con-parisienne.jpg"};D2.combos.forEach(function(c){var k=RAV_RE.exec(c.n),A=D2.fotos&&c.f&&D2.fotos[String(c.f)];if(k&&A&&A.length&&!RAV[k[1]])RAV[k[1]]=A[0];});}
+  return RAV[m[1]]||null;}
+function fotoEntera(v){if(!v||!v.n)return null;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(v.n))return FOTO_RX[i][1];return ravFoto(v);}
 function fotoUrl(v){var fe=fotoEntera(v);if(fe)return fe;var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[1]]+".jpg":null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.jpg",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.jpg",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.jpg",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.jpg",rapido:"img/menus/omelette-de-queso.jpg"},
