@@ -1143,6 +1143,8 @@ function eySugeridos(E){var q=eyVal("q"),key=(q||"")+"|"+E.length;if(EY_SUG&&EY_
     if(mv.length){if(q)o=o.slice(0,5-mv.length).concat(mv);else{var ip=-1;o.forEach(function(v,i){if(eyQ(v)==="Pescado")ip=i;});if(ip>=0)o[ip]=mv[0];else o=o.slice(0,4).concat(mv);}}}
   EY_SUG={key:key,o:o.slice(0,5)};return EY_SUG.o;}
 var MRX_SUG=[["MRA",["1719","1720"]],["PAS02",["1721"]],["MRA",["1729"]],["PAS04",["1719","1720","1721","3521"]],["PAS01",["1719"]],["MRA",["1720","3521"]]];
+/* Banchi 15/12: estas combinaciones también entran en la semana armada cuando el cliente come pescado */
+MRX_SUG.forEach(function(x){try{mrxPlato(x[0],x[1],true);}catch(e){}});
 /* Banchi 13/12: el mismo difuminado del plato de fondo en todas las tarjetas de plato */
 function fondoPlato(v){var fb=mitDe(v)&&D2.mit?mitUrl(v,0):fotoUrl(v),fb2=mitDe(v)&&D2.mit?mitUrl(v,1):fb;if(!fb)return {c:"",s:"",i:""};
   return {c:" hoyf",s:' style="--fb:url('+fb+');--fb2:url('+fb2+')"',i:'<i class="hoyfa" aria-hidden="true"></i><i class="hoyfb" aria-hidden="true"></i>'};}
@@ -1175,9 +1177,9 @@ var MB=[["MRA","🍚","Arroz"],["PAS02","🍝","Spaghetti"],["PAS04","🍝","Mos
 var MXO=[["1719","🦐","Langostinos"],["1720","🦐","Camarones"],["1721","🦪","Mejillones"],["3521","🦑","Anillas de calamar"],["1729","🥘","Cazuela de mariscos (vienen mezclados)"]];
 var EYMRX=[];/* los frutos de mar que va marcando */
 /* arma el plato con la base y los mariscos elegidos y lo deja en la lista de platos (se ve, se suma y se guarda como cualquier otro) */
-function mrxPlato(b,cs){var key="MRX_"+cs.slice().sort().join("-"),pz=mrxPieza(key),pb=mrxPieza(b)||PZ[b];if(!pz||!pb)return null;
+function mrxPlato(b,cs,quieto){var key="MRX_"+cs.slice().sort().join("-"),pz=mrxPieza(key),pb=mrxPieza(b)||PZ[b];if(!pz||!pb)return null;
   var nom=(b==="MRA"?"Arroz":pb.n.replace(/\s*secos?$/i,""))+" con "+pz.n.charAt(0).toLowerCase()+pz.n.slice(1),ps=[b,key];
-  if(!D2.combos.some(function(c){return c.n===nom;})){D2.combos.push({n:nom,p:ps,rec:false,drop:[],es:["Especial"],dyn:1});ST.dyn=(ST.dyn||[]).concat([{n:nom,p:ps,es:["Especial"]}]).slice(-60);guardar();}
+  if(!D2.combos.some(function(c){return c.n===nom;})){D2.combos.push({n:nom,p:ps,rec:false,drop:[],es:["Especial"],dyn:1});if(!quieto)ST.dyn=(ST.dyn||[]).concat([{n:nom,p:ps,es:["Especial"]}]).slice(-60);guardar();}
   return nom;}
 function eyTxt(c){if(c.k==="mb"){var b=MB.filter(function(y){return y[0]===c.v;})[0];return b?b[2]:c.v;}if(c.k==="mx"){var t2=String(c.v).split(",").filter(Boolean).map(function(k){return MR_N[k]||k;});return "+ "+t2.join(", ");}if(c.k==="arx"){var t=String(c.v).split(",").filter(Boolean).map(function(k){var x=ARX.filter(function(y){return y[0]===k;})[0];return x?x[2]:k;});return t.length?"+ "+t.join(", "):"Solo";}var L=c.k==="q"?EY_Q.concat(EY_OTRAS):EY_PASOS[c.k].ops?EY_PASOS[c.k].ops():null;
   if(L){var x=L.filter(function(y){return y[0]===c.v;})[0];return x?x[2]:c.v;}return EY_PASOS[c.k].nom(c.v);}
