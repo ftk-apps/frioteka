@@ -4915,5 +4915,256 @@
 "despues": "min 10190"
 }
 ]
+},
+{
+"fecha": "16/12/2026",
+"hora": "10:40",
+"tipo": "Revisión de precios congelados",
+"fuente": "Sistema FRIOTEKA t051 (Retail + Food Service, precio_t1 y mayorista_t1)",
+"cargo": "Claude",
+"aprobo": "Banchi (16/12 10:22: 'hacé una revisión de precios de congelados con el sistema y actualizás las app')",
+"resumen": "232 congelados revisados: 40 con diferencias (2 de mostrador: 2750 y 3065; 38 solo mayorista)",
+"cambios": [
+{
+"cod": 1150,
+"producto": "PATA MUSLO X 3KG",
+"antes": "min 10990 / may 9535",
+"despues": "min 10990 / may 10467"
+},
+{
+"cod": 1152,
+"producto": "PATA DESHUESADA X 1.5KG",
+"antes": "min 14199 / may 11754",
+"despues": "min 14199 / may 11866"
+},
+{
+"cod": 1157,
+"producto": "CAJA CUARTOS TRASEROS X 15KG",
+"antes": "min 50928 / may 46201",
+"despues": "min 50928 / may 50928"
+},
+{
+"cod": 1158,
+"producto": "FILET DE PECHUGA x 1KG",
+"antes": "min 10190 / may 9139",
+"despues": "min 10190 / may 9283"
+},
+{
+"cod": 1548,
+"producto": "HAMBURGUESA SWIFT 2X80G",
+"antes": "min 3699 / may 3009",
+"despues": "min 3699 / may 3159"
+},
+{
+"cod": 1550,
+"producto": "HAMB. TIPO CASERA 2X120G",
+"antes": "min 6850 / may 5849",
+"despues": "min 6850 / may 6013"
+},
+{
+"cod": 1564,
+"producto": "CAJA HAMB. SWIFT 12X80G",
+"antes": "min 25990 / may 22019",
+"despues": "min 25990 / may 23120"
+},
+{
+"cod": 1714,
+"producto": "MEDIO PACU DESPINADO (C/COSTILLA)",
+"antes": "min 22790 / may 17775",
+"despues": "min 22790 / may 19536"
+},
+{
+"cod": 1728,
+"producto": "FILET DE PACU DESPINADO SIN COSTILLA",
+"antes": "min 25770 / may 23692",
+"despues": "min 25770 / may 24856"
+},
+{
+"cod": 2750,
+"producto": "PIMIENTO ROJO/VERDE X 10KG",
+"antes": "min 76799 / may 76799",
+"despues": "min 115198 / may 115198"
+},
+{
+"cod": 3031,
+"producto": "PAQ. ESPINACA X 2.5KG GREENS",
+"antes": "min 16590 / may 13518",
+"despues": "min 16590 / may 13854"
+},
+{
+"cod": 3033,
+"producto": "PAQ. PULPA DE PALTA BIOMAC X500GR",
+"antes": "min 6490 / may 5525",
+"despues": "min 6490 / may 5990"
+},
+{
+"cod": 3034,
+"producto": "PAQ. PALTA EN MITADES BIOMAC X500GR",
+"antes": "min 10990 / may 7404",
+"despues": "min 10990 / may 8046"
+},
+{
+"cod": 3039,
+"producto": "PAQ. AROS DE CEBOLLA X 500GR PAMPA GREEN",
+"antes": "min 8290 / may 6307",
+"despues": "min 8290 / may 6465"
+},
+{
+"cod": 3064,
+"producto": "PAQ. MORA X 500GR",
+"antes": "min 7790 / may 5718",
+"despues": "min 7790 / may 6216"
+},
+{
+"cod": 3065,
+"producto": "PAQ. DURAZNOS REBANADAS X500GR",
+"antes": "min 6690 / may 4589",
+"despues": "min 6699 / may 5029"
+},
+{
+"cod": 3066,
+"producto": "PAQ. ANANA TROZOS X500GR",
+"antes": "min 8390 / may 5647",
+"despues": "min 8390 / may 6138"
+},
+{
+"cod": 3301,
+"producto": "CONO ECCO 1 D.NEVE",
+"antes": "min 2469 / may 1682",
+"despues": "min 2469 / may 1817"
+},
+{
+"cod": 3302,
+"producto": "CONO ECCO 2 D.NEVE",
+"antes": "min 2469 / may 1682",
+"despues": "min 2469 / may 1817"
+},
+{
+"cod": 3303,
+"producto": "CONO ECCO 3 D.NEVE",
+"antes": "min 2469 / may 1682",
+"despues": "min 2469 / may 1817"
+},
+{
+"cod": 3304,
+"producto": "IMPULSO DE AGUA",
+"antes": "min 599 / may 354",
+"despues": "min 599 / may 382"
+},
+{
+"cod": 3305,
+"producto": "BOMBON HELADO",
+"antes": "min 1359 / may 848",
+"despues": "min 1359 / may 916"
+},
+{
+"cod": 3306,
+"producto": "CROCANTE HELADO",
+"antes": "min 1859 / may 1277",
+"despues": "min 1859 / may 1379"
+},
+{
+"cod": 3307,
+"producto": "CONO ECCO 4 D.NEVE",
+"antes": "min 2469 / may 1682",
+"despues": "min 2469 / may 1817"
+},
+{
+"cod": 3309,
+"producto": "ALFAJOR HELADO D.NEVE",
+"antes": "min 2199 / may 1427",
+"despues": "min 2199 / may 1541"
+},
+{
+"cod": 3311,
+"producto": "BOMBON ESCOCES N X8 784GR",
+"antes": "min 17900 / may 14001",
+"despues": "min 17900 / may 14927"
+},
+{
+"cod": 3312,
+"producto": "BOMBON ESCOCES B X8 784GR",
+"antes": "min 17900 / may 14001",
+"despues": "min 17900 / may 14927"
+},
+{
+"cod": 3313,
+"producto": "BOMBON SUIZO X8UN 776G",
+"antes": "min 17900 / may 13822",
+"despues": "min 17900 / may 14927"
+},
+{
+"cod": 3391,
+"producto": "HELADO QUEEN AM FR DL FLA",
+"antes": "min 16990 / may 13568",
+"despues": "min 16990 / may 14654"
+},
+{
+"cod": 3392,
+"producto": "HELADO QUEEN CH DL BA GR",
+"antes": "min 16990 / may 13568",
+"despues": "min 16990 / may 14654"
+},
+{
+"cod": 3393,
+"producto": "HELADO ACAPULCO 3L 4 GUS",
+"antes": "min 12900 / may 11014",
+"despues": "min 12900 / may 11895"
+},
+{
+"cod": 3510,
+"producto": "BARRITA MOZZARELLA X400GR",
+"antes": "min 8490 / may 5868",
+"despues": "min 8490 / may 6161"
+},
+{
+"cod": 3512,
+"producto": "CROQ. PAPA JAM/QUE X400GR",
+"antes": "min 4999 / may 3426",
+"despues": "min 4999 / may 3563"
+},
+{
+"cod": 3516,
+"producto": "PAELLA X400GR",
+"antes": "min 9380 / may 7924",
+"despues": "min 9380 / may 8161"
+},
+{
+"cod": 3522,
+"producto": "PAQ. MILANESA DE MERLUZA X 500GR",
+"antes": "min 12190 / may 8815",
+"despues": "min 12190 / may 8992"
+},
+{
+"cod": 3523,
+"producto": "FORMITA DE POLLO X400GR",
+"antes": "min 4750 / may 4019",
+"despues": "min 4750 / may 4022"
+},
+{
+"cod": 3554,
+"producto": "HAMBURGUESAS NATURAL DE PACU",
+"antes": "min 5790 / may 3948",
+"despues": "min 5790 / may 4636"
+},
+{
+"cod": 3555,
+"producto": "FILET DE MERLUZA X 1KG DOÑA FRANCISCA",
+"antes": "min 17990 / may 14297",
+"despues": "min 17990 / may 14868"
+},
+{
+"cod": 3600,
+"producto": "PAQ. 4 MED. POLLO ESPINACA Y QUESO X320GR",
+"antes": "min 4790 / may 4152",
+"despues": "min 4790 / may 4286"
+},
+{
+"cod": 3607,
+"producto": "MED. POLLO REB. X4 X320GR",
+"antes": "min 5099 / may 3430",
+"despues": "min 5099 / may 3533"
+}
+]
 }
 ]
