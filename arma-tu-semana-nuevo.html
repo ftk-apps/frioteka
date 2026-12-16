@@ -362,6 +362,9 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
   D2.combos.forEach(function(c){if(c.p.indexOf("MAR09")>=0)c.n=c.n.replace(/^Anillas de calamar( rebozadas caseras)?/,"Rabas");});})();
 /* Banchi 14/12: la bondiola viene en piezas de 1 kg (o más): se compra la pieza entera */
 (function(){if(PR["1125"])PR["1125"].paso=1000;})();
+/* Banchi 16/12: vienen en piezas/paquetes de peso aproximado; se cobra lo que pese */
+(function(){[["1124",1400,"pieza","piezas"],["1134",400,"paquete","paquetes"],["1120",720,"bandeja de 4","bandejas de 4"]].forEach(function(a){var p=PR[a[0]];if(p&&p.kilo){p.paso=a[1];p.pz=a[2];p.pzs=a[3];}});})();
+function pzTxt(p,b){var n=Math.round(b/p.paso);return (n===1?"1 "+p.pz:n+" "+p.pzs)+" (aprox. "+String(b/1000).replace(".",",")+" kg, se cobra lo que pese)";}
 (function(){if(PR["1700"])PR["1700"].paso=1000;var z=PZ.PRO34;/* y cada persona come una mitad (~500 g) */if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1700"||c.c==="1724")c.q=Math.max(c.q,500);});});});})();
 /* Banchi 13/12: el pacú despinado es un medio pacú por persona (~400 g), no 200 g. Se saca cuando Chef recargue RECETAS */
 (function(){var z=PZ.PRO32;if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1714"||c.c==="1728")c.q=Math.max(c.q,400);});});});})();
@@ -853,7 +856,7 @@ function pedido(){var m=mapaDe(ST.plan,true),casa={},despCasa=[],usaFrz=[];
     if(esDesp(c)&&ST.needDesp.indexOf(c)<0){despCasa.push({c:c,n:lindo(p.n),p:p.p});return;}
     if(fz(c)>0){usaFrz.push(cantTxt(c,Math.min(q,fz(c))));if(neto(c,q)<=1e-9)return;q=neto(c,q);}
     var b=compra(c,q),cant,unid,txt;
-    if(p.kilo){cant=b/1000;unid="kg";txt="usás "+gr(q)+" → "+String(cant).replace(".",",")+" kg (por peso)";}
+    if(p.kilo){cant=b/1000;unid="kg";txt="usás "+gr(q)+" → "+(p.pz?pzTxt(p,b):String(cant).replace(".",",")+" kg (por peso)");}
     else{cant=Math.round(b/p.k);unid="u";txt="usás "+(p.k<=12?Math.round(q*10)/10+" u.":gr(q))+" → "+cant+" paquete"+(cant>1?"s":"");}
     rows.push({c:c,p:p,q:q,cant:cant,unid:unid,txt:txt,sub:p.p*cant,tengo:ST.tengo.indexOf(c)>=0,desp:esDesp(c),plus:!!(ST.plus&&ST.plus[c])});});
   rows.sort(function(a,b){var oa=a.p.src==="cong"?0:a.p.src==="alm"?1:2,ob=b.p.src==="cong"?0:b.p.src==="alm"?1:2;return (a.desp-b.desp)||oa-ob||(a.p.cat<b.p.cat?-1:a.p.cat>b.p.cat?1:0)||b.sub-a.sub;});
@@ -1476,7 +1479,7 @@ function pintarHoy(m,pie){$("tit").innerHTML="¿Qué comemos hoy?<small>FRIOTEKA
 
 /* precio en la voz de Salvador (REGLAS 11.20.1): qué comprás, cuánto pagás, cuánto te queda cada plato y para cuántos te alcanza */
 function paqTxt(c,q){var p=PR[c],nm=lindo(p.n).replace(/\s+x?\s*[\d.,]+\s*(kg|grs?|g|u|un|cc|ml|lts?|l)?\.?\s*$/i,"").toLowerCase();
-  if(p.kilo)return gr(compra(c,neto(c,q)||q))+" de "+nm;var n=Math.round(compra(c,neto(c,q)||q)/p.k);return (n===1?"un paquete":n+" paquetes")+" de "+nm;}
+  if(p.kilo){var b=compra(c,neto(c,q)||q);return p.pz?pzTxt(p,b).replace(/ \(/," de "+nm+" ("):gr(b)+" de "+nm;}var n=Math.round(compra(c,neto(c,q)||q)/p.k);return (n===1?"un paquete":n+" paquetes")+" de "+nm;}
 /* Banchi 12/12: lo que se compra va plegado en "Detalle de compra"; se abre solo si lo tocás */
 /* Banchi 13/12: que cierre lo que pagás con lo que comés: pagás = lo que comés + lo que te queda guardado */
 function precioTxt(x){var n=x.pp||1,come=x.plato*n,queda=Math.max(0,x.pagas-come);
