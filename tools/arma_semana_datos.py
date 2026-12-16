@@ -234,7 +234,7 @@ if fotos_xlsx:
     fotos = {}
     for r in list(wf["FOTOS"].iter_rows(values_only=True))[1:]:
         if r[0] and r[4]:
-            ar = ["img/menus/" + _slug(n.strip()) + ".jpg" for n in str(r[4]).split(" · ") if n.strip()]
+            ar = ["img/menus/" + _slug(n.strip()) + ".webp" for n in str(r[4]).split(" · ") if n.strip()]
             ar = [a for a in ar if os.path.exists(os.path.join(os.path.dirname(salida) or ".", a)) or os.path.exists(a)]
             if ar: fotos[str(int(r[0]))] = ar
     pf = {str(r[0]): int(r[1]) for r in list(wf["PLATO_FOTO"].iter_rows(values_only=True))[1:] if r[0] and r[1]}
