@@ -369,7 +369,7 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
 /* Banchi 16/12: las tartas 2439-2442 son individuales (~290 g): 1 por persona */
 (function(){["LIS07","LIS08","LIS09","LIS10"].forEach(function(k){var z=PZ[k];if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(/^244[0-2]$|^2439$/.test(c.c))c.q=1;});});});});})();
 /* Banchi 16/12: tartas caseras y ricota y choclo: cada una para 2 */
-(function(){["LIS11","LIS12","LIS13","LIS14"].forEach(function(k){var z=PZ[k];if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(/^265[2-4]$|^2657$/.test(c.c))c.q=0.5;});});});});})();
+(function(){["LIS11","LIS12","LIS13","LIS14","LIS15"].forEach(function(k){var z=PZ[k];if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(/^265[2-5]$|^2657$/.test(c.c))c.q=0.5;});});});});})();
 function pzTxt(p,b){var n=Math.round(b/p.paso);return (n===1?"1 "+p.pz:n+" "+p.pzs)+" (aprox. "+String(b/1000).replace(".",",")+" kg, se cobra lo que pese)";}
 (function(){if(PR["1700"])PR["1700"].paso=1000;var z=PZ.PRO34;/* y cada persona come una mitad (~500 g) */if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1700"||c.c==="1724")c.q=Math.max(c.q,500);});});});})();
 /* Banchi 13/12: el pacú despinado es un medio pacú por persona (~400 g), no 200 g. Se saca cuando Chef recargue RECETAS */
