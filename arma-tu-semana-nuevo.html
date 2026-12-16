@@ -1478,7 +1478,7 @@ function pintarHoy(m,pie){$("tit").innerHTML="¿Qué comemos hoy?<small>FRIOTEKA
   m.innerHTML=h;}
 
 /* precio en la voz de Salvador (REGLAS 11.20.1): qué comprás, cuánto pagás, cuánto te queda cada plato y para cuántos te alcanza */
-function paqTxt(c,q){var p=PR[c],nm=lindo(p.n).replace(/\s+x?\s*[\d.,]+\s*(kg|grs?|g|u|un|cc|ml|lts?|l)?\.?\s*$/i,"").toLowerCase();
+function paqTxt(c,q){var p=PR[c],nm=lindo(p.n).replace(/\s+x?\s*[\d.,]+\s*(kg|grs?|g|u|un|cc|ml|lts?|l)?\.?\s*$/i,"").toLowerCase().replace(/\s*x\s*kg$/,"");
   if(p.kilo){var b=compra(c,neto(c,q)||q);return p.pz?pzTxt(p,b).replace(/ \(/," de "+nm+" ("):gr(b)+" de "+nm;}var n=Math.round(compra(c,neto(c,q)||q)/p.k);return (n===1?"un paquete":n+" paquetes")+" de "+nm;}
 /* Banchi 12/12: lo que se compra va plegado en "Detalle de compra"; se abre solo si lo tocás */
 /* Banchi 13/12: que cierre lo que pagás con lo que comés: pagás = lo que comés + lo que te queda guardado */
