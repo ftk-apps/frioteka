@@ -351,6 +351,8 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
   PR["7790070336385"]={n:"Fideos Lucchetti Spaguetti x 500 g",p:lu.p,k:500,src:"alm",kilo:false,paso:0,cat:"ALMACÉN"};
   z.ings.forEach(function(g){if(g.o&&g.o.some(function(o){return o.cs[0].c==="7798138555518";}))g.o.push({nv:"Lucchetti",cs:[{c:"7790070336385",q:g.o[0].cs[0].q}]});});}catch(e){}})();
 /* Banchi 13/12: el filet de boga viene en piezas de ~1 kg: se compra la pieza entera (lo que no se come queda en el freezer) */
+/* Banchi 16/12: la cebolla en cubos 3022 (600 g) no viene más: va la BIOMAC 3071 (500 g). Se saca cuando Chef recargue RECETAS */
+(function(){if(!PR["3071"])return;for(var k in PZ){(PZ[k].ings||[]).forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="3022")c.c="3071";});});});}})();
 /* Banchi 14/12: el paquete de pata muslo (3 kg) trae 5: 1 pata muslo por persona = 600 g. Se saca cuando Chef recargue RECETAS */
 (function(){var z=PZ.PRO01;if(z&&z.ings)z.ings.forEach(function(g){(g.o||[]).forEach(function(o){o.cs.forEach(function(c){if(c.c==="1150")c.q=600;});});});})();
 /* Banchi 15/12: "anillas de calamar con limón y papas" era raro (las anillas no vienen rebozadas): va con RABAS (3515, ya rebozadas). Se saca cuando Chef recargue RECETAS */
