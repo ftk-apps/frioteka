@@ -5166,5 +5166,22 @@
 "despues": "min 5099 / may 3533"
 }
 ]
+},
+{
+"fecha": "16/12/2026",
+"hora": "10:35",
+"tipo": "Baja",
+"fuente": "Sistema t051: ***PAQ. MANGO EN CUBOS X 500GR BIOMAC (ya no viene)",
+"cargo": "Claude",
+"aprobo": "Banchi (16/12 10:30)",
+"resumen": "Se saca 3060 de las apps",
+"cambios": [
+{
+"cod": 3060,
+"producto": "PAQ. MANGO EN CUBOS X 500GR BIOMAC",
+"antes": "en apps",
+"despues": "baja"
+}
+]
 }
 ]
