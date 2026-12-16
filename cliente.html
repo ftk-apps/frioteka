@@ -66,6 +66,7 @@ a{color:inherit;text-decoration:none}
 .cod{font-size:12px;color:var(--gris);margin-top:2px}
 .tag{display:inline-block;background:var(--rosa);color:var(--rojo2);font-weight:800;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px}
 .tag.mv{background:#FFF1CC;color:#7A5200}
+.tag.ss{background:#ECECEC;color:#555}.sst{font-size:12px;font-weight:800;color:#777;text-align:center;line-height:1.2} /* Banchi 16/12: sin stock */
 .pre{font-size:17px;font-weight:800;margin-top:3px}
 .pre.of{color:var(--rojo2)}
 .pre small{font-size:12px;color:var(--gris);font-weight:600}
@@ -189,7 +190,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 var prods={};
 /* Nombres para mostrar que aclaran el corte (WhatsApp y pendientes siguen con el nombre del sistema) */
 var NOMBRE={1557:"Papas bastón Cool Mind x 2 kg · 9 mm",3068:"Papas bastón Cool Mind x 2,5 kg · 12 mm"};
-P.forEach(function(p){prods[p.codigo]={k:String(p.codigo),c:p.codigo,raw:p.nombre,n:NOMBRE[p.codigo]||lindo(p.nombre),p:p.precioMinorista,pm:p.precioMayorista,caja:p.unidadesCaja,kg:p.unidad==="K",cat:p.categoria,img:"https://files-fenovo.sfo3.cdn.digitaloceanspaces.com/imagenes-web/"+p.codigo+"/"+p.codigo+"-o1.jpg"};});
+P.forEach(function(p){prods[p.codigo]={k:String(p.codigo),ss:!!p.sinStock,c:p.codigo,raw:p.nombre,n:NOMBRE[p.codigo]||lindo(p.nombre),p:p.precioMinorista,pm:p.precioMayorista,caja:p.unidadesCaja,kg:p.unidad==="K",cat:p.categoria,img:"https://files-fenovo.sfo3.cdn.digitaloceanspaces.com/imagenes-web/"+p.codigo+"/"+p.codigo+"-o1.jpg"};});
 TOGO.forEach(function(t){prods["T"+t.codigo]={k:"T"+t.codigo,togo:true,c:(t.codigoMin||t.codigo),raw:t.nombre,n:t.nombre,det:t.detalle,p:t.precioMin,cat:"TOGO",img:"img/togo/"+(TOGO_IMG[t.codigo]||"base")+"-mini.jpg",big:"img/togo/"+(TOGO_IMG[t.codigo]||"base")+".jpg"};});
 function vendeMay(k){var p=prods[k];return p&&!p.togo&&p.pm>0&&p.caja>0;}
 function existe(k){return !!prods[k];}
@@ -217,11 +218,11 @@ function $(id){return document.getElementById(id);}
 function fila(k){var p=prods[k];if(!p)return "";var n=ped[k]||0;var may=esMay();var cod=Number(p.c);var of=!may&&!p.togo&&OFERTAS.indexOf(cod)>=0;var mv=!may&&!p.togo&&MAS_VENDIDOS.indexOf(cod)>=0;
   var foto=p.togo?'<img class="togo" loading="lazy" src="'+p.img+'" alt="" data-zoom="'+p.big+'">':'<img loading="lazy" src="'+p.img+'" alt="" onerror="this.parentNode.innerHTML=\'❄\'">';
   return '<div class="row"><div class="ph">'+foto+'</div><div class="info"><div class="nom">'+esc(p.n)+'</div>'+
-    '<div class="cod">Cód. '+p.c+(of?'<span class="tag">Oferta</span>':mv?'<span class="tag mv">Top</span>':"")+'</div>'+
+    '<div class="cod">Cód. '+p.c+(p.ss?'<span class="tag ss">Sin stock</span>':of?'<span class="tag">Oferta</span>':mv?'<span class="tag mv">Top</span>':"")+'</div>'+
     (p.det&&!may?'<div class="cod">'+esc(p.det)+'</div>':"")+
     (may?'<div class="cod">'+cajaTxt(p)+'</div>':"")+
     '<div class="pre'+(of?" of":"")+'">'+fmt(precio(p))+(may?" <small>/ caja</small>":p.kg?" <small>/ kg</small>":"")+'</div></div>'+
-    '<div class="ctl">'+(n?'<button class="b men" data-m="'+k+'" aria-label="Quitar uno">−</button><span class="cant">'+n+'</span>':"")+'<button class="b mas" data-a="'+k+'" aria-label="Agregar">+</button></div></div>';}
+    (p.ss?'<div class="ctl"><span class="sst">Vuelve<br>pronto</span></div></div>':'<div class="ctl">'+(n?'<button class="b men" data-m="'+k+'" aria-label="Quitar uno">−</button><span class="cant">'+n+'</span>':"")+'<button class="b mas" data-a="'+k+'" aria-label="Agregar">+</button></div></div>');}
 
 function render(){var t=q.trim().toLowerCase();var h="";
   if(t){var r=Object.keys(prods).filter(function(k){var p=prods[k];if(esMay()?!vendeMay(k):false)return false;return p.n.toLowerCase().indexOf(t)>=0||p.raw.toLowerCase().indexOf(t)>=0||String(p.c).indexOf(t)>=0;});
@@ -327,7 +328,7 @@ function enviar(){var may=esMay();function v(i){return $(i)?$(i).value.trim():""
 document.addEventListener("click",function(e){
   var z=e.target.closest("[data-zoom]");if(z){var tz=$("togoZoom");if(!tz){tz=document.createElement("div");tz.id="togoZoom";tz.onclick=function(){tz.style.display="none";};tz.appendChild(document.createElement("img"));document.body.appendChild(tz);}tz.firstChild.src=z.dataset.zoom;tz.style.display="flex";return;}
   var a=e.target.closest("[data-a],[data-m],[data-ir],[data-ped],[data-pago],[data-modo],#bWa");if(!a)return;
-  if(a.dataset.a){cambia(a.dataset.a,1);render();if($("hoja").classList.contains("on"))hoja();}
+  if(a.dataset.a){if(prods[a.dataset.a]&&prods[a.dataset.a].ss)return;cambia(a.dataset.a,1);render();if($("hoja").classList.contains("on"))hoja();}
   else if(a.dataset.m){cambia(a.dataset.m,-1);render();if($("hoja").classList.contains("on"))hoja();}
   else if(a.dataset.modo)cambiarModo(a.dataset.modo);
   else if(a.dataset.ir)ir(a.dataset.ir);

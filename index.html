@@ -208,6 +208,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg
 .pmay{font-size:12px;font-weight:700;color:var(--rojo);}
 .pcaj{font-size:12px;font-weight:700;color:var(--azul);}
 .pconsultar{font-size:12px;font-weight:700;color:#e67e22;font-style:italic;}
+.psinstock{display:inline-block;font-size:11px;font-weight:800;color:#555;background:#ECECEC;border-radius:6px;padding:1px 6px;margin-right:6px;} /* Banchi 16/12: sin stock */
 .tgl{display:flex;border:1.5px solid var(--rojo);border-radius:20px;overflow:hidden;flex-shrink:0;margin-top:2px;}
 .tb{padding:5px 10px;font-size:11px;font-weight:600;border:none;background:none;cursor:pointer;color:var(--rojo);}
 .tb.on{background:var(--rojo);color:white;}
@@ -900,7 +901,7 @@ function setModo(k,m){
   updT();
 }
 function cambiar(k,d){
-  var px=null; for(var i=0;i<P.length;i++){if(String(P[i].codigo)===k){px=P[i];break;}} if(px&&px.consultar) return;
+  var px=null; for(var i=0;i<P.length;i++){if(String(P[i].codigo)===k){px=P[i];break;}} if(px&&(px.consultar||px.sinStock)) return;
   if(!ped[k]) ped[k]={cant:0,modo:dm()};
   ped[k].cant=Math.max(0,ped[k].cant+d);
   var el=$("cn-"+k); if(el) el.textContent=ped[k].cant;
@@ -944,6 +945,7 @@ function render(f){
     var nom=document.createElement("div"); nom.className="nom"; nom.textContent=p.nombre;
     var det=document.createElement("div"); det.className="det"; det.textContent="Cód: "+p.codigo+" · "+p.unidadesCaja+" u/caja · "+p.unidad;
     var prs=document.createElement("div"); prs.className="prs";
+    if(p.sinStock){var ss=document.createElement("span");ss.className="psinstock";ss.textContent="Sin stock";prs.appendChild(ss);}
     if(p.consultar){var sc=document.createElement("span");sc.className="pconsultar";sc.textContent="Consultar precio";prs.appendChild(sc);}
     else if(vip){var s1=document.createElement("span");s1.className="pmay";s1.textContent="May: "+fmt(p.precioMayorista);prs.appendChild(s1);var s2=document.createElement("span");s2.className="pcaj";s2.textContent="Caja: "+fmt(p.precioMayorista*p.unidadesCaja);prs.appendChild(s2);}
     else{var s1=document.createElement("span");s1.className="pmin";s1.textContent="Min: "+fmt(p.precioMinorista);prs.appendChild(s1);var s2=document.createElement("span");s2.className="pcaj";s2.textContent="Caja: "+fmt(p.precioMayorista*p.unidadesCaja);prs.appendChild(s2);}
@@ -958,7 +960,8 @@ function render(f){
     r1.appendChild(inf);r1.appendChild(tgl);
     var r2=document.createElement("div");r2.className="r2";
     var lbl=document.createElement("div");lbl.className="mlbl";lbl.id="lbl-"+k;
-    if(p.consultar) lbl.innerHTML="<b>Precio a consultar</b>";
+    if(p.sinStock) lbl.innerHTML="<b>Sin stock · vuelve pronto</b>";
+    else if(p.consultar) lbl.innerHTML="<b>Precio a consultar</b>";
     else if(esKilo) lbl.innerHTML=(vip?"Mayorista":"Minorista")+": <b>"+fmt(vip?p.precioMayorista:p.precioMinorista)+" / kg</b>";
     else if(modo==="caja") lbl.innerHTML="Caja: <b>"+p.unidadesCaja+" u · "+fmt(p.precioMayorista*p.unidadesCaja)+"</b>";
     else if(modo==="mayorista") lbl.innerHTML="Mayorista: <b>"+fmt(p.precioMayorista)+" c/u</b>";
@@ -973,7 +976,7 @@ function render(f){
       var bm=document.createElement("button");bm.className="cb";bm.innerHTML="&#8722;";
       var cs=document.createElement("span");cs.className="cn";cs.id="cn-"+k;cs.textContent=cant;
       var bp=document.createElement("button");bp.className="cb";bp.textContent="+";
-      if(p.consultar){bm.disabled=true;bp.disabled=true;bm.style.opacity="0.3";bp.style.opacity="0.3";}
+      if(p.consultar||p.sinStock){bm.disabled=true;bp.disabled=true;bm.style.opacity="0.3";bp.style.opacity="0.3";}
       else{(function(key){bm.onclick=function(){cambiar(key,-1);};bp.onclick=function(){cambiar(key,1);};})(k);}
       ctr.appendChild(bm);ctr.appendChild(cs);ctr.appendChild(bp);
     }
@@ -2947,7 +2950,7 @@ function nvSetModo(k,m){
 }
 
 function nvCambiar(k,d){
-  var px=null; for(var i=0;i<P.length;i++){if(String(P[i].codigo)===k){px=P[i];break;}} if(px&&px.consultar) return;
+  var px=null; for(var i=0;i<P.length;i++){if(String(P[i].codigo)===k){px=P[i];break;}} if(px&&(px.consultar||px.sinStock)) return;
   if(!nvPed[k]) nvPed[k]={cant:0,modo:nvDm()};
   nvPed[k].cant=Math.max(0,nvPed[k].cant+d);
   var el=$("nv-cn-"+k); if(el) el.textContent=nvPed[k].cant;
@@ -2999,6 +3002,7 @@ function nvRender(f){
     var nom=document.createElement("div"); nom.className="nom"; nom.textContent=p.nombre;
     var det=document.createElement("div"); det.className="det"; det.textContent="Cód: "+p.codigo+" · "+p.unidadesCaja+" u/caja · "+p.unidad;
     var prs=document.createElement("div"); prs.className="prs";
+    if(p.sinStock){var ss=document.createElement("span");ss.className="psinstock";ss.textContent="Sin stock";prs.appendChild(ss);}
     if(p.consultar){var sc=document.createElement("span");sc.className="pconsultar";sc.textContent="Consultar precio";prs.appendChild(sc);}
     else if(nvVip){var s1=document.createElement("span");s1.className="pmay";s1.textContent="May: "+fmt(p.precioMayorista);prs.appendChild(s1);var s2=document.createElement("span");s2.className="pcaj";s2.textContent="Caja: "+fmt(p.precioMayorista*p.unidadesCaja);prs.appendChild(s2);}
     else{var s1=document.createElement("span");s1.className="pmin";s1.textContent="Min: "+fmt(p.precioMinorista);prs.appendChild(s1);var s2=document.createElement("span");s2.className="pcaj";s2.textContent="Caja: "+fmt(p.precioMayorista*p.unidadesCaja);prs.appendChild(s2);}
@@ -3013,7 +3017,8 @@ function nvRender(f){
     r1.appendChild(inf);r1.appendChild(tgl);
     var r2=document.createElement("div");r2.className="r2";
     var lbl=document.createElement("div");lbl.className="mlbl";lbl.id="nv-lbl-"+k;
-    if(p.consultar) lbl.innerHTML="<b>Precio a consultar</b>";
+    if(p.sinStock) lbl.innerHTML="<b>Sin stock · vuelve pronto</b>";
+    else if(p.consultar) lbl.innerHTML="<b>Precio a consultar</b>";
     else if(esKilo) lbl.innerHTML=(nvVip?"Mayorista":"Minorista")+": <b>"+fmt(nvVip?p.precioMayorista:p.precioMinorista)+" / kg</b>";
     else if(modo==="caja") lbl.innerHTML="Caja: <b>"+p.unidadesCaja+" u · "+fmt(p.precioMayorista*p.unidadesCaja)+"</b>";
     else if(modo==="mayorista") lbl.innerHTML="Mayorista: <b>"+fmt(p.precioMayorista)+" c/u</b>";
@@ -3028,7 +3033,7 @@ function nvRender(f){
       var bm=document.createElement("button");bm.className="cb";bm.innerHTML="&#8722;";
       var cs=document.createElement("span");cs.className="cn";cs.id="nv-cn-"+k;cs.textContent=cant;
       var bp=document.createElement("button");bp.className="cb";bp.textContent="+";
-      if(p.consultar){bm.disabled=true;bp.disabled=true;bm.style.opacity="0.3";bp.style.opacity="0.3";}
+      if(p.consultar||p.sinStock){bm.disabled=true;bp.disabled=true;bm.style.opacity="0.3";bp.style.opacity="0.3";}
       else{(function(key){bm.onclick=function(){nvCambiar(key,-1);};bp.onclick=function(){nvCambiar(key,1);};})(k);}
       ctr.appendChild(bm);ctr.appendChild(cs);ctr.appendChild(bp);
     }
