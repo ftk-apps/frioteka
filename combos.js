@@ -25,7 +25,7 @@
    {id:"p-hamb12",cod:"9205",n:"Combo Hamburguesas x12",e:"🍔",pitch:"Doce hamburguesas Swift con su pan. Sacás del freezer, a la plancha y en 10 minutos comen todos.",l:[[1564,1],[2713,2]],pp:6,precio:28990,suelto:33970},
    {id:"p-hamb24",cod:"9206",n:"Combo Hamburguesas x24",e:"🍔",pitch:"Para la juntada grande o para tener el freezer resuelto un mes.",l:[[1564,2],[2713,4]],pp:12,precio:57990,suelto:67940},
    {id:"p-pizza",cod:"9207",n:"Promo 2 pizzas XG muzza",e:"🍕",pitch:"Dos pizzas grandes de muzzarella: al horno 12 minutos y listo.",l:[[2449,2]],pp:4,precio:12590,suelto:13998},
-   {id:"p-tarta",cod:"9208",n:"Promo 2 tartas",e:"🥧",pitch:"Jamón y queso + verdura. Una para hoy y otra para cuando no tengas ganas de cocinar.",l:[[2442,1],[2439,1]],pp:4,precio:9990,suelto:11598}];
+   {id:"p-tarta",cod:"9208",n:"Promo 2 tartas",e:"🥧",pitch:"Jamón y queso + verdura. Una para hoy y otra para cuando no tengas ganas de cocinar.",l:[[2442,1],[2439,1]],pp:2,precio:9990,suelto:11598}];
   var COMBOS=[
    {id:"c-pasta",cod:"9209",n:"Combo Pasta del domingo",e:"🍝",pitch:"Ravioles, la salsa y el queso rallado. No pensás nada: hervís, salseás y a la mesa.",l:[[3410,2],["7797470199121",1],["7790398100132",1]],pp:4,precio:9990,suelto:11560},
    {id:"c-pizza",cod:"9203",n:"Combo Noche de pizza",e:"🍕",pitch:"Dos pizzas grandes, aros de cebolla y una Coca bien fría. Plan resuelto.",l:[[2449,2],[3039,1],["7790895000997",1]],pp:4,precio:23990,suelto:28288},
