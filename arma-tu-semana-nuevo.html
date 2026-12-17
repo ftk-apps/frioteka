@@ -366,6 +366,10 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
   z.ings=[{i:"Rabas",o:[{nv:"Única",cs:[{c:"3515",q:150}]}],nota:null}].concat(z.ings.filter(function(g){return /Lim[oó]n|Sal fina/.test(g.i);}));
   z.ps="1. Las rabas van directo del freezer, sin descongelar.\n2. Air fryer a 200 °C 8 a 10 minutos, sacudiendo a la mitad (horno: 12 a 15 minutos a 220 °C, dando vuelta).\n3. Sal y limón al servir.";z.cj="En una sola capa quedan crocantes. Las papas, en otra tanda.";
   D2.combos.forEach(function(c){if(c.p.indexOf("MAR09")>=0)c.n=c.n.replace(/^Anillas de calamar( rebozadas caseras)?/,"Rabas");});})();
+/* Banchi 17/12: "ensalada" no; se llama arroz con atún (solo cambia cómo se ve; RECETAS de Chef no se toca) */
+(function(){var R={"Ensalada de arroz con atún":"Arroz con atún","Ensalada de arroz, atún y palmitos":"Arroz con atún y palmitos","Ensalada de arroz integral, atún y choclo":"Arroz integral con atún y choclo"};
+  ["PRE21","GON02","GON07"].forEach(function(k){var z=PZ[k];if(z&&R[z.n])z.n=R[z.n];});
+  D2.combos.forEach(function(c){if(R[c.n])c.n=R[c.n];});})();
 /* Banchi 14/12: la bondiola viene en piezas de 1 kg (o más): se compra la pieza entera */
 (function(){if(PR["1125"])PR["1125"].paso=1000;})();
 /* Banchi 16/12: vienen en piezas/paquetes de peso aproximado; se cobra lo que pese */
