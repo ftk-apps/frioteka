@@ -373,6 +373,10 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
 /* Banchi 17/12: se llama "salsa Caruso" (salsa de crema, champiñones y jamón; con mayúscula, por el tenor Enrico Caruso) */
 (function(){var z=PZ.SAL15;if(z&&/^Caruso/.test(z.n))z.n=z.n.replace(/^Caruso/,"Salsa Caruso");
   D2.combos.forEach(function(c){c.n=c.n.replace(/ con caruso\b/i," con salsa Caruso");});})();
+/* Banchi 17/12: en Argentina nunca "hamburguesa en pan" (como el pancho, no "salchicha en pan"):
+   la de pan con lechuga, tomate y aderezos se llama "hamburguesa con lechuga y tomate" */
+(function(){var z=PZ.PRE15;if(z&&/en pan/i.test(z.n))z.n="Hamburguesa con lechuga y tomate";
+  D2.combos.forEach(function(c){c.n=c.n.replace(/^Hamburguesas en pan con /,"Hamburguesas con lechuga y tomate, con ").replace(/^Hamburguesas en pan$/,"Hamburguesas con lechuga y tomate");});})();
 /* Banchi 14/12: la bondiola viene en piezas de 1 kg (o más): se compra la pieza entera */
 (function(){if(PR["1125"])PR["1125"].paso=1000;})();
 /* Banchi 16/12: vienen en piezas/paquetes de peso aproximado; se cobra lo que pese */
@@ -569,11 +573,11 @@ function filtros(menu){var f={keto:S.dieta==="keto",tacc:false/* Sin TACC en esp
 /* platos sacados hasta que haya el producto (Banchi 12/12: todavía no hay curry) */
 var FUERA_P={PRE09:1,SAL09:1,U02:1,SAL10:1,GON03:1};/* GON03 guiso de porotos con chorizo: sacado (Banchi 13/12) */ /* PRE09 curry (no hay todavía); SAL09/U02 crema de choclo y SAL10 crema de calabaza (salsas): no van (Banchi 13/12). Las sopas crema siguen */
 /* combinaciones que no van: las empanadas son plato solo, sin guarnición (Banchi 12/12) */
-var FUERA_N={"Empanadas de atún con revuelto de brócoli y chauchas":1,"Hamburguesas en pan con puré de papa":1}; /* la hamburguesa en pan va solo con papas */
+var FUERA_N={"Empanadas de atún con revuelto de brócoli y chauchas":1,"Hamburguesas en pan con puré de papa":1,"Hamburguesas con lechuga y tomate, con puré de papa":1}; /* la hamburguesa en pan va solo con papas */
 function variant(c,F){
   var ps=c.p.slice(),drop={},name=c.n;(c.drop||[]).forEach(function(d){drop[d]=1;});
   if(ps.some(function(p){return FUERA_P[p];}))return null;
-  if(FUERA_N[c.n])return null;if(/^Hamburguesas en pan/.test(c.n)&&!/ con papas /.test(c.n))return null;/* Banchi 13/12: hamburguesa en pan solo con papas */
+  if(FUERA_N[c.n])return null;if(/^Hamburguesas (en pan|con lechuga y tomate)/.test(c.n)&&!/ con papas /.test(c.n))return null;/* Banchi 13/12: hamburguesa en pan solo con papas */
   if(/con papas [^,]*? y (brócoli|revuelto de chauchas)$/i.test(c.n))return null; /* Banchi 13/12: las papas no van con brócoli ni chauchas */
   if(ps.some(function(p){return !PZ[p]||PZ[p].sinPrecio;}))return null;
   if(c.kids&&!F.kids&&!/^PIC/.test(ps[0]))return null;/* formitas de merluza: solo si hay chicos o en picadas */
