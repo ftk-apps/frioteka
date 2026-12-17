@@ -104,7 +104,7 @@ a{color:inherit;text-decoration:none}
 .sellos{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.sello{font-size:11px;font-weight:700;background:#F4F2EF;border-radius:6px;padding:1px 6px;color:#444}
 .mi{border:0;background:none;padding:6px 0 0;font:inherit;font-size:12.5px;font-weight:800;color:var(--rojo);cursor:pointer;display:block}
 .mid{margin-top:4px;background:#F4F2EF;border-radius:10px;padding:6px 8px}
-.pinfo{font-size:11.5px;color:#6F6F6F;font-weight:600;margin-top:3px;line-height:1.35}
+.pinfo{font-size:12px;color:#5A5A5A;font-weight:600;margin-top:4px;line-height:1.45}.pinfo .pl::before{content:'· ';color:#B5B5B5}
 .pre{font-size:17px;font-weight:800;margin-top:3px}
 .pre.of{color:var(--rojo2)}
 .pre small{font-size:12px;color:var(--gris);font-weight:600}
@@ -251,7 +251,7 @@ function fila(p){var c=CAR[p.cod]||0;
   var sel=p.sellos?Object.keys(SELLO).filter(function(k){return p.sellos.indexOf(k)>=0&&k!=="🌾";}).map(function(k){return '<span class="sello" title="'+SELLO[k]+'">'+k+' '+SELLO[k]+'</span>';}).join(""):"";
   return '<div class="row'+(p.etq?' dest':'')+'"><div class="ph" data-foto="'+esc(p.cod)+'">'+fotoHtml(p)+'</div><div class="info">'+(p.etq?'<span class="etq">'+esc(p.etq)+'</span>':'')+'<div class="nom">'+esc(p.nom)+'</div><div class="cod">Cód. '+esc(p.cod)+(p.sinTacc?'<span class="stacc">'+ESPIGA+'Sin TACC</span>':'')+(p.fam==="Bebidas con alcohol"?'<span class="tag mv">+18</span>':'')+'</div>'+/* a la vista solo: nombre, oferta, código, sin TACC y precio. Sellos e info van en "Más info" (Banchi 06/12) */
     '<div class="pre">'+precioTxt(p)+'</div>'+((sel||p.info)?'<button class="mi" data-mi="'+esc(p.cod)+'" aria-expanded="'+(MI[p.cod]?'true':'false')+'">'+(MI[p.cod]?'▴ Menos info':'▾ Más info')+'</button>'+
-    (MI[p.cod]?'<div class="mid">'+(sel?'<div class="sellos">'+sel+'</div>':'')+(p.info?'<div class="pinfo">'+esc(p.info)+'</div>':'')+'</div>':''):'')+'</div>'+
+    (MI[p.cod]?'<div class="mid">'+(sel?'<div class="sellos">'+sel+'</div>':'')+(p.info?'<div class="pinfo">'+String(p.info).split(/\s+·\s+/).map(function(l){return '<div class="pl">'+esc(l)+'</div>';}).join('')+'</div>':'')/* Banchi 17/12: la ficha en renglones cortos, uno abajo del otro */+'</div>':''):'')+'</div>'+
     '<div class="ctl">'+(c?'<button class="b men" data-m="'+esc(p.cod)+'" aria-label="Sacar uno">−</button><span class="cant">'+cantTxt(p,c)+'</span>':'')+'<button class="b mas" data-s="'+esc(p.cod)+'" aria-label="Agregar">+</button></div></div>';}
 function pintar(){
   var q=$("q").value.trim().toLowerCase(),h="";

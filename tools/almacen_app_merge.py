@@ -24,6 +24,9 @@ def v(r, h):
 
 def fam_de(nom, cat, kilo=False):
     n = nom.lower()
+    if cat == "Lácteos":  # PRECIOS ALMACEN 17/12: categoría nueva
+        sub = "Yogures" if "yogur" in n else "Cremas" if re.search(r"\bcrema\b", n) else "Mantecas y margarinas" if "manteca" in n else "Leches"
+        return "Lácteos y huevos", sub
     if cat == "Limpieza":
         sub = "Detergentes" if "detergente" in n else "Repelentes" if "repelente" in n else "Pañuelos" if "pañuelo" in n else "Otros"
         return "Limpieza", sub

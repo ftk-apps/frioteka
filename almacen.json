@@ -1,6 +1,6 @@
 {
-"fuente": "Sistema t051 (Almacén y Pesables, solo con stock), leído el 30/11/2026 + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén)",
-"fecha": "06/12/2026",
+"fuente": "Sistema t051 (Almacén y Pesables, solo con stock), leído el 30/11/2026 + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén) + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén)",
+"fecha": "16/12/2026",
 "familias": [
 "Lácteos y huevos",
 "Fiambres y quesos",
@@ -31,8 +31,10 @@
 "tam": "200 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 15 g (1 y 1/2 cucharada sopera) · 56 kcal · 0,3 g carb. · 0,2 g prot. · materia grasa 36%"
 },
 {
 "cod": "7790398000272",
@@ -44,34 +46,40 @@
 "tam": "350 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 15 g (1 y 1/2 cucharada sopera) · 56 kcal · 0,3 g carb. · 0,2 g prot. · materia grasa 36%"
 },
 {
 "cod": "7792308000099",
 "nom": "Crema de Leche Santa Maria x 200 ml",
-"precio": 2290.0,
+"precio": 2390.0,
 "fam": "Lácteos y huevos",
 "sub": "Cremas",
 "marca": "Santa Maria",
 "tam": "200 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 15 ml (1 y 1/2 cucharada sopera) · 59 kcal · 0,4 g carb. · 0,2 g prot. · pasteurizada · materia grasa 42%"
 },
 {
 "cod": "7792308000105",
 "nom": "Crema de Leche Santa Maria x 350 ml",
-"precio": 3990.0,
+"precio": 4190.0,
 "fam": "Lácteos y huevos",
 "sub": "Cremas",
 "marca": "Santa Maria",
 "tam": "350 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 15 ml (1 y 1/2 cucharada sopera) · 59 kcal · 0,4 g carb. · 0,2 g prot. · pasteurizada · materia grasa 42%"
 },
 {
 "cod": "7793913013443",
@@ -83,8 +91,10 @@
 "tam": "350 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 15 g (1 y 1/2 cucharada sopera) · 61 kcal · 0 g carb. · 0,3 g prot. · crema doble · materia grasa mínima 44%"
 },
 {
 "cod": "7793913013436",
@@ -96,8 +106,10 @@
 "tam": "200 ml",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "29/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 15 g (1 y 1/2 cucharada sopera) · 61 kcal · 0 g carb. · 0,3 g prot. · crema doble · materia grasa mínima 44%"
 },
 {
 "cod": "1011",
@@ -200,8 +212,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 26 kcal · 0,5 g carb. · 1,1 g prot. · 100% vegetal, vegano · fuente de calcio y vitamina B12 · sin colorantes ni conservantes · sin jarabe de maíz de alta fructosa"
 },
 {
 "cod": "7790742358103",
@@ -243,8 +257,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 70 kcal · 9,7 g carb. · 6 g prot. · fibra prebiótica inulina para la digestión · 0% lactosa · 9 aminoácidos esenciales · vitaminas A, B12 y D"
 },
 {
 "cod": "7790742358608",
@@ -256,8 +272,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 83 kcal · 9,2 g carb. · 10 g prot. · 52 g de proteína por litro · 0% grasa · 0% lactosa, fácil digestión · 9 aminoácidos esenciales · proteínas de alto valor biológico · vitamina B12"
 },
 {
 "cod": "7790742363107",
@@ -269,8 +287,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 6 g prot."
 },
 {
 "cod": "7790742363008",
@@ -282,8 +302,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 114 kcal · 9 g carb. · 6 g prot."
 },
 {
 "cod": "7790742448101",
@@ -347,8 +369,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 6 g prot. · 21% del hierro y 38% de la vitamina C diarios por vaso · 9 aminoácidos esenciales"
 },
 {
 "cod": "7790742437709",
@@ -374,7 +398,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "16/12/2026",
+"info": "porción 20 g (2,5 cucharadas soperas) para 200 ml · 72 kcal · 11 g carb. · 6,6 g prot. · rinde 2 L"
 },
 {
 "cod": "7790742436108",
@@ -387,7 +412,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "16/12/2026",
+"info": "porción 26 g (3 cucharadas soperas) para 200 ml · 129 kcal · 11 g carb. · 6,4 g prot. · rinde 1,5 L"
 },
 {
 "cod": "7794820903117",
@@ -400,7 +426,8 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "16/12/2026",
+"info": "porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 6 g prot."
 },
 {
 "cod": "7794820903100",
@@ -413,33 +440,38 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "16/12/2026",
+"info": "porción 200 ml (1 vaso) · 116 kcal · 9,6 g carb. · 6 g prot."
 },
 {
 "cod": "7793913001822",
 "nom": "Leche Entera Tregar x 1l",
-"precio": 2290.0,
+"precio": 2490.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Tregar",
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 116 kcal · 9,6 g carb. · 6 g prot."
 },
 {
 "cod": "7793913013009",
 "nom": "Leche Tregar Deslactosada x 1 L",
-"precio": 2789.86,
+"precio": 2790.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Tregar",
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 6 g prot. · con ácido fólico y vitaminas A y D"
 },
 {
 "cod": "7791620187778",
@@ -470,28 +502,32 @@
 {
 "cod": "7790398100071",
 "nom": "Manteca la Paulina x 100 g",
-"precio": 2090.0,
+"precio": 2290.0,
 "fam": "Lácteos y huevos",
 "sub": "Mantecas y margarinas",
 "marca": "La Paulina",
 "tam": "100 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 10 g · 75 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7790398100088",
 "nom": "Manteca la Paulina x 200 g",
-"precio": 3890.0,
+"precio": 4190.0,
 "fam": "Lácteos y huevos",
 "sub": "Mantecas y margarinas",
 "marca": "La Paulina",
 "tam": "200 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 10 g · 75 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7794820903308",
@@ -503,8 +539,10 @@
 "tam": "200 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 10 g · 76 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7794820903292",
@@ -516,34 +554,10 @@
 "tam": "100 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
-},
-{
-"cod": "7798085370073",
-"nom": "Manteca Primer Premio 100g",
-"precio": 1890.0,
-"fam": "Lácteos y huevos",
-"sub": "Mantecas y margarinas",
-"marca": "Primer Premio",
-"tam": "100 g",
-"kilo": false,
-"paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
-},
-{
-"cod": "7798085370080",
-"nom": "Manteca Primer Premio 200g",
-"precio": 3890.0,
-"fam": "Lácteos y huevos",
-"sub": "Mantecas y margarinas",
-"marca": "Primer Premio",
-"tam": "200 g",
-"kilo": false,
-"paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 10 g · 76 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798344910286",
@@ -555,8 +569,10 @@
 "tam": "200 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "29/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 10 g · 75 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7798344910279",
@@ -568,8 +584,10 @@
 "tam": "100 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 10 g · 75 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7791337010666",
@@ -990,41 +1008,47 @@
 {
 "cod": "7794820904152",
 "nom": "Yogur Milkaut Zero batido Frutilla 180g",
-"precio": 1890.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Milkaut",
 "tam": "180 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 180 g (1 pote) · 88 kcal · 13 g carb. · 9 g prot. · 0 g azúcares añadidos · 0 grasas totales · 0% lactosa · sin edulcorantes"
 },
 {
 "cod": "7794820904206",
 "nom": "Yogur Milkaut Zero batido Natural 180g",
-"precio": 1890.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Milkaut",
 "tam": "180 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 180 g (1 pote) · 88 kcal · 13 g carb. · 9 g prot. · 0 g azúcares añadidos · 0 grasas totales · 0% lactosa · sin edulcorantes"
 },
 {
 "cod": "7794820904169",
 "nom": "Yogur Milkaut Zero batido Vainilla 180g",
-"precio": 1890.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Milkaut",
 "tam": "180 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 180 g (1 pote) · 88 kcal · 13 g carb. · 9 g prot. · 0 g azúcares añadidos · 0 grasas totales · 0% lactosa · sin edulcorantes"
 },
 {
 "cod": "7794820904237",
@@ -1198,15 +1222,17 @@
 {
 "cod": "7793913002423",
 "nom": "Yogur Natural Tregar Endul x 140 g",
-"precio": 1390.0,
+"precio": 1490.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
 "tam": "140 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 g (1 vaso) · 202 kcal · 26 g carb. · 11 g prot. · 0% lactosa · el pote de 140 g tiene 7,4 g de proteína · ⚠ exceso en azúcares"
 },
 {
 "cod": "7793913014228",
@@ -1315,41 +1341,47 @@
 {
 "cod": "7793913013986",
 "nom": "Yogur Tregar Natural Endulzado x 280 g",
-"precio": 2690.0,
+"precio": 2790.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
 "tam": "280 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 g (1 vaso) · 202 kcal · 26 g carb. · 11 g prot. · 0% lactosa · ⚠ exceso en azúcares"
 },
 {
 "cod": "7793913013993",
 "nom": "Yogur natural Tregar 280 g",
-"precio": 2690.0,
+"precio": 2790.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
 "tam": "280 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 g (1 vaso) · 160 kcal · 16 g carb. · 11 g prot. · 0% lactosa"
 },
 {
 "cod": "7793913013689",
 "nom": "Yogurt Natural Tregar x 140 g",
-"precio": 1390.0,
+"precio": 1490.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
 "tam": "140 g",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 g (1 vaso) · 160 kcal · 16 g carb. · 11 g prot. · 0% lactosa · el pote de 140 g tiene 7,6 g de proteína"
 },
 {
 "cod": "7791337010147",
@@ -11777,8 +11809,10 @@
 "tam": "1 L",
 "kilo": false,
 "paso": 1,
-"sinTacc": false,
-"fecha": "05/12/2026"
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 116 kcal · 9,6 g carb. · 6,2 g prot. · fortificada con vitaminas A y D"
 },
 {
 "cod": "7790070507372",
@@ -12076,6 +12110,65 @@
 "sinTacc": false,
 "fecha": "06/12/2026",
 "sellos": "🍳"
+},
+{
+"cod": "7794820903612",
+"nom": "Yogur Milkaut cremoso natural 300 g",
+"precio": 3790.0,
+"fam": "Lácteos y huevos",
+"sub": "Yogures",
+"marca": "Milkaut",
+"tam": "300 g",
+"kilo": false,
+"paso": 1,
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 g · 152 kcal · 14 g carb. · 10 g prot. · 10 g de proteína · sin lactosa · sin azúcares agregados"
+},
+{
+"cod": "7791564136863",
+"nom": "Leche Milkaut larga vida 0% lactosa 1 L",
+"precio": 3190.0,
+"fam": "Lácteos y huevos",
+"sub": "Leches",
+"marca": "Milkaut",
+"tam": "1 L",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "16/12/2026",
+"info": "porción 200 ml (1 vaso) · 82 kcal · 9,6 g carb. · 6,4 g prot."
+},
+{
+"cod": "7798125300602",
+"nom": "Leche Plenty larga vida parcialmente descremada 1 L",
+"precio": 1790.0,
+"fam": "Lácteos y huevos",
+"sub": "Leches",
+"marca": "",
+"tam": "1 L",
+"kilo": false,
+"paso": 1,
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 80 kcal · 9,5 g carb. · 6 g prot."
+},
+{
+"cod": "7793913012996",
+"nom": "Leche Tregar parcialmente descremada 1 L",
+"precio": 2490.0,
+"fam": "Lácteos y huevos",
+"sub": "Leches",
+"marca": "Tregar",
+"tam": "1 L",
+"kilo": false,
+"paso": 1,
+"sinTacc": true,
+"fecha": "16/12/2026",
+"sellos": "🌾",
+"info": "porción 200 ml (1 vaso) · 80 kcal · 9,5 g carb. · 6 g prot."
 }
 ]
 }
