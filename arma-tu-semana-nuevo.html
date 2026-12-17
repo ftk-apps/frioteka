@@ -808,7 +808,16 @@ function asegurarMila(E,B,P0){var P=P0||ST.plan;if(!P||!P.length||vegSem()||P.so
 /* ---------- Paquete justo (REGLAS 11.20.3): si un producto tiene varias presentaciones (2,5 kg / 1,2 kg / 600 g),
    se suma lo que se usa en TODA la semana y se elige la que hace pagar menos en total (no la más barata por kilo) ---------- */
 var PRES_RE=/x\s*[\d.,]+\s*(kg|gr|g)\b/i;
-function esPres(o){return o.length>1&&o.every(function(op){return op.cs.length===1&&PRES_RE.test(op.nv||"");});}
+/* Banchi 17/12: también cuenta cuando la receta las llama "Más barata / Intermedia / Más cara" pero son el mismo producto en distinto tamaño
+   (ej. noisette Mydibel 2,5 kg / McCain 1,2 kg / McCain 600 g): se mira el nombre del producto, no la etiqueta */
+function presPalabras(c){var p=PR[c];if(!p||!PRES_RE.test(p.n||""))return null;return String(p.n).toUpperCase().replace(/X?\s*[\d.,]+\s*(KG|GRS?|G|CC|ML|LT?)\b/g," ").replace(/[^A-ZÁÉÍÓÚÑ ]/g," ").split(/\s+/).filter(function(w){return w.length>2;}).map(function(w){return w.replace(/S$/,"");});}
+function mismoProd(a,b){var n=0;a.forEach(function(w){if(b.indexOf(w)>=0)n++;});return n>=Math.min(a.length,b.length)-1&&n>=2;}
+function esPres(o){if(!(o.length>1&&o.every(function(op){return op.cs.length===1;})))return false;
+  if(o.every(function(op){return PRES_RE.test(op.nv||"");}))return true;
+  if(typeof PR==="undefined"||!PR)return false;var W=o.map(function(op){return presPalabras(op.cs[0].c);});
+  if(W.some(function(w){return !w;}))return false;
+  if(new Set(o.map(function(op){return (String(PR[op.cs[0].c].n).match(PRES_RE)||[""])[0].toUpperCase().replace(/\s/g,"");})).size<2)return false;
+  return W.every(function(w){return mismoProd(W[0],w);});}
 function paqueteJusto(plan,extra){var todos=(plan||[]).concat(extra||[]),G={};
   todos.forEach(function(s){if(s.sobra)return;ings(s.v).forEach(function(x){if(x.g.casa||!esPres(x.g.o))return;var sig=x.g.o.map(function(o){return o.cs[0].c;}).sort().join(",");(G[sig]=G[sig]||[]).push({s:s,x:x});});});
   Object.keys(G).forEach(function(sig){var L=G[sig],best=null,bt=Infinity,cods=sig.split(",");
