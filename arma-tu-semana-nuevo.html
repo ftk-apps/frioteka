@@ -928,7 +928,9 @@ function ravFoto(v){var m=RAV_RE.exec(v.n);if(!m)return null;var own=D2.fotos&&v
   if(!RAV[m[1]]&&/salsa roja|fileto|filetto|tuco|pomarola/i.test(m[1]))return "img/menus/ravioles-con-salsa-roja.webp";/* Banchi 17/12: cualquier salsa roja */
   return RAV[m[1]]||null;}
 function fotoEntera(v){if(!v||!v.n)return null;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(v.n))return FOTO_RX[i][1];return ravFoto(v);}
-function fotoUrl(v){var fe=fotoEntera(v);if(fe)return fe;var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length)return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[1]]+".webp":null;var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
+function fotoUrl(v){var fe=fotoEntera(v);if(fe)return fe;var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length){if(mitDe(v)&&D2.mit)return "img/mitades/"+D2.mit[v.m[1]]+".webp";
+  /* Banchi 17/12: los platos listos que son congelados de FRIOTEKA (tartas caseras, ricota y choclo…) sin foto propia usan la foto del producto, la misma de Congelados */
+  if(v.listo){var cp=codPrincipal(v);if(cp)return img(cp);}return null;}var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.webp",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.webp",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.webp",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.webp",rapido:"img/menus/omelette-de-queso.webp"},
   fam:{arroz:"img/mitades/arroz-blanco.webp",papas:"img/mitades/papas-finitas.webp",pure:"img/mitades/pure-de-papa.webp",ensalada:"img/mitades/ensalada-de-chauchas-con-huevo-duro.webp",verdura:"img/mitades/revuelto-de-brocoli.webp"}};
