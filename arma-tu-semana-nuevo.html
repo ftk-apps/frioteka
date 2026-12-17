@@ -99,6 +99,12 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
 .rng{display:flex;justify-content:space-between;color:var(--gris);font-size:12px;font-weight:700}
 .coc{background:#fff;border-radius:18px;padding:10px;margin-bottom:12px}
 .coc svg{width:100%;display:block}
+.eim{width:44px;height:44px;border-radius:10px;object-fit:cover;display:block}
+.cimg{position:relative;border-radius:14px;overflow:hidden}.cimg img{width:100%;height:auto;display:block}
+.cimg .hs{position:absolute;background:transparent;border:3px solid transparent;border-radius:14px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cimg .hs.on{border-color:var(--rojo);background:rgba(217,8,18,.06)}
+.cimg .hs .ck{display:none;position:absolute;top:-2px;right:-2px;width:26px;height:26px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:900;font-size:15px;line-height:26px;text-align:center}
+.cimg .hs.on .ck{display:block}
 .coc g[data-ap]{cursor:pointer}
 .coc g[data-ap] .mk{fill:#fff;stroke:#C9C2BA;stroke-width:3}
 .coc g[data-ap].on .mk{stroke:var(--rojo);fill:var(--rosa)}
@@ -478,19 +484,14 @@ var PREG=[
  {t:"¿Qué carnes comés?",s:"Lo que no marques no entra en el plan.",ok:function(){return true;},skip:function(){return S.dieta==="veg"||S.dieta==="vgn";},
   h:function(){var ic={Vaca:"🥩",Cerdo:"🍖",Pollo:"🍗",Pescado:"🐟",Vegetariano:"🥗"};return '<div class="opts g2">'+CARNES.concat("Vegetariano").filter(function(c){return !(S.dieta==="scr"&&(c==="Vaca"||c==="Cerdo"));}).map(function(c){return op("carnes",c,ic[c],CARNE_TXT[c],c==="Vegetariano"?"Medallones, milanesas de soja, omelettes":c==="Pescado"?"Incluye atún, mariscos y pescados de río":"",S.carnes.indexOf(c)>=0);}).join("")+'</div>';}},
  {t:"¿Con qué cocinás?",s:"Tocá lo que tenés en tu cocina: te muestro solo los platos que podés hacer.",ok:function(){return S.apar.length>0;},
-  h:function(){return '<div class="coc">'+cocina()+'</div><div class="opts g2">'+[["Hornallas","🔥"],["Horno","♨️"],["Microondas","📻"],["Freidora","🍟"]].map(function(x){return op("apar",x[0],x[1],x[0]==="Freidora"?"Air fryer":x[0],"",S.apar.indexOf(x[0])>=0);}).join("")+'</div>';}}
+  h:function(){return '<div class="coc">'+cocina()+'</div><div class="opts g2">'+[["Hornallas",'<img class="eim" src="img/arma/ic-hornallas.webp" alt="">'],["Horno",'<img class="eim" src="img/arma/ic-horno.webp" alt="">'],["Microondas",'<img class="eim" src="img/arma/ic-microondas.webp" alt="">'],["Freidora",'<img class="eim" src="img/arma/ic-airfryer.webp" alt="">']].map(function(x){return op("apar",x[0],x[1],x[0]==="Freidora"?"Air fryer":x[0],"",S.apar.indexOf(x[0])>=0);}).join("")+'</div>';}}
 ];
 function op(k,v,e,t,s,on){return '<button class="op'+(on?" on":"")+'" data-k="'+k+'" data-v="'+esc(v)+'"><span class="e">'+e+'</span><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></button>';}
 function cnt(k,n,l){return '<div class="cnt"><div class="row"><button class="rb" data-c="'+k+'" data-d="-1">−</button><div class="n">'+n+'</div><button class="rb" data-c="'+k+'" data-d="1">+</button></div><div class="l">'+l+'</div></div>';}
-function cocina(){function on(a){return S.apar.indexOf(a)>=0?" on":"";}
-  var ck='<g class="ck"><circle r="13" fill="#D90812"/><path d="M-6 0l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
-  return '<svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">'+
-  '<rect x="0" y="0" width="340" height="230" rx="14" fill="#EAF2FB"/><rect x="0" y="150" width="340" height="80" fill="#DCE6F2"/><rect x="0" y="140" width="340" height="12" fill="#B9C7D8"/>'+
-  '<g data-ap="Microondas" class="'+on("Microondas")+'"><rect class="mk" x="20" y="30" width="110" height="70" rx="10"/><rect x="30" y="40" width="66" height="50" rx="6" fill="#9FB4CC"/><circle cx="114" cy="52" r="5" fill="#7d8ea3"/><circle cx="114" cy="72" r="5" fill="#7d8ea3"/><text x="75" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#33465c">Microondas</text><g transform="translate(128,32)">'+ck+'</g></g>'+
-  '<g data-ap="Hornallas" class="'+on("Hornallas")+'"><rect class="mk" x="150" y="100" width="120" height="40" rx="8"/><ellipse cx="180" cy="120" rx="16" ry="7" fill="#3b3b3b"/><ellipse cx="240" cy="120" rx="16" ry="7" fill="#3b3b3b"/><text x="210" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#33465c">Hornallas</text><g transform="translate(268,102)">'+ck+'</g></g>'+
-  '<g data-ap="Horno" class="'+on("Horno")+'"><rect class="mk" x="150" y="152" width="120" height="72" rx="8"/><rect x="162" y="166" width="96" height="46" rx="6" fill="#4a4a4a"/><rect x="172" y="174" width="76" height="30" rx="4" fill="#E8833A" opacity=".85"/><text x="210" y="194" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Horno</text><g transform="translate(268,154)">'+ck+'</g></g>'+
-  '<g data-ap="Freidora" class="'+on("Freidora")+'"><rect class="mk" x="40" y="160" width="74" height="62" rx="16"/><rect x="52" y="186" width="50" height="26" rx="6" fill="#3b3b3b"/><circle cx="77" cy="174" r="5" fill="#E8833A"/><text x="77" y="153" text-anchor="middle" font-size="12" font-weight="800" fill="#33465c">Air fryer</text><g transform="translate(112,162)">'+ck+'</g></g>'+
-  '</svg>';}
+function cocina(){/* Banchi 17/12: ilustración nueva de la cocina; se toca cada aparato */
+  var H=[["Microondas",5,9,35,42],["Hornallas",43,25,38,28],["Freidora",11,56,22,42],["Horno",43.5,55,37,42]];
+  return '<div class="cimg"><img src="img/arma/cocina.webp" alt="Microondas, hornallas, air fryer y horno" width="824" height="555">'+H.map(function(h){var on=S.apar.indexOf(h[0])>=0;
+    return '<button class="hs'+(on?" on":"")+'" data-ap="'+h[0]+'" aria-pressed="'+on+'" aria-label="'+(h[0]==="Freidora"?"Air fryer":h[0])+'" style="left:'+h[1]+'%;top:'+h[2]+'%;width:'+h[3]+'%;height:'+h[4]+'%"><span class="ck">✓</span></button>';}).join("")+'</div>';}
 
 /* ---------- motor (lógica de Chef, PRUEBA_ARMA_TU_SEMANA.html) ---------- */
 function eq(){var ch=Math.min(S.chicos,S.pers);return (S.pers-ch)+ch*0.6;}
