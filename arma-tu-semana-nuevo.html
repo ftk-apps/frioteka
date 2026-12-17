@@ -276,7 +276,7 @@ body{background:var(--bg)}
 .franja a i{font-style:normal;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.55);border-radius:999px;padding:1px 6px}
 @keyframes franja{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.franja{overflow-x:auto;scrollbar-width:none}.franja::-webkit-scrollbar{display:none}.franja .fz{animation:none}.franja .fz .dup{display:none}}
-.mitad{position:relative}.mitad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mitad .mia{clip-path:inset(0 50% 0 0)}.mitad .mib{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 54%);mask-image:linear-gradient(90deg,transparent 46%,#000 54%)}
+.ilus{font-size:10px;color:var(--gris);opacity:.7;text-align:center;margin:18px 0 4px;font-weight:600}.mitad{position:relative}.mitad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mitad .mia{clip-path:inset(0 50% 0 0)}.mitad .mib{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 54%);mask-image:linear-gradient(90deg,transparent 46%,#000 54%)}
 .rn p{margin:0;font-size:15px;line-height:1.5}.rn h3{margin-bottom:6px}.tipS{background:#FFF6DD}.ofs{display:flex;flex-wrap:wrap;gap:8px}.cookt{font-family:'Fredoka One',cursive;color:var(--rojo);font-size:20px;margin:4px 2px 6px}
 .salvph{background:#FBEDEA}.salvph img{object-fit:contain!important;padding:6%}
 .hoyf{position:relative;overflow:hidden;isolation:isolate}
@@ -1024,7 +1024,9 @@ function pintarBase(){
       '<button class="ini" id="bIniM" style="--foto:url(img/inicio/elijo.webp?v=1)"><span class="e">🍽</span><span><b>Elijo yo qué comer</b><small>¿Qué tenés ganas de comer hoy? Mirá los platos y elegí.</small></span><span class="ir" aria-hidden="true">›</span></button>';return;}
   $("tit").innerHTML=(TAB==="menu"?"Elijo yo":TAB==="pre"?"Mis respuestas":"Tu semana")+"<small>FRIOTEKA</small>";$("bAtras").style.visibility=TAB==="sem"?"hidden":"visible";
   pie.innerHTML=(TAB==="menu"&&ST.elig.length?'<div class="foot"><button class="big" data-ir="lista">🛒 Ver pedido · '+ST.elig.length+' plato'+(ST.elig.length>1?"s":"")+' elegido'+(ST.elig.length>1?"s":"")+'</button></div>':'');
-  if(TAB==="sem")pintarSemana(m);else if(TAB==="menu")pintarMenu(m);else pintarPrefs(m);}
+  if(TAB==="sem")pintarSemana(m);else if(TAB==="menu")pintarMenu(m);else pintarPrefs(m);
+  /* Banchi 17/12: una sola aclaración, chiquita y al final (no en cada plato) */
+  if((TAB==="sem"||TAB==="menu")&&!m.querySelector(".ilus"))m.insertAdjacentHTML("beforeend",'<p class="ilus">Imágenes a modo ilustrativo.</p>');}
 function tieneAlgo(){return !!((ST.plan&&ST.plan.length)||ST.elig.length);}
 
 function pintarPresu(m,pie){$("tit").innerHTML="¿Cuánto querés gastar?<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";
