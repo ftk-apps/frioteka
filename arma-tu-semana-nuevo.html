@@ -388,13 +388,13 @@ function pzTxt(p,b){var n=Math.round(b/p.paso);return (n===1?"1 "+p.pz:n+" "+p.p
     var x=JSON.parse(JSON.stringify(c));x.n=n;x.p=c.p.map(function(p){return p==="BAS09"?"BAS14":p;});if(c.m&&mi>=0){x.m=[c.m[0],mi];delete x.f;}if(x.r==="BAS09")x.r="BAS14";D2.combos.push(x);hay[n]=1;});}catch(e){}})();
 /* Banchi 17/12: dos purés nuevos, de zanahoria (3018) y de arvejas (3003), armados como el de calabaza; van en todos los platos que llevan puré de calabaza */
 (function(){try{var b=PZ.BAS06;if(!b)return;
-  [["BAS90","Puré de zanahoria","zanahoria","3018","Zanahoria en cubos",[118,2,6,14,4,200],"No"],["BAS91","Puré de arvejas","arvejas","3003","Arvejas",[170,8,6,21,7,200],"No"]].forEach(function(a){
+  [["BAS90","Puré de zanahoria","zanahoria","3018","Zanahoria en cubos",[118,2,6,14,4,200],"No","pure-de-zanahoria"],["BAS91","Puré de arvejas","arvejas","3003","Arvejas",[170,8,6,21,7,200],"No","pure-de-arvejas"]].forEach(function(a){
     if(!PR[a[3]])return;var z=JSON.parse(JSON.stringify(b));z.n=a[1];z.nut=a[5];z.keto=a[6];
     z.ings.forEach(function(g){g.o.forEach(function(o){o.cs.forEach(function(c){if(c.c==="3004"){c.c=a[3];g.i=a[4];}});});});
     PZ[a[0]]=z;
     var hay={};D2.combos.forEach(function(c){hay[c.n]=1;});
     D2.combos.slice().forEach(function(c){if(c.p.indexOf("BAS06")<0||c.n.indexOf("puré de calabaza")<0)return;var n=c.n.replace("puré de calabaza","puré de "+a[2]);if(hay[n])return;
-      var x=JSON.parse(JSON.stringify(c));x.n=n;x.p=c.p.map(function(p){return p==="BAS06"?a[0]:p;});if(x.m)delete x.m;if(x.r==="BAS06")x.r=a[0];D2.combos.push(x);hay[n]=1;});
+      var x=JSON.parse(JSON.stringify(c));x.n=n;x.p=c.p.map(function(p){return p==="BAS06"?a[0]:p;});if(x.m){if(D2.mit){var mi=D2.mit.indexOf(a[7]);if(mi<0){D2.mit.push(a[7]);mi=D2.mit.length-1;}x.m=[x.m[0],mi];}else delete x.m;}if(x.r==="BAS06")x.r=a[0];D2.combos.push(x);hay[n]=1;});
   });}catch(e){}})();
 /* regla 3.9: solo opciones con precio; si un ingrediente queda sin ninguna: despensa → "tenés que tener en casa", si no, la pieza no sale */
 var DESP_RE=/(^|\s)SAL (FINA|GRUESA|ENTREFINA)|^SAL\b|ACEITE|LA CANASTA|CALDO|AZ[UÚ]CAR|MAYONESA|KETCHUP|MOSTAZA|SALSA DE SOJA|PAN RALLADO|^HAR(\.|INA)/;
