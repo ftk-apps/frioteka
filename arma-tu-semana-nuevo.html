@@ -954,7 +954,8 @@ function tagsPlato(v){try{var ps=(v.p||[]).filter(function(p){return PZ[p];}),o=
   if(!v.listo&&(v.min||0)>0&&v.min<=20)o.push('⚡ Rápido');
   var n=nutOf(v,null);if(n&&n[1]>=40)o.push('💪 Mucha proteína');
   if(ps.some(function(p){var e=PZ[p].et||[];return e.indexOf("Mucha verdura")>=0||PZ[p].ver;}))o.push('🥦 Con verdura');
-  if(ps.length&&!ps.some(function(p){return /pollo|carne|cerdo|pescado|mar|r[ií]o/i.test(PZ[p].carne||"");})&&!/jam[oó]n|panceta|at[uú]n|pollo|carne/i.test(v.n))o.push('🌱 Vegetariano');
+  /* Banchi 17/12: la hamburguesa (carne "Vaca") salía como vegetariana: se usa la misma regla que el filtro (carne de la pieza + "No vegetariana") */
+  if(ps.length&&carneOf(ps)==="Vegetariano"&&!ps.some(function(p){var z=PZ[p];return (z.carne&&z.carne!=="—"&&z.carne!=="Vegetariano")||/^No vegetariana/i.test(String(z.dieta||""));})&&!/jam[oó]n|panceta|at[uú]n|pollo|carne|hamburgues|chorizo|salchicha|morcilla|bolognesa/i.test(v.n))o.push('🌱 Vegetariano');
   if(ps.length&&ps.every(function(p){return PZ[p].tacc===true;}))o.push('🌾 Sin TACC');
   return o.slice(0,3).map(function(x){return '<span class="chip tg">'+x+'</span>';}).join("");}catch(e){return "";}}
 function chipsPlato(v,s){var h='<div class="chips">';if(s&&s.sc)h+='<span class="chip">😌 Día sin cocinar</span>';if(s&&s.doble)h+='<span class="chip">🍲 Porción doble: lo que sobra va al freezer</span>';if(s&&s.sobra)h+='<span class="chip">😌 Sobró de ayer: solo calentás</span>';if(v.listo)h+='<span class="chip">🔥 Plato listo, solo calentar</span>';if(v.rec)h+='<span class="chip">⭐ Te la recomiendo</span>';if(v.keto)h+='<span class="chip g">Keto</span>';
