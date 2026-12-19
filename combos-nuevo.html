@@ -21,11 +21,6 @@
 <title>❄ FRIOTEKA — Combo Salvador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="precios.js"></script>
-<script src="carrito.js?v=20261217g"></script>
-<script src="combos.js?v=20261217g"></script>
-<script src="salvador.js?v=20261217g"></script>
-<script src="nav.js?v=20261217g"></script>
 <style>
 :root{--mostaza:#E0A526;--rojo:#D90812;--rosa:#FDEBEC;--bg:#F4F2EF;--txt:#1F1F1F;--gris:#6F6F6F;--linea:#E7E3DE;--verde:#1E8E3E}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -98,6 +93,16 @@ a{color:inherit;text-decoration:none}
 .cbpp{display:inline-block;background:#FFF3D6;color:#7A4B00;font-weight:800;font-size:14px;border-radius:999px;padding:3px 11px;margin:2px 0 6px}
 .cpp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px;font-weight:800}.cpp .ctl{display:flex;align-items:center;gap:8px}.cppx{font-size:14px;font-weight:700;color:#1C7C3A;margin:4px 0}
 .cbcod{font-size:12px;color:var(--gris);font-weight:700;margin:-2px 0 4px}.ahorro{display:inline-block;margin-left:8px;background:#E6F6EA;color:#1C7C3A;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px;vertical-align:middle}.suelto{font-size:12px;color:var(--gris);font-weight:700}
+/* Banchi 19/12 (BASE_DE_APPS): esqueleto mientras carga (tarjetas en gris que se van llenando; nunca pantalla en blanco) */
+.sk{padding:4px 0}.sk-t{height:22px;width:62%;border-radius:8px;margin:14px 4px 12px}
+.sk-c{display:flex;gap:12px;background:#fff;border-radius:16px;padding:12px;margin-bottom:10px}
+.sk-i{width:84px;height:68px;border-radius:12px;flex:none}
+.sk-l{flex:1;display:flex;flex-direction:column;gap:9px;justify-content:center}.sk-l i{display:block;height:12px;border-radius:6px}
+.sk-l i:nth-child(1){width:82%}.sk-l i:nth-child(2){width:56%}.sk-l i:nth-child(3){width:34%}
+.sk-t,.sk-i,.sk-l i{background:#E9E5E0;position:relative;overflow:hidden}
+.sk-t:after,.sk-i:after,.sk-l i:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:skb 1.2s infinite;will-change:transform}
+@keyframes skb{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.sk-t:after,.sk-i:after,.sk-l i:after{animation:none}}
 </style>
 </head>
 <body>
@@ -105,9 +110,9 @@ a{color:inherit;text-decoration:none}
   <div class="top"><button class="ico menub" data-nav-menu aria-label="Abrir menú" style="border:0;background:none;color:#fff;cursor:pointer;font:inherit;font-size:22px">☰</button><div class="logo">Combo Salvador<small>FRIOTEKA</small></div><span class="ico"></span></div>
   <div class="tabs"><button class="tab on" data-tab="arma">Armalo vos</button><button class="tab" data-tab="evento">Modo evento</button></div>
 </header>
-<main class="wrap" id="main"></main>
+<main class="wrap" id="main"><div class="sk" aria-busy="true" aria-label="Cargando…"><div class="sk-t"></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div></div></main>
 <div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261217g"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
-<script>
+<script type="text/x-ftk-late" id="ftkMain">
 /* ============================================================
    COMBO SALVADOR (Chef 05/12, OK de Banchi): todo lo que es combo armado.
    Precios: los arma Precios almacén (CHEF-0036). Mientras tanto el precio es la suma de los productos
@@ -127,7 +132,7 @@ function cardCombo(d){var it=armar(d.l);if(!it)return "";var cb={n:d.n,cod:d.cod
   return '<div class="cb'+(FOCO===d.id?' foco':'')+'" id="'+d.id+'"><span class="etq">'+(d.id.charAt(0)==="p"?"Promo":"Combo")+'</span><h3>'+d.e+' '+esc(d.n)+'</h3>'+(d.pp?'<div class="cbpp">👥 Para '+d.pp+' persona'+(d.pp>1?'s':'')+'</div>':'')+(d.cod?'<div class="cbcod">Cód. '+esc(d.cod)+'</div>':'')+'<div class="pitch">'+esc(d.pitch)+'</div>'+
    it.map(function(x){return '<div class="it"><span>'+esc(x.n)+'<small>Cód. '+esc(x.c)+'</small></span><span>x'+x.q+'</span></div>';}).join("")+
    (k?'':persHtml(d,pc))+'<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+(!pc.est&&d.suelto>pc.p?'<span class="ahorro">Ahorrás '+fmt(d.suelto-pc.p)+'</span><div class="suelto">Suelto: <s>'+fmt(d.suelto)+'</s></div>':'')+'<div class="pp">'+(d.pp?fmt(pc.p/d.pp)+' por persona':'')+'</div></div>'+
-   (k?'<div class="ctl"><button class="b" data-cb="'+d.id+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant" aria-live="polite">'+k+'</span><button class="b" data-cb="'+d.id+'" data-d="1" aria-label="Sumar uno">+</button></div>':'<button class="quiero" data-cb="'+d.id+'" data-d="'+cuantas(d)+'">＋ Lo quiero'+(cuantas(d)>1?' ('+cuantas(d)+')':'')+'</button>')+'</div></div>';}
+   (k?'<div class="ctl"><button class="b" data-cb="'+d.id+'" data-d="-1"'+(k<=1?' data-hold="sacarlo"':'')+' aria-label="Sacar uno">−</button><span class="cant" aria-live="polite">'+k+'</span><button class="b" data-cb="'+d.id+'" data-d="1" aria-label="Sumar uno">+</button></div>':'<button class="quiero" data-cb="'+d.id+'" data-d="'+cuantas(d)+'">＋ Lo quiero'+(cuantas(d)>1?' ('+cuantas(d)+')':'')+'</button>')+'</div></div>';}
 
 /* ---------- Modo evento: ocasión + personas → picadita + principal + postre con cantidades justas ---------- */
 /* Modo evento con onda de fiesta (Banchi 15/12): qué festejás → cuántos grandes y cuántos chicos → "Tu fiesta armada" con tildes.
@@ -155,7 +160,7 @@ function pintarEvento(){var E=evento(),todos=[],ix={};
   h+='<div class="cb fiestacb"><span class="etq">🎉 Tu fiesta armada</span><h3>'+oc[1]+' '+esc(nom)+'</h3>'+
    bloque("🧀 Picadita",E.pic)+bloque("🍕 Para los grandes",E.gra)+bloque("🍔 Para los chicos: hamburguesitas con papas",E.chi)+bloque("🍨 Postre",E.pos)+
    '<div class="pr"><div><b>'+fmt(pc.p)+'</b>'+(pc.est?'<span class="est">estimado</span>':'')+'<div class="pp">'+fmt(pc.p/tot)+' por persona</div></div>'+
-   (k?'<div class="ctl"><span class="cant">✓</span><button class="quiero" data-evq="'+id+'" style="background:#888">Sacar</button></div>':'<button class="quiero" data-evs="1">＋ Sumar al pedido</button>')+'</div></div>'+
+   (k?'<div class="ctl"><span class="cant">✓</span><button class="quiero" data-evq="'+id+'" data-hold="sacarlo" style="background:#888">Sacar</button></div>':'<button class="quiero" data-evs="1">＋ Sumar al pedido</button>')+'</div></div>'+
    '<div class="nota">🥤 Bebidas aparte: las encontrás en Almacén. Las cantidades se calculan para que sobre poco y no falte nada.</div>';
   return {h:h,id:id,cb:cb};}
 
@@ -218,7 +223,7 @@ function pintarArma(){var h=sugHtml()+'<div class="sdl">🧩 O armalo vos</div><
   var T=AVT[AV.tipo],id="av-"+AV.tipo+"-"+AV.n+"-"+P.map(function(p){return AV.sel[p.k];}).join("-"),nom=T.n+" para "+AV.n,cb={n:nom,precio:null,pp:AV.n,items:it},pc=FTKCAR.precioCombo(cb),k=FTKCAR.cantCombo(id);
   h+='<div class="cb"><span class="etq">Tu combo</span><h3>'+T.e+' '+esc(nom)+'</h3>'+it.map(function(x){return '<div class="it"><span>'+esc(x.n)+'<small>Cód. '+esc(x.c)+'</small></span><span>'+qTxt(x)+'</span></div>';}).join("")+
    '<div class="pr"><div><b>'+fmt(pc.p)+'</b><span class="est">estimado</span><div class="pp">'+fmt(pc.p/AV.n)+' por persona</div></div>'+
-   (k?'<div class="ctl"><span class="cant">✓</span><button class="quiero" data-avq="'+id+'" style="background:#888">Sacar</button></div>':'<button class="quiero" data-avsum="1">＋ Sumar al pedido</button>')+'</div></div>';
+   (k?'<div class="ctl"><span class="cant">✓</span><button class="quiero" data-avq="'+id+'" data-hold="sacarlo" style="background:#888">Sacar</button></div>':'<button class="quiero" data-avsum="1">＋ Sumar al pedido</button>')+'</div></div>';
   return {h:h,id:id,cb:cb,fin:true};}
 
 var TAB="arma";
@@ -266,6 +271,15 @@ pintar();irHash();window.addEventListener("hashchange",irHash);window.addEventLi
 if(window.SALVADOR)SALVADOR.pantalla("Combo Salvador");/* hoja POR PANTALLA (Chef 05/12) */
 
 if(window.FTKNAV)FTKNAV.init("combo");
+</script>
+<script>
+/* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
+   y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261217g"},{src:"combos.js?v=20261217g"},{src:"salvador.js?v=20261217g"},{src:"nav.js?v=20261217g"},{id:"ftkMain"}],hecho=false;
+  function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
+    if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
+    else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
+  requestAnimationFrame(function(){setTimeout(corre,30);});setTimeout(corre,400);})();
 </script>
 </body>
 </html>

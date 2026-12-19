@@ -21,12 +21,6 @@
 <title>❄ FRIOTEKA — Mi pedido</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="precios.js"></script>
-<script src="carrito.js?v=20261217g"></script>
-<script src="combos.js?v=20261217g"></script>
-<script>/* por si el navegador trae un carrito.js viejo guardado */if(window.FTKCAR&&!FTKCAR.envio){FTKCAR.envio=function(){return 0;};}</script>
-<script src="salvador.js?v=20261217g"></script>
-<script src="nav.js?v=20261217g"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -44,10 +38,13 @@ window._guardarPendienteCliente = async function(pend){
   try {
     const snap = await getDoc(doc(db,"datos","pendientes"));
     var lista = snap.exists() ? snap.data().lista : [];
+    /* Banchi 19/12: si el cliente vuelve a tocar Enviar después de un error, el mismo pedido no entra dos veces */
+    if(lista.some(function(x){return x&&x.id===pend.id;})) return true;
     lista.unshift(pend);
     if(lista.length>200) lista=lista.slice(0,200);
     await setDoc(doc(db,"datos","pendientes"),{lista:lista});
-  } catch(e){ console.warn("Firebase error:",e); }
+    return true;
+  } catch(e){ console.warn("Firebase error:",e); return false; }
 };
 </script>
 <style>
@@ -96,6 +93,16 @@ a{color:inherit;text-decoration:none}
 .cancelar{display:block;width:100%;margin-top:6px;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;font-size:14px;color:#6F6F6F;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
 .cxl{text-align:center;padding:6px 4px 4px}.cxl img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 10%;border:3px solid var(--rojo);background:#fff}.cxl p{font-weight:800;font-size:19px;margin:12px 0 0;line-height:1.3}
 .cxl-si{display:block;width:100%;margin-top:8px;border:2px solid var(--rojo);background:#fff;color:var(--rojo);border-radius:16px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+/* Banchi 19/12 (BASE_DE_APPS): esqueleto mientras carga (tarjetas en gris que se van llenando; nunca pantalla en blanco) */
+.sk{padding:4px 0}.sk-t{height:22px;width:62%;border-radius:8px;margin:14px 4px 12px}
+.sk-c{display:flex;gap:12px;background:#fff;border-radius:16px;padding:12px;margin-bottom:10px}
+.sk-i{width:84px;height:68px;border-radius:12px;flex:none}
+.sk-l{flex:1;display:flex;flex-direction:column;gap:9px;justify-content:center}.sk-l i{display:block;height:12px;border-radius:6px}
+.sk-l i:nth-child(1){width:82%}.sk-l i:nth-child(2){width:56%}.sk-l i:nth-child(3){width:34%}
+.sk-t,.sk-i,.sk-l i{background:#E9E5E0;position:relative;overflow:hidden}
+.sk-t:after,.sk-i:after,.sk-l i:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:skb 1.2s infinite;will-change:transform}
+@keyframes skb{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.sk-t:after,.sk-i:after,.sk-l i:after{animation:none}}
 </style>
 </head>
 <body>
@@ -104,14 +111,14 @@ a{color:inherit;text-decoration:none}
   <div class="logo">Mi pedido<small>FRIOTEKA</small></div>
   <span class="ico"></span>
 </header>
-<main class="wrap" id="main"></main>
+<main class="wrap" id="main"><div class="sk" aria-busy="true" aria-label="Cargando…"><div class="sk-t"></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div></div></main>
 <div class="foot" id="pie"></div>
-<script>
+<script type="text/x-ftk-late" id="ftkMain">
 /* ============================================================
    MI PEDIDO — carrito único (Congelados + Almacén + Armá tu semana), prueba OK de Banchi 04/12.
    Manda UN pedido a datos/pendientes (Gestión) y al WhatsApp. Todo con código.
    ============================================================ */
-var WA_NUM="5493541613373",FP="transferencia",ENVIADO=null;
+var WA_NUM="5493541613373",FP="transferencia",ENVIADO=null,ENV_ID=null;
 var $=function(i){return document.getElementById(i);};
 var fmt=FTKCAR.fmt;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -121,22 +128,22 @@ var ALM={};(function(){try{var x=new XMLHttpRequest();x.open("GET","almacen.json
   var c=FTKCAR.leer(),cambio=false;Object.keys(c.alm).forEach(function(k){var p=ALM[k];if(p&&p.precio>0&&p.precio!==c.alm[k].p){c.alm[k].p=p.precio;cambio=true;}});if(cambio)FTKCAR.guardar(c);})();
 
 function pintar(){var m=$("main"),pie=$("pie");
-  if(ENVIADO){m.innerHTML='<div class="listo"><div class="e">🎉</div><h2 style="font-family:Fredoka One;font-size:26px;margin:10px 0">'+esc(ENVIADO.nom)+', ¡ya lo tenemos!</h2><p style="font-weight:800;font-size:17px;margin:6px 0">¡Gracias por tu compra! 🙌</p><p style="font-weight:700;line-height:1.45;margin:8px 0">📦 Enseguida un asesor de <b>FRIOTEKA</b> se pone en contacto con vos para coordinar la transferencia y la entrega.</p><p style="color:var(--gris);font-weight:600;font-size:14px">Acordate de tocar <b>Enviar</b> en el WhatsApp que se abrió.</p><p style="font-family:Fredoka One;font-size:24px;color:var(--rojo);margin:14px 0">'+fmt(ENVIADO.total)+'</p><a class="big" href="tienda-nuevo.html?v=20261217g">Volver al inicio</a></div>';pie.innerHTML="";return;}
+  if(ENVIADO){m.innerHTML='<div class="listo"><div class="e">🎉</div><h2 style="font-family:Fredoka One;font-size:26px;margin:10px 0">'+esc(ENVIADO.nom)+', ¡ya lo tenemos!</h2><p style="font-weight:800;font-size:17px;margin:6px 0">¡Gracias por tu compra! 🙌</p><p style="font-weight:700;line-height:1.45;margin:8px 0">📦 Enseguida un asesor de <b>FRIOTEKA</b> se pone en contacto con vos para coordinar la transferencia y la entrega.</p><p style="color:var(--gris);font-weight:600;font-size:14px">'+(ENVIADO.abrio?'Acordate de tocar <b>Enviar</b> en el WhatsApp que se abrió.':'Último paso: abrí WhatsApp y tocá <b>Enviar</b>.')+'</p>'+(ENVIADO.wa?'<a class="big" style="background:#1E8E3E;margin:12px 0" href="'+esc(ENVIADO.wa)+'" target="_blank" rel="noopener">📲 '+(ENVIADO.abrio?'Abrir WhatsApp de nuevo':'Abrir WhatsApp y mandarlo')+'</a>':'')+'<p style="font-family:Fredoka One;font-size:24px;color:var(--rojo);margin:14px 0">'+fmt(ENVIADO.total)+'</p><a class="big" href="tienda-nuevo.html?v=20261217g">Volver al inicio</a></div>';pie.innerHTML="";return;}
   var R=FTKCAR.resumen(),h="";
   if(!R.cong.length&&!R.alm.length&&!R.ats.length&&!R.combos.length){
     m.innerHTML='<div class="vacio">🛒 Tu pedido está vacío.<br>Sumá de donde quieras: todo va al mismo pedido.</div><div class="ent"><a href="cliente-nuevo.html?v=20261217g">❄ Congelados</a><a href="almacen-nuevo.html?v=20261217g">🧂 Almacén</a><a href="combos-nuevo.html?v=20261217g">🎉 Combo Salvador</a><a href="arma-tu-semana-nuevo.html?v=20261217g">🍳 Armá tu semana</a></div>';pie.innerHTML="";return;}
   var a=FTKCAR.avisoEnvio(R.total),env=FTKCAR.envio(R.total);
   h+='<div class="tot"><div class="t1">Total de tu pedido</div><div class="t2">'+fmt(R.total+env)+'</div>'+(env?'<div class="t1">Productos '+fmt(R.total)+' + envío y armado '+fmt(env)+'</div>':'')+'<div class="t1">Congelados, almacén y recetas, todo junto</div>'+(a?'<div class="envio'+(a.ok?" ok":"")+'">'+a.tx+'</div>':'')+'</div>';
-  if(R.combos.length){h+='<div class="sec">🎉 Combo Salvador <a href="combos-nuevo.html?v=20261217g">＋ Sumar</a></div><div class="card">'+R.combos.map(function(r){return '<div class="li" style="flex-wrap:wrap"><div class="x">'+(r.cod?'<span style="color:var(--gris);font-size:12px">['+esc(r.cod)+'] </span>':'')+esc(r.n)+(r.estimado?' <span style="background:#FFF4D6;color:#7a4b00;border-radius:999px;padding:1px 7px;font-size:11px">estimado</span>':'')+'<small>'+r.items.map(function(i){return 'Cód. '+esc(i.c)+' '+esc(i.n)+' x'+i.q;}).join(" · ")+'</small></div><div class="ctl"><button class="b" data-cbk="'+esc(r.k)+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant">'+r.cant+'</span><button class="b" data-cbk="'+esc(r.k)+'" data-d="1" aria-label="Sumar uno">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>';
+  if(R.combos.length){h+='<div class="sec">🎉 Combo Salvador <a href="combos-nuevo.html?v=20261217g">＋ Sumar</a></div><div class="card">'+R.combos.map(function(r){return '<div class="li" style="flex-wrap:wrap"><div class="x">'+(r.cod?'<span style="color:var(--gris);font-size:12px">['+esc(r.cod)+'] </span>':'')+esc(r.n)+(r.estimado?' <span style="background:#FFF4D6;color:#7a4b00;border-radius:999px;padding:1px 7px;font-size:11px">estimado</span>':'')+'<small>'+r.items.map(function(i){return 'Cód. '+esc(i.c)+' '+esc(i.n)+' x'+i.q;}).join(" · ")+'</small></div><div class="ctl"><button class="b" data-cbk="'+esc(r.k)+'" data-d="-1"'+(r.cant<=1?' data-hold="sacarlo"':'')+' aria-label="Sacar uno">−</button><span class="cant">'+r.cant+'</span><button class="b" data-cbk="'+esc(r.k)+'" data-d="1" aria-label="Sumar uno">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>';
     if(R.combos.some(function(r){return r.estimado;}))h+='<div class="nota">Los combos marcados "estimado" se confirman en el local.</div>';}
   h+='<div class="sec">❄ Congelados <a href="cliente-nuevo.html?v=20261217g">＋ Sumar</a></div>';
-  h+=R.cong.length?'<div class="card">'+R.cong.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+fmt(r.p)+(r.unid==="kg"?" el kg":" c/u")+'</small></div><div class="ctl"><button class="b" data-cg="'+esc(r.k)+'" data-d="-1" aria-label="Sacar uno">−</button><span class="cant">'+cantTxt(r)+'</span><button class="b" data-cg="'+esc(r.k)+'" data-d="1" aria-label="Sumar uno">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>':'<div class="nota">Nada todavía.</div>';
+  h+=R.cong.length?'<div class="card">'+R.cong.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+fmt(r.p)+(r.unid==="kg"?" el kg":" c/u")+'</small></div><div class="ctl"><button class="b" data-cg="'+esc(r.k)+'" data-d="-1"'+(r.cant<=1?' data-hold="sacarlo"':'')+' aria-label="Sacar uno">−</button><span class="cant">'+cantTxt(r)+'</span><button class="b" data-cg="'+esc(r.k)+'" data-d="1" aria-label="Sumar uno">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>':'<div class="nota">Nada todavía.</div>';
   h+='<div class="sec">🧂 Almacén <a href="almacen-nuevo.html?v=20261217g">＋ Sumar</a></div>';
-  h+=R.alm.length?'<div class="card">'+R.alm.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+fmt(r.p)+(r.kilo?" el kg (se ajusta al pesar)":" c/u")+'</small></div><div class="ctl"><button class="b" data-al="'+esc(r.k)+'" data-d="-1" aria-label="Sacar">−</button><span class="cant">'+cantTxt(r)+'</span><button class="b" data-al="'+esc(r.k)+'" data-d="1" aria-label="Sumar">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>':'<div class="nota">Nada todavía.</div>';
+  h+=R.alm.length?'<div class="card">'+R.alm.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+fmt(r.p)+(r.kilo?" el kg (se ajusta al pesar)":" c/u")+'</small></div><div class="ctl"><button class="b" data-al="'+esc(r.k)+'" data-d="-1"'+(r.cant<=(r.kilo?0.25:1)?' data-hold="sacarlo"':'')+' aria-label="Sacar">−</button><span class="cant">'+cantTxt(r)+'</span><button class="b" data-al="'+esc(r.k)+'" data-d="1" aria-label="Sumar">+</button></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div>':'<div class="nota">Nada todavía.</div>';
   h+='<div class="sec">🍳 Armá tu semana <a href="arma-tu-semana-nuevo.html?v=20261217g">'+(R.ats.length?"✏️ Cambiar":"＋ Armar")+'</a></div>';
   if(R.ats.length){var I=R.atsInfo||{},st=R.ats.reduce(function(s,r){return s+r.sub;},0);
     h+='<div class="aviso">🍽 Para tus recetas: <b>'+(I.platos||0)+' platos</b>, '+fmt(I.prom||0)+' cada uno en promedio. Son '+fmt(st)+' de este pedido.</div>';
-    h+='<div class="card">'+R.ats.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+cantTxt(r)+'</small></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div><button class="mini" id="bSinAts">Quitar las recetas del pedido</button>';}
+    h+='<div class="card">'+R.ats.map(function(r){return '<div class="li"><div class="x">'+esc(r.n)+'<small>Cód. '+esc(r.c)+' · '+cantTxt(r)+'</small></div><div class="pr">'+fmt(r.sub)+'</div></div>';}).join("")+'</div><button class="mini" id="bSinAts" data-hold="quitar las recetas">Quitar las recetas del pedido <small style="font-weight:700;opacity:.75">(mantené apretado)</small></button>';}
   else h+='<div class="nota">Elegí recetas y sumamos lo que necesitás para cocinarlas.</div>';
   var d={};try{d=JSON.parse(localStorage.getItem("ftkCliente"))||{};}catch(e){}
   h+='<div class="sec">📋 Tus datos</div><div class="card" style="padding:12px">'+
@@ -177,16 +184,21 @@ function enviar(){var v=function(i){return $(i).value.trim();},nom=v("fNom"),dir
   var pend={id:Date.now(),origen:"cliente-web",carritoUnico:true,almacen:R.alm.length>0||items.some(function(x){return x.almacen;}),armaTuSemana:R.ats.length>0,
     fecha:f.fecha,hora:f.hora,cliente:nom,dir:dir,tel:tel,fpago:FP,total:R.total+env,productos:R.total,envio:0,items:items,
     combos:R.combos.map(function(r){return {cod:r.cod||null,nombre:r.n,cant:r.cant,precio:r.p,estimado:r.estimado};}),platos:I.platos||null,promedioPlato:I.prom?Math.round(I.prom):null,semana:I.semana||null,estado:"pendiente"};
-  if(window._guardarPendienteCliente)window._guardarPendienteCliente(pend);
-  window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(m),"_blank");
-  ENVIADO={nom:nom,total:R.total+env};
+  /* Banchi 19/12 (BASE_DE_APPS): el botón se vuelve barra de progreso y queda bloqueado hasta que el pedido quedó guardado.
+     Si falla, vuelve a ser botón y avisa. Si el cliente reintenta, va con el mismo número (no se duplica). */
+  if(ENV_ID)pend.id=ENV_ID;else ENV_ID=pend.id;
+  var wa="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(m);
+  FTKNAV.enviarCon($("bEnviar"),function(){return FTKNAV.guardarWeb(pend);}).then(function(ok){if(!ok)return;ENV_ID=null;
+  var w=null;try{w=window.open(wa,"_blank");}catch(e){}
+  ENVIADO={nom:nom,total:R.total+env,wa:wa,abrio:!!w};
   /* Mis pedidos (menú ☰): se guarda en este celular para poder repetirlo */
   try{if(window.FTKNAV){var _d=new Date(),_c=JSON.parse(localStorage.getItem("ftkCarrito")||"{}");
     FTKNAV.guardarPedido({fecha:_d.toLocaleDateString("es-AR")+" "+_d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"}),total:R.total+env,
       resumen:[].concat(R.combos.map(function(x){return x.n;}),R.cong.map(function(x){return x.n;}),R.alm.map(function(x){return x.n;}),R.ats.length?["Armá tu semana"]:[]).slice(0,6).join(" · "),carrito:_c});}}catch(e){}
   FTKCAR.vaciar();
   try{var s=JSON.parse(localStorage.getItem("ftkAts2"));if(s){s.enviadoDesdeCarrito=Date.now();localStorage.setItem("ftkAts2",JSON.stringify(s));}}catch(e){}
-  pintar();}
+  pintar();});}
+
 
 function cancelarYa(){FTKCAR.vaciar();pintar();scrollTo(0,0);if(window.FTKNAV&&FTKNAV.snack)FTKNAV.snack("Pedido cancelado");}
 document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||t.closest(".salv"))return;
@@ -197,7 +209,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");i
   /* Cancelar pedido (Chef 06/12, OK Banchi): primero un panel desde abajo con Salvador; solo "Sí, cancelar" cancela. Snackbar sin Deshacer */
   if(t.id==="bNuevo"){if(window.FTKNAV&&FTKNAV.sheet){FTKNAV.sheet({t:"Cancelar pedido",
       h:'<div class="cxl"><img src="img/salvador/chef-piensa.webp" alt="Salvador, el chef de FRIOTEKA" onerror="this.style.display=\'none\'"><p>¿Seguro que querés cancelar el pedido?</p></div>',
-      foot:'<button class="big" id="bCxlNo">No, seguir con el pedido</button><button class="cxl-si" id="bCxlSi">Sí, cancelar</button>'});}
+      foot:'<button class="big" id="bCxlNo">No, seguir con el pedido</button><button class="cxl-si" id="bCxlSi" data-hold="cancelar el pedido">Sí, cancelar <small style="display:block;font-size:12px;font-weight:700;opacity:.75">mantené apretado</small></button>'});}
     else cancelarYa();return;}
   if(t.id==="bCxlNo"){FTKNAV.cerrarSheet(true);return;}
   if(t.id==="bCxlSi"){FTKNAV.cerrarSheet(true);cancelarYa();return;}
@@ -212,6 +224,16 @@ function salvPed(){if(!window.SALVADOR)return;try{if(ENVIADO){SALVADOR.pantalla(
 (function(){var _p=pintar;pintar=function(){_p.apply(this,arguments);salvPed();};})();salvPed();
 
 if(window.FTKNAV)FTKNAV.init("pedido");
+</script>
+<script type="text/x-ftk-late" id="ftkL0">/* por si el navegador trae un carrito.js viejo guardado */if(window.FTKCAR&&!FTKCAR.envio){FTKCAR.envio=function(){return 0;};}</script>
+<script>
+/* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
+   y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261217g"},{src:"combos.js?v=20261217g"},{id:"ftkL0"},{src:"salvador.js?v=20261217g"},{src:"nav.js?v=20261217g"},{id:"ftkMain"}],hecho=false;
+  function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
+    if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
+    else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
+  requestAnimationFrame(function(){setTimeout(corre,30);});setTimeout(corre,400);})();
 </script>
 </body>
 </html>

@@ -23,14 +23,14 @@
     ".ftk-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:#6F6F6F;font-size:10.5px;font-weight:800;line-height:1.08;text-align:center;position:relative;padding:4px 1px 0;min-width:0;letter-spacing:-.1px;-webkit-tap-highlight-color:transparent}"+
     ".ftk-nav a span{font-size:20px;line-height:1.15;filter:grayscale(1);opacity:.7}.ftk-nav a i{font-style:normal;display:block;max-width:76px;height:23px;overflow:hidden}"+
     ".ftk-nav a.on{color:#D90812}.ftk-nav a.on span{filter:none;opacity:1}"+
-    ".ftk-nav a.on:before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#D90812}"+
+    /* Banchi 19/12: la rayita de la pestaña se desliza de la pestaña anterior a la nueva */".ftk-ind{position:absolute;top:0;left:0;height:3px;border-radius:0 0 3px 3px;background:#D90812;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.3,1),width .3s,background .3s}"+
     ".ftk-nav b{position:absolute;top:5px;left:50%;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#D90812;color:#fff;font-size:11px;line-height:18px;font-weight:800}"+
     ".ftk-nav b:empty{display:none}"+
     /* Combo Salvador con acento mostaza (Chef 05/12): ícono en píldora mostaza y texto oscuro (blanco no tiene contraste) */
     ".ftk-nav a[data-t=combo] span{filter:none;opacity:1;background:rgba(224,165,38,.28);border-radius:999px;padding:0 9px}"+
-    ".ftk-nav a[data-t=combo].on{color:#1F1F1F}.ftk-nav a[data-t=combo].on span{background:#E0A526}.ftk-nav a[data-t=combo].on:before{background:#E0A526}"+
+    ".ftk-nav a[data-t=combo].on{color:#1F1F1F}.ftk-nav a[data-t=combo].on span{background:#E0A526}.ftk-ind.combo{background:#E0A526}"+
     ".ftk-velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}.ftk-velo.on{opacity:1;pointer-events:auto}"+
-    ".ftk-dr{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;background:#fff;z-index:80;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:18px 14px 30px;font-family:Nunito,sans-serif;box-shadow:4px 0 22px rgba(0,0,0,.15)}.ftk-dr.on{transform:none}"+
+    ".ftk-dr{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;background:#fff;z-index:80;transform:scale(.4);opacity:0;visibility:hidden;transform-origin:var(--ox,24px) var(--oy,28px);transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .16s,visibility 0s .22s;overflow-y:auto;padding:18px 14px 30px;font-family:Nunito,sans-serif;box-shadow:4px 0 22px rgba(0,0,0,.15)}.ftk-dr.on{transform:none;opacity:1;visibility:visible;transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .16s}"+
     ".ftk-dr h2{font-family:'Fredoka One',Nunito,sans-serif;font-weight:400;color:#D90812;font-size:24px;margin:2px 4px 14px;display:flex;justify-content:space-between;align-items:center}"+
     ".ftk-dr h2 button,.ftk-sh .cab .x{border:0;background:#F4F2EF;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;color:#1F1F1F}"+
     ".ftk-it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:14px 8px;font:inherit;font-size:16px;font-weight:700;color:#1F1F1F;text-align:left;text-decoration:none;border-bottom:1px solid #E7E3DE;cursor:pointer}"+
@@ -60,7 +60,13 @@
     ".ftk-snk button{border:0;background:none;color:#E0A526;font:inherit;font-weight:800;font-size:15px;padding:10px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}.ftk-snk button:empty{display:none}"+
     "body.ftk-foot .ftk-snk{bottom:calc(var(--navH) + var(--footH,72px) + 10px)}"+
     "body.ftk-snkon .salv{bottom:calc(var(--navH) + 22px + var(--snkH,56px))!important}body.ftk-snkon.ftk-foot .salv{bottom:calc(var(--navH) + var(--footH,72px) + 20px + var(--snkH,56px))!important}"+
-    "@media (prefers-reduced-motion:reduce){.ftk-snk{transition:none;transform:translate(-50%,0)}}";
+    /* Banchi 19/12 (BASE_DE_APPS): borrar = mantener apretado; si soltás antes, no pasa nada */
+    ":where([data-hold]){position:relative}[data-hold]{overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}"+
+    "[data-hold]:after{content:'';position:absolute;left:0;top:0;bottom:0;width:100%;background:currentColor;opacity:.2;transform:scaleX(0);transform-origin:left;pointer-events:none;border-radius:inherit}"+
+    "[data-hold].ftk-hold:after{transform:scaleX(1);transition:transform .7s linear}"+
+    /* botón de enviar: se vuelve barra de progreso y queda bloqueado hasta que termina */
+    ".ftk-env{position:relative;overflow:hidden;cursor:progress;opacity:1!important}.ftk-env .ftk-envb{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.32);transition:width 9s cubic-bezier(.05,.6,.3,1)}.ftk-env .ftk-envt{position:relative}"+
+    "@media (prefers-reduced-motion:reduce){.ftk-snk{transition:none;transform:translate(-50%,0)}.ftk-dr,.ftk-dr.on,.ftk-ind{transition:none}[data-hold].ftk-hold:after{transition:none;transform:scaleX(1);opacity:.35}.ftk-env .ftk-envb{transition:none;width:100%;opacity:.5}}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
   function $(id){return document.getElementById(id);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -68,13 +74,22 @@
   var ACT="",velo,dr,sh,shClose=null;
   function nProductos(){try{var r=window.FTKCAR&&FTKCAR.resumen();if(!r)return 0;return r.cong.length+r.alm.length+r.ats.length+r.combos.length;}catch(e){return 0;}}
   function pintarBadge(){var b=$("ftkBadge");if(b){var n=nProductos(),t=n?String(n):"";if(b.textContent!==t)b.textContent=t;}}
-  function marcar(t){ACT=t;var n=$("ftkNav");if(!n)return;[].forEach.call(n.querySelectorAll("a"),function(a){a.classList.toggle("on",a.dataset.t===t);});}
+  function marcar(t){ACT=t;var n=$("ftkNav");if(!n)return;[].forEach.call(n.querySelectorAll("a"),function(a){a.classList.toggle("on",a.dataset.t===t);});moverInd(t,false);}
+  /* rayita de la pestaña: arranca donde estaba la pestaña anterior (aunque sea otra página) y se desliza */
+  function moverInd(t,desde){var n=$("ftkNav"),ind=$("ftkInd");if(!n||!ind)return;var a=n.querySelector('a[data-t="'+t+'"]');
+    if(!a){ind.style.visibility="hidden";return;}ind.style.visibility="";
+    function poner(el,anim){var w=el.offsetWidth*.56;ind.style.transition=anim?"":"none";ind.style.width=w+"px";ind.style.transform="translateX("+(el.offsetLeft+(el.offsetWidth-w)/2)+"px)";}
+    var prev=null;try{prev=sessionStorage.getItem("ftkTabAnt");}catch(e){}
+    var pa=desde&&prev&&prev!==t?n.querySelector('a[data-t="'+prev+'"]'):null;
+    ind.classList.toggle("combo",t==="combo");
+    if(pa){poner(pa,false);void ind.offsetWidth;requestAnimationFrame(function(){poner(a,true);});}else poner(a,!desde);
+    try{sessionStorage.setItem("ftkTabAnt",t);}catch(e){}}
   function montar(){
     velo=document.createElement("div");velo.className="ftk-velo";document.body.appendChild(velo);
     velo.onclick=function(){cerrarMenu();cerrarSheet();};
     var nav=document.createElement("nav");nav.className="ftk-nav";nav.id="ftkNav";nav.setAttribute("aria-label","Secciones");
     nav.innerHTML=TABS.map(function(t){return '<a href="'+t[3].replace(/(\.html)/,"$1?v="+V)+'" data-t="'+t[0]+'" aria-label="'+t[2]+'"><span>'+t[1]+'</span><i>'+t[2]+'</i>'+(t[0]==="pedido"?'<b id="ftkBadge"></b>':'')+'</a>';}).join("");
-    document.body.appendChild(nav);
+    nav.insertAdjacentHTML("beforeend",'<i class="ftk-ind" id="ftkInd" aria-hidden="true"></i>');document.body.appendChild(nav);window.addEventListener("resize",function(){moverInd(ACT,false);});
     /* en la misma página (Armá tu semana ↔ ¿Qué comemos hoy?) no se recarga: avisa a la página */
     nav.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var t=a.dataset.t;
       if(FTKNAV.onTab&&FTKNAV.onTab(t)===true){e.preventDefault();marcar(t);}});
@@ -86,7 +101,7 @@
     document.body.appendChild(sh);
     arrastre();
     document.addEventListener("click",function(e){var t=e.target.closest("[data-ftk],[data-nav-menu]");if(!t)return;
-      if(t.hasAttribute("data-nav-menu")){e.preventDefault();abrirMenu();return;}
+      if(t.hasAttribute("data-nav-menu")){e.preventDefault();abrirMenu(t);return;}
       var k=t.dataset.ftk;
       if(k==="cerrar"){cerrarMenu();return;}
       if(k==="cerrarSheet"){cerrarSheet();return;}
@@ -103,7 +118,8 @@
       /* alto real del botón de abajo: Salvador y el aviso se ponen arriba de él */
       var fv=fh?fh+"px":"";if(document.body.style.getPropertyValue("--footH")!==fv){if(fv)document.body.style.setProperty("--footH",fv);else document.body.style.removeProperty("--footH");}
       [].forEach.call(document.body.children,function(pb){if(pb.tagName==="DIV"&&!pb.dataset.ftkMov&&pb.style.position==="fixed"&&/precios/i.test(pb.textContent)){pb.dataset.ftkMov=1;pb.style.bottom="calc(var(--navH) + 3px)";}});
-      if(document.body.classList.contains("ftk-foot")!==f)document.body.classList.toggle("ftk-foot",f);pintarBadge();}
+      if(document.body.classList.contains("ftk-foot")!==f)document.body.classList.toggle("ftk-foot",f);pintarBadge();
+      /* lector de pantalla: avisa que se mantiene apretado */[].forEach.call(document.querySelectorAll("[data-hold]:not([aria-description])"),function(x){x.setAttribute("aria-description","Mantené apretado para "+(x.dataset.hold||"confirmar"));});}
     var mo=new MutationObserver(function(){if(!pend){pend=true;requestAnimationFrame(revisar);}});
     mo.observe(document.body,{childList:true,subtree:true});revisar();
     window.addEventListener("storage",pintarBadge);window.addEventListener("pageshow",pintarBadge);
@@ -115,7 +131,7 @@
       '<button class="ftk-it" data-ftk="como"><i>💡</i>Cómo funciona<em>›</em></button>'+
       '<button class="ftk-it" data-ftk="locales"><i>📍</i>Locales y horarios<em>›</em></button>'+
       '<a class="ftk-it" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hola FRIOTEKA, necesito ayuda con mi pedido")+'" target="_blank" rel="noopener"><i>💬</i>Ayuda por WhatsApp<em>›</em></a>';}
-  function abrirMenu(){dr.classList.add("on");velo.classList.add("on");}
+  function abrirMenu(btn){/* Banchi 19/12: el menú crece desde el botón que tocaste */if(btn&&btn.getBoundingClientRect){var r=btn.getBoundingClientRect();dr.style.setProperty("--ox",Math.round(r.left+r.width/2)+"px");dr.style.setProperty("--oy",Math.round(r.top+r.height/2)+"px");}dr.classList.add("on");velo.classList.add("on");}
   function cerrarMenu(){if(!dr)return;dr.classList.remove("on");if(!sh.classList.contains("on"))velo.classList.remove("on");}
   /* ---------- bottom sheet ---------- */
   function sheet(o){$("ftkShT").textContent=o.t||"";$("ftkShB").innerHTML=o.h||"";$("ftkShP").innerHTML=o.foot||"";shClose=o.onClose||null;
@@ -167,6 +183,39 @@
     sheet({t:"Locales y horarios",h:LOCALES.map(function(l){var q=encodeURIComponent(l.dir+", Villa Carlos Paz, Córdoba");
       return '<div class="ftk-card"><b>📍 '+esc(l.dir)+'</b><small>Villa Carlos Paz</small><div style="margin-top:8px;font-size:14px">🕐 '+esc(l.h)+'</div>'+
         '<a class="ftk-btn sec" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Cómo llegar</a></div>';}).join("")});}
-  window.FTKNAV={V:V,init:function(t){if(!dr)montar();marcar(t||"");},marcar:marcar,sheet:sheet,cerrarSheet:cerrarSheet,abierto:function(){return !!(sh&&sh.classList.contains("on"));},
-    abrirMenu:abrirMenu,cerrarMenu:cerrarMenu,itemsHtml:itemsHtml,guardarPedido:guardarPedido,snack:snack,badge:pintarBadge,onTab:null,onFav:null};
+  /* ---------- Banchi 19/12 (BASE_DE_APPS): BORRAR = MANTENER APRETADO ----------
+     Todo botón con data-hold="<qué hace>" (ej. data-hold="sacar") pide mantenerlo apretado ~0,7 s.
+     Si se suelta antes, no pasa nada (y Salvador avisa cómo es). Al completarse, el botón hace su click de siempre. */
+  var HOLD_MS=700,HEL=null,HX=0,HY=0;
+  function holdIni(el){if(el._ht||el.disabled)return;HEL=el;el.classList.add("ftk-hold");
+    el._ht=setTimeout(function(){el._ht=null;el.classList.remove("ftk-hold");HEL=null;el._holdOk=true;try{if(navigator.vibrate)navigator.vibrate(25);}catch(e){}el.click();},HOLD_MS);}
+  function holdFin(el,avisar){if(!el||!el._ht)return;clearTimeout(el._ht);el._ht=null;el.classList.remove("ftk-hold");HEL=null;
+    if(avisar)snack("Mantené apretado para "+(el.dataset.hold||"confirmar"));}
+  window.addEventListener("pointerdown",function(e){var el=e.target.closest&&e.target.closest("[data-hold]");if(!el||e.button>0)return;HX=e.clientX;HY=e.clientY;holdIni(el);},true);
+  window.addEventListener("pointermove",function(e){if(HEL&&(Math.abs(e.clientX-HX)>14||Math.abs(e.clientY-HY)>14))holdFin(HEL,false);},true);
+  window.addEventListener("pointerup",function(){if(HEL)holdFin(HEL,true);},true);
+  window.addEventListener("pointercancel",function(){if(HEL)holdFin(HEL,false);},true);
+  window.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest("[data-hold]"))e.preventDefault();},true);
+  window.addEventListener("keydown",function(e){if(e.repeat||(e.key!=="Enter"&&e.key!==" "))return;var el=e.target.closest&&e.target.closest("[data-hold]");if(!el)return;e.preventDefault();holdIni(el);},true);
+  window.addEventListener("keyup",function(e){if(e.key!=="Enter"&&e.key!==" ")return;if(HEL)holdFin(HEL,true);},true);
+  /* el click normal (un toque) no hace nada: solo pasa el que llega al completar el apretado */
+  window.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-hold]");if(!el)return;
+    if(el._holdOk){el._holdOk=false;return;}e.preventDefault();e.stopImmediatePropagation();},true);
+  /* ---------- BOTÓN DE ENVIAR CON PROGRESO ----------
+     FTKNAV.enviarCon(boton, trabajo, texto): el botón se vuelve barra de progreso y queda bloqueado hasta que
+     termina "trabajo" (promesa; si devuelve false o falla, el botón vuelve y avisa en palabras simples). Evita pedidos duplicados. */
+  function enviarCon(btn,trabajo,txt){if(!btn||btn.dataset.env==="1")return Promise.resolve(false);
+    var html0=btn.innerHTML;btn.dataset.env="1";btn.disabled=true;btn.setAttribute("aria-busy","true");btn.classList.add("ftk-env");
+    btn.innerHTML='<span class="ftk-envb"></span><span class="ftk-envt">'+esc(txt||"Mandando tu pedido…")+'</span>';
+    var b=btn.querySelector(".ftk-envb");requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.width="92%";});});
+    return Promise.resolve().then(trabajo).then(function(ok){if(ok===false)throw new Error("no");
+      b.style.transition="width .25s";b.style.width="100%";return new Promise(function(r){setTimeout(function(){r(true);},300);});})
+      ["catch"](function(){btn.innerHTML=html0;btn.disabled=false;btn.removeAttribute("aria-busy");btn.classList.remove("ftk-env");delete btn.dataset.env;
+        snack("No se pudo mandar el pedido. Revisá tu internet y tocá de nuevo.");return false;});}
+  /* guarda el pedido web (datos/pendientes) con tope de 12 s: true si quedó guardado */
+  function guardarWeb(pend){if(!window._guardarPendienteCliente)return Promise.resolve(false);
+    return Promise.race([Promise.resolve(window._guardarPendienteCliente(pend)).then(function(r){return r!==false;},function(){return false;}),
+      new Promise(function(r){setTimeout(function(){r(false);},12000);})]);}
+  window.FTKNAV={V:V,init:function(t){if(!dr)montar();ACT=t||"";var n=$("ftkNav");if(n)[].forEach.call(n.querySelectorAll("a"),function(a){a.classList.toggle("on",a.dataset.t===ACT);});moverInd(ACT,true);},marcar:marcar,sheet:sheet,cerrarSheet:cerrarSheet,abierto:function(){return !!(sh&&sh.classList.contains("on"));},
+    abrirMenu:abrirMenu,cerrarMenu:cerrarMenu,itemsHtml:itemsHtml,guardarPedido:guardarPedido,snack:snack,enviarCon:enviarCon,guardarWeb:guardarWeb,badge:pintarBadge,onTab:null,onFav:null};
 })();
