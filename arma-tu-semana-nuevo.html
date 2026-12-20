@@ -368,6 +368,14 @@ function mrxPieza(k){if(PZ[k])return PZ[k];
   var pr=JSON.parse(JSON.stringify(PZ.PRE26));pr.n="A la parrilla";pr.min=50;
   pr.ps="1. Descongelá todo en la heladera la noche anterior (la morcilla, siempre descongelada).\n2. Prendé el fuego y esperá las brasas: fuego medio, nunca fuerte.\n3. Bondiola cortada en bifes de 2 cm: 8 a 10 minutos de cada lado. Chorizo: 20 a 25 minutos dando vuelta varias veces. Morcilla: 10 a 12 minutos a fuego bajo, al final.\n4. El chorizo está listo cuando por dentro ya no está rosado.\n5. Serví con chimichurri o salsa criolla y la ensalada.";
   pr.cj="No pinches el chorizo: pierde el jugo. Primero el chorizo, después la bondiola y al final la morcilla, así sale todo junto.";PZ.PRE_ASA=pr;
+  /* Banchi 20/12: CHORIPÁN para el viernes a la noche. Por persona: 2 choripanes = 2 chorizos (186 g) y 2 panes (160 g de pan francés o livianito, por kilo: 1050 / 1051) */
+  var ch=cp("PRO38",186);ch.n="Chorizo de cerdo";ch.ings[0].nota="2 chorizos";PZ.CHP_C=ch;
+  PZ.CHP_P={t:"Base",n:"Pan para choripán",ap:null,keto:"No",tacc:false,carne:"—",dieta:"Vegetariana",nut:[220,7,1,46,2,420],ings:[{i:"Pan",o:[{nv:"Pan francés",cs:[{c:"1050",q:160}]},{nv:"Pan livianito",cs:[{c:"1051",q:160}]}],nota:"2 pancitos"}],ver:false,alerg:"Gluten",estilo:"De toda la vida",min:0,et:["De toda la vida"],com:"Cena",fr:0};
+  var pc=JSON.parse(JSON.stringify(PZ.PRE26));pc.n="Choripán";pc.min=25;
+  pc.ps="1. Descongelá los chorizos en la heladera la noche anterior.\n2. Parrilla o plancha a fuego medio, sin aceite: 20 a 25 minutos dando vuelta varias veces, sin pincharlos.\n3. Están listos cuando por dentro ya no están rosados. Si querés, abrilos al medio (mariposa) los últimos minutos.\n4. Calentá el pan un minuto en la parrilla, poné el chorizo adentro y servilo con chimichurri o salsa criolla.";
+  pc.cj="Fuego medio, nunca fuerte: si no, se queman por fuera y quedan crudos adentro.";PZ.PRE_CHP=pc;
+  D2.prodsChef["1050"]=D2.prodsChef["1050"]||{n:"Pan Frances x kg",k:1000,w:1};D2.prodsChef["1051"]=D2.prodsChef["1051"]||{n:"Pan Livianito x kg",k:1000,w:1};
+  D2.combos.push({n:"Choripán",p:["CHP_C","PRE_CHP","CHP_P"],rec:false,drop:[],es:["De toda la vida"],r:"PRE_CHP",f:9002});
   D2.combos.push({n:"Asadito: bondiola, chorizo y morcilla con ensalada jardinera",p:["ASA_B","ASA_C","ASA_M","PRE_ASA","BAS15"],rec:false,drop:[],es:["De toda la vida"],r:"PRE_ASA",f:9001});})();
 /* Banchi 20/12: faltaban los medallones de pollo con jamón y queso (Fenovo 3601, paquete x4 320 g). Se arman copiando los de espinaca y queso (PRO07) hasta que Chef los cargue en RECETAS */
 (function(){if(PZ.PRO07J||!PZ.PRO07)return;var z=JSON.parse(JSON.stringify(PZ.PRO07));z.n="Medallones de pollo, jamón y queso";z.ings=[{i:"Medallones pollo, jamón y queso",o:[{nv:"Única",cs:[{c:"3601",q:160}]}],nota:null}];z.alerg="Leche · gluten y huevo (confirmar envase)";PZ.PRO07J=z;if(!D2.prodsChef["3601"])D2.prodsChef["3601"]={n:"PAQ. 4 MED. POLLO JAMON Y QUESO X320GR",k:320};
@@ -382,6 +390,8 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
   else if(a&&a.p>0){var K2=a.kilo||!!ch.w;PR[c]={n:a.n,p:a.p,k:K2?1000:ch.k,src:"alm",kilo:K2,paso:K2?100:0,cat:"ALMACÉN"};}
   else if(ch.pc>0){PR[c]={n:ch.n,p:+ch.pc,k:ch.k,src:"conf",kilo:false,paso:0,cat:"ALMACÉN"};}/* Chef 05/12: polentas y leche Plenty, precio de RECETAS hasta que Precios almacén las dé de alta */
   else SINP[c]=ch.n;});
+/* Banchi 20/12: pan francés y livianito por kilo (almacén) para el choripán */
+(function(){try{if(!window.FTKCOMBOS)return;["1050","1051"].forEach(function(c){if(PR[c])return;var x=FTKCOMBOS.comp(c,1);if(x&&x.p>0){PR[c]={n:c==="1050"?"Pan francés":"Pan livianito",p:x.p,k:1000,src:"alm",kilo:true,paso:250,cat:"ALMACÉN"};delete SINP[c];}});}catch(e){}})();
 /* el spaghetti Santa Isabel (PAS02) no está en la app: va el Lucchetti de almacén, mismo paquete de 500 g */
 (function(){try{var z=PZ.PAS02;if(!z||PR["7798138555518"]||!window.FTKCOMBOS)return;var lu=FTKCOMBOS.comp("7790070336385",1);if(!(lu&&lu.p>0))return;
   PR["7790070336385"]={n:"Fideos Lucchetti Spaguetti x 500 g",p:lu.p,k:500,src:"alm",kilo:false,paso:0,cat:"ALMACÉN"};
@@ -598,7 +608,7 @@ function rtOk(v,rt){var t=tipoDe(v);
   if(rt==="cuido")return t!=="picada"&&t!=="listo"&&(esDe(v,/^Livian/)||etDe(v,/^Livian/))&&!esDe(v,/Tipo delivery/);
   if(rt==="poco")return t!=="picada"&&(v.listo||(v.min||0)<=20||esDe(v,/^Rápid/));
   if(rt==="olla")return t==="cocinar"&&!v.listo&&(esDe(v,/De olla/)||etDe(v,/^(De olla|Olla|Bodegón)$/)||v.p.some(function(p){return /^(CAC01|GON03)$/.test(p);}));
-  if(rt==="gusto")return (t==="picada"||esDe(v,/Tipo delivery/))&&!(S.chicos<1&&/para chicos/i.test(v.n));
+  if(rt==="gusto")return (t==="picada"||esDe(v,/Tipo delivery/)||/^Choripán/.test(v.n))&&!(S.chicos<1&&/para chicos/i.test(v.n));
   if(rt==="pasta")return t==="pastas";
   if(rt==="asado")return /^Asadito/.test(v.n);
   return true;}
@@ -707,7 +717,7 @@ function totalPlan(sl){return sl.reduce(function(a,s){return a+slotCost(s);},0)*
 function nuevoSlot(v,base){var b=base||{};return {v:v,sel:{},off:defOff(v),dia:base?b.dia:null,com:base?b.com:null,sc:!!b.sc,rt:b.rt||null,dr:b.dr||null,doble:!!b.doble,sobra:!!b.sobra,de:b.de||null};}
 /* para cada lugar del menú: los días sin cocinar solo platos listos */
 function poolDe(E,d){/* Banchi 20/12: el chorizo de cerdo con guarnición puede ser, pero no es lo común: no lo pongo solo en la semana (sí si el cliente lo elige) */var Ec=E.filter(function(c){return c.p[0]!=="PRO38";});if(Ec.length)E=Ec;if(d&&d.sc){var L=E.filter(function(c){return c.listo;});return L.length?L:E;}
-  if(d&&d.rt){var R=E.filter(function(c){return rtOk(c,d.rt);});if(!R.length&&d.rt==="asado")R=E.filter(function(c){return rtOk(c,"pasta");});/* sin cerdo: el domingo vuelve a ser de pastas */if(R.length)return R;}if(!(d&&d.rt==="gusto"))E=E.filter(function(c){return tipoDe(c)!=="picada";});return E;}
+  if(d&&d.rt){var R=E.filter(function(c){return rtOk(c,d.rt);});if(!R.length&&d.rt==="asado")R=E.filter(function(c){return rtOk(c,"pasta");});if(d.rt==="gusto"&&(d.com!=="Almuerzo")){var Ch=R.filter(function(c){return /^Choripán/.test(c.n);});if(Ch.length)R=Ch;}/* Banchi 20/12: viernes a la noche, choripán *//* sin cerdo: el domingo vuelve a ser de pastas */if(R.length)return R;}if(!(d&&d.rt==="gusto"))E=E.filter(function(c){return tipoDe(c)!=="picada"&&!/^Choripán/.test(c.n);});/* el choripán, solo el viernes a la noche; el asadito, solo el domingo */if(!(d&&d.rt==="asado"))E=E.filter(function(c){return !/^Asadito/.test(c.n);});return E;}
 /* arma el menú que entra en la plata: primero platos (sin repetir proteína), después marcas */
 
 /* guardar sin perder qué plato era (las variantes se recalculan) */
