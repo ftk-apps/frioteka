@@ -948,7 +948,20 @@ var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k
 /* Banchi 13/12: fotos enteras nuevas, por nombre exacto del plato (mandan sobre las agrupadas) */
 var FOTO_ENTERA={"Pastel de carne con puré de calabaza":"img/menus/pastel-de-carne-con-pure-de-calabaza.webp","Pastel de carne con puré de papa":"img/menus/pastel-de-carne-con-pure-de-papa.webp",/* Banchi 15/12 */"Empanadas de carne":"img/menus/empanadas-de-carne.webp","Empanadas de jamón y queso":"img/menus/empanadas-de-jamon-y-queso.webp","Empanadas de verdura":"img/menus/empanadas-de-verdura.webp","Empanadas de pollo":"img/menus/empanadas-de-pollo.webp"};
 /* Banchi 15/12: una foto para todos los platos de un tipo (ej. todos los ravioles con salsa rosa) */
-var FOTO_RX=[[/^Ravio(les|lón) .* con salsa rosa$/,"img/menus/ravioles-con-salsa-rosa.webp"],
+var FOTO_RX=[/* Banchi 20/12: fotos nuevas (van primero) */[/^Pata deshuesada al wok con vegetales/,"img/menus/pata-deshuesada-al-wok-con-vegetales.webp"],
+ [/^(Tirabuzones|Celentanos|Mostacholes|Moñitos) con crema de champiñones$/,"img/menus/tirabuzones-con-crema-de-champinones.webp"],
+ [/^Ñoquis( tricolor)? con salsa rosa$/,"img/menus/noquis-con-salsa-rosa.webp"],
+ [/^Fideos de morrón con (salsa lista filetto|fileto)$/,"img/menus/fideos-de-morron-con-salsa-lista-filetto.webp"],
+ [/^Hamburguesas (en pan|con lechuga y tomate,) con papas /,"img/menus/hamburguesas-con-lechuga-y-tomate-con-papas-noisette.webp"],
+ [/^Salteado de carne picada con vegetales/,"img/menus/salteado-de-carne-picada-con-vegetales.webp"],
+ [/^(Mostacholes|Celentanos|Tirabuzones|Moñitos) con salsa rosa$/,"img/menus/mostacholes-con-salsa-rosa.webp"],
+ [/^Langostinos al ajillo con arroz blanco$/,"img/menus/langostinos-al-ajillo-con-arroz-blanco.webp"],
+ [/^Ñoquis( tricolor)? con pesto de espinaca$/,"img/menus/noquis-con-pesto-de-espinaca.webp"],
+ [/^(Fideos al huevo|Tallarines|Spaghetti) con salsa portuguesa$/,"img/menus/fideos-al-huevo-con-salsa-portuguesa.webp"],
+ [/^(Fideos al huevo|Tallarines|Spaghetti) con salsa rosa$/,"img/menus/fideos-al-huevo-con-salsa-rosa.webp"],
+ [/^Raviolón de (verdura|4 quesos) con salsa blanca$/,"img/menus/raviolon-de-verdura-con-salsa-blanca.webp"],
+ [/^Tallarines o mostacholes con crema de brócoli \((Tallarines|Spaghetti|Fideos al huevo|Fideos de espinaca|Fideos de morrón|Mostacholes|Celentanos|Tirabuzones|Moñitos)\)$/,"img/menus/tallarines-o-mostacholes-con-crema-de-brocoli.webp"],
+ [/^Ravio(les|lón) .* con salsa rosa$/,"img/menus/ravioles-con-salsa-rosa.webp"],
  [/^Tallarines o mostacholes con crema de brócoli \((Tallarines|Spaghetti|Celentanos|Mostacholes|Tirabuzones|Moñitos|Fideos [^)]*)\)$/,"img/menus/tallarines-con-crema-de-brocoli.webp"],
  [/^Arroz con pollo/,"img/menus/arroz-con-pollo.webp"],[/^(Paella|Arroz con mariscos)/,"img/menus/paella.webp"],[/^Arroz con .* al wok$/,"img/menus/paella.webp"],[/^(Spaghetti|Mostacholes|Tallarines) con .* al wok$/,"img/menus/pasta-con-mariscos-al-wok.webp"],[/^Ñoquis( tricolor)? con crema de champiñones$/,"img/menus/noquis-tricolor-con-crema-de-champinones.webp"],[/^Tarta casera de pollo y verdeo/,"img/menus/tarta-de-pollo-y-verdeo.webp"],
  /* Banchi 17/12 */[/^(Tallarines|Spaghetti|Celentanos|Mostacholes|Tirabuzones|Moñitos|Fideos [^ ]+( [^ ]+)?) con pesto de albahaca$/,"img/menus/tallarines-con-pesto.webp"],[/^Fideos de morrón al ajillo$/,"img/menus/fideos-de-morron-al-ajillo.webp"],[/^Pizza XG muzzarella$/,"img/menus/pizza-muzzarella.webp"],[/^Tarta de zapallito$/,"img/menus/tarta-de-zapallito.webp"],
