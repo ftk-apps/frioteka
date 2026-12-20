@@ -193,6 +193,7 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
 .ini .e{display:none}.ini>span:not(.ir){max-width:60%}
 .ini b{display:block;font-family:"Fredoka One";font-weight:400;font-size:21px;color:var(--rojo)}
 .ini small{display:block;color:var(--gris);font-weight:600;font-size:14px;margin-top:2px}
+.car1 .op.dif{min-height:84px;font-size:18px}.car1 .op.dif>span:last-child{max-width:68%}.car1 .op.dif small{display:block;font-size:13px;font-weight:600;color:var(--gris);margin-top:2px}
 .op.mini{min-height:50px;padding:10px;font-size:14px}
 .op.mini .e{font-size:20px}
 .fils{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:2px}
@@ -548,7 +549,7 @@ var PREG=[
    '<label class="otra"><b>¿Otra alergia o algo que no comés? Escribilo</b><input id="otraIn" type="text" maxlength="60" placeholder="Ej.: maní, mariscos, cebolla" value="'+esc(S.otra||"")+'"></label>'+
    '<div class="sub otraAv">Saqué los platos que tienen ese ingrediente, pero revisá la etiqueta: algunos productos pueden tener trazas.</div>';}},
  {t:"¿Qué carnes comés?",s:"Lo que no marques no entra en el plan.",ok:function(){return true;},skip:function(){return S.dieta==="veg"||S.dieta==="vgn";},
-  h:function(){var ic={Vaca:"🥩",Cerdo:"🍖",Pollo:"🍗",Pescado:"🐟",Vegetariano:"🥗"};return '<div class="opts g2">'+CARNES.concat("Vegetariano").filter(function(c){return !(S.dieta==="scr"&&(c==="Vaca"||c==="Cerdo"));}).map(function(c){return op("carnes",c,ic[c],CARNE_TXT[c],c==="Vegetariano"?"Medallones, milanesas de soja, omelettes":c==="Pescado"?"Incluye atún, mariscos y pescados de río":"",S.carnes.indexOf(c)>=0);}).join("")+'</div>';}},
+  h:function(){/* Banchi 20/12: una abajo de la otra, apaisadas y con la foto difuminada (como en Elijo yo) */var ic={Vaca:"🥩",Cerdo:"🍖",Pollo:"🍗",Pescado:"🐟",Vegetariano:"🥗"},fo={Vaca:"q-ternera",Cerdo:"q-cerdo",Pollo:"q-pollo",Pescado:"q-pescado",Vegetariano:"q-veg"};return '<div class="opts car1">'+CARNES.concat("Vegetariano").filter(function(c){return !(S.dieta==="scr"&&(c==="Vaca"||c==="Cerdo"));}).map(function(c){return op("carnes",c,ic[c],CARNE_TXT[c],c==="Vegetariano"?"Medallones, milanesas de soja, omelettes":c==="Pescado"?"Incluye atún, mariscos y pescados de río":"",S.carnes.indexOf(c)>=0).replace('class="op','style="--foto:url(img/inicio/'+fo[c]+'.webp?v=1)" class="op dif');}).join("")+'</div>';}},
  {t:"¿Con qué cocinás?",s:"Tocá lo que tenés en tu cocina: te muestro solo los platos que podés hacer.",ok:function(){return S.apar.length>0;},
   h:function(){return '<div class="coc">'+cocina()+'</div><div class="opts g2">'+[["Hornallas",'<img class="eim" src="img/arma/ic-hornallas.webp" alt="">'],["Horno",'<img class="eim" src="img/arma/ic-horno.webp" alt="">'],["Microondas",'<img class="eim" src="img/arma/ic-microondas.webp" alt="">'],["Freidora",'<img class="eim" src="img/arma/ic-airfryer.webp" alt="">']].map(function(x){return op("apar",x[0],x[1],x[0]==="Freidora"?"Air fryer":x[0],"",S.apar.indexOf(x[0])>=0);}).join("")+'</div>';}}
 ];
