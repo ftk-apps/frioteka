@@ -623,7 +623,7 @@ var FUERA_N={"Empanadas de atún con revuelto de brócoli y chauchas":1,"Hamburg
 function variant(c,F){
   var ps=c.p.slice(),drop={},name=c.n;(c.drop||[]).forEach(function(d){drop[d]=1;});
   if(ps.some(function(p){return FUERA_P[p];}))return null;
-  if(FUERA_N[c.n])return null;if(/^Hamburguesas (en pan|con lechuga y tomate)/.test(c.n)&&!/ con papas /.test(c.n))return null;/* Banchi 13/12: hamburguesa en pan solo con papas */
+  if(FUERA_N[c.n])return null;if(c.p[0]==="PRO39")return null;/* Banchi 20/12: la morcilla no es plato de todos los días (con arroz, puré…): va en el asadito */if(/^Hamburguesas (en pan|con lechuga y tomate)/.test(c.n)&&!/ con papas /.test(c.n))return null;/* Banchi 13/12: hamburguesa en pan solo con papas */
   if(/con papas [^,]*? y (brócoli|revuelto de chauchas)$/i.test(c.n))return null; /* Banchi 13/12: las papas no van con brócoli ni chauchas */
   if(ps.some(function(p){return !PZ[p]||PZ[p].sinPrecio;}))return null;
   if(c.kids&&!F.kids&&!/^PIC/.test(ps[0]))return null;/* formitas de merluza: solo si hay chicos o en picadas */
@@ -697,7 +697,7 @@ function totalMenu(){return (ST.plan||[]).reduce(function(a,s){return a+slotCost
 function totalPlan(sl){return sl.reduce(function(a,s){return a+slotCost(s);},0)*eq();}
 function nuevoSlot(v,base){var b=base||{};return {v:v,sel:{},off:defOff(v),dia:base?b.dia:null,com:base?b.com:null,sc:!!b.sc,rt:b.rt||null,dr:b.dr||null,doble:!!b.doble,sobra:!!b.sobra,de:b.de||null};}
 /* para cada lugar del menú: los días sin cocinar solo platos listos */
-function poolDe(E,d){if(d&&d.sc){var L=E.filter(function(c){return c.listo;});return L.length?L:E;}
+function poolDe(E,d){/* Banchi 20/12: el chorizo de cerdo con guarnición puede ser, pero no es lo común: no lo pongo solo en la semana (sí si el cliente lo elige) */var Ec=E.filter(function(c){return c.p[0]!=="PRO38";});if(Ec.length)E=Ec;if(d&&d.sc){var L=E.filter(function(c){return c.listo;});return L.length?L:E;}
   if(d&&d.rt){var R=E.filter(function(c){return rtOk(c,d.rt);});if(R.length)return R;}if(!(d&&d.rt==="gusto"))E=E.filter(function(c){return tipoDe(c)!=="picada";});return E;}
 /* arma el menú que entra en la plata: primero platos (sin repetir proteína), después marcas */
 
