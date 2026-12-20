@@ -377,6 +377,15 @@ function mrxPieza(k){if(PZ[k])return PZ[k];
   D2.prodsChef["1050"]=D2.prodsChef["1050"]||{n:"Pan Frances x kg",k:1000,w:1};D2.prodsChef["1051"]=D2.prodsChef["1051"]||{n:"Pan Livianito x kg",k:1000,w:1};
   D2.combos.push({n:"Choripán",p:["CHP_C","PRE_CHP","CHP_P"],rec:false,drop:[],es:["De toda la vida"],r:"PRE_CHP",f:9002});
   D2.combos.push({n:"Asadito: bondiola, chorizo y morcilla con ensalada jardinera",p:["ASA_B","ASA_C","ASA_M","PRE_ASA","BAS15"],rec:false,drop:[],es:["De toda la vida"],r:"PRE_ASA",f:9001});})();
+/* Banchi 20/12: medallones de pollo REBOZADOS (Fenovo 3607, x4 320 g), copiando los de espinaca y queso (PRO07) hasta que Chef los cargue en RECETAS */
+(function(){if(PZ.PRO07R||!PZ.PRO07)return;var z=JSON.parse(JSON.stringify(PZ.PRO07));z.n="Medallones de pollo rebozados";z.nut=[300,22,15,18,0,450];z.ings=[{i:"Medallones de pollo rebozados",o:[{nv:"Única",cs:[{c:"3607",q:160}]}],nota:null}];PZ.PRO07R=z;
+  if(!D2.prodsChef["3607"])D2.prodsChef["3607"]={n:"MED. POLLO REB. X4 X320GR",k:320};
+  try{if(D2.pasos&&D2.pasos.PRO07&&!D2.pasos.PRO07R)D2.pasos.PRO07R=Object.assign({},D2.pasos.PRO07,{n:z.n});}catch(e){}
+  var nu=[];D2.combos.forEach(function(c){if(c.p.indexOf("PRO07")<0)return;var x=JSON.parse(JSON.stringify(c));x.p=x.p.map(function(q){return q==="PRO07"?"PRO07R":q;});x.n=x.n.replace("Medallones de pollo, espinaca y queso","Medallones de pollo rebozados");if(x.drop)x.drop=x.drop.map(function(q){return q==="PRO07"?"PRO07R":q;});if(x.r==="PRO07")x.r="PRO07R";if(x.m&&x.m[0]===44)x.m[0]=41;nu.push(x);});
+  nu.forEach(function(x){if(!D2.combos.some(function(c){return c.n===x.n;}))D2.combos.push(x);});})();
+/* Banchi 20/12: el arroz con huevo y arvejas y el arroz salteado llevan huevo DURO (no revuelto) */
+(function(){var b=PZ.BAS16;if(b)b.ps="1. Poné el huevo en agua fría y, cuando hierva, contá 10 minutos. Pasalo a agua fría, pelalo y picalo.\n2. Herví el arroz 15 minutos en agua con sal; los últimos 5 minutos sumá las arvejas congeladas. Colá.\n3. Mezclá el arroz y las arvejas con el huevo duro picado y un chorrito de aceite.";
+  var g=PZ.GON06;if(g&&g.ps)g.ps=g.ps.replace(/\n4\.[^\n]*$/,"\n4. Sumá el huevo duro picado (10 minutos de hervor, pelado) y mezclá todo. Probá la sal.");})();
 /* Banchi 20/12: faltaban los medallones de pollo con jamón y queso (Fenovo 3601, paquete x4 320 g). Se arman copiando los de espinaca y queso (PRO07) hasta que Chef los cargue en RECETAS */
 (function(){if(PZ.PRO07J||!PZ.PRO07)return;var z=JSON.parse(JSON.stringify(PZ.PRO07));z.n="Medallones de pollo, jamón y queso";z.ings=[{i:"Medallones pollo, jamón y queso",o:[{nv:"Única",cs:[{c:"3601",q:160}]}],nota:null}];z.alerg="Leche · gluten y huevo (confirmar envase)";PZ.PRO07J=z;if(!D2.prodsChef["3601"])D2.prodsChef["3601"]={n:"PAQ. 4 MED. POLLO JAMON Y QUESO X320GR",k:320};
   try{if(D2.pasos&&D2.pasos.PRO07&&!D2.pasos.PRO07J)D2.pasos.PRO07J=Object.assign({},D2.pasos.PRO07,{n:z.n});}catch(e){}
