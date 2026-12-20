@@ -361,6 +361,14 @@ function mrxPieza(k){if(PZ[k])return PZ[k];
   return PZ[k]={t:"Proteína",n:N.charAt(0).toUpperCase()+N.slice(1)+" al wok",ap:"Hornallas",keto:"Sí",tacc:true,carne:"Pescado",dieta:"No vegetariana (mariscos)",nut:[180,28,6,3,0,600],ings:ings,ver:false,
     ps:"1. Los mariscos van directo del freezer: no hace falta descongelarlos.\n2. En el disco o en un wok bien caliente, con el aceite de oliva, salteá el ajo 30 segundos.\n3. Sumá los mariscos y salteá a fuego fuerte 4 a 5 minutos, revolviendo (los mejillones y la cazuela, hasta que estén calientes).\n4. Sumá el arroz o la pasta ya cocidos, salteá 1 minuto más, sal y perejil arriba.",
     cj:"Fuego fuerte y poco tiempo: los mariscos se ponen duros si se cocinan de más.",alerg:"Mariscos",estilo:"Especial",min:20,et:["Especial / fin de semana","De mar","Mucha proteína","Sin TACC"],com:"Almuerzo · Cena",fr:2,coc:["Rápido"]};}
+/* Banchi 20/12: domingo de ASADITO (en vez de pastas): bondiola, chorizo y morcilla a la parrilla. Por persona: 150 g de bondiola, 1 chorizo y media morcilla. Armado acá hasta que Chef lo cargue en RECETAS */
+(function(){if(PZ.ASA_B||!PZ.PRO10||!PZ.PRO38||!PZ.PRO39||!PZ.PRE26||!PZ.BAS15)return;function cp(k,q){var z=JSON.parse(JSON.stringify(PZ[k]));z.ings[0].o[0].cs[0].q=q;z.ings[0].nota=null;return z;}
+  PZ.ASA_B=cp("PRO10",150);PZ.ASA_C=cp("PRO38",93);PZ.ASA_C.ings[0].nota="1 chorizo";PZ.ASA_M=cp("PRO39",70);PZ.ASA_M.ings[0].nota="media morcilla";
+  ["ASA_C","ASA_M"].forEach(function(k){PZ[k].t="Agregado";});
+  var pr=JSON.parse(JSON.stringify(PZ.PRE26));pr.n="A la parrilla";pr.min=50;
+  pr.ps="1. Descongelá todo en la heladera la noche anterior (la morcilla, siempre descongelada).\n2. Prendé el fuego y esperá las brasas: fuego medio, nunca fuerte.\n3. Bondiola cortada en bifes de 2 cm: 8 a 10 minutos de cada lado. Chorizo: 20 a 25 minutos dando vuelta varias veces. Morcilla: 10 a 12 minutos a fuego bajo, al final.\n4. El chorizo está listo cuando por dentro ya no está rosado.\n5. Serví con chimichurri o salsa criolla y la ensalada.";
+  pr.cj="No pinches el chorizo: pierde el jugo. Primero el chorizo, después la bondiola y al final la morcilla, así sale todo junto.";PZ.PRE_ASA=pr;
+  D2.combos.push({n:"Asadito: bondiola, chorizo y morcilla con ensalada jardinera",p:["ASA_B","ASA_C","ASA_M","PRE_ASA","BAS15"],rec:false,drop:[],es:["De toda la vida"],r:"PRE_ASA",f:9001});})();
 /* Banchi 20/12: faltaban los medallones de pollo con jamón y queso (Fenovo 3601, paquete x4 320 g). Se arman copiando los de espinaca y queso (PRO07) hasta que Chef los cargue en RECETAS */
 (function(){if(PZ.PRO07J||!PZ.PRO07)return;var z=JSON.parse(JSON.stringify(PZ.PRO07));z.n="Medallones de pollo, jamón y queso";z.ings=[{i:"Medallones pollo, jamón y queso",o:[{nv:"Única",cs:[{c:"3601",q:160}]}],nota:null}];z.alerg="Leche · gluten y huevo (confirmar envase)";PZ.PRO07J=z;if(!D2.prodsChef["3601"])D2.prodsChef["3601"]={n:"PAQ. 4 MED. POLLO JAMON Y QUESO X320GR",k:320};
   try{if(D2.pasos&&D2.pasos.PRO07&&!D2.pasos.PRO07J)D2.pasos.PRO07J=Object.assign({},D2.pasos.PRO07,{n:z.n});}catch(e){}
@@ -565,7 +573,7 @@ function eq(){var ch=Math.min(S.chicos,S.pers);return (S.pers-ch)+ch*0.6;}
 function slotsDef(todas){var s=[],on=[];S.dias.forEach(function(x,i){if(x)on.push(i);});var sc=on.slice(on.length-Math.min(S.sc||0,on.length)),R=ritmoDias(on);
   on.forEach(function(i){var l=sc.indexOf(i)>=0,k=R[i]||null;
     if(S.plan==="ac"){
-      var a={dia:i,com:"Almuerzo",sc:l,dr:k,rt:k==="cuido"||k==="poco"||k==="pasta"?k:null},c={dia:i,com:"Cena",sc:l,dr:k,rt:k==="cuido"||k==="poco"||k==="gusto"?k:null};
+      var a={dia:i,com:"Almuerzo",sc:l,dr:k,rt:k==="cuido"||k==="poco"||k==="pasta"||k==="asado"?k:null}/* el asadito del domingo, al mediodía */,c={dia:i,com:"Cena",sc:l,dr:k,rt:k==="cuido"||k==="poco"||k==="gusto"?k:null};
       if(k==="olla"){c.rt="olla";c.doble=true;}
       s.push(a);s.push(c);}
     else{var com=S.plan==="a"?"Almuerzo":"Cena",x={dia:i,com:com,sc:l,dr:k,rt:k&&k!=="sobra"?k:null};
@@ -575,14 +583,14 @@ function slotsDef(todas){var s=[],on=[];S.dias.forEach(function(x,i){if(x)on.pus
 /* ---------- Una semana que suene real (REGLAS 11.18, Banchi 06/12) ---------- */
 /* ritmo por día: viernes de gustito, domingo de pastas, un día de olla con porción doble (Chef 12/12: lo que sobra va al freezer, NO se come al día siguiente), 1-2 días "me cuido", 2 días "cocino poco"; menos días: se achica */
 function ritmoDias(on){var r={},n=on.length;function toma(d,k){if(r[d]==null&&on.indexOf(d)>=0){r[d]=k;return true;}return false;}
-  if(n>=2){toma(4,"gusto");toma(6,"pasta");}
+  if(n>=2){toma(4,"gusto");toma(6,"asado");/* Banchi 20/12: domingo de asadito (antes pastas) */}
   if(n>=3&&S.poco!=="si"){var c=[2,1,3,0,5].filter(function(d){return r[d]==null&&on.indexOf(d)>=0;})[0];if(c!=null)r[c]="olla";}
   var nc=n>=6?2:n>=3?1:0,np=S.poco==="si"?0:n>=5?2:n>=4?1:0;
   [0,3,2,1,5].forEach(function(d){if(nc>0&&toma(d,"cuido"))nc--;});
   [1,3,2,5,0].forEach(function(d){if(np>0&&toma(d,"poco"))np--;});
   return r;}
 var RT_TXT={cuido:["🥗 Hoy te cuidás","Hoy te puse algo liviano para compensar la semana."],poco:["⚡ Hoy cocinás poco","Hoy te dejé algo rápido: en un ratito estás comiendo."],
-  gusto:["🍕 Viernes de gustito","¡Es viernes! Te armé algo para darte un gusto."],pasta:["🍝 Domingo de pastas","Domingo de mesa larga: te puse pastas."],
+  gusto:["🍕 Viernes de gustito","¡Es viernes! Te armé algo para darte un gusto."],pasta:["🍝 Domingo de pastas","Domingo de mesa larga: te puse pastas."],asado:["🔥 Domingo de asadito","Domingo de asadito: bondiola, chorizo y morcilla a la parrilla."],
   olla:["🍲 Hoy cocinás de más","Hoy cocinás porción doble: lo que sobra va al freezer y lo comés cuando quieras (no mañana)."]};
 function esDe(v,re){return (v.es||[]).some(function(x){return re.test(x);});}
 function etDe(v,re){return v.p.some(function(p){return PZ[p]&&(PZ[p].et||[]).some(function(x){return re.test(x);});});}
@@ -592,6 +600,7 @@ function rtOk(v,rt){var t=tipoDe(v);
   if(rt==="olla")return t==="cocinar"&&!v.listo&&(esDe(v,/De olla/)||etDe(v,/^(De olla|Olla|Bodegón)$/)||v.p.some(function(p){return /^(CAC01|GON03)$/.test(p);}));
   if(rt==="gusto")return (t==="picada"||esDe(v,/Tipo delivery/))&&!(S.chicos<1&&/para chicos/i.test(v.n));
   if(rt==="pasta")return t==="pastas";
+  if(rt==="asado")return /^Asadito/.test(v.n);
   return true;}
 /* la porción doble y su "sobró de ayer" van juntos: si falta uno, el otro vuelve a ser un día común */
 function parDe(sl,d){if(!d||!d.de)return null;for(var j=0;j<sl.length;j++){var y=sl[j];if(y&&y.doble&&y.dia===d.de.dia&&y.com===d.de.com)return y;}return null;}
@@ -698,7 +707,7 @@ function totalPlan(sl){return sl.reduce(function(a,s){return a+slotCost(s);},0)*
 function nuevoSlot(v,base){var b=base||{};return {v:v,sel:{},off:defOff(v),dia:base?b.dia:null,com:base?b.com:null,sc:!!b.sc,rt:b.rt||null,dr:b.dr||null,doble:!!b.doble,sobra:!!b.sobra,de:b.de||null};}
 /* para cada lugar del menú: los días sin cocinar solo platos listos */
 function poolDe(E,d){/* Banchi 20/12: el chorizo de cerdo con guarnición puede ser, pero no es lo común: no lo pongo solo en la semana (sí si el cliente lo elige) */var Ec=E.filter(function(c){return c.p[0]!=="PRO38";});if(Ec.length)E=Ec;if(d&&d.sc){var L=E.filter(function(c){return c.listo;});return L.length?L:E;}
-  if(d&&d.rt){var R=E.filter(function(c){return rtOk(c,d.rt);});if(R.length)return R;}if(!(d&&d.rt==="gusto"))E=E.filter(function(c){return tipoDe(c)!=="picada";});return E;}
+  if(d&&d.rt){var R=E.filter(function(c){return rtOk(c,d.rt);});if(!R.length&&d.rt==="asado")R=E.filter(function(c){return rtOk(c,"pasta");});/* sin cerdo: el domingo vuelve a ser de pastas */if(R.length)return R;}if(!(d&&d.rt==="gusto"))E=E.filter(function(c){return tipoDe(c)!=="picada";});return E;}
 /* arma el menú que entra en la plata: primero platos (sin repetir proteína), después marcas */
 
 /* guardar sin perder qué plato era (las variantes se recalculan) */
@@ -852,7 +861,7 @@ function armar(E){ST.plus={};var R=rango(E),B=ST.budget,def=slotsDef(),sl=null;
 function asegurarMila(E,B,P0){var P=P0||ST.plan;if(!P||!P.length||vegSem()||P.some(function(s){return esMila(s.v);}))return;
   var M=E.filter(function(v){return esMila(v)&&tipoDe(v)==="cocinar";});if(!M.length)return;
   var best=null;
-  P.forEach(function(s,i){if(s.doble||s.rt==="pasta"||s.rt==="gusto"||tipoDe(s.v)!=="cocinar")return;
+  P.forEach(function(s,i){if(s.doble||s.rt==="pasta"||s.rt==="gusto"||s.rt==="asado"||tipoDe(s.v)!=="cocinar")return;
     M.forEach(function(v){if(!okSlot(P,i,v,s))return;var ant=P[i];P[i]=nuevoSlot(v,s);var t=pedOf(P);P[i]=ant;
       var sc=t+(carneOf(v.p)===carneOf(ant.v.p)?0:800)+(guarDe(v)===guarDe(ant.v)?0:300);
       if(!best||sc<best.sc)best={i:i,v:v,t:t,sc:sc};});});
@@ -1157,7 +1166,7 @@ function pintarSemana(m){
 /* etiqueta del día (11.18): olla/sobra si el par sigue armado; las otras, mientras algún plato del día siga siendo de ese ritmo */
 function ritmoDe(dia){var D=(ST.plan||[]).filter(function(s){return s.dia===dia;});if(!D.length)return null;
   if(D.some(function(s){return s.doble;}))return "olla";if(D.some(function(s){return s.sobra;}))return "sobra";
-  var k=D[0].dr;if(!k||k==="olla"||k==="sobra")return null;return D.some(function(s){return rtOk(s.v,k);})?k:null;}
+  var k=D[0].dr;if(!k||k==="olla"||k==="sobra")return null;if(k==="asado"&&!D.some(function(s){return rtOk(s.v,k);}))k="pasta";return D.some(function(s){return rtOk(s.v,k);})?k:null;}
 /* Tipo de comida y guarnición (Banchi 05/12, REGLAS 11.8 a 11.10): guarnición = SOLO arroz, puré, papas y verduras */
 function tipoDe(v){var ps=v.p,T=function(t){return ps.some(function(p){return PZ[p]&&PZ[p].t===t;});};
   if(ps.some(function(p){return /^PIC/.test(p);}))return "picada";
