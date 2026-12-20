@@ -1345,11 +1345,14 @@ function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<d
         var fu=c?img(c):ARX_FOTO[x[0]];return fu?'<button class="op mini dif'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'" style="--foto:url('+fu+')"><span>'+x[2]+'</span></button>':'<button class="op mini'+(on?" on":"")+'" data-arx="'+x[0]+'" aria-pressed="'+on+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'</span></button>';}).join("")+'</div>'+
       (arxOk("AGR05",P.L)?'':'<div class="meta" style="margin:6px 4px 10px">Muy pronto: lentejas.</div>')+'<div style="height:8px"></div><button class="big" id="bArxOk">Ver mi plato 🍽</button>';}
   else if(P.k){var st=EY_PASOS[P.k],tt=typeof st.t==="function"?st.t():st.t;
-    if(EY.length===1&&q!=="pastas"){var S6=eySugeridos(E);if(S6.length)h+=eySugHtml(S6);}
-    h+='<div class="q" style="margin-top:10px"><h2>'+tt+'</h2><div class="sub">'+st.s+'</div></div><div class="opts'+(P.o.length>3?" g2":"")+'">'+
+    /* Banchi 20/12: cada vez que Salvador sugiere platos, las dos opciones van en dos recuadros: 1) Salvador te sugiere  2) Elegí vos */
+    var S6=null;if(EY.length===1&&q!=="pastas"){S6=eySugeridos(E);if(!S6.length)S6=null;}
+    if(S6)h+='<section class="eyb s1" aria-label="Opción 1: Salvador te sugiere">'+eySugHtml(S6,1)+'</section><div class="eyo">o si no…</div>';
+    h+=(S6?'<section class="eyb s2" aria-label="Opción 2: elegí vos"><div class="eyh"><span class="n" aria-hidden="true">2</span><div><h2>Elegí vos</h2><div class="sub"><b style="color:var(--txt)">'+tt+'</b> '+st.s+'</div></div></div>':
+      '<div class="q" style="margin-top:10px"><h2>'+tt+'</h2><div class="sub">'+st.s+'</div></div>')+'<div class="opts'+(P.o.length>3?" g2":"")+'">'+
       P.o.map(function(o){var sub="";/* Banchi 12/12: sin "N platos" (dato interno) */if(P.k==="pro"&&q==="pastas"){sub=o[0]==="polenta"?"Con salsa":PASTA_FRESCA.test(o[0])?"Fresca, congelada":"Seca";}if(P.k==="coc"){var r=eyRecom(P.L,o[0]);if(r.length)sub='👨‍🍳 '+lista(r);}
         var fo=fotoOpc(P.k,o[0],P.L);if(fo)return '<button class="op mini dif'+(OPC_PRI[P.k]&&/\/mitades\//.test(fo)?' difL':'')+'" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'" style="--foto:url('+fo+'?v=1)"><span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
-        return '<button class="op mini" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'">'+(o[1]?'<span class="e">'+o[1]+'</span>':'')+'<span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';}).join("")+'</div>';}
+        return '<button class="op mini" data-eyk="'+P.k+'" data-eyx="'+esc(o[0])+'">'+(o[1]?'<span class="e">'+o[1]+'</span>':'')+'<span>'+esc(o[2])+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';}).join("")+'</div>'+(S6?'</section>':'');}
   else{var L=P.L.slice().sort(function(a,b){return (b.rec-a.rec)||(a.cmin-b.cmin);});
     if(eyVal("mx")){var nm=mrxPlato(eyVal("mb"),String(eyVal("mx")).split(",").filter(Boolean));EYMRX=[];L=nm?eligible(filtros(true)).filter(function(v){return v.n===nm;}):[];}
     if(eyVal("arx")!=null){var NN=arxPlatos(P.L,String(eyVal("arx")).split(",").filter(Boolean)),EE=eligible(filtros(true));L=EE.filter(function(v){return NN.indexOf(v.n)>=0;});}
