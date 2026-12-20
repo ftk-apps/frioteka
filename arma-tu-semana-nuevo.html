@@ -382,6 +382,8 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
   z.ings=[{i:"Rabas",o:[{nv:"Única",cs:[{c:"3515",q:150}]}],nota:null}].concat(z.ings.filter(function(g){return /Lim[oó]n|Sal fina/.test(g.i);}));
   z.ps="1. Las rabas van directo del freezer, sin descongelar.\n2. Air fryer a 200 °C 8 a 10 minutos, sacudiendo a la mitad (horno: 12 a 15 minutos a 220 °C, dando vuelta).\n3. Sal y limón al servir.";z.cj="En una sola capa quedan crocantes. Las papas, en otra tanda.";
   D2.combos.forEach(function(c){if(c.p.indexOf("MAR09")>=0)c.n=c.n.replace(/^Anillas de calamar( rebozadas caseras)?/,"Rabas");});})();
+/* Banchi 20/12: el huevo que se suma al arroz es huevo DURO picado, no revuelto (solo cómo se ve y se explica; avisado a Chef por el BUZON para que cambie RECETAS) */
+(function(){var z=PZ.AGR04;if(!z)return;z.n="Huevo duro";z.min=12;z.ps="1. Poné el huevo en agua fría y, cuando hierva, contá 10 minutos.\n2. Pasalo a agua fría, pelalo y picalo.\n3. Mezclalo con el arroz ya listo.";z.cj="Pasalo enseguida a agua fría: se pela fácil y la yema no se pone verde.";})();
 /* Banchi 20/12: la forma de cocinar "Braseado" se muestra como "A la cacerola" (solo cómo se ve; RECETAS de Chef no se toca) */
 (function(){var z=PZ.PRE30;if(z&&/^Braseado/.test(z.n))z.n=z.n.replace(/^Braseado/,"A la cacerola");})();
 /* Banchi 17/12: "ensalada" no; se llama arroz con atún (solo cambia cómo se ve; RECETAS de Chef no se toca) */
@@ -1217,14 +1219,14 @@ var EY_PASOS={
 /* ---------- Arroz a tu gusto (Banchi 12/12): elegís el arroz y le sumás lo que quieras ----------
    Se arma con las piezas que ya están en RECETAS (Chef): manteca o aceite de oliva (arroz con manteca / con aceite de oliva), arvejas, choclo, ensalada primavera y brócoli.
    Huevo, lentejas y espinaca esperan la receta de Chef. Solo sale lo que tiene precio. */
-var ARX=[["manteca","🧈","Manteca"],["oliva","🫒","Aceite de oliva"],["AGR07","🍋","Al limón"],["AGR04","🥚","Huevo revuelto"],["AGR01","🟢","Arvejas"],["AGR02","🌽","Choclo"],["AGR05","🟤","Lentejas"],["AGR06","🥬","Espinaca"],["AGR03","🥕","Ensalada primavera"],["VER01","🥦","Brócoli"],["AGR08","🍄","Champiñones"]];
+var ARX=[["manteca","🧈","Manteca"],["oliva","🫒","Aceite de oliva"],["AGR07","🍋","Al limón"],["AGR04","🥚","Huevo duro"]/* Banchi 20/12: con arroz, huevo duro, nunca revuelto */,["AGR01","🟢","Arvejas"],["AGR02","🌽","Choclo"],["AGR05","🟤","Lentejas"],["AGR06","🥬","Espinaca"],["AGR03","🥕","Ensalada primavera"],["VER01","🥦","Brócoli"],["AGR08","🍄","Champiñones"]];
 /* Banchi 14/12: arroz con champiñones (paquete congelado 3005 x 400 g). Pieza armada acá hasta que Chef la cargue en RECETAS */
 (function(){if(PZ.AGR08||!PZ.AGR01)return;var z=JSON.parse(JSON.stringify(PZ.AGR01));z.n="Champiñones";z.nut=[20,2,0.3,2,1,5];z.dieta="Vegetariana · vegana";z.ings=[{i:"Champiñones",o:[{nv:"Única",cs:[{c:"3005",q:60}]}],nota:null}];z.ps="1. Champiñones congelados: salteálos 5 minutos en una sartén con un poquito de aceite o manteca y sal, y sumalos al arroz al final.";z.cj="Directo del freezer, sin descongelar.";z.min=5;z.et=["Sin TACC","Mucha verdura"];PZ.AGR08=z;try{if(D2.pasos&&D2.pasos.AGR01&&!D2.pasos.AGR08)D2.pasos.AGR08=Object.assign({},D2.pasos.AGR01,{n:"Champiñones"});}catch(e){}})();
 /* Banchi 13/12: las opciones sin producto con foto también llevan difuminado */
-var ARX_FOTO={manteca:"img/menus/manteca.webp",oliva:"img/menus/aceite-de-oliva.webp",AGR07:"img/menus/jugo-de-limon.webp",AGR04:"img/menus/huevos-revueltos.webp"};
+var ARX_FOTO={manteca:"img/menus/manteca.webp",oliva:"img/menus/aceite-de-oliva.webp",AGR07:"img/menus/jugo-de-limon.webp"};
 /* arroz a tu gusto: foto en dos mitades = principal del plato + el arroz que más se le parece */
 function arxMit(b,base,adds){var mb=mitDe(b);if(!mb||!D2.mit)return null;var s=base==="BAS17"?"arroz-integral":"arroz-blanco";
-  if(adds.indexOf("AGR04")>=0)s="arroz-con-huevo-y-arvejas";else if(adds.indexOf("AGR03")>=0)s="arroz-con-ensalada-primavera";else if(adds.indexOf("AGR01")>=0)s="arroz-con-arvejas";else if(adds.indexOf("AGR02")>=0)s="arroz-con-choclo";else if(adds.indexOf("VER01")>=0)s="arroz-blanco-y-brocoli";
+  if(adds.indexOf("AGR03")>=0)s="arroz-con-ensalada-primavera";else if(adds.indexOf("AGR01")>=0)s="arroz-con-arvejas";else if(adds.indexOf("AGR02")>=0)s="arroz-con-choclo";else if(adds.indexOf("VER01")>=0)s="arroz-blanco-y-brocoli";
   var gi=D2.mit.indexOf(s);return gi>=0?[mb[0],gi]:null;}
 var EYARX=[];/* lo que va marcando en "¿Le sumás algo?" */
 function arrozDe(v){var p=v.p;if(p.indexOf("BAS17")>=0)return "integral";if(p.indexOf("BAS16")>=0)return "otro";if(p.some(function(x){return /^BAS(01|10|11)$/.test(x);}))return "blanco";return "-";}
