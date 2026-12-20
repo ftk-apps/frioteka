@@ -382,6 +382,8 @@ Object.keys(D2.prodsChef).forEach(function(c){var ch=D2.prodsChef[c],p=PX[c],a=D
   z.ings=[{i:"Rabas",o:[{nv:"Única",cs:[{c:"3515",q:150}]}],nota:null}].concat(z.ings.filter(function(g){return /Lim[oó]n|Sal fina/.test(g.i);}));
   z.ps="1. Las rabas van directo del freezer, sin descongelar.\n2. Air fryer a 200 °C 8 a 10 minutos, sacudiendo a la mitad (horno: 12 a 15 minutos a 220 °C, dando vuelta).\n3. Sal y limón al servir.";z.cj="En una sola capa quedan crocantes. Las papas, en otra tanda.";
   D2.combos.forEach(function(c){if(c.p.indexOf("MAR09")>=0)c.n=c.n.replace(/^Anillas de calamar( rebozadas caseras)?/,"Rabas");});})();
+/* Banchi 20/12: la forma de cocinar "Braseado" se muestra como "A la cacerola" (solo cómo se ve; RECETAS de Chef no se toca) */
+(function(){var z=PZ.PRE30;if(z&&/^Braseado/.test(z.n))z.n=z.n.replace(/^Braseado/,"A la cacerola");})();
 /* Banchi 17/12: "ensalada" no; se llama arroz con atún (solo cambia cómo se ve; RECETAS de Chef no se toca) */
 (function(){var R={"Ensalada de arroz con atún":"Arroz con atún","Ensalada de arroz, atún y palmitos":"Arroz con atún y palmitos","Ensalada de arroz integral, atún y choclo":"Arroz integral con atún y choclo"};
   ["PRE21","GON02","GON07"].forEach(function(k){var z=PZ[k];if(z&&R[z.n])z.n=R[z.n];});
@@ -1170,7 +1172,7 @@ function eligEn(n){for(var i=0;i<ST.elig.length;i++)if(ST.elig[i].v.n===n)return
 var EY=[];/* elecciones: [{k,v}] */
 var EY_Q=[["Pollo","🍗","Pollo","q-pollo"],["Cerdo","🍖","Cerdo","q-cerdo"],["Vaca","🥩","Carne de ternera","q-ternera"],["Pescado","🐟","Pescado","q-pescado"],["pastas","🍝","Pastas","q-pastas"],["Vegetariano","🥗","Vegetariano","q-veg"]];
 var EY_OTRAS=[["sopa","🍲","Sopas"],["listo","🔥","Platos listos"],["picada","🧀","Picaditas"]];
-var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","Braseado"],["disco","🥘","Al disco o al wok"],["rapido","⚡","Algo rápido"]];
+var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","A la cacerola"]/* Banchi 20/12: "braseado" no se dice; es "a la cacerola" */,["disco","🥘","Al disco o al wok"],["rapido","⚡","Algo rápido"]];
 var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés: de papa, calabaza, mixto, zanahoria o arvejas"],["ensalada","🥗","Ensaladas"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
 var SALSA_PRE=/^PRE(02|03|09|10|11|17|32|33)$/;
 /* Chef 12/12 19 h: coberturas de milanesas y medallones — "¿Le sumás algo arriba?" (sin nada, a la napolitana, gratinada, a la suiza) */
@@ -1304,7 +1306,7 @@ function sugBarras(){document.querySelectorAll(".sugs").forEach(function(r){var 
 /* Banchi 12/12: Salvador comenta cada elección (más vivo, como un cocinero al lado) */
 var SALV_EY={q:{Pollo:["¡Pollo! Nunca falla 🍗","ok"],Cerdo:["Uh, cerdo… ¡qué rica una bondiolita! 🍖","guino"],Vaca:["¡Carnecita de ternera, un clásico! 🥩","ok"],Pescado:["¡Bien! Un pescadito liviano y rico 🐟","ok"],
     pastas:["¡Qué rico unos tallarines! 🍝 ¿Y con salsa cuatro quesos? La tenemos 🧀","cocina",[{t:"🧀 Con cuatro quesos",fn:function(){if(eyVal("q")!=="pastas")return;EY=EY.filter(function(c){return c.k!=="sal";});EY.push({k:"sal",v:"SAL07"});pintar();}}]],Vegetariano:["¡Liviano y sano, me encanta! 🥗","ok"],sopa:["Una sopita calentita siempre reconforta 🍲","cocina"],listo:["Sin cocinar: solo calentás y a la mesa 🔥","guino"],picada:["¡Picadita! Esto huele a juntada 🧀","guino"]},
-  coc:{horno:["Al horno queda doradito y vos te despreocupás","cocina"],airfryer:["Air fryer: crocante y casi sin aceite","ok"],plancha:["A la plancha: rápido y sabroso","cocina"],braseado:["Braseado: cocción lenta, se deshace en la boca","cocina"],rapido:["Algo rápido: en un ratito estás comiendo ⚡","ok"]},
+  coc:{horno:["Al horno queda doradito y vos te despreocupás","cocina"],airfryer:["Air fryer: crocante y casi sin aceite","ok"],plancha:["A la plancha: rápido y sabroso","cocina"],braseado:["A la cacerola: cocción lenta, se deshace en la boca","cocina"],rapido:["Algo rápido: en un ratito estás comiendo ⚡","ok"]},
   fam:{arroz:["El arroz, el compañero de siempre 🍚","ok"],papas:["¡Con papas! Nadie dice que no 🍟","guino"],pure:["Un purecito cremoso, qué rico","ok"],ensalada:["Una ensalada fresca para acompañar 🥗","ok"],calabaza:["La calabaza le da un toque dulce buenísimo 🎃","ok"],verdura:["Verduritas: ¡bien sano! 🥦","ok"],solo:["Va solito y alcanza","ok"]}};
 function salvEy(k,v){if(!window.SALVADOR)return;var x=SALV_EY[k]&&SALV_EY[k][v];
   if(!x){var n=EY_PASOS[k]?minus(EY_PASOS[k].nom(v)):"";x=k==="pro"?["¡Buena elección! "+n.charAt(0).toUpperCase()+n.slice(1)+", riquísimo","ok"]:k==="sal"?(v==="sin"?["Sin salsa, para sentir el sabor de verdad","ok"]:["¡Con "+n+" queda espectacular!","cocina"]):k==="g"?["¡Listo! Mirá cómo te queda el plato 👇","ok"]:null;}
