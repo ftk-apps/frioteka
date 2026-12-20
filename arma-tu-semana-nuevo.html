@@ -198,6 +198,10 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
 .fils{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:2px}
 .fil{flex:none;background:#fff;border:2px solid var(--linea);border-radius:20px;padding:8px 12px;font-weight:800;font-size:13px}
 .fil.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.eyb{border-radius:22px;padding:14px 12px 8px;margin:14px 0 4px}.eyb.s1{background:#FFF3D1;border:2px solid #F2C94C}.eyb.s2{background:rgba(255,255,255,.75);border:2px solid var(--linea)}
+.eyh{display:flex;gap:10px;align-items:center;margin:0 2px 12px}.eyh .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--rojo);color:#fff;font-family:'Fredoka One',sans-serif;font-size:22px;display:flex;align-items:center;justify-content:center}
+.eyh h2{font-family:'Fredoka One',sans-serif;font-weight:400;font-size:25px;line-height:1.1;margin:0;color:var(--txt)}.eyh .sub{font-size:14px;color:var(--gris);font-weight:700;margin-top:2px}
+.eyb .dlab{margin-top:10px}.eyo{text-align:center;font-weight:800;color:var(--gris);font-size:15px;margin:10px 0 0}
 .sugs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 4px 8px;margin:0 -4px}.sugs::-webkit-scrollbar{display:none}.sugs{scrollbar-width:none}
 /* Banchi 12/12: barra para deslizar los sugeridos (se dibuja aparte porque el celular esconde la del navegador) */
 .sugbar{position:relative;height:8px;background:#EADCDC;border-radius:8px;margin:2px 30px 10px;touch-action:none;cursor:pointer}.sugbar i{position:absolute;top:0;bottom:0;left:0;background:var(--rojo);border-radius:8px;min-width:24px}
@@ -278,7 +282,7 @@ body{background:var(--bg)}
 @keyframes franja{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.franja{overflow-x:auto;scrollbar-width:none}.franja::-webkit-scrollbar{display:none}.franja .fz{animation:none}.franja .fz .dup{display:none}}
 .ilus{font-size:10px;color:var(--gris);opacity:.7;text-align:center;margin:18px 0 4px;font-weight:600}.mitad{position:relative}.mitad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mitad .mia{clip-path:inset(0 50% 0 0)}.mitad .mib{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 54%);mask-image:linear-gradient(90deg,transparent 46%,#000 54%)}
-.rn p{margin:0;font-size:15px;line-height:1.5}.rn h3{margin-bottom:6px}.tipS{background:#FFF6DD}.ofs{display:flex;flex-wrap:wrap;gap:8px}.cookt{font-family:'Fredoka One',cursive;color:var(--rojo);font-size:20px;margin:4px 2px 6px}
+.rn p{margin:0;font-size:15px;line-height:1.5}.rn h3{margin-bottom:6px}.tipS{background:#FFF6DD}.ofs{display:flex;flex-wrap:wrap;gap:8px}.cookt{font-family:'Fredoka One',sans-serif;color:var(--rojo);font-size:20px;margin:4px 2px 6px}
 .salvph{background:#FBEDEA}.salvph img{object-fit:contain!important;padding:6%}
 .hoyf{position:relative;overflow:hidden;isolation:isolate}
 .hoyf>.hoyfa,.hoyf>.hoyfb{position:absolute;z-index:-1;pointer-events:none;width:120%;aspect-ratio:1;top:-10%;right:-45%;border-radius:50%;background:var(--fb) center/cover no-repeat;opacity:.32;filter:blur(1.5px) saturate(1.1)}
@@ -1289,7 +1293,7 @@ function eyCard(v){var FP0=fondoPlato(v);var i=eligEn(v.n),pr=promoDe(v);
     /* Banchi 13/12: como en ¿Qué comemos hoy?: antes de sumarlo ves qué pagás, qué comés, qué te queda y el detalle de compra */
     (function(){try{var x=i>=0?precioPlato(v,ST.elig[i].pp,ST.elig[i]):precioPlato(v,S.pers||2,eyMod(v));return '<div class="trio precio" style="margin-top:6px">'+precioTxt(x)+'</div>'+(vinoHtml(v)?'<details class="detc"><summary>🥤 Para tomar</summary>'+vinoHtml(v)+'</details>':'')+postreHtml();}catch(e){return '<div class="meta"><b>'+fmt(v.cmin)+'</b> el plato (1 persona)</div>';}})()+
     (i>=0?'<div class="ep"><button data-ep="'+i+'" data-d="-1">−</button><span>'+ST.elig[i].pp+' persona'+(ST.elig[i].pp>1?"s":"")+'</span><button data-ep="'+i+'" data-d="1">+</button><button class="sacar" data-saca="'+i+'" data-hold="sacar">Sacar</button></div>':'<button class="quiero" data-quiero="'+esc(v.n)+'">＋ Sumar al pedido</button>')+'</div></div>';}
-function eySugHtml(L){return '<div class="dlab">⭐ Salvador te sugiere <span style="text-transform:none;font-weight:700">· deslizá</span></div><div class="sugs">'+L.map(function(v){var i=eligEn(v.n),pr=promoDe(v);
+function eySugHtml(L,num){return (num?'<div class="eyh"><span class="n" aria-hidden="true">1</span><div><h2>Salvador te sugiere</h2><div class="sub">'+L.length+' platos elegidos para vos · deslizá 👉</div></div></div>':'<div class="dlab">⭐ Salvador te sugiere <span style="text-transform:none;font-weight:700">· deslizá</span></div>')+'<div class="sugs">'+L.map(function(v){var i=eligEn(v.n),pr=promoDe(v);
   return '<div class="sug" data-ver="'+esc(v.n)+'">'+foto(v,"ph")+(pr?'<span class="chip g">🎉 Combo Salvador</span>':'')+'<div class="nm">'+esc(v.n)+'</div><div class="meta"><b>'+fmt(eyMod(v)?slotCost(eyMod(v)):v.cmin)+'</b> el plato'+(eyMod(v)?' <small>(con tus cambios)</small>':'')+'</div>'+
     (i>=0?'<span class="chip">✓ En tu pedido</span>':'<button class="quiero" data-quiero="'+esc(v.n)+'" aria-label="Sumar al pedido: '+esc(v.n)+'">＋ Sumar</button>')+'</div>';}).join("")+'</div><div class="sugbar" role="scrollbar" aria-label="Deslizá para ver más sugerencias"><i></i></div>';}
 function sugBarras(){document.querySelectorAll(".sugs").forEach(function(r){var b=r.nextElementSibling;if(!b||!b.classList.contains("sugbar")||b.dataset.ok)return;b.dataset.ok=1;var th=b.firstChild;
@@ -1324,10 +1328,11 @@ function pintarMenu(m){var E=eligible(filtros(true)),h='',pie=ST.elig.length?'<d
   /* lo que ya eligió: se toca para volver a ese paso */
   if(EY.length)h+='<div class="fils" style="flex-wrap:wrap;margin-bottom:4px">'+EY.map(function(c,i){return '<button class="fil on" data-eyv="'+i+'" aria-label="Cambiar '+esc(eyTxt(c))+'">'+esc(eyTxt(c))+' ✕</button>';}).join("")+'<button class="fil" id="bEyCero">Empezar de nuevo</button></div>';
   if(!q){var S5=eySugeridos(E);
-    if(S5.length)h+=eySugHtml(S5);
-    h+='<div class="q" style="margin-top:14px"><h2>¿Qué querés?</h2><div class="sub">Armalo vos, paso a paso.</div></div><div class="opts g2">'+
+    /* Banchi 20/12: las dos opciones se tienen que ver y entender: 1) Salvador te sugiere  2) Elegí vos */
+    if(S5.length)h+='<section class="eyb s1" aria-label="Opción 1: Salvador te sugiere">'+eySugHtml(S5,1)+'</section><div class="eyo">o si no…</div>';
+    h+='<section class="eyb s2" aria-label="Opción 2: elegí vos"><div class="eyh"><span class="n" aria-hidden="true">'+(S5.length?2:1)+'</span><div><h2>Elegí vos</h2><div class="sub">Armalo paso a paso: ¿qué tenés ganas de comer?</div></div></div><div class="opts g2">'+
       EY_Q.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="op mini dif" data-eyk="q" data-eyx="'+x[0]+'" style="--foto:url(img/inicio/'+x[3]+'.webp?v=1)"><span>'+x[2]+'</span></button>':'';}).join("")+'</div>'+
-      '<div class="dlab">También</div><div class="fils" style="flex-wrap:wrap">'+EY_OTRAS.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="fil" data-eyk="q" data-eyx="'+x[0]+'">'+x[1]+' '+x[2]+'</button>':'';}).join("")+'</div>';}
+      '<div class="dlab">También</div><div class="fils" style="flex-wrap:wrap">'+EY_OTRAS.map(function(x){var n=E.filter(function(v){return eyQ(v)===x[0];}).length;return n?'<button class="fil" data-eyk="q" data-eyx="'+x[0]+'">'+x[1]+' '+x[2]+'</button>':'';}).join("")+'</div></section>';}
   else if(P.k==="mb"){h+='<div class="q" style="margin-top:10px"><h2>¿Arroz o pasta?</h2><div class="sub">Después le sumás los frutos de mar que quieras.</div></div><div class="opts g2">'+
       MB.filter(function(x){return x[0]==="listo"||mrxPieza(x[0])||PZ[x[0]];}).map(function(x){return '<button class="op mini" data-eyk="mb" data-eyx="'+x[0]+'"><span class="e">'+x[1]+'</span><span>'+x[2]+'</span></button>';}).join("")+'</div>';}
   else if(P.k==="mx"){var mo=MXO.filter(function(x){return PR[x[0]];});
