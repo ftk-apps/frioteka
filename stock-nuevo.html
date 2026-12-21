@@ -199,6 +199,8 @@ h1 span{color:#CFE3FA}
 .rpgrid input{height:46px;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-family:var(--display);font-size:22px;padding:0;width:100%}
 .rpgrid input:focus{border-color:var(--accent);outline:none}
 .row.rp.done{background:#EAF2FB}
+.resp{display:flex;align-items:center;gap:8px;flex-basis:100%;font-weight:800;font-size:14px}
+.resp select{flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-weight:700;padding:0 10px}
 .big{font-family:var(--display);font-size:24px;font-weight:400;min-width:48px;text-align:right}
 .tag.warn{background:var(--warn-bg);color:var(--warn)}
 .warnbox{background:var(--warn-bg);color:var(--warn)}
@@ -256,6 +258,7 @@ const mark = (k, md) => { const before = JSON.stringify(syncState()); SYNC[k] = 
   const st = syncState(); if (!st.pending && !st.cache) lastSync = new Date(); window.CAM_SYNC = syncState();
   if (JSON.stringify(window.CAM_SYNC) !== before) window.dispatchEvent(new CustomEvent("cam-sync", { detail: window.CAM_SYNC })); };
 const flat = (o, pre, out) => { for (const k in o) { const v = o[k], p = pre.concat(k); if (v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length) flat(v, p, out); else out.push(new FieldPath(...p), v); } return out; };
+try{onSnapshot(doc(db,"fj_config","general"),function(sn){var u=(sn.data()||{}).usuarios||{};window.EMPLEADOS=Object.keys(u).sort();window.dispatchEvent(new Event("empleados"))},function(){})}catch(e){}
 window.CAMDB = {
   waitSynced(ms) { return Promise.race([waitForPendingWrites(db).then(() => true), new Promise(r => setTimeout(() => r(false), ms || 15000))]); },
   doc(path) { const ref = doc(db, map(path)); return {
@@ -691,6 +694,10 @@ var movs=[], RP={draft:{carcano:{},sanmartin:{}}, sending:false, open:null, form
 try{var dr=JSON.parse(localStorage.getItem("rp_draft")||"null");if(dr&&dr.carcano&&dr.sanmartin)RP.draft=dr}catch(e){}
 function rpSaveDraft(){try{localStorage.setItem("rp_draft",JSON.stringify(RP.draft))}catch(e){}}
 function usuario(){return window.FRIO_USUARIO||"?"}
+RP.resp="";
+function empleados(){var l=(window.EMPLEADOS||[]).filter(function(n){return n!=="Pol"});if(l.indexOf("Esteban")<0)l=l.concat(["Esteban"]);return l}
+function selResp(){return '<label class="resp"><span>Responsable</span><select data-resp="1"><option value="">¿Quién sos?</option>'+empleados().map(function(n){return '<option'+(n===RP.resp?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></label>'}
+function quien(m){return esc(m.resp||m.by)+(m.resp&&m.by&&m.resp.toLowerCase()!==String(m.by).toLowerCase()?" <small>(usuario "+esc(m.by)+")</small>":"")}
 function movId(tipo,l){var d=new Date().toISOString().replace(/[^0-9]/g,"").slice(0,17);return d+"_"+l+"_"+tipo+"_"+Math.random().toString(36).slice(2,6)}
 function rpPedidos(l){return movs.filter(function(m){return m.tipo==="pedido"&&m.local===l}).sort(function(a,b){return a.at<b.at?1:-1})}
 function rpHijos(id){return movs.filter(function(m){return m.ref===id})}
@@ -738,20 +745,20 @@ function rpAvisos(l){var by=catBy(),w=[];Object.keys(RP.draft[l]).forEach(functi
   if(k>15)w.push(it.n+": "+k+" cajas es mucho, revisalo");
   if(l==="carcano"&&num(d.cam)!==null&&num(d.cam)>150)w.push(it.n+": "+d.cam+" cajas en la cámara es mucho, revisalo")});return w}
 function barRp(){var l=S.area,n=rpCargados(l),pd=0;Object.keys(RP.draft[l]).forEach(function(c){var q=qty(RP.draft[l][c]);if(q.u||q.cj)pd++});
-  var h='<div class="wrap"><div class="tot"><b>'+pd+(pd===1?" producto pedido":" productos pedidos")+'</b><span>'+n+' cargados (con lo que hay)</span></div>';
+  var h='<div class="wrap">'+selResp()+'<div class="tot"><b>'+pd+(pd===1?" producto pedido":" productos pedidos")+'</b><span>'+n+' cargados (con lo que hay)</span></div>';
   if(RP.warn&&RP.warn.length)h+='<div class="confirm warnbox"><span><b>Revisá antes de mandar:</b><br>'+RP.warn.map(esc).join("<br>")+'</span><button type="button" class="btn" data-a="rp-corregir">Corregir</button><button type="button" class="btn pri" data-a="rp-mandar-igual">Mandar igual</button></div>';
   else h+='<div class="acts"><button type="button" class="btn danger hold" data-a="rp-borrar"'+(n?"":" disabled")+'><span>Mantené apretado para borrar</span></button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-mandar"'+(n&&!RP.sending&&!S.readOnly?"":" disabled")+'><span>'+(RP.sending?"Mandando…":"Mandar pedido")+'</span><i></i></button></div>';
   bar.innerHTML=h+"</div>";bar.hidden=false}
 function rpMandar(l){var items={},by=catBy();Object.keys(RP.draft[l]).forEach(function(c){var d=RP.draft[l][c],o={};["hay","cam","u","cj"].forEach(function(k){if(num(d[k])!==null)o[k]=d[k]});if(Object.keys(o).length)items[c]=o});
   if(!Object.keys(items).length)return;
-  var id=movId("pedido",l),now=new Date().toISOString(),doc={tipo:"pedido",local:l,by:usuario(),at:now,fecha:hoy(),items:items};
+  var id=movId("pedido",l),now=new Date().toISOString(),doc={tipo:"pedido",local:l,by:usuario(),resp:RP.resp,at:now,fecha:hoy(),items:items};
   RP.sending=true;RP.warn=null;barRp();
-  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.draft[l]={};rpSaveDraft();S.ftab="pedidos";RP.open=id;render();toast(msg);abrirTxt(rpTexto({tipo:"pedido",at:now,items:items},"Pedido "+FZN[l]))};
+  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.draft[l]={};rpSaveDraft();var rsp=RP.resp;RP.resp="";S.ftab="pedidos";RP.open=id;render();toast(msg);abrirTxt(rpTexto({tipo:"pedido",at:now,resp:rsp,items:items},"Pedido "+FZN[l]))};
   write(function(){return DB.doc("movs/"+id).set(doc)}).then(function(ok){if(ok)fin("Pedido mandado.");else{done=true;RP.sending=false;barRp()}});
   setTimeout(function(){fin("Pedido guardado en el teléfono: se sube solo cuando vuelva la señal.")},2500)}
 
 /* --- lista de pedidos, envío y recepción --- */
-function rpTexto(m,titulo){var by=catBy(),out=["*"+titulo+"* – "+fechaCorta(m.at),""];
+function rpTexto(m,titulo){var by=catBy(),out=["*"+titulo+"* – "+hm(m.at)+" h"+(m.resp?" – "+m.resp:""),""];
   Object.keys(m.items).sort(function(a,b){return a-b}).forEach(function(c){var it=by[c]||{n:c},x=m.items[c],q=qty(x),ex=[];if(m.tipo==="pedido"){if(num(x.hay)!==null)ex.push("hay "+x.hay+" u en freezer");if(num(x.cam)!==null)ex.push(x.cam+" cj en cámara")}if(!q.u&&!q.cj&&!ex.length)return;out.push("• #"+c+" "+it.n+(ex.length?" ("+ex.join(", ")+")":"")+": *"+(q.u||q.cj?"pide "+txtQ(q,num(it.ub)):"no pide")+"*")});return out.join("\n")}
 function tablaRp(p,cols){var by=catBy(),codes=Object.keys(p.items).sort(function(a,b){return a-b});
   return '<div class="tbl"><table><thead><tr><th>Producto</th>'+cols.map(function(c){return '<th class="num">'+c[0]+'</th>'}).join("")+'</tr></thead><tbody>'+codes.map(function(c){var it=by[c]||{n:c};
@@ -765,7 +772,7 @@ function vRpPedidos(l){var ps=rpPedidos(l);
   return '<div class="head"><h2>Pedidos de '+FZN[l]+'</h2><p>'+ps.length+' pedidos · tocá uno para ver el detalle</p></div>'+ps.slice(0,40).map(function(p){var e=rpEstado(p),op=RP.open===p.id,pd=0;
     Object.keys(p.items).forEach(function(c){var q=qty(p.items[c]);if(q.u||q.cj)pd++});
     var dif=e.recibido&&e.enviado?difs(e.enviado.items,e.recibido.items):[];
-    var h='<section class="hist rpc est-'+e.est+'"><button type="button" data-rpopen="'+esc(p.id)+'" aria-expanded="'+op+'"><span class="d">'+fechaCorta(p.at)+'</span><span class="n">'+pd+' prod. · '+esc(p.by)+'</span><span class="tag '+(e.est==="recibido"?"ok":e.est==="anulado"?"out":"wait")+'">'+lbl[e.est]+(dif.length?" ⚠":"")+'</span></button>';
+    var h='<section class="hist rpc est-'+e.est+'"><button type="button" data-rpopen="'+esc(p.id)+'" aria-expanded="'+op+'"><span class="d">'+fechaCorta(p.at)+'</span><span class="n">'+pd+' prod. · '+esc(p.resp||p.by)+' · '+hm(p.at).slice(6)+'</span><span class="tag '+(e.est==="recibido"?"ok":e.est==="anulado"?"out":"wait")+'">'+lbl[e.est]+(dif.length?" ⚠":"")+'</span></button>';
     if(!op)return h+'</section>';
     h+='<div class="hbody">';
     if(dif.length)h+='<div class="notice">No coincide lo que salió con lo que llegó:<br>'+dif.map(esc).join("<br>")+'</div>';
@@ -775,7 +782,7 @@ function vRpPedidos(l){var ps=rpPedidos(l);
     if(e.enviado)cols.push([lbl.enviado,function(c){return txtQ(qty(e.enviado.items[c]))}]);
     if(e.recibido)cols.push(["Llegó",function(c){return txtQ(qty(e.recibido.items[c]))}]);
     h+=tablaRp(p,cols);
-    h+='<p class="meta">Pedido por '+esc(p.by)+' el '+hm(p.at)+(e.enviado?" · "+lbl.enviado.toLowerCase()+" por "+esc(e.enviado.by)+" el "+hm(e.enviado.at):"")+(e.recibido?" · recibido por "+esc(e.recibido.by)+" el "+hm(e.recibido.at):"")+(e.anulado?" · anulado por "+esc(e.anulado.by)+" el "+hm(e.anulado.at):"")+'</p>';
+    h+='<p class="meta">Pedido por '+quien(p)+' el '+hm(p.at)+' h'+(e.enviado?" · "+lbl.enviado.toLowerCase()+" por "+quien(e.enviado)+" el "+hm(e.enviado.at)+" h":"")+(e.recibido?" · recibido por "+quien(e.recibido)+" el "+hm(e.recibido.at)+" h":"")+(e.anulado?" · anulado por "+quien(e.anulado)+" el "+hm(e.anulado.at)+" h":"")+'</p>';
     if(RP.form&&RP.form.id===p.id)h+=vRpForm(p);
     else if(!e.anulado){h+='<div class="acts">';
       h+='<button type="button" class="btn" data-a="rp-wsp" data-id="'+esc(p.id)+'">WhatsApp</button>';
@@ -787,14 +794,14 @@ function vRpPedidos(l){var ps=rpPedidos(l);
 function vRpForm(p){var f=RP.form,by=catBy(),t=f.tipo==="enviado"?(p.local==="sanmartin"?"Lo que sale para San Martín":"Lo que se repuso"):"Lo que llegó";
   return '<div class="rpform"><h3>'+t+'</h3><p class="meta">Corregí lo que no coincida con lo pedido. Se guarda como un movimiento nuevo, el pedido no se toca.</p><ul>'+Object.keys(f.items).sort(function(a,b){return a-b}).map(function(c){var it=by[c]||{n:c},q=f.items[c];
     return '<li class="row" data-c="'+c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+c+'</span></span></div><div class="rpgrid"><div class="fld"><span>Unid.</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="u" type="text" inputmode="numeric" value="'+q.u+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div><div class="fld"><span>Cajas</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="cj" type="text" inputmode="numeric" value="'+q.cj+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div></div></li>'}).join("")+'</ul>'+
-  '<div class="acts"><button type="button" class="btn" data-a="rp-form-no">Cancelar</button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-form-ok"'+(RP.sending?" disabled":"")+'><span>Confirmar</span><i></i></button></div></div>'}
+  selResp()+'<div class="acts"><button type="button" class="btn" data-a="rp-form-no">Cancelar</button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-form-ok"'+(RP.sending?" disabled":"")+'><span>Confirmar</span><i></i></button></div></div>'}
 function rpGuardarForm(){var f=RP.form;if(!f||RP.sending)return;var p=movs.filter(function(m){return m.id===f.id})[0];if(!p)return;var items={};
   Object.keys(f.items).forEach(function(c){var q=f.items[c];if(q.u||q.cj)items[c]={u:q.u,cj:q.cj}});
   var id=movId(f.tipo,p.local);RP.sending=true;render();
-  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.form=null;render();toast(msg)};
-  write(function(){return DB.doc("movs/"+id).set({tipo:f.tipo,local:p.local,ref:p.id,by:usuario(),at:new Date().toISOString(),fecha:hoy(),items:items})}).then(function(ok){if(ok)fin(f.tipo==="recibido"?"Recepción guardada.":"Envío guardado.");else{done=true;RP.sending=false;render()}});
+  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.form=null;RP.resp="";render();toast(msg)};
+  write(function(){return DB.doc("movs/"+id).set({tipo:f.tipo,local:p.local,ref:p.id,by:usuario(),resp:RP.resp,at:new Date().toISOString(),fecha:hoy(),items:items})}).then(function(ok){if(ok)fin(f.tipo==="recibido"?"Recepción guardada.":"Envío guardado.");else{done=true;RP.sending=false;render()}});
   setTimeout(function(){fin("Guardado en el teléfono: se sube cuando vuelva la señal.")},2500)}
-function rpAnular(id){var p=movs.filter(function(m){return m.id===id})[0];if(!p)return;write(function(){return DB.doc("movs/"+movId("anulado",p.local)).set({tipo:"anulado",local:p.local,ref:id,by:usuario(),at:new Date().toISOString(),fecha:hoy(),items:{}})}).then(function(ok){if(ok)toast("Pedido anulado.")})}
+function rpAnular(id){var p=movs.filter(function(m){return m.id===id})[0];if(!p)return;write(function(){return DB.doc("movs/"+movId("anulado",p.local)).set({tipo:"anulado",local:p.local,ref:id,by:usuario(),resp:RP.resp,at:new Date().toISOString(),fecha:hoy(),items:{}})}).then(function(ok){if(ok)toast("Pedido anulado.")})}
 
 /* --- stock del freezer (último dato de cada producto) --- */
 function vRpStock(l){var ps=fzProd(l).filter(function(i){return fzMatch(i,S.fq)}),con=0,viejo=0,lim=new Date(Date.now()-21*864e5).toISOString();
@@ -819,7 +826,7 @@ function rpClick(e){var st=e.target.closest("[data-rs]");if(st){var inp=st.paren
   if(a==="fz-hist-ver"){S.ftab="historial";render();return true}
   if(a==="rp-borrar"||a==="rp-anular")return true;
   if(S.readOnly){toast("No se pueden guardar cambios desde este equipo.");return true}
-  if(a==="rp-mandar"){var w=rpAvisos(l);if(w.length){RP.warn=w;barRp();return true}rpMandar(l);return true}
+  if(a==="rp-mandar"){if(!RP.resp){toast("Elegí quién es el responsable del conteo.");return true}var w=rpAvisos(l);if(w.length){RP.warn=w;barRp();return true}rpMandar(l);return true}
   if(a==="rp-mandar-igual"){rpMandar(l);return true}
   if(a==="rp-corregir"){RP.warn=null;barRp();return true}
   var p=movs.filter(function(m){return m.id===el.dataset.id})[0];
@@ -827,7 +834,7 @@ function rpClick(e){var st=e.target.closest("[data-rs]");if(st){var inp=st.paren
   if(a==="rp-env"&&p){rpForm(p,"enviado");render();return true}
   if(a==="rp-rec"&&p){rpForm(p,"recibido");render();return true}
   if(a==="rp-form-no"){RP.form=null;render();return true}
-  if(a==="rp-form-ok"){rpGuardarForm();return true}
+  if(a==="rp-form-ok"){if(!RP.resp){toast("Elegí quién es el responsable.");return true}rpGuardarForm();return true}
   return true}
 function abrirTxt(txt){sheet.innerHTML='<div role="dialog" aria-label="Texto para WhatsApp"><h2>Para mandar por WhatsApp</h2><textarea id="wtxt" readonly></textarea><div class="acts"><button type="button" class="btn pri" data-a="copiar">Copiar texto</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Abrir WhatsApp</a><button type="button" class="btn" data-a="cerrar-sheet">Cerrar</button></div></div>';sheet.hidden=false;$("wtxt").value=txt}
 function rpInput(e){var inp=e.target;if(inp.tagName!=="INPUT")return false;var li=inp.closest("li.row");if(!li)return false;var c=+li.dataset.c;
@@ -883,6 +890,8 @@ function onClick(e){if(S.area!=="camara"&&S.area!=="total"&&rpClick(e))return;if
   if(a==="edit"){S.edit=S.edit===c?null:c;render();return}
   if(a==="edit-ok"){var nm=$("e-nom").value.trim().toUpperCase();if(!nm){toast("El nombre no puede quedar vacío.");return}
     var ec=S.edit,nx2=items().map(function(i){if(i.c!==ec)return i;var o={c:i.c,n:nm,r:$("e-rub").value,a:$("e-a").checked,sc:$("e-sc").checked},ub=dec($("e-ub").value),kg=dec($("e-kg").value);if(ub)o.ub=ub;if(i.tu)o.tu=i.tu;if(kg)o.kg=kg;return o});S.edit=null;guardarCat(nx2);return}}
+function onResp(e){if(!e.target.dataset||!e.target.dataset.resp)return;RP.resp=e.target.value;}
+document.addEventListener("change",onResp);window.addEventListener("empleados",function(){if(S.area==="carcano"||S.area==="sanmartin"){if(S.ftab==="pedido")barRp();else if(RP.form)render()}});
 view.addEventListener("click",onClick);bar.addEventListener("click",onClick);sheet.addEventListener("click",function(e){if(e.target===sheet)sheet.hidden=true;else onClick(e)});
 view.addEventListener("change",function(e){if(S.area!=="camara"&&rpInput(e))return;var inp=e.target;if(inp.tagName!=="INPUT")return;var li=inp.closest("li.row");if(li&&/^f\d/.test(inp.id)){var fc=+li.dataset.c;fzSet(S.area,fc,parse(inp.value));fzRerow(fc,true);fzRefresh();return}if(!li||!/^[sp]\d/.test(inp.id))return;
   var c=+li.dataset.c,v=parse(inp.value);if(inp.id.charAt(0)==="s")setStock(c,v);else setAjuste(c,v===null?0:v);rerow(c,true);refresh()});
@@ -902,7 +911,7 @@ function start(){
   var goFz=function(db){["carcano","sanmartin"].forEach(function(l){db.doc("config/fz_"+l).onSnapshot(function(s){var d=s.exists?s.data():null;fzCfg[l]=d&&Array.isArray(d.items)?{items:d.items}:{items:[]};if(S.area!=="camara")render()},function(){})});
     db.collection("fzconteos").onSnapshot(function(q){fzCont=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,local:x.local,fecha:x.fecha||"",estado:x.estado,stock:x.stock||{},ok:x.ok||{}}});
       fzCont.sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.id<b.id?-1:1)});fzSettle();setSync();if(S.area!=="camara")fzSoft()},function(){})};
-  var goMv=function(db){db.collection("movs").onSnapshot(function(q){movs=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,tipo:x.tipo,local:x.local,by:x.by||"",at:x.at||"",fecha:x.fecha||"",ref:x.ref||null,items:x.items||{}}});setSync();if(S.area==="total"||((S.area==="carcano"||S.area==="sanmartin")&&S.ftab!=="pedido"&&!RP.form))render()},function(){})};
+  var goMv=function(db){db.collection("movs").onSnapshot(function(q){movs=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,tipo:x.tipo,local:x.local,by:x.by||"",resp:x.resp||"",at:x.at||"",fecha:x.fecha||"",ref:x.ref||null,items:x.items||{}}});setSync();if(S.area==="total"||((S.area==="carcano"||S.area==="sanmartin")&&S.ftab!=="pedido"&&!RP.form))render()},function(){})};
   var goCg=function(db){db.collection("conteos_guardados").onSnapshot(function(q){guardados=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,fecha:x.fecha||"",at:x.at||"",pedido:x.pedido||"",stock:x.stock||{}}});guardados.sort(function(a,b){return a.at<b.at?1:-1});if(S.area==="camara"&&S.tab==="historial")render()},function(){})};
   var go0=go;go=function(db){if(DB)return;go0(db);goFz(db);goCg(db);goMv(db)};
   if(window.CAMDB)go(window.CAMDB);else window.addEventListener("cam-ready",function(){go(window.CAMDB)});
