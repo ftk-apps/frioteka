@@ -760,6 +760,11 @@ function rpMandar(l){var items={},by=catBy();Object.keys(RP.draft[l]).forEach(fu
 /* --- lista de pedidos, envío y recepción --- */
 function rpTexto(m,titulo){var by=catBy(),out=["*"+titulo+"* – "+hm(m.at)+" h"+(m.resp?" – "+m.resp:""),""];
   Object.keys(m.items).sort(function(a,b){return a-b}).forEach(function(c){var it=by[c]||{n:c},x=m.items[c],q=qty(x),ex=[];if(m.tipo==="pedido"){if(num(x.hay)!==null)ex.push("hay "+x.hay+" u en freezer");if(num(x.cam)!==null)ex.push(x.cam+" cj en cámara")}if(!q.u&&!q.cj&&!ex.length)return;out.push("• #"+c+" "+it.n+(ex.length?" ("+ex.join(", ")+")":"")+": *"+(q.u||q.cj?"pide "+txtQ(q,num(it.ub)):"no pide")+"*")});return out.join("\n")}
+function txtEntrega(p,m){var by=catBy(),l=p.local,out=["*"+(l==="sanmartin"?"Entregado Cárcano → San Martín":"Repuesto en Cárcano")+"* – "+hm(m.at)+" h"+(m.resp?" – "+m.resp:""),"Pedido del "+hm(p.at)+" h"+(p.resp?" ("+p.resp+")":""),""],falta=[];
+  Object.keys(p.items).concat(Object.keys(m.items)).filter(function(c,i,a){return a.indexOf(c)===i}).sort(function(a,b){return a-b}).forEach(function(c){var it=by[c]||{n:c},q=qty(m.items[c]),pq=qty(p.items[c]);
+    if(q.u||q.cj)out.push("• #"+c+" "+it.n+": *"+txtQ(q,num(it.ub))+"*"+((pq.u!==q.u||pq.cj!==q.cj)&&(pq.u||pq.cj)?" (pidió "+txtQ(pq)+")":""));
+    else if(pq.u||pq.cj)falta.push("#"+c+" "+it.n)});
+  if(falta.length)out.push("","No había: "+falta.join(", "));return out.join("\n")}
 function tablaRp(p,cols){var by=catBy(),codes=Object.keys(p.items).sort(function(a,b){return a-b});
   return '<div class="tbl"><table><thead><tr><th>Producto</th>'+cols.map(function(c){return '<th class="num">'+c[0]+'</th>'}).join("")+'</tr></thead><tbody>'+codes.map(function(c){var it=by[c]||{n:c};
     return '<tr><td><small>#'+c+'</small><br>'+esc(it.n)+'</td>'+cols.map(function(col){return '<td class="num">'+col[1](c,it)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
@@ -792,14 +797,14 @@ function vRpPedidos(l){var ps=rpPedidos(l);
       h+='</div>'}
     return h+'</div></section>'}).join("")}
 function vRpForm(p){var f=RP.form,by=catBy(),t=f.tipo==="enviado"?(p.local==="sanmartin"?"Lo que sale para San Martín":"Lo que se repuso"):"Lo que llegó";
-  return '<div class="rpform"><h3>'+t+'</h3><p class="meta">Corregí lo que no coincida con lo pedido. Se guarda como un movimiento nuevo, el pedido no se toca.</p><ul>'+Object.keys(f.items).sort(function(a,b){return a-b}).map(function(c){var it=by[c]||{n:c},q=f.items[c];
+  return '<div class="rpform"><h3>'+t+'</h3><p class="meta">Viene cargado con lo pedido: cambiá lo que no haya o no alcance (poné 0 si no hay). Al confirmar se arma el WhatsApp con lo que de verdad sale. El pedido original no se toca.</p><ul>'+Object.keys(f.items).sort(function(a,b){return a-b}).map(function(c){var it=by[c]||{n:c},q=f.items[c];
     return '<li class="row" data-c="'+c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+c+'</span></span></div><div class="rpgrid"><div class="fld"><span>Unid.</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="u" type="text" inputmode="numeric" value="'+q.u+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div><div class="fld"><span>Cajas</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="cj" type="text" inputmode="numeric" value="'+q.cj+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div></div></li>'}).join("")+'</ul>'+
   selResp()+'<div class="acts"><button type="button" class="btn" data-a="rp-form-no">Cancelar</button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-form-ok"'+(RP.sending?" disabled":"")+'><span>Confirmar</span><i></i></button></div></div>'}
 function rpGuardarForm(){var f=RP.form;if(!f||RP.sending)return;var p=movs.filter(function(m){return m.id===f.id})[0];if(!p)return;var items={};
   Object.keys(f.items).forEach(function(c){var q=f.items[c];if(q.u||q.cj)items[c]={u:q.u,cj:q.cj}});
-  var id=movId(f.tipo,p.local);RP.sending=true;render();
-  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.form=null;RP.resp="";render();toast(msg)};
-  write(function(){return DB.doc("movs/"+id).set({tipo:f.tipo,local:p.local,ref:p.id,by:usuario(),resp:RP.resp,at:new Date().toISOString(),fecha:hoy(),items:items})}).then(function(ok){if(ok)fin(f.tipo==="recibido"?"Recepción guardada.":"Envío guardado.");else{done=true;RP.sending=false;render()}});
+  var id=movId(f.tipo,p.local),now=new Date().toISOString(),rsp=RP.resp;RP.sending=true;render();
+  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.form=null;RP.resp="";render();toast(msg);if(f.tipo==="enviado")abrirTxt(txtEntrega(p,{at:now,resp:rsp,items:items}))};
+  write(function(){return DB.doc("movs/"+id).set({tipo:f.tipo,local:p.local,ref:p.id,by:usuario(),resp:rsp,at:now,fecha:hoy(),items:items})}).then(function(ok){if(ok)fin(f.tipo==="recibido"?"Recepción guardada.":"Envío guardado.");else{done=true;RP.sending=false;render()}});
   setTimeout(function(){fin("Guardado en el teléfono: se sube cuando vuelva la señal.")},2500)}
 function rpAnular(id){var p=movs.filter(function(m){return m.id===id})[0];if(!p)return;write(function(){return DB.doc("movs/"+movId("anulado",p.local)).set({tipo:"anulado",local:p.local,ref:id,by:usuario(),resp:RP.resp,at:new Date().toISOString(),fecha:hoy(),items:{}})}).then(function(ok){if(ok)toast("Pedido anulado.")})}
 
@@ -830,7 +835,7 @@ function rpClick(e){var st=e.target.closest("[data-rs]");if(st){var inp=st.paren
   if(a==="rp-mandar-igual"){rpMandar(l);return true}
   if(a==="rp-corregir"){RP.warn=null;barRp();return true}
   var p=movs.filter(function(m){return m.id===el.dataset.id})[0];
-  if(a==="rp-wsp"&&p){var e2=rpEstado(p),src=e2.enviado||p;abrirTxt(rpTexto(src,(e2.enviado?(l==="sanmartin"?"Traslado Cárcano → San Martín":"Reposición Cárcano"):"Pedido "+FZN[l])));return true}
+  if(a==="rp-wsp"&&p){var e2=rpEstado(p);abrirTxt(e2.enviado?txtEntrega(p,e2.enviado):rpTexto(p,"Pedido "+FZN[l]));return true}
   if(a==="rp-env"&&p){rpForm(p,"enviado");render();return true}
   if(a==="rp-rec"&&p){rpForm(p,"recibido");render();return true}
   if(a==="rp-form-no"){RP.form=null;render();return true}
