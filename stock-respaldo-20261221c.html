@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1565C0">
+<title>Stock FRIOTEKA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: barra fija arriba con pestañas, lista larga de una columna con controles grandes para cargar parado en la cámara, barra de acción abajo. */
+:root{
+  --bg:#EDF2F5; --surface:#FFFFFF; --sunk:#E1E9EE; --line:#CBD7DF;
+  --ink:#0F2230; --muted:#566B7A; --accent:#0A6C9E; --on-accent:#FFFFFF;
+  --ok:#1C7C54; --ok-bg:#DDF1E7; --warn:#B4480B; --warn-bg:#FCE7D8; --wait:#7A6A1E; --wait-bg:#F5EFCB;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0B151C; --surface:#13212B; --sunk:#0F1B24; --line:#27394A;
+  --ink:#E6EEF3; --muted:#93A8B6; --accent:#4FB3E3; --on-accent:#06202E;
+  --ok:#5FCB98; --ok-bg:#12382A; --warn:#F39A63; --warn-bg:#40200E; --wait:#DCCB6C; --wait-bg:#37320F;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0B151C; --surface:#13212B; --sunk:#0F1B24; --line:#27394A;
+  --ink:#E6EEF3; --muted:#93A8B6; --accent:#4FB3E3; --on-accent:#06202E;
+  --ok:#5FCB98; --ok-bg:#12382A; --warn:#F39A63; --warn-bg:#40200E; --wait:#DCCB6C; --wait-bg:#37320F;
+  color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.35;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:16px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-direction:column;gap:8px;padding-block:10px 0}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.02em;text-transform:uppercase;margin:0}
+h1 span{color:var(--accent)}
+.sync{font-size:13px;color:var(--muted);white-space:nowrap}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--sunk);border-radius:10px;padding:4px}
+.areas button{min-width:0;border:0;border-radius:7px;background:none;padding:8px 2px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.areas button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tabs[hidden]{display:none}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.src div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.src b{font-family:var(--display);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.src span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.src small{font-size:12px;color:var(--muted)}
+.qty{font-variant-numeric:tabular-nums}
+.qty b{color:var(--ink)}
+.tag.sum{background:var(--accent);color:var(--on-accent);font-size:13px;padding:2px 8px}
+.ttbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.ttbl table{font-size:14px;min-width:340px}
+.ttbl th,.ttbl td{padding:7px 5px;vertical-align:top}
+.ttbl th{font-size:11px;letter-spacing:.02em;white-space:nowrap}
+.ttbl td:first-child,.ttbl th:first-child{padding-left:10px;width:46%}
+.ttbl td:last-child,.ttbl th:last-child{padding-right:10px}
+.ttbl th small{display:block;font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:none}
+.ttbl td.num{font-family:var(--display);font-weight:600;font-size:17px;white-space:nowrap}
+.ttbl .tn{display:block;font-weight:500;overflow-wrap:anywhere}
+.ttbl .tc{display:block;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ttbl .tsum{background:var(--sunk)}
+.ttbl .tsum b{color:var(--accent)}
+.ttbl .cu{display:block;font-family:var(--body);font-size:12px;font-weight:500;color:var(--muted);border-top:1px solid var(--line);margin-top:3px;padding-top:2px}
+.ttbl .nil{color:var(--muted);font-weight:400}
+.ttbl tr.ftot td{border-top:2px solid var(--line);font-weight:700}
+tr.sec td{background:var(--bg);padding-left:8px}
+.addrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tabs{display:flex;gap:4px}
+.tabs button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+main{padding-block:14px 150px;display:flex;flex-direction:column;gap:14px}
+.notice{background:var(--wait-bg);color:var(--wait);border-radius:8px;padding:10px 12px;font-size:14px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.head h2{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.head p{margin:0;color:var(--muted);font-size:14px}
+.prog{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools input[type=search]{flex:1;min-width:160px;height:44px;padding:0 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font-size:14px;white-space:nowrap;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{color:inherit;opacity:.7;font-variant-numeric:tabular-nums}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp h3{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.link{background:none;border:0;color:var(--accent);font-size:14px;padding:6px 0;font-family:var(--body);text-transform:none;letter-spacing:0;text-decoration:underline}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{background:var(--surface);display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px}
+.row.done{background:var(--sunk)}
+.tick{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-size:22px;font-weight:700;line-height:1}
+.tick.ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.tick.pend{background:var(--wait-bg);border-color:var(--wait);color:var(--wait)}
+@media (max-width:460px){.tick{width:40px;height:40px;font-size:20px}}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nm{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.tag{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+.tag.out{background:var(--warn-bg);color:var(--warn)} .tag.wait{background:var(--wait-bg);color:var(--wait)} .tag.ok{background:var(--ok-bg);color:var(--ok)}
+.step{flex:none;display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1;font-weight:500}
+.step button:active{background:var(--line)}
+.step input{width:54px;height:44px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-family:var(--display);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;padding:0}
+.step input::placeholder{color:var(--muted);font-weight:600}
+.row.zero .step input{color:var(--muted)}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.danger{color:var(--warn)}
+.btn:disabled{opacity:.5;cursor:default}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:22px 16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.empty p{margin:0;color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.tot{flex:1;min-width:130px;display:flex;flex-direction:column}
+.tot b{font-family:var(--display);font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.tot span{font-size:13px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.confirm{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--wait-bg);color:var(--wait);border-radius:8px;padding:8px 10px;font-size:14px}
+.confirm span{flex:1;min-width:160px}
+.hist{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.hist>button{width:100%;background:none;border:0;text-align:left;padding:12px;display:grid;grid-template-columns:auto minmax(30px,1fr) auto;gap:4px 12px;align-items:center}
+.hist .d{font-family:var(--display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.hist .n{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);text-align:right}
+.hist .n b{color:var(--ink);font-size:16px}
+.hbar{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden;min-width:0}
+.hbar i{display:block;height:100%;background:var(--accent)}
+.hbody{border-top:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;padding-right:0;padding-left:8px}
+tr.sec td{font-family:var(--display);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+.form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.form input[type=text],.form select{height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:0}
+.form .grow{flex:1 1 100%;min-width:0}
+.form select{max-width:100%;flex:1 1 180px}
+.form label{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px}
+.form label input[type=text]{min-width:0}
+.form input[type=checkbox]{width:20px;height:20px}
+.row.off .nm{color:var(--muted);text-decoration:line-through}
+.row>button.info{background:none;border:0;text-align:left;padding:4px 0}
+.edit{background:var(--sunk);padding:10px 12px}
+.sheet{position:fixed;inset:0;z-index:9;background:rgba(8,18,26,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--surface);width:100%;max-width:760px;max-height:88%;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.sheet h2{font-family:var(--display);font-size:22px;text-transform:uppercase;margin:0}
+.sheet textarea{flex:1;min-height:220px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px;font-size:14px;resize:none}
+.sheet a{color:var(--accent)}
+.tag.ideal{background:var(--accent);color:var(--on-accent);font-size:13px;padding:2px 8px}
+.tag.up{background:var(--ok-bg);color:var(--ok)} .tag.down{background:var(--warn-bg);color:var(--warn)} .tag.eq{background:var(--sunk);color:var(--muted)}
+.spark{flex:none;width:92px;height:34px;color:var(--accent)}
+.spark .ar{fill:currentColor;opacity:.14} .spark .ln{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round} .spark .pt{fill:currentColor} .spark .gl{stroke:var(--line);stroke-width:1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.trow{display:grid;grid-template-columns:52px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
+.trow b{font-family:var(--display);font-size:17px} .trow span:last-child{text-align:right;color:var(--muted)}
+.gtot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:9px 12px;background:var(--sunk);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gtot b{color:var(--ink);font-family:var(--display);font-size:17px}
+.grp ul:has(+ .gtot){border-radius:10px 10px 0 0}
+.gmsg{border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600}
+.gmsg.ok{background:var(--ok-bg);color:var(--ok)} .gmsg.bad{background:var(--warn-bg);color:var(--warn)} .gmsg.wait{background:var(--wait-bg);color:var(--wait)}
+.pendbar{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--warn);padding:10px 16px;font-size:14px;font-weight:600;text-align:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:10;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;max-width:90%}
+@media (max-width:460px){ .areas button{font-size:14px;letter-spacing:0} .src{gap:6px} .src b{font-size:20px}  .step button{width:40px} .step input{width:48px} .tabs{gap:0} .tabs button{font-size:15px;letter-spacing:0;padding-inline:0} }
+/* ===== Estética nueva FRIOTEKA (BASE_DE_APPS) ===== */
+:root{--bg:#F4F2EF;--surface:#FFFFFF;--sunk:#ECE8E3;--line:#E0DBD4;--ink:#22201D;--muted:#6E6860;--accent:#1565C0;--on-accent:#FFFFFF;
+  --display:"Fredoka One","Fredoka",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{font-family:var(--body)}
+.top{background:var(--accent);color:#fff;border:0;border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(21,101,192,.25)}
+.top .wrap{padding-block:12px 10px}
+h1{font-family:var(--display);font-weight:400;text-transform:none;letter-spacing:.01em;font-size:26px;color:#fff}
+h1 span{color:#CFE3FA}
+.sync{color:#DCEBFC}
+.areas{background:rgba(255,255,255,.16);border-radius:999px;padding:4px}
+.areas button{border-radius:999px;color:#fff;font-family:var(--body);font-weight:800;text-transform:none;font-size:15px;letter-spacing:0}
+.areas button[aria-pressed="true"]{background:#fff;color:var(--accent)}
+.tabs{gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-family:var(--body);font-weight:700;text-transform:none;letter-spacing:0;font-size:15px;padding:8px 12px}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--accent);border:0}
+.head h2{font-family:var(--display);font-weight:400;text-transform:none}
+.row,.hist,.empty,.ttbl,.src div,.tbl{border-radius:16px}
+.btn{border-radius:14px;min-height:48px;font-weight:800}
+.chip{border-radius:999px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{border-radius:20px 20px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.08);border:0}
+.pendbar{color:var(--ink)}
+/* ===== Pedido de reposición ===== */
+.row.rp{flex-wrap:wrap}
+.row.rp .info{flex:1 1 100%}
+.rpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%}
+.mini{display:flex;align-items:center;gap:4px}
+.mini button{flex:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--sunk);font-size:24px;font-weight:800;color:var(--accent);padding:0}
+.mini button:active{background:var(--accent);color:#fff}
+.mini input{flex:1;min-width:0}
+.rpgrid .fld{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
+.rpgrid .fld small{font-weight:600;margin-left:3px}
+.rpgrid input{height:46px;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-family:var(--display);font-size:22px;padding:0;width:100%}
+.rpgrid input:focus{border-color:var(--accent);outline:none}
+.row.rp.done{background:#EAF2FB}
+.resp{display:flex;align-items:center;gap:8px;flex-basis:100%;font-weight:800;font-size:14px}
+.resp select{flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-weight:700;padding:0 10px}
+.big{font-family:var(--display);font-size:24px;font-weight:400;min-width:48px;text-align:right}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.warnbox{background:var(--warn-bg);color:var(--warn)}
+.rpform{border-top:1px solid var(--line);padding-top:10px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.rpform h3{margin:0;font-family:var(--display);font-weight:400;font-size:19px}
+.rpform ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rpform .row{flex-wrap:wrap;border:1px solid var(--line)}
+.rpc>button .tag{justify-self:end}
+.est-anulado{opacity:.6}
+/* mantener apretado para confirmar */
+.btn.hold{position:relative;overflow:hidden;font-size:14px}
+.btn.hold::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(180,72,11,.22)}
+.btn.hold.holding::after{width:100%;transition:width 1.2s linear}
+/* botón de enviar con barra de progreso */
+.btn.send{position:relative;overflow:hidden}
+.btn.send i{position:absolute;left:0;bottom:0;height:4px;width:0;background:rgba(255,255,255,.85)}
+.btn.send.busy i{animation:prog 2.4s ease-out forwards}
+@keyframes prog{from{width:0}to{width:92%}}
+/* esqueleto mientras carga */
+.skel{display:flex;flex-direction:column;gap:10px;padding-top:14px}
+.skel i{display:block;height:64px;border-radius:16px;background:linear-gradient(90deg,#ECE8E3 25%,#F7F5F2 50%,#ECE8E3 75%);background-size:200% 100%;animation:sk 1.3s infinite}
+.skel i:first-child{height:34px;width:60%}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel i,.btn.send.busy i{animation:none}.btn.hold.holding::after{transition:none}}
+</style>
+</head>
+<body>
+<script>
+/* Datos pasados desde la versión anterior (Claude). Se usan una sola vez, si la base está vacía. */
+window.CAM_SEED={"cam_config/catalogo":{"items":[{"a":true,"c":3001,"kg":9.6,"n":"PAQ. ACELGA X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":16},{"a":true,"c":3002,"kg":12,"n":"PAQ ARANDANOS X 400 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":30},{"a":true,"c":3003,"kg":12,"n":"PAQ. ARVEJA X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3004,"kg":12,"n":"PAQ. CALABAZA EN CUBOS X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3005,"kg":8,"n":"PAQ. CHAMPIGNONES X 400 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3006,"kg":10.8,"n":"PAQ. CHAUCHAS TROZADAS X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":18},{"a":true,"c":3007,"kg":8.4,"n":"PAQ. ESPINACA X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":14},{"a":true,"c":3008,"kg":12,"n":"PAQ. FRUTILLAS X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3009,"kg":12,"n":"PAQ. MIX FRUTOS ROJOS X 400 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":30},{"a":true,"c":3010,"kg":12,"n":"PAQ. ENSALADA JARDINERA X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3011,"kg":12,"n":"PAQ. ENSALADA PRIMAVERA X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3012,"kg":10.8,"n":"PAQ. RELLENO TARTA DE VERDURA X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":18},{"a":true,"c":3013,"kg":12,"n":"PAQ. RELLENO TARTA DE ZAPALLITOS X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3014,"kg":12,"n":"PAQ. MIX SALSA DE TOMATE X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3015,"kg":12,"n":"PAQ. MIX VEGETALES PARA SOPA X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3017,"kg":12,"n":"PAQ. PIMIENTO CUBO CONGELADO X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3018,"kg":12,"n":"PAQ. ZANAHORIA CUBOS X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3020,"kg":12,"n":"PAQ. MIX WOK DE VEGETALES X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3021,"kg":12,"n":"PAQ. CHOCLO EN GRANOS X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3022,"kg":12,"n":"PAQ. CEBOLLA EN CUBOS X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3023,"kg":12,"n":"PAQ.MIX PARA TACOS X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3024,"kg":7.2,"n":"PAQ. BROCOLI CONGELADO X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":12},{"a":true,"c":3025,"kg":10.4,"n":"PAQ. MANGO EN CUBOS x 400 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":26},{"a":true,"c":3026,"kg":12,"n":"PAQ. MIX ARROZ CON VEGETALES X 600 GR","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3033,"kg":10,"n":"PULPA DE PALTA BIOMAC X 500 G","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3034,"kg":10,"n":"PALTA EN MITADES BIOMAC","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3038,"kg":10.8,"n":"PIMIENTO TRICOLOR JULIANA X 600 G","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":18},{"a":true,"c":3064,"kg":10,"n":"MORA BIOMAC X 500 G","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3065,"kg":10,"n":"DURAZNO EN REBANADAS BIOMAC X 500 G","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3066,"kg":10,"n":"ANANÁ BIOMAC X 500 G","r":"FRUTAS / VERDURAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3705,"kg":13.5,"n":"6 MILANESA DE SOJA CLASICA X 450 GR (MARRON)","r":"SALUDABLE","sc":true,"tu":"U","ub":30},{"a":true,"c":3706,"kg":12.75,"n":"PAQ. MEDALLON SOJA C/ESPINACA X 6 375 GR","r":"SALUDABLE","sc":true,"tu":"U","ub":34},{"a":true,"c":3707,"kg":12.95,"n":"PAQ. MEDALLON SOJA C/CAPRESE X 4 350 GR","r":"SALUDABLE","sc":true,"tu":"U","ub":37},{"a":true,"c":2610,"n":"PREPIZZA DE ARROZ Y ESPINACA X 2","r":"SALUDABLE","sc":true,"tu":"U","ub":20},{"a":true,"c":2611,"n":"PREPIZZA DE ARROZ Y TOMATE X 2","r":"SALUDABLE","sc":true,"tu":"U","ub":20},{"a":true,"c":1802,"kg":9.12,"n":"NATUFANS ACELGA Y ARROZ YAMANI REB X 380 GR","r":"SALUDABLE","sc":true,"tu":"U","ub":24},{"a":true,"c":1805,"kg":8.16,"n":"NATUFANS CALAB. ZANAH. Y CHOCLO (S/R) X 340 GR","r":"SALUDABLE","sc":true,"tu":"U","ub":24},{"a":true,"c":1806,"kg":8.16,"n":"NATUFANS S/R ACELGA Y ARROZ YAMANI X 340 GR","r":"SALUDABLE","sc":true,"tu":"U","ub":24},{"a":true,"c":1807,"kg":8.16,"n":"NATUFANS MED. ESPINACA S/R X 340 GR","r":"SALUDABLE","sc":true,"tu":"U","ub":24},{"a":true,"c":1808,"kg":8.16,"n":"NATUFANS MEDALLONES DE LENTEJA X 340 GR","r":"SALUDABLE","sc":true,"tu":"U","ub":24},{"a":true,"c":1809,"kg":5.18,"n":"PIZZA DE ARROZ RUCULA NATUFANS X 370 G","r":"SALUDABLE","sc":true,"tu":"U","ub":14},{"a":true,"c":1810,"kg":5.04,"n":"PIZZA DE ARROZ MUZZARELLA NATUFANS X 370 G","r":"SALUDABLE","sc":true,"tu":"U","ub":14},{"a":true,"c":1811,"kg":5.46,"n":"PIZZA DE ARROZ JAMÓN NATUFANS X 370 G","r":"SALUDABLE","sc":true,"tu":"U","ub":14},{"a":true,"c":1812,"kg":5.6,"n":"PIZZA DE ARROZ CAPRESSE NATUFANS X 370 G","r":"SALUDABLE","sc":true,"tu":"U","ub":14},{"a":true,"c":1813,"n":"EMPANADAS XL JYQ X 3U S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1814,"n":"EMPANADAS XL CARNE X 3U S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1815,"n":"FETUCCINI DE ESPINACA S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1816,"n":"FETUCCINI AL HUEVO S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1817,"n":"ÑOQUIS DE PAPA S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1818,"n":"RAVIOLES DE RICOTA Y MOZZARELLA S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1819,"n":"RAVIOLES DE JYQ S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1820,"n":"BASTONCITO DE MOZZARELLA S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":16},{"a":true,"c":1821,"n":"SORRENTINO DE QUESO AZUL S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1822,"n":"SORRENTINO DE CALABAZA Y QUESO S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1823,"n":"TARTA INDIVIDUAL ESPINACA S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":16},{"a":true,"c":1824,"n":"TARTA INDIVIDUAL DE JYQ S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":16},{"a":true,"c":1828,"n":"SORRENTINO DE JYQ S/GLUTEN","r":"SALUDABLE","sc":true,"tu":"U","ub":12},{"a":true,"c":1829,"kg":11.04,"n":"PANCITOS INTEGRALES HORNEADOS 12u 460GR","r":"SALUDABLE","sc":true,"tu":"U","ub":24},{"a":true,"c":1831,"n":"EMPANADAS DE ESPINACA S/GLUTEN","r":"SALUDABLE","sc":true},{"a":true,"c":1702,"kg":10,"n":"FILET DE TARARIRA","r":"PESCADOS / MARISCOS","sc":true,"tu":"K","ub":10},{"a":true,"c":1703,"kg":10,"n":"FILET DE SABALO","r":"PESCADOS / MARISCOS","sc":true,"tu":"K","ub":10},{"a":true,"c":1704,"kg":10,"n":"TARARIRA DESPINADA","r":"PESCADOS / MARISCOS","sc":true,"tu":"K","ub":10},{"a":true,"c":1714,"kg":15,"n":"MEDIO PACU DESPINADO (C/COSTILLA)","r":"PESCADOS / MARISCOS","sc":true,"tu":"K","ub":15},{"a":true,"c":1724,"kg":15,"n":"BOGA DESPINADA","r":"PESCADOS / MARISCOS","sc":true,"tu":"K","ub":15},{"a":true,"c":1725,"kg":15,"n":"SABALO DESPINADO","r":"PESCADOS / MARISCOS","sc":true,"tu":"K","ub":15},{"a":true,"c":1728,"kg":15,"n":"FILET DE PACU DESPINADO SIN COSTILLA","r":"PESCADOS / MARISCOS","sc":true,"tu":"K","ub":15},{"a":true,"c":1729,"kg":10,"n":"CAZUELA DE MARISCO X 500 G","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":20},{"a":true,"c":3513,"kg":8,"n":"MEDALLON DE MERLUZA X 400 G","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":20},{"a":true,"c":3514,"kg":8,"n":"MEDALLON DE MERLUZA C/ESPINACA X 400 G","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":20},{"a":true,"c":3515,"kg":7.5,"n":"RABAS X 300 GR","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":25},{"a":true,"c":3516,"kg":8,"n":"PAELLA X 400 G","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":20},{"a":true,"c":3521,"kg":4,"n":"PAQ. ANILLAS DE CALAMAR X 400 G","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":10},{"a":true,"c":1719,"kg":5,"n":"LANGOSTINO PELADO X 250 GR","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":20},{"a":true,"c":1720,"kg":5,"n":"CAMARON X 250 GR","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":20},{"a":true,"c":1721,"kg":5,"n":"MEJILLON X 250 GR","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":20},{"a":true,"c":3550,"kg":8.16,"n":"MEDALLON DE BOGA X 4 340 GR","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":24},{"a":true,"c":3555,"kg":8,"n":"FILET DE MERLUZA X 1 KG DOÑA FRANCISCA","r":"PESCADOS / MARISCOS","sc":true,"tu":"U","ub":8},{"a":true,"c":3410,"kg":10,"n":"RAVIOLES RICOTA X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3411,"kg":10,"n":"RAVIOLES VERDURA X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3412,"kg":10,"n":"RAVIOLON 4 QUESOS X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3413,"kg":10,"n":"RAVIOLON VERDURA X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3414,"kg":10,"n":"RAVIOLES DE POLLO X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3417,"kg":10,"n":"ÑOQUIS X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3418,"kg":8,"n":"FIDEOS X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":16},{"a":true,"c":3419,"kg":10,"n":"ÑOQUIS TRICOLOR X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3424,"kg":8,"n":"FIDEOS MORRON X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":16},{"a":true,"c":3423,"kg":8,"n":"FIDEOS ESPINACA X 500 GR","r":"PASTAS","sc":true,"tu":"U","ub":16},{"a":true,"c":3040,"kg":9.6,"n":"MC CAIN HORNEABLES NOISETTE CLASICAS X 600 G","r":"PAPAS","sc":true,"tu":"U","ub":16},{"a":true,"c":3058,"kg":12,"n":"PAPAS HORNEABLES NOISETTE MC CAIN X 1,2 K","r":"PAPAS","sc":true,"tu":"U","ub":10},{"a":true,"c":3041,"kg":9.8,"n":"PAQ. PAPA SMILE MC CAIN X 700 GR","r":"PAPAS","sc":true,"tu":"U","ub":14},{"a":true,"c":3054,"kg":12.5,"n":"PAQ. PAPAS BASTON LW 7 MM X 2,5 KG","r":"PAPAS","sc":true,"tu":"U","ub":5},{"a":true,"c":3044,"kg":15,"n":"PAQ. PAPAS BASTON 9 MM LW X 2,5 KG","r":"PAPAS","sc":true,"tu":"U","ub":6},{"a":true,"c":3046,"kg":15,"n":"PAQ. PAPA RESTAURANT 12X12 X2.5KG","r":"PAPAS","sc":true,"tu":"U","ub":6},{"a":true,"c":3049,"kg":11.2,"n":"PAPAS MC CAIN AIR FRYER FINITAS X 700 G","r":"PAPAS","sc":true,"tu":"U","ub":16},{"a":true,"c":3052,"kg":8,"n":"MC CAIN CLASICAS CORTE TRADICIONAL X 400 G","r":"PAPAS","sc":true,"tu":"U","ub":20},{"a":true,"c":3053,"kg":11.2,"n":"MC CAIN CLASICAS CORTE TRADICIONAL X 700 G","r":"PAPAS","sc":true,"tu":"U","ub":16},{"a":true,"c":3059,"kg":10,"n":"PAQ PAPAS ZIGGY FRIES X2.5KG","r":"PAPAS","sc":true,"tu":"U","ub":4},{"a":true,"c":3067,"kg":8.4,"n":"PAPAS MCCAIN GOLAZO X 700 G","r":"PAPAS","sc":true,"tu":"U","ub":12},{"a":true,"c":1557,"kg":14,"n":"PAPAS BASTON COOL MIND","r":"PAPAS","sc":true,"tu":"U","ub":7},{"a":true,"c":3525,"kg":10,"n":"PAPAS NOISETTE MYDIBEL X 2,5 K","r":"PAPAS","sc":true,"tu":"U","ub":4},{"a":true,"c":3820,"kg":7.2,"n":"12 MEDIALUNAS SALADAS X 600 G","r":"PANIFICADOS","sc":true,"tu":"U","ub":12},{"a":true,"c":3821,"n":"CROISSANT AGRIDULCE X 12 U","r":"PANIFICADOS","sc":true,"tu":"U","ub":15},{"a":true,"c":3822,"kg":4,"n":"PAQ.BIZCOCHOS SALADOS X 500 G","r":"PANIFICADOS","sc":true,"tu":"U","ub":8},{"a":true,"c":2713,"n":"PAN HAMBURGUESA CONGELADO X 6 UNI","r":"PANIFICADOS","sc":true,"tu":"U","ub":20},{"a":true,"c":3826,"kg":5,"n":"PAQ. CHIPA X 500 G","r":"PANIFICADOS","sc":true,"tu":"U","ub":10},{"a":true,"c":3827,"kg":4,"n":"PAQ. BIZCOCHO CON QUESO X 500 G","r":"PANIFICADOS","sc":true,"tu":"U","ub":8},{"a":true,"c":1512,"kg":4.56,"n":"PATITA DE CARNE X 380 GR","r":"MILANESAS Y REBOZADOS","sc":true,"tu":"U","ub":12},{"a":true,"c":3605,"kg":4.8,"n":"MILANESA DE POLLO X 800 GR","r":"MILANESAS Y REBOZADOS","sc":true,"tu":"U","ub":6},{"a":true,"c":1154,"kg":10,"n":"PECHUGUITAS REBOZADAS X 1 KG","r":"MILANESAS Y REBOZADOS","sc":true,"tu":"U","ub":10},{"a":true,"c":3620,"kg":10.5,"n":"MILANESA DE CARNE X 750 GR","r":"MILANESAS Y REBOZADOS","sc":true,"tu":"U","ub":14},{"a":true,"c":3522,"kg":9,"n":"PAQ. MILANESA DE MERLUZA X 500 GR","r":"MILANESAS Y REBOZADOS","sc":true,"tu":"U","ub":18},{"a":true,"c":3621,"kg":10.5,"n":"PAQ. MILANESA DE CERDO X 750 GR","r":"MILANESAS Y REBOZADOS","sc":true,"tu":"U","ub":14},{"a":true,"c":3314,"kg":3,"n":"POTE HELADO SAPE LIMON 500GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3315,"kg":3,"n":"POTE HELADO SAPE FRUTILLA GRANIZADO 500GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3316,"kg":3,"n":"POTE HELADO SAPE CHOCOLATE Y DDL GRANIZADO 500GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3319,"kg":3,"n":"POTE HELADO SAPE 3 CHOCOLATES X 500GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3320,"kg":3,"n":"POTE HELADO SAPE SUPER DDL X 500GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3377,"kg":1.8,"n":"POTE LMTVDA S. FLAN X 300 GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3378,"kg":1.8,"n":"POTE LMTVDA DULCE DE LECHE X 300 GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3379,"kg":1.8,"n":"POTE LMTVDA ALPINO X 300 GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3391,"n":"HELADO QUEEN AM FR DL FLA","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":1},{"a":true,"c":3392,"n":"HELADO QUEEN CH DL BA GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":1},{"a":true,"c":3393,"n":"HELADO ACAPULCO X 3 LITRO 4 GUSTOS","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":1},{"a":true,"c":3297,"n":"TORTA HELADA CHOCOTORTA","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":1},{"a":true,"c":3298,"n":"TORTA HELADA SELVA NEGRA","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":1},{"a":true,"c":3299,"n":"TORTA HELADA TIRAMISU","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":1},{"a":true,"c":3300,"n":"TORTA HELADA FRUTILLA","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":1},{"a":true,"c":3381,"kg":1.26,"n":"POTE LMTVD CHOCOL. S/AZUCAR 210 GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3383,"kg":1.26,"n":"POTE LMTVDA D. LECH B.SPLIT S/AZUCAR 210 GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":6},{"a":true,"c":3384,"n":"TORTA FRUTOS DEL BOSQUE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":4},{"a":true,"c":3385,"n":"TORTA BOMBA DULCE DE LECHE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":4},{"a":true,"c":3353,"n":"PALETA SAPE H ARTE TRAMONTANA","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":25},{"a":true,"c":3354,"n":"PALETA SAPE H ARTE MULTIFRUTA","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":25},{"a":true,"c":3355,"n":"PALETA SAPE H ARTE MELON","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":25},{"a":true,"c":3356,"n":"PALETA SAPE H ARTE FRUTILLA","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":25},{"a":true,"c":3357,"n":"PALETA SAPE H ARTE DULCE DE LECHE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":25},{"a":true,"c":3358,"n":"PALETA SAPE H ARTE CHOCO DDL","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":25},{"a":true,"c":3359,"n":"PALETA SAPE H ARTE COOKIES","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":25},{"a":true,"c":3360,"n":"PALETA SAPE CHOC DUBAI C/PISTACHO","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":25},{"a":true,"c":3301,"n":"CONO ECCO 1 D.NEVE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":14},{"a":true,"c":3302,"n":"CONO ECCO 2 D.NEVE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":14},{"a":true,"c":3303,"n":"CONO ECCO 3 D.NEVE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":14},{"a":true,"c":3307,"n":"CONO ECCO 4 D.NEVE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":14},{"a":true,"c":3304,"n":"IMPULSO DE AGUA","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":40},{"a":true,"c":3305,"n":"BOMBON HELADO","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":20},{"a":true,"c":3306,"n":"CROCANTE HELADO","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":12},{"a":true,"c":3309,"n":"ALFAJOR HELADO D.NEVE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":16},{"a":true,"c":3311,"kg":3.14,"n":"BOMBON ESCOCES NEGRO X 8 784 GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":4},{"a":true,"c":3312,"kg":3.14,"n":"BOMBON ESCOCES BLANCO X 8 784 GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":4},{"a":true,"c":3313,"kg":3.1,"n":"BOMBON SUIZO X 8 776 GR","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":4},{"a":true,"c":3328,"n":"ARANDANOS BAÑADOS EN CHOCOLATE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":12},{"a":true,"c":3329,"n":"FRUTILLA BAÑADOS EN CHOCOLATE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":12},{"a":true,"c":3330,"n":"FRAMBUESAS BAÑADOS EN CHOCOLATE","r":"HELADOS / POSTRES","sc":false,"tu":"U","ub":12},{"a":true,"c":1505,"kg":4.4,"n":"MEDALLONES FRIAR 2 X 110 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":20},{"a":true,"c":1506,"kg":4.4,"n":"HAMBURGUESAS FRIAR GIGANTE 2 X 110 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":20},{"a":true,"c":1548,"kg":4.8,"n":"HAMBURGUESA SWIFT 2 X 80 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":30},{"a":true,"c":1550,"kg":5.76,"n":"HAMBURGUESA TIPO CASERA SWIFT 2 X 120 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":24},{"a":true,"c":1564,"kg":7.68,"n":"CAJA HAMBURGUESAS SWIFT 12 X 80 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":8},{"a":true,"c":3607,"kg":4.8,"n":"MEDALLON POLLO REBOZADO X 4 X 320 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":15},{"a":true,"c":3609,"kg":4.8,"n":"MED. POLLO SIN REBOZAR X 4 X 320 GR","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":15},{"a":true,"c":1520,"kg":3.96,"n":"MEDALLONES CARRIBAR 2 X 55 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":36},{"a":true,"c":1521,"kg":3.84,"n":"MEDALLONES CARRIBAR 2 X 80 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":24},{"a":true,"c":3440,"kg":3.84,"n":"HAMBURGUESAS BURGUIS 2 X 80 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":24},{"a":true,"c":3600,"kg":4.8,"n":"PAQ. 4 MED POLLO ESPINACA Y QUESO X 320 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":15},{"a":true,"c":3601,"kg":4.8,"n":"PAQ. 4 MED POLLO JAMON Y QUESO X 320 G","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":15},{"a":true,"c":3554,"n":"HAMBURGUESAS NATURAL DE PACU","r":"HAMBURGUESAS / MEDALLONES","sc":true,"tu":"U","ub":45},{"a":true,"c":3510,"kg":8,"n":"BARRITA MOZZARELLA X 400 G","r":"FINGER FOOD","sc":true,"tu":"U","ub":20},{"a":true,"c":3511,"kg":8,"n":"FORMITAS DE MERLUZA X 400 G","r":"FINGER FOOD","sc":true,"tu":"U","ub":20},{"a":true,"c":3512,"kg":8,"n":"CROQUETAS PAPA JAMON Y QUESO X 400 G","r":"FINGER FOOD","sc":true,"tu":"U","ub":20},{"a":true,"c":3520,"kg":8,"n":"CROQUETAS DE ESPINACA Y QUESO X 400 G","r":"FINGER FOOD","sc":true,"tu":"U","ub":20},{"a":true,"c":3523,"kg":8,"n":"FORMITAS DE POLLO X 400 G","r":"FINGER FOOD","sc":true,"tu":"U","ub":20},{"a":true,"c":3039,"kg":11,"n":"PAQ. AROS DE CEBOLLA X 500 G PAMPA GREEN","r":"FINGER FOOD","sc":true,"tu":"U","ub":22},{"a":true,"c":2670,"kg":5.6,"n":"GUISO DE LENTEJA X 700 GR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2671,"kg":5.6,"n":"LASAGNA DE CARNE X 700 GR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2672,"kg":5.6,"n":"LASAGNA DE POLLO X 700 GR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2673,"kg":5.6,"n":"LASAGNA DE VERDURA X 700 GR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2674,"kg":4.8,"n":"RAVIOLES CON BOLOGNESA X 550 GR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2675,"kg":4.8,"n":"TALLARINES CON BOLOGNESA X 550 GR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2693,"n":"PECHUGA C/SALSA DE QUESOS Y NOISETTE","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2694,"n":"PECHUGAS CON SALSA DE HONGOS Y ARROZ","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2695,"n":"RISOTTO DE CALABAZA","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2696,"n":"RISOTTO DE ESPINACAS","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2697,"n":"BONDIOLA AL VINO C/ARROZ Y CALABAZA","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2698,"n":"RIÑON C/ARROZ ENCEBOLLADO","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":8},{"a":true,"c":2449,"kg":6.9,"n":"PIZZA CASERA XXL","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":10},{"a":true,"c":2443,"n":"EMPANADAS CARNE X 4 U","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":15},{"a":true,"c":2444,"n":"EMPANADAS JAMON Y QUESO X 4 U","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":15},{"a":true,"c":2445,"n":"EMPANADAS VERDURA X 4 U","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":15},{"a":true,"c":2446,"n":"EMPANADAS POLLO X 4 U","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":15},{"a":true,"c":2652,"n":"TARTA CASERA VERDURA","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":11},{"a":true,"c":2657,"n":"TARTA RICOTA Y CHOCLO","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":11},{"a":true,"c":2653,"n":"TARTA CASERA DE JAMON Y QUESO","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":11},{"a":true,"c":2654,"n":"TARTA CASERA POLLO Y VERDEO","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":11},{"a":true,"c":2655,"kg":6.6,"n":"TARTA DE CARNE PANCETA Y CHEDDAR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":11},{"a":true,"c":2439,"n":"TARTA DE VERDURA","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":16},{"a":true,"c":2440,"n":"TARTA DE CALABAZA","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":16},{"a":true,"c":2441,"n":"TARTA DE ZAPALLITO","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":16},{"a":true,"c":2442,"n":"TARTA DE JAMON Y QUESO","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":16},{"a":true,"c":2433,"kg":3.6,"n":"TORTILLA DE PAPA X 300 GR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":12},{"a":true,"c":2434,"kg":3.6,"n":"TORTILLA DE VERDURA X 300 GR","r":"COMIDAS LISTAS","sc":true,"tu":"U","ub":12},{"a":true,"c":1134,"kg":20,"n":"CARNE PICADA ESPECIAL","r":"CARNES","sc":true,"tu":"K","ub":20},{"a":true,"c":1150,"kg":15,"n":"PATA MUSLO X 3 KG","r":"CARNES","sc":true,"tu":"U","ub":5},{"a":true,"c":1158,"kg":15,"n":"FILET DE PECHUGA","r":"CARNES","sc":true,"tu":"U","ub":15},{"a":true,"c":1152,"kg":15,"n":"PATA MUSLO DESHUESADA X 1,5 KG","r":"CARNES","sc":true,"tu":"U","ub":10},{"a":true,"c":1156,"kg":10,"n":"BIFE DE PECHUGA DE POLLO X 1 KG","r":"CARNES","sc":true,"tu":"U","ub":10},{"a":true,"c":1120,"kg":15,"n":"COSTELETA DE CERDO","r":"CARNES","sc":true,"tu":"K","ub":15},{"a":true,"c":1121,"n":"CHORIZO DE CERDO CRIOLLO","r":"CARNES","sc":true,"tu":"U","ub":15},{"a":true,"c":1122,"n":"MORCILLA","r":"CARNES","sc":true,"tu":"U","ub":15},{"a":true,"c":1123,"n":"SALCHICHA PARRILLERA","r":"CARNES","sc":true,"tu":"U","ub":15},{"a":true,"c":1124,"kg":10,"n":"SOLOMILLO - LOMO DE CERDO","r":"CARNES","sc":true,"tu":"K","ub":10},{"a":true,"c":1125,"kg":10,"n":"BONDIOLA","r":"CARNES","sc":true,"tu":"K","ub":10},{"a":true,"c":1126,"kg":10,"n":"CARRE DESHUESADO DE CERDO","r":"CARNES","sc":true,"tu":"K","ub":10}]},"cam_pedidos/2026-06-16":{"estado":"enviado","fecha":"2026-06-16","pedido":{"1120":4,"1121":1,"1122":2,"1123":2,"1124":1,"1125":1,"1126":1,"1134":2,"1150":50,"1152":4,"1154":20,"1156":15,"1158":15,"1505":3,"1506":3,"1512":1,"1520":6,"1521":10,"1548":4,"1550":2,"1564":6,"1704":1,"1714":1,"1719":2,"1720":1,"1721":2,"1724":1,"1725":1,"1805":1,"1806":1,"1807":2,"1808":1,"1809":2,"1810":1,"1812":2,"1813":1,"1814":1,"1815":1,"1816":2,"1818":1,"1819":1,"1821":1,"1822":3,"1823":1,"1824":2,"2433":1,"2434":1,"2439":1,"2440":1,"2441":1,"2442":1,"2443":4,"2444":4,"2445":4,"2446":4,"2449":4,"2610":1,"2611":1,"2652":4,"2653":3,"2654":5,"2655":5,"2657":3,"2670":6,"2671":6,"2672":4,"2673":2,"2674":3,"2675":2,"2713":1,"3001":10,"3002":2,"3003":3,"3005":2,"3006":2,"3007":13,"3008":10,"3009":7,"3010":1,"3011":3,"3013":4,"3014":1,"3015":6,"3017":2,"3020":4,"3021":4,"3022":5,"3023":3,"3024":4,"3026":2,"3038":3,"3039":1,"3040":4,"3041":2,"3044":100,"3049":2,"3052":1,"3053":3,"3058":1,"3067":3,"3410":5,"3411":5,"3412":5,"3413":2,"3414":3,"3417":3,"3419":5,"3423":3,"3424":3,"3440":3,"3510":5,"3511":3,"3512":5,"3513":4,"3514":4,"3515":3,"3516":2,"3520":5,"3522":3,"3523":10,"3525":2,"3550":2,"3555":3,"3600":3,"3601":6,"3605":20,"3607":10,"3609":6,"3620":5,"3621":5,"3705":1,"3706":1,"3707":3,"3820":2,"3821":2,"3822":8,"3826":5,"3827":6},"stock":{}},"cam_pedidos/2026-06-30":{"estado":"enviado","fecha":"2026-06-30","pedido":{"1120":2,"1121":2,"1122":4,"1123":1,"1124":1,"1125":2,"1126":2,"1134":1,"1150":40,"1152":2,"1154":8,"1156":8,"1158":10,"1512":2,"1520":4,"1521":2,"1548":3,"1550":2,"1557":60,"1564":2,"1704":2,"1719":1,"1720":1,"1725":1,"1729":1,"1805":4,"1807":1,"1808":1,"1809":2,"1810":1,"1811":2,"1812":1,"1813":1,"1814":1,"2433":1,"2434":1,"2443":2,"2444":2,"2445":1,"2446":1,"2449":10,"2610":2,"2611":2,"2652":6,"2653":6,"2654":6,"2655":6,"2657":6,"2670":8,"2671":5,"2672":6,"2673":6,"2674":5,"2675":5,"2713":1,"3001":4,"3002":5,"3003":3,"3005":1,"3007":6,"3008":5,"3009":3,"3012":8,"3013":1,"3014":1,"3015":6,"3017":1,"3018":2,"3020":1,"3021":2,"3022":5,"3023":4,"3024":6,"3026":1,"3033":2,"3034":1,"3038":3,"3039":3,"3041":3,"3044":40,"3049":4,"3052":4,"3053":6,"3054":3,"3066":4,"3067":4,"3353":2,"3379":2,"3385":2,"3391":2,"3392":2,"3393":2,"3410":2,"3411":2,"3412":2,"3413":2,"3417":5,"3418":2,"3419":2,"3423":5,"3510":3,"3511":2,"3512":7,"3513":4,"3515":1,"3516":3,"3520":4,"3521":2,"3522":4,"3523":5,"3525":4,"3550":1,"3555":1,"3600":2,"3601":2,"3605":12,"3607":15,"3609":3,"3620":2,"3621":6,"3705":4,"3706":2,"3707":2,"3820":2,"3821":2,"3822":6,"3826":10,"3827":4},"stock":{"1120":2,"1121":1,"1122":0,"1123":2,"1124":2,"1125":0,"1126":0,"1134":1,"1150":27,"1152":2,"1154":13,"1156":12,"1158":8,"1505":4,"1506":5,"1512":0,"1520":4,"1521":8,"1548":5,"1550":2,"1557":0,"1564":7,"1702":0,"1703":0,"1704":0,"1714":2,"1719":1,"1720":1,"1721":2,"1724":2,"1725":1,"1728":3,"1729":1,"1802":6,"1805":0,"1806":3,"1807":2,"1808":1,"1809":1,"1810":2,"1811":1,"1812":2,"2433":1,"2434":1,"2439":1,"2440":1,"2441":1,"2442":1,"2443":4,"2444":4,"2445":5,"2446":5,"2610":0,"2611":0,"2652":0,"2653":0,"2654":0,"2655":0,"2657":0,"2670":0,"2671":2,"2672":0,"2673":0,"2674":1,"2675":1,"2713":1,"3001":6,"3002":1,"3003":0,"3004":4,"3005":4,"3006":3,"3007":9,"3008":5,"3009":5,"3010":3,"3011":3,"3012":3,"3013":3,"3014":2,"3015":1,"3017":2,"3018":2,"3020":3,"3021":5,"3022":2,"3023":0,"3024":5,"3026":2,"3033":0,"3034":1,"3038":0,"3039":0,"3040":5,"3041":2,"3044":56,"3049":0,"3052":2,"3053":0,"3054":5,"3058":8,"3064":1,"3065":7,"3066":0,"3067":2,"3297":9,"3298":9,"3299":35,"3328":0,"3329":8,"3330":10,"3353":0,"3354":1,"3355":2,"3385":0,"3410":4,"3411":4,"3412":4,"3413":4,"3414":6,"3417":1,"3418":4,"3419":4,"3423":1,"3424":5,"3440":7,"3510":3,"3511":2,"3512":0,"3513":2,"3514":4,"3515":3,"3516":0,"3520":2,"3521":0,"3522":1,"3523":6,"3525":0,"3550":1,"3554":1,"3555":2,"3600":4,"3601":4,"3605":9,"3607":13,"3609":3,"3620":3,"3621":0,"3705":1,"3706":2,"3707":2,"3820":3,"3821":2,"3822":4,"3826":0,"3827":3}},"cam_pedidos/2026-07-13":{"estado":"enviado","fecha":"2026-07-13","pedido":{"1150":50,"1152":5,"1154":5,"1156":25,"1158":10,"1505":2,"1506":3,"1520":10,"1521":10,"1548":5,"1550":3,"1557":110,"1564":3,"1704":1,"1721":1,"1729":1,"1807":2,"1808":2,"1810":1,"1813":1,"1814":3,"1815":1,"1819":1,"1820":2,"1822":2,"1824":3,"2440":1,"2443":2,"2449":5,"2610":2,"2611":2,"2652":1,"2653":6,"2654":1,"2655":6,"2657":1,"2670":8,"2671":2,"2672":2,"2673":6,"2674":3,"2675":3,"2713":1,"3001":3,"3002":2,"3003":1,"3004":1,"3005":2,"3006":1,"3007":8,"3008":2,"3009":6,"3010":2,"3011":1,"3012":6,"3013":2,"3014":1,"3015":6,"3017":1,"3020":2,"3022":5,"3023":4,"3024":12,"3026":1,"3033":1,"3034":1,"3038":2,"3039":1,"3040":2,"3044":110,"3049":1,"3053":3,"3058":1,"3064":1,"3066":4,"3067":3,"3410":1,"3411":2,"3412":1,"3413":1,"3414":2,"3417":1,"3418":1,"3419":1,"3440":2,"3510":3,"3511":3,"3512":3,"3513":3,"3514":6,"3515":2,"3520":3,"3521":1,"3522":1,"3523":14,"3525":1,"3550":1,"3555":4,"3600":4,"3601":6,"3605":10,"3607":2,"3609":2,"3620":1,"3705":2,"3820":3,"3821":2,"3822":8,"3826":10,"3827":4},"stock":{"1120":3,"1121":3,"1122":3,"1123":3,"1124":2,"1125":3,"1126":3,"1134":2,"1150":30,"1152":1,"1154":16,"1156":1,"1158":10,"1505":1,"1506":0,"1512":2,"1520":1,"1521":2,"1548":5,"1550":1,"1557":0,"1564":5,"1702":0,"1703":0,"1704":0,"1714":2,"1719":3,"1720":2,"1721":1,"1724":1,"1725":2,"1728":2,"1729":1,"1802":6,"1805":4,"1806":3,"1807":2,"1808":1,"1809":3,"1810":2,"1811":4,"1812":3,"1813":2,"1814":0,"1815":1,"1816":2,"1818":3,"1819":2,"1820":0,"1821":3,"1822":1,"1823":3,"1824":0,"2433":2,"2434":2,"2439":1,"2440":0,"2441":1,"2442":1,"2443":3,"2444":4,"2445":4,"2446":4,"2449":5,"2610":0,"2611":0,"2652":4,"2653":0,"2654":4,"2655":0,"2657":4,"2670":0,"2671":4,"2672":4,"2673":0,"2674":0,"2675":0,"2693":0,"2694":0,"2695":0,"2696":0,"2697":0,"2698":0,"2713":1,"3001":7,"3002":4,"3003":3,"3004":2,"3005":3,"3006":3,"3007":6,"3008":10,"3009":4,"3010":1,"3011":3,"3012":6,"3013":2,"3014":2,"3015":2,"3017":1,"3018":4,"3020":2,"3021":5,"3022":3,"3023":0,"3024":0,"3026":2,"3033":1,"3034":1,"3038":1,"3039":2,"3040":3,"3041":5,"3044":0,"3049":3,"3052":6,"3053":3,"3054":7,"3058":5,"3064":1,"3065":7,"3066":0,"3067":3,"3410":4,"3411":3,"3412":4,"3413":4,"3414":3,"3417":4,"3418":4,"3419":4,"3423":6,"3424":4,"3440":5,"3510":3,"3511":1,"3512":4,"3513":3,"3514":0,"3515":2,"3516":3,"3520":3,"3521":2,"3522":4,"3523":1,"3525":2,"3550":1,"3554":1,"3555":0,"3600":3,"3601":1,"3605":12,"3607":21,"3609":4,"3620":3,"3621":6,"3705":3,"3706":4,"3707":4,"3820":3,"3821":2,"3822":3,"3826":4,"3827":4}},"cam_pedidos/2026-07-23":{"estado":"enviado","fecha":"2026-07-23","pedido":{"1120":3,"1124":1,"1150":50,"1152":2,"1154":10,"1156":10,"1158":8,"1505":4,"1506":4,"1512":1,"1520":4,"1521":4,"1548":4,"1550":4,"1557":80,"1564":8,"1704":1,"1714":1,"1719":2,"1720":1,"1721":1,"1724":1,"1728":2,"1805":2,"1807":1,"1810":1,"1813":1,"1816":2,"1818":2,"1822":1,"2433":1,"2434":1,"2443":3,"2444":2,"2446":3,"2449":3,"2652":4,"2653":6,"2654":4,"2655":6,"2657":1,"2670":2,"2671":4,"2672":2,"2674":3,"2675":3,"2713":1,"3001":3,"3002":8,"3003":3,"3004":1,"3005":3,"3006":4,"3007":10,"3008":4,"3009":14,"3010":4,"3011":3,"3012":10,"3013":1,"3014":3,"3017":3,"3018":1,"3020":2,"3021":6,"3022":5,"3023":3,"3024":5,"3026":1,"3033":3,"3038":2,"3039":1,"3040":4,"3041":3,"3044":45,"3049":1,"3052":3,"3053":2,"3054":4,"3058":2,"3064":1,"3066":4,"3410":1,"3411":4,"3412":1,"3413":2,"3414":2,"3417":1,"3418":1,"3419":4,"3510":3,"3511":2,"3512":4,"3513":3,"3514":4,"3515":2,"3516":2,"3520":3,"3522":3,"3523":8,"3525":1,"3550":1,"3554":1,"3555":2,"3600":2,"3601":4,"3605":12,"3607":10,"3620":6,"3705":3,"3706":2,"3707":2,"3820":3,"3821":2,"3822":3,"3826":6,"3827":2},"stock":{"1120":1,"1121":2,"1122":2,"1123":2,"1124":1,"1125":2,"1126":2,"1134":2,"1150":37,"1152":4,"1154":13,"1156":17,"1158":12,"1505":0,"1506":1,"1512":1,"1520":8,"1521":9,"1548":6,"1550":1,"1557":38,"1564":1,"1702":0,"1703":0,"1704":0,"1714":1,"1719":1,"1720":2,"1721":2,"1724":1,"1725":2,"1728":0,"1729":2,"1802":6,"1805":2,"1806":2,"1807":3,"1808":3,"1809":3,"1810":2,"1811":3,"1812":2,"1813":2,"1814":4,"1815":2,"1816":1,"1818":1,"1819":3,"1820":2,"1821":2,"1822":1,"1823":3,"1824":3,"2433":1,"2434":1,"2439":1,"2440":1,"2441":1,"2442":1,"2443":2,"2444":2,"2445":4,"2446":1,"2449":7,"2610":3,"2611":2,"2652":1,"2653":0,"2654":2,"2655":0,"2657":4,"2670":5,"2671":1,"2672":3,"2673":5,"2674":0,"2675":0,"2713":1,"3001":7,"3002":1,"3003":1,"3004":2,"3005":2,"3006":0,"3007":5,"3008":8,"3009":1,"3010":0,"3011":1,"3012":2,"3013":3,"3014":1,"3015":7,"3017":1,"3018":3,"3020":2,"3021":0,"3022":3,"3023":0,"3024":7,"3026":2,"3033":0,"3034":3,"3038":1,"3039":1,"3040":2,"3041":2,"3044":63,"3049":3,"3052":3,"3053":4,"3054":0,"3058":4,"3064":1,"3065":6,"3066":0,"3067":4,"3410":4,"3411":1,"3412":4,"3413":3,"3414":3,"3417":4,"3418":4,"3419":1,"3423":4,"3424":3,"3440":7,"3510":3,"3511":2,"3512":4,"3513":3,"3514":2,"3515":4,"3516":1,"3520":3,"3521":3,"3522":2,"3523":7,"3525":2,"3550":1,"3554":0,"3555":2,"3600":5,"3601":3,"3605":10,"3607":14,"3609":6,"3620":0,"3621":5,"3705":3,"3706":2,"3707":2,"3820":3,"3821":2,"3822":7,"3826":8,"3827":6}},"cam_pedidos/2026-08-04":{"estado":"enviado","fecha":"2026-08-04","pedido":{"1120":4,"1121":2,"1122":1,"1123":1,"1124":2,"1125":1,"1126":1,"1150":50,"1152":2,"1154":6,"1156":10,"1158":10,"1505":1,"1506":4,"1512":2,"1520":2,"1521":16,"1548":5,"1550":3,"1557":70,"1564":3,"1714":2,"1728":2,"1805":1,"1811":2,"1812":1,"1814":2,"1820":1,"1821":1,"1823":1,"1824":1,"2433":1,"2439":1,"2440":1,"2441":1,"2443":2,"2444":5,"2445":2,"2446":3,"2449":3,"2610":2,"2611":1,"2652":5,"2653":5,"2654":2,"2655":6,"2657":2,"2670":4,"2671":5,"2672":4,"2673":2,"3001":2,"3002":4,"3003":3,"3004":1,"3005":2,"3006":2,"3007":12,"3008":5,"3009":5,"3010":1,"3011":2,"3012":2,"3013":1,"3014":1,"3017":2,"3018":1,"3020":2,"3021":3,"3022":3,"3023":3,"3024":7,"3033":2,"3038":2,"3040":3,"3044":70,"3049":1,"3052":2,"3053":2,"3054":2,"3058":4,"3064":2,"3066":4,"3067":2,"3410":2,"3412":3,"3413":1,"3414":1,"3417":4,"3418":1,"3419":1,"3423":1,"3424":2,"3440":2,"3510":4,"3511":1,"3512":4,"3516":2,"3520":4,"3521":1,"3522":1,"3523":8,"3525":1,"3550":1,"3554":2,"3555":2,"3600":2,"3601":5,"3605":6,"3607":5,"3609":4,"3621":1,"3706":2,"3707":1,"3820":1,"3822":7,"3826":4},"stock":{"1120":1,"1121":0,"1122":1,"1123":1,"1124":0,"1125":1,"1126":1,"1134":2,"1150":50,"1152":4,"1154":16,"1156":15,"1158":10,"1505":3,"1506":1,"1512":0,"1520":10,"1521":1,"1548":5,"1550":2,"1557":49,"1564":6,"1702":0,"1703":0,"1704":0,"1714":0,"1719":4,"1720":3,"1721":3,"1724":2,"1725":2,"1728":0,"1729":2,"1802":5,"1805":3,"1806":2,"1807":4,"1808":3,"1809":2,"1810":3,"1811":1,"1812":1,"1813":3,"1814":2,"1815":2,"1816":3,"1818":3,"1819":3,"1820":1,"1821":1,"1822":4,"1823":2,"1824":2,"2433":1,"2434":2,"2439":0,"2440":0,"2441":0,"2442":1,"2443":3,"2444":0,"2445":3,"2446":2,"2449":7,"2610":1,"2611":1,"2652":0,"2653":0,"2654":3,"2655":0,"2657":3,"2670":3,"2671":0,"2672":1,"2673":3,"2713":2,"3001":8,"3002":4,"3003":1,"3004":2,"3005":3,"3006":2,"3007":3,"3008":7,"3009":9,"3010":3,"3011":2,"3012":8,"3013":3,"3014":3,"3015":7,"3017":2,"3018":3,"3020":2,"3021":3,"3022":5,"3023":0,"3024":5,"3026":3,"3033":1,"3034":2,"3038":1,"3039":2,"3040":3,"3041":4,"3044":35,"3049":3,"3052":4,"3053":4,"3054":2,"3058":2,"3064":0,"3065":4,"3066":0,"3067":2,"3410":3,"3411":6,"3412":2,"3413":4,"3414":4,"3417":1,"3418":3,"3419":4,"3423":3,"3424":1,"3440":5,"3510":2,"3511":3,"3512":4,"3513":4,"3514":4,"3515":4,"3516":1,"3520":2,"3521":2,"3522":4,"3523":6,"3525":2,"3550":1,"3554":0,"3555":2,"3600":5,"3601":2,"3605":14,"3607":19,"3609":2,"3620":6,"3621":4,"3705":6,"3706":2,"3707":3,"3820":5,"3821":4,"3822":3,"3826":10,"3827":7}},"cam_pedidos/2026-08-18":{"estado":"enviado","fecha":"2026-08-18","pedido":{"1120":1,"1125":1,"1126":1,"1150":55,"1152":2,"1154":6,"1156":15,"1158":16,"1505":2,"1506":4,"1512":2,"1520":5,"1521":2,"1548":2,"1550":2,"1557":90,"1564":3,"1704":1,"1719":2,"1720":2,"1721":1,"1728":1,"1729":2,"1805":1,"1807":3,"1808":2,"1810":1,"1812":1,"1813":2,"1814":1,"1815":1,"1816":1,"1817":2,"1828":2,"2433":1,"2434":1,"2439":1,"2443":2,"2444":3,"2445":2,"2446":2,"2449":4,"2610":2,"2652":2,"2653":5,"2654":3,"2655":5,"2657":4,"2670":4,"2671":6,"2672":3,"2673":3,"2674":6,"2675":6,"3002":8,"3003":1,"3004":1,"3005":1,"3006":1,"3007":10,"3008":1,"3009":2,"3012":14,"3013":1,"3014":1,"3015":6,"3017":3,"3018":3,"3020":2,"3021":3,"3022":6,"3023":3,"3024":10,"3026":1,"3033":2,"3038":2,"3040":3,"3041":2,"3044":40,"3049":2,"3052":2,"3053":6,"3054":2,"3058":8,"3064":2,"3066":4,"3297":1,"3298":1,"3299":1,"3300":1,"3305":6,"3306":4,"3309":6,"3315":2,"3316":2,"3320":2,"3328":2,"3329":2,"3330":2,"3354":2,"3355":2,"3356":2,"3359":2,"3381":2,"3383":2,"3391":6,"3392":6,"3393":10,"3410":1,"3411":1,"3412":4,"3414":1,"3417":2,"3418":1,"3419":2,"3423":1,"3440":2,"3510":3,"3511":3,"3512":3,"3513":3,"3514":3,"3516":3,"3520":1,"3522":2,"3523":7,"3525":1,"3550":2,"3554":1,"3555":4,"3600":5,"3601":8,"3605":7,"3607":10,"3609":2,"3620":3,"3621":2,"3705":3,"3821":3,"3822":5,"3826":5},"stock":{"1120":3,"1121":2,"1122":2,"1123":3,"1124":2,"1125":1,"1126":1,"1134":2,"1150":42,"1152":4,"1154":14,"1156":9,"1158":4,"1505":2,"1506":1,"1512":0,"1520":7,"1521":13,"1548":8,"1550":2,"1557":25,"1564":6,"1702":0,"1703":0,"1704":0,"1714":2,"1719":2,"1720":1,"1721":2,"1724":2,"1725":2,"1728":1,"1729":0,"1802":4,"1805":3,"1806":2,"1807":1,"1808":1,"1809":2,"1810":1,"1811":2,"1812":0,"1813":1,"1814":2,"1815":1,"1816":1,"1817":0,"1818":2,"1819":2,"1820":2,"1821":2,"1822":3,"1823":2,"1824":3,"1828":0,"2433":1,"2434":1,"2439":0,"2440":1,"2441":1,"2442":1,"2443":3,"2444":2,"2445":3,"2446":3,"2449":6,"2610":1,"2611":2,"2652":3,"2653":0,"2654":2,"2655":0,"2657":1,"2670":3,"2671":0,"2672":3,"2673":3,"2674":0,"2675":0,"2713":2,"3001":8,"3002":0,"3003":2,"3004":2,"3005":3,"3006":2,"3007":4,"3008":9,"3009":8,"3010":4,"3011":3,"3012":0,"3013":2,"3014":2,"3015":1,"3017":1,"3018":1,"3020":2,"3021":3,"3022":2,"3023":0,"3024":2,"3025":0,"3026":2,"3033":1,"3034":2,"3038":1,"3039":2,"3040":2,"3041":2,"3044":55,"3049":2,"3052":4,"3053":0,"3054":2,"3058":0,"3059":3,"3064":0,"3065":4,"3066":0,"3067":3,"3410":3,"3411":4,"3412":1,"3413":4,"3414":3,"3417":3,"3418":3,"3419":3,"3423":2,"3424":3,"3440":5,"3510":3,"3511":1,"3512":5,"3513":1,"3514":1,"3515":3,"3516":0,"3520":5,"3521":2,"3522":3,"3523":7,"3525":1,"3550":0,"3554":1,"3555":0,"3600":3,"3601":0,"3605":11,"3607":13,"3609":4,"3620":3,"3621":1,"3705":3,"3706":4,"3707":4,"3820":4,"3821":1,"3822":5,"3826":7,"3827":6}},"cam_pedidos/2026-09-01":{"estado":"enviado","fecha":"2026-09-01","pedido":{"1120":2,"1122":2,"1123":2,"1124":2,"1150":60,"1154":5,"1156":10,"1158":12,"1505":1,"1506":4,"1521":2,"1548":5,"1550":1,"1557":100,"1704":1,"1714":1,"1719":2,"1720":3,"1728":2,"1806":1,"1808":1,"1810":2,"1811":1,"1812":1,"1813":2,"1815":3,"1816":3,"1817":3,"1819":3,"1820":1,"1821":1,"1822":1,"1828":1,"2434":1,"2443":2,"2444":2,"2445":3,"2446":1,"2610":2,"2611":1,"2652":4,"2653":5,"2654":5,"2655":5,"2657":3,"2670":6,"2671":6,"2672":6,"2673":6,"3001":3,"3002":8,"3003":3,"3004":2,"3005":3,"3006":3,"3007":10,"3008":6,"3009":12,"3010":2,"3011":1,"3012":6,"3013":3,"3014":1,"3015":5,"3020":3,"3021":5,"3022":8,"3023":3,"3024":8,"3034":2,"3038":3,"3039":2,"3040":3,"3044":70,"3049":1,"3052":2,"3053":5,"3058":3,"3064":2,"3066":2,"3297":1,"3298":1,"3299":1,"3300":1,"3305":4,"3306":4,"3309":2,"3314":1,"3315":1,"3316":1,"3319":1,"3320":1,"3353":1,"3354":1,"3355":1,"3356":1,"3357":1,"3358":1,"3359":1,"3360":1,"3377":1,"3378":1,"3379":1,"3381":1,"3383":1,"3384":1,"3385":1,"3391":9,"3392":9,"3393":18,"3410":4,"3411":1,"3412":1,"3413":1,"3414":2,"3417":2,"3418":3,"3423":1,"3510":2,"3511":2,"3512":2,"3513":5,"3514":2,"3515":1,"3516":3,"3520":2,"3521":1,"3522":2,"3523":10,"3525":6,"3550":1,"3554":2,"3555":2,"3600":2,"3601":3,"3605":10,"3607":8,"3609":2,"3620":2,"3621":3,"3705":2,"3706":2,"3707":1,"3820":2,"3821":2,"3822":3,"3826":5,"3827":2},"stock":{"1120":2,"1121":2,"1122":0,"1123":0,"1124":0,"1125":2,"1126":2,"1134":2,"1150":34,"1152":5,"1154":15,"1156":15,"1158":8,"1505":3,"1506":1,"1512":3,"1520":12,"1521":10,"1548":5,"1550":3,"1557":13,"1564":8,"1702":0,"1703":0,"1704":0,"1714":1,"1719":2,"1720":0,"1721":3,"1724":1,"1725":1,"1728":0,"1729":2,"1802":3,"1805":3,"1806":1,"1807":3,"1808":1,"1809":2,"1810":0,"1811":1,"1812":0,"1813":1,"1814":4,"1815":0,"1816":0,"1817":0,"1818":3,"1819":0,"1820":2,"1821":2,"1822":1,"1823":2,"1824":2,"1828":1,"2433":2,"2434":1,"2439":2,"2440":1,"2441":1,"2442":1,"2443":3,"2444":3,"2445":2,"2446":4,"2449":8,"2610":1,"2611":1,"2652":1,"2653":0,"2654":0,"2655":0,"2657":2,"2670":1,"2671":0,"2672":0,"2673":0,"2674":0,"2675":0,"2693":0,"2695":0,"2696":0,"2697":0,"2698":0,"2713":2,"3001":5,"3002":0,"3003":0,"3004":1,"3005":1,"3006":0,"3007":4,"3008":4,"3009":0,"3010":1,"3011":1,"3012":6,"3013":0,"3014":2,"3015":2,"3017":4,"3018":5,"3020":1,"3021":1,"3022":0,"3023":0,"3024":5,"3025":5,"3026":3,"3033":2,"3034":0,"3038":0,"3039":0,"3040":2,"3041":3,"3044":32,"3049":3,"3052":4,"3053":1,"3054":4,"3058":5,"3059":3,"3064":0,"3065":4,"3066":1,"3067":2,"3410":0,"3411":4,"3412":4,"3413":3,"3414":2,"3417":3,"3418":2,"3419":4,"3423":1,"3424":3,"3440":5,"3510":4,"3511":2,"3512":5,"3513":0,"3514":2,"3515":3,"3516":0,"3520":4,"3521":1,"3522":3,"3523":3,"3525":0,"3550":1,"3554":0,"3555":2,"3600":6,"3601":5,"3605":6,"3607":14,"3609":4,"3620":4,"3621":0,"3705":4,"3706":2,"3707":3,"3820":2,"3821":2,"3822":7,"3826":7,"3827":4}},"cam_pedidos/2026-09-14":{"estado":"enviado","fecha":"2026-09-14","pedido":{"1120":2,"1121":2,"1123":1,"1124":2,"1125":2,"1126":2,"1134":1,"1150":70,"1152":3,"1154":9,"1156":13,"1158":12,"1505":3,"1506":8,"1521":5,"1548":2,"1550":6,"1557":200,"1714":1,"1720":1,"1721":2,"1724":1,"1725":1,"1728":1,"1729":1,"1805":2,"1808":1,"1810":1,"1811":1,"1812":2,"1813":1,"1817":3,"1818":1,"1819":1,"1821":2,"1828":1,"1829":3,"1831":3,"2433":1,"2434":2,"2440":1,"2443":2,"2444":3,"2445":1,"2446":2,"2449":5,"2652":6,"2653":3,"2654":4,"2655":6,"2657":2,"2670":6,"2671":6,"2672":6,"2673":6,"2713":1,"3001":4,"3002":8,"3003":3,"3004":2,"3005":3,"3006":2,"3007":6,"3008":1,"3009":7,"3010":2,"3011":2,"3012":8,"3013":3,"3014":2,"3015":1,"3017":2,"3018":2,"3020":2,"3021":6,"3022":10,"3023":4,"3024":10,"3025":3,"3026":2,"3034":2,"3038":3,"3039":1,"3041":2,"3046":4,"3049":1,"3052":1,"3053":2,"3058":2,"3064":2,"3066":3,"3305":2,"3320":2,"3330":2,"3377":1,"3378":1,"3379":1,"3410":1,"3412":3,"3413":1,"3414":2,"3417":1,"3418":2,"3419":2,"3423":2,"3440":2,"3511":3,"3512":2,"3513":4,"3514":2,"3515":4,"3516":2,"3520":2,"3521":1,"3522":2,"3523":6,"3525":4,"3550":3,"3555":6,"3600":3,"3601":5,"3605":10,"3607":12,"3609":4,"3620":2,"3621":2,"3705":3,"3706":2,"3707":2,"3820":2,"3821":2,"3822":4,"3826":7},"stock":{"1120":2,"1121":0,"1122":1,"1123":1,"1124":0,"1125":0,"1126":0,"1134":0,"1150":32,"1152":2,"1154":11,"1156":12,"1158":8,"1505":1,"1506":0,"1512":1,"1520":10,"1521":7,"1548":7,"1550":0,"1557":0,"1564":6,"1702":0,"1703":0,"1704":0,"1714":1,"1719":3,"1720":2,"1721":1,"1724":0,"1725":0,"1728":1,"1729":1,"1802":3,"1805":1,"1806":2,"1807":3,"1808":1,"1809":2,"1810":1,"1811":1,"1812":0,"1813":3,"1814":4,"1815":3,"1816":3,"1817":0,"1818":2,"1819":2,"1820":3,"1821":1,"1822":2,"1823":2,"1824":2,"1828":1,"1829":0,"1831":0,"2433":1,"2434":0,"2439":1,"2440":0,"2441":1,"2442":1,"2443":3,"2444":2,"2445":4,"2446":3,"2449":1,"2610":2,"2611":2,"2652":0,"2653":2,"2654":1,"2655":0,"2657":3,"2670":0,"2671":0,"2672":0,"2673":0,"2674":0,"2675":0,"2693":0,"2695":0,"2696":0,"2697":0,"2698":0,"2713":1,"3001":3,"3002":0,"3003":0,"3004":1,"3005":1,"3006":1,"3007":6,"3008":7,"3009":5,"3010":1,"3011":0,"3012":4,"3013":0,"3014":1,"3015":5,"3017":1,"3018":3,"3020":2,"3021":1,"3022":0,"3023":0,"3024":3,"3025":2,"3026":1,"3033":1,"3034":0,"3038":0,"3039":1,"3040":4,"3041":1,"3044":61,"3046":0,"3049":3,"3052":5,"3053":4,"3054":3,"3058":5,"3059":3,"3064":0,"3065":4,"3066":0,"3067":2,"3410":3,"3411":4,"3412":2,"3413":3,"3414":2,"3417":4,"3418":2,"3419":1,"3423":0,"3424":2,"3440":4,"3510":5,"3511":1,"3512":5,"3513":1,"3514":2,"3515":0,"3516":1,"3520":3,"3521":1,"3522":3,"3523":6,"3525":0,"3550":0,"3554":1,"3555":0,"3600":5,"3601":3,"3605":9,"3607":8,"3609":2,"3620":3,"3621":1,"3705":3,"3706":2,"3707":2,"3820":2,"3821":2,"3822":6,"3826":5,"3827":5}},"cam_pedidos/2026-09-27":{"estado":"enviado","fecha":"2026-09-27","pedido":{"1120":1,"1121":1,"1122":2,"1124":1,"1125":2,"1134":1,"1150":90,"1152":2,"1154":6,"1156":15,"1158":10,"1505":4,"1506":6,"1520":3,"1521":7,"1548":8,"1550":2,"1557":140,"1703":2,"1719":1,"1720":1,"1728":1,"1729":1,"1805":2,"1813":2,"1814":2,"1816":1,"1817":3,"1822":1,"1831":1,"2433":1,"2434":2,"2439":1,"2440":1,"2441":1,"2443":3,"2444":1,"2445":1,"2446":1,"2449":2,"2611":2,"2652":6,"2653":2,"2654":6,"2655":3,"2657":3,"2670":6,"2671":10,"2672":10,"2673":10,"3001":7,"3002":10,"3003":5,"3004":1,"3005":4,"3006":2,"3007":12,"3008":4,"3009":10,"3011":2,"3012":5,"3013":1,"3014":1,"3017":2,"3020":2,"3021":7,"3022":4,"3023":4,"3024":9,"3025":6,"3033":1,"3034":2,"3038":2,"3039":2,"3040":6,"3041":2,"3044":100,"3046":4,"3049":2,"3052":1,"3053":2,"3054":1,"3058":4,"3064":3,"3066":2,"3067":1,"3305":12,"3315":1,"3320":2,"3377":1,"3378":1,"3379":1,"3381":1,"3383":1,"3393":12,"3410":2,"3411":1,"3412":1,"3413":1,"3414":2,"3417":3,"3418":3,"3419":4,"3423":3,"3424":4,"3440":3,"3510":4,"3512":3,"3513":5,"3514":4,"3515":1,"3516":4,"3520":2,"3521":1,"3522":3,"3523":17,"3525":10,"3550":5,"3555":5,"3600":4,"3601":6,"3605":12,"3607":10,"3609":3,"3620":2,"3621":1,"3705":3,"3706":1,"3820":2,"3821":2,"3822":6,"3826":7},"stock":{"1120":3,"1121":1,"1122":1,"1123":2,"1124":1,"1125":0,"1126":2,"1134":0,"1150":26,"1152":2,"1154":14,"1156":14,"1158":10,"1505":4,"1506":4,"1512":1,"1520":7,"1521":5,"1548":4,"1550":4,"1557":80,"1564":5,"1702":0,"1703":0,"1704":0,"1714":2,"1719":2,"1720":2,"1721":3,"1724":1,"1725":1,"1728":1,"1729":1,"1802":2,"1805":1,"1806":2,"1807":3,"1808":2,"1809":2,"1810":2,"1811":2,"1812":2,"1813":2,"1814":2,"1815":3,"1816":2,"1817":0,"1818":3,"1819":3,"1820":3,"1821":3,"1822":1,"1823":2,"1824":2,"1828":2,"1829":2,"1831":0,"2433":1,"2434":0,"2439":0,"2440":0,"2441":0,"2442":1,"2443":2,"2444":4,"2445":5,"2446":4,"2449":4,"2610":3,"2611":0,"2652":0,"2653":4,"2654":0,"2655":3,"2657":3,"2670":2,"2671":0,"2672":0,"2673":0,"2674":0,"2675":0,"2693":0,"2695":0,"2696":0,"2697":0,"2698":0,"2713":2,"3001":0,"3002":0,"3003":0,"3004":2,"3005":2,"3006":1,"3007":3,"3008":4,"3009":4,"3010":3,"3011":1,"3012":7,"3013":2,"3014":3,"3015":5,"3017":1,"3018":5,"3020":2,"3021":1,"3022":6,"3023":0,"3024":5,"3025":4,"3026":2,"3033":1,"3034":2,"3038":1,"3039":0,"3040":0,"3041":1,"3044":0,"3046":0,"3049":2,"3052":5,"3053":4,"3054":2,"3058":3,"3059":3,"3064":0,"3065":5,"3066":1,"3067":1,"3410":3,"3411":3,"3412":4,"3413":3,"3414":2,"3417":3,"3418":3,"3419":0,"3423":1,"3424":0,"3440":3,"3510":2,"3511":4,"3512":3,"3513":1,"3514":1,"3515":3,"3516":0,"3520":3,"3521":1,"3522":2,"3523":1,"3525":0,"3550":0,"3554":1,"3555":2,"3600":4,"3601":2,"3605":6,"3607":11,"3609":3,"3620":3,"3621":1,"3705":3,"3706":3,"3707":4,"3820":2,"3821":3,"3822":5,"3826":5,"3827":5}},"cam_pedidos/2026-10-05":{"ajuste":{"3001":0,"3004":0,"3005":0,"3006":0,"3008":0,"3011":0,"3012":0},"estado":"abierto","fecha":"2026-10-05","stock":{"1702":3,"1704":2,"3001":4,"3002":3,"3003":2,"3004":3,"3005":2,"3006":2,"3008":2,"3040":3,"3054":3,"3058":2,"3411":2,"3412":2,"3417":2,"3510":3,"3511":3,"3705":2}}};
+</script>
+<script type="module">
+import { requireLogin } from "./login.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, onSnapshot, setDoc, updateDoc, FieldPath, getDocFromServer, writeBatch, waitForPendingWrites } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyC5voDKO_imN8QqRRpjMQdwV7QILrJw40g",
+  authDomain: "frioteka-preventista.firebaseapp.com",
+  projectId: "frioteka-preventista",
+  storageBucket: "frioteka-preventista.firebasestorage.app",
+  messagingSenderId: "212598423220",
+  appId: "1:212598423220:web:aee51bc39626b3c08621e1"
+}, "camara");
+await requireLogin(app, { color: "#1565C0", titulo: "Stock FRIOTEKA" });
+let db;
+try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+catch (e) { db = getFirestore(app); }
+// Colecciones propias de esta app (cam_*): no tocan las de preventistas ni las de proveedores
+const map = p => "cam_" + p;
+const wrapDoc = s => ({ id: s.id, exists: s.exists(), data: () => s.data() });
+// Estado de sincronización: ¿hay cambios que todavía no llegaron a la nube?
+const SYNC = {}; let lastSync = null, seq = 0;
+const syncState = () => { const v = Object.values(SYNC); return { pending: v.some(x => x.p), cache: v.some(x => x.c), last: lastSync }; };
+const mark = (k, md) => { const before = JSON.stringify(syncState()); SYNC[k] = { p: md.hasPendingWrites, c: md.fromCache };
+  const st = syncState(); if (!st.pending && !st.cache) lastSync = new Date(); window.CAM_SYNC = syncState();
+  if (JSON.stringify(window.CAM_SYNC) !== before) window.dispatchEvent(new CustomEvent("cam-sync", { detail: window.CAM_SYNC })); };
+const flat = (o, pre, out) => { for (const k in o) { const v = o[k], p = pre.concat(k); if (v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length) flat(v, p, out); else out.push(new FieldPath(...p), v); } return out; };
+try{onSnapshot(doc(db,"fj_config","general"),function(sn){var u=(sn.data()||{}).usuarios||{};window.EMPLEADOS=Object.keys(u).sort();window.dispatchEvent(new Event("empleados"))},function(){})}catch(e){}
+window.CAMDB = {
+  waitSynced(ms) { return Promise.race([waitForPendingWrites(db).then(() => true), new Promise(r => setTimeout(() => r(false), ms || 15000))]); },
+  doc(path) { const ref = doc(db, map(path)); return {
+    set: d => setDoc(ref, d),
+    update: d => { const a = flat(d, [], []); return a.length ? updateDoc(ref, ...a) : Promise.resolve(); },
+    onSnapshot: (n, e) => { const k = "d" + (++seq); let last; return onSnapshot(ref, { includeMetadataChanges: true }, s => { mark(k, s.metadata); const j = JSON.stringify(s.exists() ? s.data() : null); if (j === last) return; last = j; n(wrapDoc(s)); }, e); }
+  }; },
+  collection(path) { const ref = collection(db, map(path)); return {
+    onSnapshot: (n, e) => { const k = "q" + (++seq); let first = true; return onSnapshot(ref, { includeMetadataChanges: true }, q => { mark(k, q.metadata); if (!first && !q.docChanges().length) return; first = false; n({ docs: q.docs.map(wrapDoc) }); }, e); }
+  }; }
+};
+window.dispatchEvent(new Event("cam-ready"));
+// Carga inicial: solo si la base todavía no tiene la lista de productos (se consulta al servidor, nunca a la copia local)
+(async () => {
+  const seed = window.CAM_SEED; if (!seed) return;
+  try {
+    const s = await getDocFromServer(doc(db, "cam_config", "catalogo"));
+    if (s.exists()) return;
+    const b = writeBatch(db); Object.keys(seed).forEach(k => b.set(doc(db, k), seed[k])); await b.commit();
+  } catch (e) { console.warn("Carga inicial pendiente", e); }
+})();
+</script>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Stock <span>Frioteka</span></h1><span class="sync" id="sync" role="status">Conectando…</span></div>
+  <nav class="areas" id="areas" aria-label="Lugar">
+    <button type="button" data-area="camara" aria-pressed="true">Cámara</button>
+    <button type="button" data-area="carcano" aria-pressed="false">Cárcano</button>
+    <button type="button" data-area="sanmartin" aria-pressed="false">S. Martín</button>
+    <button type="button" data-area="total" aria-pressed="false">Total</button>
+  </nav>
+  <nav class="tabs" role="tablist" id="tabs">
+  </nav>
+</div><div class="pendbar" id="pendbar" role="status" hidden></div></header>
+<main class="wrap" id="view"><div class="skel" aria-label="Cargando"><i></i><i></i><i></i><i></i><i></i></div></main>
+<div class="bar" id="bar" hidden></div>
+<div class="sheet" id="sheet" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var view=$("view"), bar=$("bar"), sheet=$("sheet");
+var S={gmsg:null,hcg:null,cgRec:null,area:"camara",ftab:"conteo",fq:"",fhist:null,fconfirm:false,tq:"",tall:false,tab:"conteo",rubro:"",q:"",filtro:"todos",hv:"pedidos",tend:"todos",ide:null,hist:null,edit:null,confirm:false,limpiar:false,adding:false,readOnly:false};
+var DB=null, DL=null, cat=null, pedidos=[], guardados=[], loaded={cat:false,ped:false};
+var ov={stock:{},ajuste:{}}, pend={stock:{},ajuste:{}}, chain=Promise.resolve(), timer=null, saving=0;
+try{var t=localStorage.getItem("tab"); if(t) S.tab=t; var ar=localStorage.getItem("area"); if(ar) S.area=ar; var ft=localStorage.getItem("ftab"); if(["pedido","pedidos","stock","conteo","historial"].indexOf(ft)>=0) S.ftab=ft;}catch(e){}
+
+/* ---------- datos ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(f){var p=String(f).slice(0,10).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function fmtC(f){var p=String(f).slice(0,10).split("-");return p[2]+"/"+p[1]}
+function hoy(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function cj(n){return n+(n===1?" caja":" cajas")}
+function items(){return cat?cat.items:[]}
+function activos(){return items().filter(function(i){return i.a!==false})}
+function rubros(){var r=[];items().forEach(function(i){if(r.indexOf(i.r)<0)r.push(i.r)});return r}
+function abierto(){for(var i=pedidos.length-1;i>=0;i--)if(pedidos[i].estado==="abierto")return pedidos[i];return null}
+function enviados(){return pedidos.filter(function(p){return p.estado==="enviado"})}
+function previo(){var e=enviados();return e.length?e[e.length-1]:null}
+function num(v){return typeof v==="number"&&isFinite(v)?v:null}
+function stockOf(c){if(c in ov.stock)return num(ov.stock[c]);var a=abierto();return a&&a.stock?num(a.stock[c]):null}
+function ajusteOf(c){if(c in ov.ajuste)return num(ov.ajuste[c]);var a=abierto();return a&&a.ajuste?num(a.ajuste[c]):null}
+/* Ideal de partida: lo que quedó en cámara después del último pedido (stock contado + cajas pedidas). */
+function idealPrevio(c){var p=previo();if(!p||!p.stock)return null;var s=num(p.stock[c]);if(s===null)return null;return s+(num(p.pedido&&p.pedido[c])||0)}
+function sugerido(it){if(it.sc===false)return 0;var s=stockOf(it.c);if(s===null)return null;var b=idealPrevio(it.c);if(b===null)return 0;return Math.max(0,b-s)}
+function pedidoDe(it){var a=ajusteOf(it.c);if(a!==null)return a;return sugerido(it)||0}
+function totales(){var t=0,n=0,falta=0;activos().forEach(function(it){var p=pedidoDe(it);t+=p;if(p>0)n++;if(it.sc!==false&&stockOf(it.c)===null)falta++});return {t:t,n:n,falta:falta}}
+function kilos(map){var k=0,sin=0,by={};items().forEach(function(i){by[i.c]=i});for(var c in (map||{})){var q=num(map[c]);if(!q)continue;var it=by[c],w=it?num(it.kg):null;if(w)k+=q*w;else sin+=q}return {k:Math.round(k),sin:sin}}
+function fk(n){return n.toLocaleString("es-AR")+" kg"}
+function dec(v){v=parseFloat(String(v).replace(",","."));return isFinite(v)&&v>0?Math.round(v*100)/100:null}
+function sum(o){var t=0,n=0;for(var k in (o||{})){var v=num(o[k]);if(v){t+=v;n++}}return {t:t,n:n}}
+
+/* ---------- guardado ---------- */
+function setSync(){var el=$("sync");if(!DB){el.textContent="Sin conexión a los datos";return}
+  if(S.readOnly){el.textContent="Solo lectura";return}
+  if(navigator.onLine===false){el.textContent="Sin señal · se guarda en el teléfono";return}
+  var sy=window.CAM_SYNC||{},pb=$("pendbar");
+  if(pb){pb.hidden=!sy.pending;pb.textContent=navigator.onLine===false||sy.cache?"Sin señal: hay cambios guardados solo en este teléfono. No cierres la app; se suben solos cuando vuelva internet.":"Subiendo cambios a la nube… no cierres la app todavía."}
+  if(sy.pending){el.textContent="Sin subir";return}
+  if(timer||fzTimer||saving){el.textContent="Guardando…";return}
+  el.textContent=sy.last?"Guardado en la nube "+String(sy.last.getHours()).padStart(2,"0")+":"+String(sy.last.getMinutes()).padStart(2,"0"):"Guardado"}
+window.addEventListener("cam-sync",function(){setSync()});
+window.addEventListener("beforeunload",function(e){var sy=window.CAM_SYNC||{};if(sy.pending||timer||fzTimer){e.preventDefault();e.returnValue=""}});
+window.addEventListener("online",function(){setSync()});window.addEventListener("offline",function(){setSync()});
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},3200)}
+function fail(e){saving=Math.max(0,saving-1);
+  if(e&&e.code==="permission-denied"){S.readOnly=true;toast("La base no acepta cambios desde acá. Avisale a Banchi.")}
+  else if(e&&e.code==="resource-exhausted")toast("Se llegó al límite de uso de la base. Probá más tarde.");
+  else toast("No se pudo guardar. Revisá la conexión y volvé a intentar.");
+  setSync()}
+function write(fn){saving++;setSync();var p;try{p=Promise.resolve(fn())}catch(e){p=Promise.reject(e)}return p.then(function(){saving=Math.max(0,saving-1);setSync();return true},function(e){fail(e);return false})}
+function flush(){clearTimeout(timer);timer=null;var a=abierto();
+  if(!a||(!Object.keys(pend.stock).length&&!Object.keys(pend.ajuste).length)){setSync();return chain}
+  var patch={};if(Object.keys(pend.stock).length)patch.stock=pend.stock;if(Object.keys(pend.ajuste).length)patch.ajuste=pend.ajuste;
+  pend={stock:{},ajuste:{}};var ref=DB.doc("pedidos/"+a.id);
+  return write(function(){return ref.update(patch)})}
+function queue(){clearTimeout(timer);timer=setTimeout(flush,700);setSync()}
+function setStock(c,v){if(S.readOnly||!abierto())return;ov.stock[c]=v;pend.stock[c]=v;queue()}
+function setAjuste(c,v){if(S.readOnly||!abierto())return;ov.ajuste[c]=v;pend.ajuste[c]=v;queue()}
+function settle(){var a=abierto();["stock","ajuste"].forEach(function(k){for(var c in ov[k]){if(c in pend[k])continue;var dv=a&&a[k]?a[k][c]:undefined;if((dv===undefined?null:dv)===ov[k][c])delete ov[k][c]}})}
+
+/* ---------- filas ---------- */
+function stepper(pref,c,val,ph,lab){return '<div class="step"><button type="button" data-a="-" aria-label="Restar una caja">−</button>'+
+  '<input id="'+pref+c+'" type="text" inputmode="numeric" autocomplete="off" value="'+(val===null?"":val)+'" placeholder="'+ph+'" aria-label="'+lab+'">'+
+  '<button type="button" data-a="+" aria-label="Sumar una caja">+</button></div>'}
+function rowConteo(it){var s=stockOf(it.c),b=idealPrevio(it.c);
+  return '<li class="row'+(s!==null?" done":"")+'" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+
+  (b!==null?"<span>ideal anterior "+b+"</span>":"")+(s===0?'<span class="tag out">Sin stock</span>':"")+'</span></div>'+stepper("s",it.c,s,"–","Cajas en cámara de "+esc(it.n))+'</li>'}
+function rowPedido(it){var s=stockOf(it.c),p=pedidoDe(it),b=idealPrevio(it.c),sg=sugerido(it),aj=ajusteOf(it.c),m="";
+  if(it.sc===false)m="<span>Sin conteo, pedido a ojo</span>";
+  else if(s===null)m='<span class="tag wait">Sin contar</span>'+(b!==null?"<span>ideal anterior "+b+"</span>":"");
+  else{m="<span>Stock "+s+"</span>";if(b!==null)m+="<span>salieron "+Math.max(0,b-s)+"</span>";m+='<span class="tag ideal">Ideal '+(s+p)+'</span>';if(b!==null&&b!==s+p)m+="<span>antes "+b+"</span>";if(s===0&&b)m+='<span class="tag out">Agotado</span>'}
+  if(aj!==null&&sg!==null&&aj!==sg&&it.sc!==false)m+='<button type="button" class="link" data-a="reset">volver a '+sg+'</button>';
+  return '<li class="row'+(p===0?" zero":"")+'" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+m+'</span></div>'+stepper("p",it.c,p,"0","Cajas a pedir de "+esc(it.n))+'</li>'}
+function match(it){if(S.rubro&&it.r!==S.rubro)return false;if(S.q){var q=S.q.toLowerCase();if(it.n.toLowerCase().indexOf(q)<0&&String(it.c).indexOf(q)<0)return false}return true}
+function groups(list,rowFn,extra,mode){var h="";rubros().forEach(function(r){var l=list.filter(function(i){return i.r===r});if(!l.length)return;
+  h+='<section class="grp"><h3><span>'+esc(r)+'</span>'+(extra?extra(r,l):"")+'</h3><ul>'+l.map(rowFn).join("")+'</ul>'+(mode?'<div class="gtot" data-gm="'+mode+'" data-gr="'+esc(r)+'">'+gtot(mode,r)+'</div>':"")+'</section>'});return h}
+/* Subtotal de cada familia (sobre la familia entera, no solo lo filtrado) */
+function gtot(mode,r){var nm=r.toLowerCase().replace(/^./,function(c){return c.toUpperCase()});
+  if(mode==="conteo"){var l=activos().filter(function(i){return i.r===r&&i.sc!==false}),t=0,n=0;l.forEach(function(i){var s=stockOf(i.c);if(s!==null){t+=s;n++}});
+    return '<span>'+esc(nm)+'</span><span><b>'+cj(t)+'</b> en cámara'+(n<l.length?' · faltan contar '+(l.length-n):"")+'</span>'}
+  if(mode==="pedido"){var lp=activos().filter(function(i){return i.r===r}),p=0,q=0;lp.forEach(function(i){var x=pedidoDe(i),s=stockOf(i.c);p+=x;q+=(s||0)+x});
+    return '<span>'+esc(nm)+'</span><span><b>'+cj(p)+'</b> a pedir · queda en '+cj(q)+'</span>'}
+  if(mode==="fz"){var lf=fzProd(S.area).filter(function(i){return i.r===r}),u=0,m=fzHechos(S.area,lf);lf.forEach(function(i){var s=fzStock(S.area,i.c);if(s!==null)u+=s});
+    return '<span>'+esc(nm)+'</span><span><b>'+u+(u===1?" unidad":" unidades")+'</b>'+(m<lf.length?' · faltan contar '+(lf.length-m):"")+'</span>'}
+  return ""}
+function gtotRefresh(){view.querySelectorAll(".gtot").forEach(function(el){el.innerHTML=gtot(el.dataset.gm,el.dataset.gr)})}
+function chipsHTML(list,counter){var h='<button type="button" class="chip" data-rubro="" aria-pressed="'+(S.rubro===""?"true":"false")+'">Todos</button>';
+  rubros().forEach(function(r){var l=list.filter(function(i){return i.r===r});if(!l.length)return;
+    h+='<button type="button" class="chip" data-rubro="'+esc(r)+'" aria-pressed="'+(S.rubro===r?"true":"false")+'">'+esc(r.toLowerCase().replace(/^./,function(c){return c.toUpperCase()}))+' <small>'+counter(l)+'</small></button>'});return h}
+function tools(list,counter){return '<div class="tools"><input id="buscar" type="search" placeholder="Buscar producto o código" value="'+esc(S.q)+'" aria-label="Buscar producto"></div><div class="chips" id="chips">'+chipsHTML(list,counter)+'</div>'}
+function sinAbierto(){var p=previo(),t=p?sum(p.pedido):null;
+  return '<div class="empty"><div class="head"><h2>No hay conteo abierto</h2></div><p>'+(p?"El último pedido fue el "+fmt(p.fecha)+": "+cj(t.t)+" en "+t.n+" productos. El conteo nuevo arranca con esos ideales.":"Todavía no hay pedidos cargados.")+
+  '</p><button type="button" class="btn pri" data-a="nuevo"'+(S.readOnly?" disabled":"")+'>Empezar el conteo de hoy</button></div>'}
+
+/* ---------- vistas ---------- */
+function vConteo(){var a=abierto();if(!a)return sinAbierto();
+  var cont=activos().filter(function(i){return i.sc!==false}),hechos=cont.filter(function(i){return stockOf(i.c)!==null}).length;
+  var cnt=function(l){return l.filter(function(i){return stockOf(i.c)!==null}).length+"/"+l.length};
+  var list=cont.filter(match);
+  var gi=a.guardado&&a.guardado.at?'<p class="meta">Último guardado: '+hhmm(a.guardado.at)+' · '+a.guardado.n+' productos</p>':'<p class="meta">Todavía no se guardó este conteo.</p>';
+  var gm=S.gmsg?'<div class="gmsg '+S.gmsg.k+'" role="status">'+esc(S.gmsg.t)+'</div>':"";
+  return '<div class="head"><h2>Conteo del '+fmt(a.fecha)+'</h2><p id="prog-t">'+hechos+" de "+cont.length+' productos contados</p></div><div class="prog"><i id="prog-b" style="width:'+(cont.length?hechos/cont.length*100:0)+'%"></i></div>'+gi+gm+
+  (S.limpiar?'<div class="confirm"><span>Se borran las '+hechos+' cantidades cargadas y el conteo arranca de nuevo. Antes se guarda una copia en Historial → Conteos guardados.</span><button type="button" class="btn" data-a="limpiar-no">Cancelar</button><button type="button" class="btn pri" data-a="limpiar-si">Limpiar</button></div>'
+   :'<div class="acts"><button type="button" class="btn" data-a="exp-cam">Exportar lo contado (Excel)</button><button type="button" class="btn danger" data-a="limpiar"'+(S.readOnly?" disabled":"")+'>Limpiar conteo</button></div>')+
+  tools(cont,cnt)+(list.length?groups(list,rowConteo,function(r,l){return l.some(function(i){return stockOf(i.c)===null})?'<button type="button" class="link" data-a="ceros" data-r="'+esc(r)+'">Poner en 0 los que faltan</button>':""},"conteo"):'<div class="empty"><p>Ningún producto coincide con la búsqueda.</p></div>')}
+function vPedido(){var a=abierto();if(!a)return sinAbierto();
+  var act=activos(),cnt=function(l){var t=0;l.forEach(function(i){t+=pedidoDe(i)});return t};
+  var f=[["todos","Todos"],["pedir","A pedir"],["agotados","Agotados"],["falta","Sin contar"]];
+  var list=act.filter(match).filter(function(i){var s=stockOf(i.c);
+    return S.filtro==="pedir"?pedidoDe(i)>0:S.filtro==="agotados"?s===0:S.filtro==="falta"?(i.sc!==false&&s===null):true});
+  return '<div class="head"><h2>Pedido del '+fmt(a.fecha)+'</h2><p>Sugerido = ideal anterior − stock. Ajustá lo que haga falta.</p><p class="meta">'+(a.guardado&&a.guardado.at?'Conteo guardado por el local: '+hhmm(a.guardado.at)+' · '+a.guardado.n+' productos':'El conteo todavía no se guardó desde el local.')+'</p></div>'+
+  '<div class="chips">'+f.map(function(x){return '<button type="button" class="chip" data-filtro="'+x[0]+'" aria-pressed="'+(S.filtro===x[0]?"true":"false")+'">'+x[1]+'</button>'}).join("")+'</div>'+
+  tools(act,cnt)+(list.length?groups(list,rowPedido,null,"pedido"):'<div class="empty"><p>No hay productos en este filtro.</p></div>')}
+function barPedido(){if(S.area!=="camara"){barFz();return}var a=abierto();
+  if(S.tab==="conteo"&&a){var cont=activos().filter(function(i){return i.sc!==false}),h=cont.filter(function(i){return stockOf(i.c)!==null}).length;
+    bar.innerHTML='<div class="wrap"><div class="tot"><b>'+h+' de '+cont.length+'</b><span>productos contados</span></div><div class="acts"><button type="button" class="btn pri" data-a="guardar"'+(S.readOnly?" disabled":"")+'>Guardar conteo</button></div></div>';bar.hidden=false;return}
+  if(S.tab!=="pedido"||!a){bar.hidden=true;return}
+  var t=totales(),kg=kilos(mapaActual()),h='<div class="wrap"><div class="tot"><b>'+cj(t.t)+'</b><span>'+t.n+" productos · "+fk(kg.k)+(kg.sin?" + "+kg.sin+" sin peso":"")+(t.falta?" · faltan contar "+t.falta:"")+'</span></div><div class="acts">'+
+  '<button type="button" class="btn" data-a="wsp">WhatsApp</button>'+(DL&&window.XLSX?'<button type="button" class="btn" data-a="xls">Excel</button>':"")+(DL&&window.jspdf?'<button type="button" class="btn" data-a="pdf">PDF</button>':"")+
+  '<button type="button" class="btn pri" data-a="cerrar"'+(S.readOnly?" disabled":"")+'>Cerrar pedido</button></div>';
+  if(S.confirm)h+='<div class="confirm"><span>'+(t.falta?"Faltan contar "+t.falta+" productos; quedan sin pedir. ":"")+'Al cerrar, este pedido pasa al historial y fija los ideales del próximo.</span><button type="button" class="btn" data-a="no">Seguir editando</button><button type="button" class="btn pri" data-a="si">Cerrar</button></div>';
+  bar.innerHTML=h+"</div>";bar.hidden=false}
+function tablaPedido(p){var h='<div class="tbl"><table><thead><tr><th>Código</th><th>Producto</th><th class="num">Stock</th><th class="num">Pedido</th></tr></thead><tbody>',by={};
+  items().forEach(function(i){by[i.c]=i});
+  rubros().forEach(function(r){var l=items().filter(function(i){return i.r===r&&num(p.pedido&&p.pedido[i.c])>0});if(!l.length)return;
+    h+='<tr class="sec"><td colspan="4">'+esc(r)+'</td></tr>'+l.map(function(i){var s=num(p.stock&&p.stock[i.c]);return '<tr><td>'+i.c+'</td><td>'+esc(i.n)+'</td><td class="num">'+(s===null?"–":s)+'</td><td class="num"><b>'+p.pedido[i.c]+'</b></td></tr>'}).join("")});
+  return h+"</tbody></table></div>"}
+function vHistPedidos(){var e=enviados().slice().reverse();if(!e.length)return '<div class="empty"><p>Cuando cierres el primer pedido va a aparecer acá, con el stock contado y las cajas pedidas.</p></div>';
+  var mx=1;e.forEach(function(p){mx=Math.max(mx,sum(p.pedido).t)});
+  return '<div class="head"><h2>Pedidos enviados</h2><p>'+e.length+' pedidos · tocá uno para ver el detalle</p></div>'+e.map(function(p,ix){var t=sum(p.pedido),st=sum(p.stock),op=S.hist===p.id;
+    return '<section class="hist"><button type="button" data-hist="'+esc(p.id)+'" aria-expanded="'+op+'"><span class="d">'+fmtC(p.fecha)+'</span><span class="hbar"><i style="width:'+(t.t/mx*100)+'%"></i></span><span class="n"><b>'+t.t+'</b> cajas · '+fk(kilos(p.pedido).k)+'</span></button>'+
+    (op?'<div class="hbody"><p class="meta"><span>'+t.n+' productos</span><span>'+fk(kilos(p.pedido).k)+(kilos(p.pedido).sin?" + "+kilos(p.pedido).sin+" bultos sin peso cargado":"")+'</span><span>Stock contado ese día: '+(Object.keys(p.stock||{}).length?cj(st.t):"sin datos")+'</span></p><div class="acts"><button type="button" class="btn" data-a="wsp" data-id="'+esc(p.id)+'">WhatsApp</button>'+
+      (DL&&window.XLSX?'<button type="button" class="btn" data-a="xls" data-id="'+esc(p.id)+'">Excel</button>':"")+(DL&&window.jspdf?'<button type="button" class="btn" data-a="pdf" data-id="'+esc(p.id)+'">PDF</button>':"")+(ix===0&&!abierto()&&!S.readOnly?'<button type="button" class="btn danger" data-a="reabrir" data-id="'+esc(p.id)+'">Reabrir para corregir</button>':"")+'</div>'+famTabla([{t:"Stock (cj)",m:p.stock},{t:"Pedido (cj)",m:p.pedido}])+tablaPedido(p)+'</div>':"")+'</section>'}).join("")}
+function idealEn(p,c){var s=num(p.stock&&p.stock[c]);return s===null?null:s+(num(p.pedido&&p.pedido[c])||0)}
+function serie(c){var o=[];enviados().forEach(function(p){var i=idealEn(p,c);if(i!==null)o.push({f:p.fecha,s:num(p.stock[c]),p:num(p.pedido&&p.pedido[c])||0,i:i})});return o}
+function spark(v){var W=92,H=34,px=4,py=5,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),n=v.length;
+  var X=function(k){return n===1?W/2:px+k*(W-2*px)/(n-1)},Y=function(x){return mx===mn?H/2:H-py-(x-mn)*(H-2*py)/(mx-mn)};
+  var pts=v.map(function(x,k){return X(k).toFixed(1)+","+Y(x).toFixed(1)}).join(" ");
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Ideal: '+v.join(", ")+'"><line class="gl" x1="0" y1="'+(H-1)+'" x2="'+W+'" y2="'+(H-1)+'"></line>'+
+  (n>1?'<polygon class="ar" points="'+X(0).toFixed(1)+','+(H-1)+' '+pts+' '+X(n-1).toFixed(1)+','+(H-1)+'"></polygon><polyline class="ln" points="'+pts+'"></polyline>':"")+
+  '<circle class="pt" cx="'+X(n-1).toFixed(1)+'" cy="'+Y(v[n-1]).toFixed(1)+'" r="3"></circle></svg>'}
+function vHistIdeal(){var e=enviados().filter(function(p){return Object.keys(p.stock||{}).length});
+  if(!e.length)return '<div class="empty"><p>El ideal se arma con el stock contado más las cajas pedidas. Cuando cierres un pedido con conteo va a aparecer acá.</p></div>';
+  var tot=e.map(function(p){var t=0;items().forEach(function(i){var x=idealEn(p,i.c);if(x!==null)t+=x});return t}),mx=Math.max.apply(null,tot)||1;
+  var all=[];activos().forEach(function(it){var sr=serie(it.c);if(sr.length)all.push({it:it,sr:sr,d:sr[sr.length-1].i-sr[0].i})});
+  var list=all.filter(function(x){return match(x.it)&&(S.tend==="sube"?x.d>0:S.tend==="baja"?x.d<0:true)}),by={};list.forEach(function(x){by[x.it.c]=x});
+  var f=[["todos","Todos"],["sube","Subieron"],["baja","Bajaron"]];
+  var h='<div class="card"><h3>Ideal total de la cámara</h3>'+e.slice().reverse().map(function(p,k){var t=tot[e.length-1-k];return '<div class="trow"><b>'+fmtC(p.fecha)+'</b><span class="hbar"><i style="width:'+(t/mx*100)+'%"></i></span><span>'+t.toLocaleString("es-AR")+' cajas</span></div>'}).join("")+'</div>'+
+  '<div class="head"><p>Ideal de cada producto = stock contado + cajas pedidas. La flecha compara el primer pedido con el último.</p></div>'+
+  '<div class="chips">'+f.map(function(x){return '<button type="button" class="chip" data-tend="'+x[0]+'" aria-pressed="'+(S.tend===x[0]?"true":"false")+'">'+x[1]+'</button>'}).join("")+'</div>'+
+  tools(all.map(function(x){return x.it}),function(l){return l.length});
+  if(!list.length)return h+'<div class="empty"><p>No hay productos en este filtro.</p></div>';
+  return h+groups(list.map(function(x){return x.it}),function(it){var x=by[it.c],sr=x.sr,a=sr[0].i,z=sr[sr.length-1].i;
+    var r='<li class="row" data-c="'+it.c+'"><button type="button" class="info" data-a="ide" aria-expanded="'+(S.ide===it.c)+'"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span><span>ideal '+a+' → <b>'+z+'</b></span>'+
+      '<span class="tag '+(x.d>0?"up":x.d<0?"down":"eq")+'">'+(x.d>0?"▲ +"+x.d:x.d<0?"▼ "+x.d:"= igual")+'</span></span></button>'+spark(sr.map(function(q){return q.i}))+'</li>';
+    if(S.ide===it.c)r+='<li class="edit"><div class="tbl"><table><thead><tr><th>Fecha</th><th class="num">Stock</th><th class="num">Pedido</th><th class="num">Ideal</th></tr></thead><tbody>'+
+      sr.slice().reverse().map(function(q){return '<tr><td>'+fmt(q.f)+'</td><td class="num">'+q.s+'</td><td class="num">'+q.p+'</td><td class="num"><b>'+q.i+'</b></td></tr>'}).join("")+'</tbody></table></div></li>';
+    return r})}
+function vHistCg(){if(!guardados.length)return '<div class="empty"><p>Cada vez que se toca "Guardar conteo" (o "Limpiar conteo") queda una copia acá, con fecha y hora.</p></div>';var by=catBy(),a=abierto();
+  return '<div class="head"><h2>Conteos guardados</h2><p>'+guardados.length+' copias · tocá una para ver el detalle</p></div>'+guardados.map(function(g){var t=sum(g.stock),op=S.hcg===g.id;
+    return '<section class="hist"><button type="button" data-hcg="'+esc(g.id)+'" aria-expanded="'+op+'"><span class="d">'+hhmm(g.at)+'</span><span></span><span class="n"><b>'+t.n+'</b> prod. · '+t.t+' cj</span></button>'+
+    (op?'<div class="hbody">'+(a&&!S.readOnly?(S.cgRec===g.id?'<div class="confirm"><span>Las cantidades del conteo abierto se reemplazan por las de esta copia.</span><button type="button" class="btn" data-a="cg-no">Cancelar</button><button type="button" class="btn pri" data-a="cg-si" data-id="'+esc(g.id)+'">Recuperar</button></div>':'<div class="acts"><button type="button" class="btn" data-a="cg-rec" data-id="'+esc(g.id)+'">Recuperar en el conteo abierto</button></div>'):"")+
+    famTabla([{t:"Cajas",m:g.stock}])+'<div class="tbl"><table><thead><tr><th>Código</th><th>Producto</th><th class="num">Cajas</th></tr></thead><tbody>'+Object.keys(g.stock).sort(function(x,y){return x-y}).map(function(c){var i=by[c];return '<tr><td>'+c+'</td><td>'+esc(i?i.n:c)+'</td><td class="num"><b>'+g.stock[c]+'</b></td></tr>'}).join("")+'</tbody></table></div></div>':"")+'</section>'}).join("")}
+function vHistorial(){var f=[["pedidos","Pedidos"],["ideal","Evolución del ideal"],["cg","Conteos guardados"]];
+  return '<div class="chips">'+f.map(function(x){return '<button type="button" class="chip" data-hv="'+x[0]+'" aria-pressed="'+(S.hv===x[0]?"true":"false")+'">'+x[1]+'</button>'}).join("")+'</div>'+(S.hv==="ideal"?vHistIdeal():S.hv==="cg"?vHistCg():vHistPedidos())}
+function selRubro(id,v){return '<select id="'+id+'" aria-label="Rubro">'+rubros().map(function(r){return '<option'+(r===v?" selected":"")+'>'+esc(r)+'</option>'}).join("")+'</select>'}
+function vProductos(){var list=items().filter(match),h='<div class="head"><h2>Productos</h2><p>'+activos().length+" activos de "+items().length+'</p></div>';
+  h+=S.adding?'<div class="empty"><div class="form"><input id="n-cod" type="text" inputmode="numeric" placeholder="Código" style="width:110px" aria-label="Código"><input id="n-nom" class="grow" type="text" placeholder="Nombre del producto" aria-label="Nombre">'+selRubro("n-rub",S.rubro)+
+    '<label><input id="n-sc" type="checkbox" checked> Se cuenta en cámara</label><button type="button" class="btn pri" data-a="add-ok">Agregar</button><button type="button" class="btn" data-a="add-no">Cancelar</button></div></div>'
+    :'<div><button type="button" class="btn"'+(S.readOnly?" disabled":"")+' data-a="add">Agregar producto</button></div>';
+  h+=tools(items(),function(l){return l.filter(function(i){return i.a!==false}).length});
+  return h+groups(list,function(it){var r='<li class="row'+(it.a===false?" off":"")+'" data-c="'+it.c+'"><button type="button" class="info" data-a="edit"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(num(it.ub)?"<span>caja x "+it.ub+(it.tu==="K"?" kg":"")+"</span>":"")+(num(it.kg)?"<span>"+String(it.kg).replace(".",",")+" kg/caja</span>":'<span class="tag wait">Sin peso</span>')+(it.a===false?"<span>Oculto</span>":"")+(it.sc===false?"<span>Sin conteo</span>":"")+'</span></button></li>';
+    if(S.edit===it.c)r+='<li class="edit"><div class="form"><input id="e-nom" class="grow" type="text" value="'+esc(it.n)+'" aria-label="Nombre">'+selRubro("e-rub",it.r)+'<label>Unid. por caja <input id="e-ub" type="text" inputmode="decimal" style="width:70px" value="'+(num(it.ub)||"")+'"></label><label>Kg por caja <input id="e-kg" type="text" inputmode="decimal" style="width:80px" value="'+(num(it.kg)?String(it.kg).replace(".",","):"")+'"></label><label><input id="e-a" type="checkbox"'+(it.a!==false?" checked":"")+'> Activo</label><label><input id="e-sc" type="checkbox"'+(it.sc!==false?" checked":"")+'> Se cuenta en cámara</label><button type="button" class="btn pri" data-a="edit-ok"'+(S.readOnly?" disabled":"")+'>Guardar</button></div></li>';
+    return r})}
+function renderTabs(){document.querySelectorAll("#areas button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.area===S.area?"true":"false")});
+  var t=$("tabs"),list=S.area==="camara"?[["conteo","Conteo"],["pedido","Pedido"],["historial","Historial"],["productos","Productos"]]:S.area==="total"?[]:[["pedido","Pedido / conteo"],["pedidos","Pedidos"],["stock","Freezer"],["conteo","Conteo mes"]],cur=S.area==="camara"?S.tab:S.ftab;
+  t.hidden=!list.length;t.innerHTML=list.map(function(x){return '<button role="tab" data-tab="'+x[0]+'" aria-selected="'+(x[0]===cur?"true":"false")+'">'+x[1]+'</button>'}).join("")}
+function render(){renderTabs();
+  if(!loaded.cat||!loaded.ped){return}
+  if(S.area!=="camara"){var top0=!DB?'<div class="notice">No se pudo conectar con la base de datos. Revisá la conexión a internet y recargá la página.</div>':S.readOnly?'<div class="notice">Estás en solo lectura: la base no acepta cambios desde este equipo.</div>':"";
+    view.innerHTML=top0+(S.area==="total"?vTotal():vFz(S.area));barPedido();return}
+  var top=!DB?'<div class="notice">No se pudo conectar con la base de datos. Revisá la conexión a internet y recargá la página.</div>':S.readOnly?'<div class="notice">Estás en solo lectura: la base no acepta cambios desde este equipo.</div>':"";
+  if(DB&&!cat){view.innerHTML=top+'<div class="empty"><p>Todavía no hay productos cargados. La lista se carga una sola vez desde la planilla de pedidos.</p></div>';bar.hidden=true;return}
+  view.innerHTML=top+(S.tab==="conteo"?vConteo():S.tab==="pedido"?vPedido():S.tab==="historial"?vHistorial():vProductos());barPedido()}
+function rerow(c,force){var li=view.querySelector('li.row[data-c="'+c+'"]');if(!li)return;if(!force&&li.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+  var it=items().filter(function(i){return i.c===c})[0];if(!it)return;var foc=document.activeElement&&li.contains(document.activeElement)?document.activeElement.getAttribute("data-a"):null;
+  li.outerHTML=S.tab==="conteo"?rowConteo(it):rowPedido(it);
+  if(foc){var b=view.querySelector('li.row[data-c="'+c+'"] [data-a="'+foc+'"]');if(b)b.focus()}}
+function refresh(){gtotRefresh();if(S.tab==="conteo"&&abierto()){var cont=activos().filter(function(i){return i.sc!==false}),h=cont.filter(function(i){return stockOf(i.c)!==null}).length;
+    var pt=$("prog-t"),pb=$("prog-b");if(pt){pt.textContent=h+" de "+cont.length+" productos contados";pb.style.width=(cont.length?h/cont.length*100:0)+"%"}
+    var ch=$("chips");if(ch){var sl=ch.scrollLeft;ch.innerHTML=chipsHTML(cont,function(l){return l.filter(function(i){return stockOf(i.c)!==null}).length+"/"+l.length});ch.scrollLeft=sl}}
+  barPedido()}
+function soft(){if(S.area!=="camara"){if(S.area==="total")render();return}if((S.tab==="conteo"||S.tab==="pedido")&&abierto()&&view.querySelector("li.row")){view.querySelectorAll("li.row").forEach(function(li){rerow(+li.dataset.c,false)});refresh()}else render()}
+
+/* ---------- salida ---------- */
+function mapaActual(){var m={};activos().forEach(function(it){var p=pedidoDe(it);if(p>0)m[it.c]=p});return m}
+function stockActual(){var m={};activos().forEach(function(it){var s=stockOf(it.c);if(s!==null)m[it.c]=s});return m}
+function fuente(id){if(id){var p=pedidos.filter(function(x){return x.id===id})[0];return {fecha:p.fecha,pedido:p.pedido||{},stock:p.stock||{}}}
+  var a=abierto();return {fecha:a.fecha,pedido:mapaActual(),stock:stockActual()}}
+function texto(src){var out=["*Pedido FRIOTEKA* – "+fmt(src.fecha),""],t=0;
+  rubros().forEach(function(r){var l=items().filter(function(i){return i.r===r&&num(src.pedido[i.c])>0});if(!l.length)return;out.push("*"+r+"*");
+    l.forEach(function(i){out.push(i.c+" "+i.n+": "+src.pedido[i.c]);t+=src.pedido[i.c]});out.push("")});
+  var kg=kilos(src.pedido);out.push("Total: "+cj(t)+" · "+fk(kg.k)+" aprox.");return out.join("\n")}
+function abrirTexto(id){var txt=texto(fuente(id));
+  sheet.innerHTML='<div role="dialog" aria-label="Pedido para WhatsApp"><h2>Pedido para WhatsApp</h2><textarea id="wtxt" readonly></textarea><div class="acts"><button type="button" class="btn pri" data-a="copiar">Copiar texto</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Abrir WhatsApp</a><button type="button" class="btn" data-a="cerrar-sheet">Cerrar</button></div></div>';
+  sheet.hidden=false;$("wtxt").value=txt}
+function excel(id){var src=fuente(id),rows=[["Código","Producto","Rubro","Stock (cajas)","Pedido (cajas)","Queda en","Kg por caja","Kg"]];
+  items().forEach(function(i){var p=num(src.pedido[i.c])||0,s=num(src.stock[i.c]);var w=num(i.kg);if(p>0)rows.push([i.c,i.n,i.r,s===null?"":s,p,(s||0)+p,w||"",w?Math.round(p*w*100)/100:""])});
+  var ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[{wch:9},{wch:48},{wch:26},{wch:13},{wch:14},{wch:10},{wch:11},{wch:9}];
+  var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Pedido");
+  DL.save({filename:"Pedido_FRIOTEKA_"+src.fecha+".xlsx",data:XLSX.write(wb,{type:"array",bookType:"xlsx"})}).then(function(){toast("Excel guardado")},function(e){if(!e||e.code!=="declined")toast("No se pudo descargar el Excel desde acá.")})}
+function pdf(id){var src=fuente(id),d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,M=15,C=20,y=20,t=0;
+  var head=function(){d.setFont("helvetica","bold");d.setFontSize(9);d.setTextColor(90);d.text("CÓDIGO",M,y);d.text("PRODUCTO",M+C,y);d.text("BULTOS",W-M,y,{align:"right"});d.setDrawColor(60);d.setLineWidth(0.4);d.line(M,y+2,W-M,y+2);y+=8;d.setTextColor(0)};
+  d.setFont("helvetica","bold");d.setFontSize(16);d.text("Pedido FRIOTEKA",M,y);d.setFont("helvetica","normal");d.setFontSize(11);d.text(fmt(src.fecha),W-M,y,{align:"right"});y+=12;head();
+  items().slice().sort(function(a,b){return a.c-b.c}).forEach(function(i){var p=num(src.pedido[i.c])||0;if(p<=0)return;
+    d.setFont("helvetica","normal");d.setFontSize(11);var ls=d.splitTextToSize(i.n,W-2*M-25-C),hh=ls.length*5+2;
+    if(y+hh>282){d.addPage();y=20;head();d.setFont("helvetica","normal");d.setFontSize(11)}
+    d.text(String(i.c),M,y);d.text(ls,M+C,y);d.setFont("helvetica","bold");d.text(String(p),W-M,y,{align:"right"});
+    d.setDrawColor(200);d.setLineWidth(0.15);d.line(M,y+hh-5,W-M,y+hh-5);y+=hh;t+=p});
+  if(y+16>282){d.addPage();y=20}
+  d.setFont("helvetica","bold");d.setFontSize(12);d.text("TOTAL",M,y+4);d.text(String(t),W-M,y+4,{align:"right"});var kg=kilos(src.pedido);d.setFont("helvetica","normal");d.setFontSize(10);d.text("Peso aproximado: "+fk(kg.k)+(kg.sin?" (+ "+kg.sin+" bultos sin peso cargado)":""),M,y+10);
+  var n=d.getNumberOfPages();for(var k=1;k<=n;k++){d.setPage(k);d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(120);d.text("Página "+k+" de "+n,W-M,290,{align:"right"})}
+  DL.save({filename:"Pedido_FRIOTEKA_"+src.fecha+".pdf",data:d.output("arraybuffer")}).then(function(){toast("PDF guardado")},function(e){if(!e||e.code!=="declined")toast("No se pudo descargar el PDF desde acá.")})}
+function hhmm(iso){var d=new Date(iso);return isNaN(d)?"":fmtC(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function snapshotConteo(a,st,why){var now=new Date().toISOString(),id=now.replace(/[^0-9]/g,"").slice(0,14);var n=Object.keys(st).length;
+  write(function(){return DB.doc("conteos_guardados/"+id).set({fecha:a.fecha,at:now,pedido:a.id,stock:st,motivo:why||"guardado"})});
+  write(function(){return DB.doc("pedidos/"+a.id).update({guardado_at:now,guardado_n:n})});return n}
+function guardarConteo(){var a=abierto();if(!a||S.readOnly)return;flush();var st=stockActual(),n=Object.keys(st).length;
+  if(!n){toast("Todavía no hay cantidades cargadas.");return}
+  snapshotConteo(a,st,"guardado");S.gmsg={k:"wait",t:"Subiendo el conteo a la nube…"};render();
+  var w=DB.waitSynced?DB.waitSynced(15000):Promise.resolve(true);
+  w.then(function(ok){S.gmsg=ok?{k:"ok",t:"Conteo guardado en la nube ("+n+" productos). Ya se puede ver desde cualquier lugar."}:{k:"bad",t:"Quedó guardado en este teléfono pero todavía no se subió: no hay señal. Salí de la cámara, no cierres la app y tocá Guardar de nuevo."};render()})}
+function limpiar(){var a=abierto();if(!a)return;var stPrev=stockActual();if(Object.keys(stPrev).length)snapshotConteo(a,stPrev,"antes de limpiar");clearTimeout(timer);timer=null;var aj={};activos().forEach(function(i){var v=ajusteOf(i.c);if(v!==null)aj[i.c]=v});
+  pend={stock:{},ajuste:{}};ov={stock:{},ajuste:{}};a.stock={};a.ajuste=aj;S.limpiar=false;render();
+  write(function(){return DB.doc("pedidos/"+a.id).set({fecha:a.fecha,estado:"abierto",stock:{},ajuste:aj,guardado_at:null,guardado_n:0})}).then(function(ok){if(ok)toast("Conteo limpio. Podés empezar de nuevo.")})}
+function nuevo(){var id=hoy(),n=1;while(pedidos.some(function(p){return p.id===id})){n++;id=hoy()+"-"+n}
+  ov={stock:{},ajuste:{}};pend={stock:{},ajuste:{}};write(function(){return DB.doc("pedidos/"+id).set({fecha:hoy(),estado:"abierto",stock:{},ajuste:{}})})}
+function cerrar(){var a=abierto();if(!a)return;var doc={fecha:a.fecha,estado:"enviado",stock:stockActual(),pedido:mapaActual(),cerrado:new Date().toISOString()};
+  clearTimeout(timer);timer=null;pend={stock:{},ajuste:{}};S.confirm=false;S.hist=a.id;
+  write(function(){return DB.doc("pedidos/"+a.id).set(doc)});ov={stock:{},ajuste:{}};S.tab="historial";try{localStorage.setItem("tab",S.tab)}catch(x){}render();toast("Pedido cerrado. Lo tenés en el historial.")}
+function reabrir(id){var p=pedidos.filter(function(x){return x.id===id})[0];if(!p)return;var aj={};activos().forEach(function(i){aj[i.c]=num(p.pedido&&p.pedido[i.c])||0});
+  write(function(){return DB.doc("pedidos/"+id).set({fecha:p.fecha,estado:"abierto",stock:p.stock||{},ajuste:aj})});S.tab="pedido";render()}
+function guardarCat(next){var clean=JSON.parse(JSON.stringify(next));write(function(){return DB.doc("config/catalogo").set({items:clean})})}
+
+/* ---------- freezers de los locales (bolsas sueltas) ---------- */
+var FZN={carcano:"Cárcano",sanmartin:"San Martín"},fzCfg={carcano:null,sanmartin:null},fzCont=[],fzOv={},fzPend={},fzTimer=null,fzOkOv={},fzOkSend={};
+function catBy(){var m={};items().forEach(function(i){m[i.c]=i});return m}
+/* Total por familia para el historial: cols = [{t:"Pedido",m:mapa}, ...] */
+function famTabla(cols){var by=catBy(),rs=rubros(),tot={},fam=[];cols.forEach(function(col,k){for(var c in (col.m||{})){var q=num(col.m[c]);if(!q)continue;var it=by[c],r=it?it.r:"OTROS";if(!tot[r]){tot[r]=cols.map(function(){return 0});fam.push(r)}tot[r][k]+=q}});
+  if(!fam.length)return "";fam.sort(function(a,b){var x=rs.indexOf(a),y=rs.indexOf(b);return (x<0?999:x)-(y<0?999:y)});var g=cols.map(function(){return 0});
+  return '<div class="tbl"><table><thead><tr><th>Familia</th>'+cols.map(function(col){return '<th class="num">'+col.t+'</th>'}).join("")+'</tr></thead><tbody>'+fam.map(function(r){return '<tr><td>'+esc(r)+'</td>'+tot[r].map(function(v,k){g[k]+=v;return '<td class="num"><b>'+v+'</b></td>'}).join("")+'</tr>'}).join("")+'<tr class="ftot"><td>Total</td>'+g.map(function(v){return '<td class="num"><b>'+v+'</b></td>'}).join("")+'</tr></tbody></table></div>'}
+function fzItems(l){var c=fzCfg[l];return c&&Array.isArray(c.items)?c.items:[]}
+function fzProd(l){var by=catBy(),out=activos().map(function(i){return {c:i.c,n:i.n,r:i.r}});fzItems(l).forEach(function(x){if(!by[x.c]&&x.n)out.push({c:x.c,n:x.n,r:"OTROS PRODUCTOS"})});return out}
+function fzRubros(list){var r=[];rubros().concat(["OTROS PRODUCTOS"]).forEach(function(x){if(list.some(function(i){return i.r===x}))r.push(x)});return r}
+function fzAbierto(l){for(var i=fzCont.length-1;i>=0;i--){var x=fzCont[i];if(x.local===l&&x.estado==="abierto")return x}return null}
+function fzCerrados(l){return fzCont.filter(function(x){return x.local===l&&x.estado==="cerrado"})}
+function fzStock(l,c){var a=fzAbierto(l);if(!a)return null;var o=fzOv[a.id];if(o&&c in o)return num(o[c]);return num(a.stock[c])}
+/* Tilde "contado": queda guardado en la nube con fecha y hora */
+function fzOk(l,c){var a=fzAbierto(l);if(!a)return null;var o=fzOkOv[a.id];if(o&&c in o)return o[c]||null;return (a.ok&&a.ok[c])||null}
+function fzOkState(l,c){var a=fzAbierto(l);if(!a||!fzOk(l,c))return "";return fzOkSend[a.id+"_"+c]?"pend":"ok"}
+function fzTick(l,codes,on){var a=fzAbierto(l);if(!a||S.readOnly)return;var now=new Date().toISOString(),st={},ok={};
+  codes.forEach(function(c){if(on){var v=fzStock(l,c);if(v===null){v=0;(fzOv[a.id]=fzOv[a.id]||{})[c]=0}st[c]=v;if(fzPend[a.id])delete fzPend[a.id][c]}
+    ok[c]=on?now:null;(fzOkOv[a.id]=fzOkOv[a.id]||{})[c]=ok[c];fzOkSend[a.id+"_"+c]=true});
+  var patch={ok:ok};if(Object.keys(st).length)patch.stock=st;var ref=DB.doc("fzconteos/"+a.id);
+  write(function(){return ref.update(patch)}).then(function(done){codes.forEach(function(c){delete fzOkSend[a.id+"_"+c]});if(!done)toast("No se pudo subir el tilde. Revisá la señal.");if(S.area===l){codes.forEach(function(c){fzRerow(c,false)});fzRefresh()}})}
+function fzHechos(l,list){return list.filter(function(i){return !!fzOk(l,i.c)}).length}
+function hm(iso){var d=new Date(iso);return isNaN(d)?"":String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function fzSet(l,c,v){var a=fzAbierto(l);if(!a||S.readOnly)return;(fzOv[a.id]=fzOv[a.id]||{})[c]=v;(fzPend[a.id]=fzPend[a.id]||{})[c]=v;clearTimeout(fzTimer);fzTimer=setTimeout(fzFlush,700);setSync()}
+function fzFlush(){clearTimeout(fzTimer);fzTimer=null;Object.keys(fzPend).forEach(function(k){var p=fzPend[k];delete fzPend[k];if(!Object.keys(p).length)return;var ref=DB.doc("fzconteos/"+k);write(function(){return ref.update({stock:p})})});setSync()}
+function fzSettle(){Object.keys(fzOkOv).forEach(function(k){var d=fzCont.filter(function(x){return x.id===k})[0];for(var c in fzOkOv[k]){if(fzOkSend[k+"_"+c])continue;var dv=d&&d.ok?d.ok[c]:undefined;if((dv||null)===(fzOkOv[k][c]||null))delete fzOkOv[k][c]}});Object.keys(fzOv).forEach(function(k){var d=fzCont.filter(function(x){return x.id===k})[0];for(var c in fzOv[k]){if(fzPend[k]&&c in fzPend[k])continue;var dv=d?d.stock[c]:undefined;if((dv===undefined?null:dv)===fzOv[k][c])delete fzOv[k][c]}})}
+/* Último dato de cada lugar: el conteo abierto si tiene algo cargado; si no, el último cerrado */
+function fzFuente(l){var a=fzAbierto(l);if(a){var any=fzProd(l).some(function(i){return fzStock(l,i.c)!==null});if(any)return {fecha:a.fecha,curso:true,get:function(c){return fzStock(l,c)}}}
+  var cs=fzCerrados(l);if(!cs.length)return null;var x=cs[cs.length-1];return {fecha:x.fecha,curso:false,get:function(c){return num(x.stock[c])}}}
+function camFuente(){var a=abierto();if(a&&activos().some(function(i){return stockOf(i.c)!==null}))return {fecha:a.fecha,curso:true,get:function(c){return stockOf(c)}};
+  var p=previo();if(!p||!p.stock||!Object.keys(p.stock).length)return null;return {fecha:p.fecha,curso:false,get:function(c){return num(p.stock[c])}}}
+function rowFz(l,it){var s=fzStock(l,it.c),ks=fzOkState(l,it.c),ki=fzOk(l,it.c);
+  var tick='<button type="button" class="tick '+ks+'" data-a="f-ok" aria-pressed="'+(ks?"true":"false")+'" aria-label="'+(ks?"Quitar el tilde de contado":"Marcar como contado")+'">'+(ks==="pend"?"↑":"✓")+'</button>';
+  return '<li class="row'+(ks?" done":"")+'" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(s===0?'<span class="tag out">Sin stock</span>':"")+(ks==="ok"?'<span class="tag ok">Contado '+hm(ki)+'</span>':ks==="pend"?'<span class="tag wait">Subiendo…</span>':"")+'</span></div>'+tick+
+  '<div class="step"><button type="button" data-a="f-" aria-label="Restar una unidad">−</button><input id="f'+it.c+'" type="text" inputmode="numeric" autocomplete="off" value="'+(s===null?"":s)+'" placeholder="–" aria-label="Unidades de '+esc(it.n)+'"><button type="button" data-a="f+" aria-label="Sumar una unidad">+</button></div></li>'}
+function fzGroups(list,rowFn,extra,mode){var h="";fzRubros(list).forEach(function(r){var l=list.filter(function(i){return i.r===r});h+='<section class="grp"><h3><span>'+esc(r)+'</span>'+(extra?extra(r,l):"")+'</h3><ul>'+l.map(rowFn).join("")+'</ul>'+(mode?'<div class="gtot" data-gm="'+mode+'" data-gr="'+esc(r)+'">'+gtot(mode,r)+'</div>':"")+'</section>'});return h}
+function fzMatch(it,q){if(!q)return true;q=q.toLowerCase();return it.n.toLowerCase().indexOf(q)>=0||String(it.c).indexOf(q)>=0}
+function vFzConteo(l){var ps=fzProd(l),a=fzAbierto(l),cs=fzCerrados(l),u=cs[cs.length-1];
+  if(!a){var t=u?sum(u.stock):null;return '<div class="empty"><div class="head"><h2>Freezers de '+FZN[l]+'</h2></div><p>'+(u?"Último conteo: "+fmt(u.fecha)+", "+t.t+" unidades.":"Todavía no se contaron los freezers de este local.")+' Acá se cuentan unidades sueltas (bolsas), no cajas.</p><button type="button" class="btn pri" data-a="fz-nuevo"'+(S.readOnly?" disabled":"")+'>Empezar el conteo de hoy</button></div>'}
+  var h=fzHechos(l,ps),cnt=function(x){return fzHechos(l,x)+"/"+x.length};
+  var list=ps.filter(function(i){var k=!!fzOk(l,i.c);return (!S.rubro||i.r===S.rubro)&&fzMatch(i,S.fq)&&(S.fft==="falta"?!k:S.fft==="hechos"?k:true)});
+  var ff=[["todos","Todos"],["falta","Falta contar"],["hechos","Contados"]];
+  return '<div class="head"><h2>'+FZN[l]+' · conteo del '+fmt(a.fecha)+'</h2><p id="fprog-t">'+h+" de "+ps.length+' productos contados (con tilde)</p><p class="meta">Al terminar cada producto tocá el tilde: queda guardado en la nube con fecha y hora, así otro día se sigue desde donde quedó.</p></div><div class="prog"><i id="fprog-b" style="width:'+(ps.length?h/ps.length*100:0)+'%"></i></div>'+
+  (S.flimpiar?'<div class="confirm"><span>Se borran las '+h+' cantidades cargadas en '+FZN[l]+' y el conteo arranca de nuevo.</span><button type="button" class="btn" data-a="fz-limpiar-no">Cancelar</button><button type="button" class="btn pri" data-a="fz-limpiar-si">Limpiar</button></div>'
+   :'<div class="acts"><button type="button" class="btn" data-a="fz-exp">Exportar lo contado (Excel)</button><button type="button" class="btn danger" data-a="fz-limpiar"'+(S.readOnly?" disabled":"")+'>Limpiar conteo</button></div>')+
+  '<div class="chips">'+ff.map(function(x){return '<button type="button" class="chip" data-fft="'+x[0]+'" aria-pressed="'+((S.fft||"todos")===x[0]?"true":"false")+'">'+x[1]+'</button>'}).join("")+'</div><div class="tools"><input id="fbuscar" type="search" placeholder="Buscar producto o código" value="'+esc(S.fq)+'" aria-label="Buscar producto"></div><div class="chips" id="fchips">'+chipsHTML(ps,cnt)+'</div>'+
+  (list.length?fzGroups(list,function(it){return rowFz(l,it)},function(r,x){return x.some(function(i){return !fzOk(l,i.c)})?'<button type="button" class="link" data-a="fz-ceros" data-r="'+esc(r)+'">Tildar los que faltan en 0</button>':""},"fz"):'<div class="empty"><p>'+(S.fft==="falta"?"No falta contar ningún producto.":"Ningún producto coincide con la búsqueda.")+'</p></div>')}
+function barFz(){if((S.area==="carcano"||S.area==="sanmartin")&&S.ftab==="pedido"){barRp();return}var l=S.area,a=(l==="carcano"||l==="sanmartin")?fzAbierto(l):null;if(!a||S.ftab!=="conteo"){bar.hidden=true;return}
+  var ps=fzProd(l),t=0,n=fzHechos(l,ps);ps.forEach(function(i){var s=fzStock(l,i.c);if(s!==null)t+=s});
+  var h='<div class="wrap"><div class="tot"><b>'+t+(t===1?" unidad":" unidades")+'</b><span>'+n+" de "+ps.length+' productos contados</span></div><div class="acts"><button type="button" class="btn pri" data-a="fz-cerrar"'+(S.readOnly?" disabled":"")+'>Terminar conteo</button></div>';
+  if(S.fconfirm)h+='<div class="confirm"><span>'+(ps.length-n?"Faltan tildar "+(ps.length-n)+" productos. ":"")+'Al terminar, el conteo pasa al historial y es el que se usa en Total.</span><button type="button" class="btn" data-a="fz-no">Seguir contando</button><button type="button" class="btn pri" data-a="fz-si">Terminar</button></div>';
+  bar.innerHTML=h+"</div>";bar.hidden=false}
+function vFzHist(l){var cs=fzCerrados(l).slice().reverse(),by=catBy();if(!cs.length)return '<div class="empty"><p>Cuando termines el primer conteo de los freezers de '+FZN[l]+' va a aparecer acá.</p></div>';
+  var mx=1;cs.forEach(function(x){mx=Math.max(mx,sum(x.stock).t)});
+  return '<div class="head"><h2>Conteos de '+FZN[l]+'</h2><p>'+cs.length+' conteos · tocá uno para ver el detalle</p></div>'+cs.map(function(x){var t=sum(x.stock),op=S.fhist===x.id;
+    return '<section class="hist"><button type="button" data-fhist="'+esc(x.id)+'" aria-expanded="'+op+'"><span class="d">'+fmtC(x.fecha)+'</span><span class="hbar"><i style="width:'+(t.t/mx*100)+'%"></i></span><span class="n"><b>'+t.t+'</b> unid.</span></button>'+
+    (op?'<div class="hbody">'+famTabla([{t:"Unidades",m:x.stock}])+'<div class="tbl"><table><thead><tr><th>Código</th><th>Producto</th><th class="num">Unidades</th></tr></thead><tbody>'+Object.keys(x.stock).sort(function(a,b){return a-b}).map(function(c){var i=by[c],nm=i?i.n:((fzItems(l).filter(function(z){return String(z.c)===c})[0]||{}).n||c);return '<tr><td>'+c+'</td><td>'+esc(nm)+'</td><td class="num"><b>'+x.stock[c]+'</b></td></tr>'}).join("")+'</tbody></table></div></div>':"")+'</section>'}).join("")}
+function vFzProd(l){var mine=fzItems(l),has={};mine.forEach(function(x){has[x.c]=1});var ps=fzProd(l),q=S.fq;
+  var h='<div class="head"><h2>Productos del freezer de '+FZN[l]+'</h2><p>'+ps.length+' productos. Buscá en la lista de la cámara para agregar.</p></div><div class="tools"><input id="fbuscar" type="search" placeholder="Buscar para agregar (nombre o código)" value="'+esc(q)+'" aria-label="Buscar producto para agregar"></div>';
+  if(q){var res=items().filter(function(i){return i.a!==false&&!has[i.c]&&fzMatch(i,q)}).slice(0,25);
+    h+='<section class="grp"><h3><span>Para agregar</span></h3>'+(res.length?'<ul>'+res.map(function(i){return '<li class="row" data-c="'+i.c+'"><div class="info"><span class="nm">'+esc(i.n)+'</span><span class="meta"><span>'+i.c+'</span><span>'+esc(i.r)+'</span></span></div><button type="button" class="btn pri" data-a="fz-add"'+(S.readOnly?" disabled":"")+'>Agregar</button></li>'}).join("")+'</ul>':'<div class="empty"><p>No hay productos de la cámara con ese nombre o código, o ya están agregados.</p></div>')+'</section>'}
+  h+='<div class="empty"><div class="form"><input id="fz-cod" type="text" inputmode="numeric" placeholder="Código" style="width:110px" aria-label="Código"><input id="fz-nom" class="grow" type="text" placeholder="Producto que no está en la cámara" aria-label="Nombre"><button type="button" class="btn" data-a="fz-add-otro"'+(S.readOnly?" disabled":"")+'>Agregar</button></div></div>';
+  h+=ps.length?fzGroups(ps,function(it){return '<li class="row" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span></span></div><button type="button" class="btn danger" data-a="fz-quitar"'+(S.readOnly?" disabled":"")+'>Quitar</button></li>'}):'<div class="empty"><p>Todavía no agregaste productos a este freezer.</p></div>';
+  return h}
+function vFz(l){return S.ftab==="pedido"?vRpPedido(l):S.ftab==="pedidos"?vRpPedidos(l):S.ftab==="stock"?vRpStock(l):S.ftab==="historial"?vFzHist(l):S.ftab==="productos"?vFzProd(l):vFzConteo(l)}
+function fzRerow(c,force){var li=view.querySelector('li.row[data-c="'+c+'"]');if(!li||S.ftab!=="conteo")return;if(!force&&li.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+  var it=fzProd(S.area).filter(function(i){return i.c===c})[0];if(!it)return;var foc=document.activeElement&&li.contains(document.activeElement)?document.activeElement.getAttribute("data-a"):null;
+  li.outerHTML=rowFz(S.area,it);if(foc){var b=view.querySelector('li.row[data-c="'+c+'"] [data-a="'+foc+'"]');if(b)b.focus()}}
+function fzRefresh(){gtotRefresh();var l=S.area,ps=fzProd(l),h=fzHechos(l,ps),pt=$("fprog-t"),pb=$("fprog-b");if(pt){pt.textContent=h+" de "+ps.length+" productos contados (con tilde)";pb.style.width=(ps.length?h/ps.length*100:0)+"%"}
+  var ch=$("fchips");if(ch){var sl=ch.scrollLeft;ch.innerHTML=chipsHTML(ps,function(x){return fzHechos(l,x)+"/"+x.length});ch.scrollLeft=sl}barFz()}
+function fzSoft(){if(S.area==="total"){render();return}if(S.ftab==="pedido"){barRp();return}if(S.ftab==="conteo"&&fzAbierto(S.area)&&view.querySelector("li.row")){view.querySelectorAll("li.row").forEach(function(li){fzRerow(+li.dataset.c,false)});fzRefresh()}else render()}
+function fzGuardarItems(l,next){var clean=JSON.parse(JSON.stringify(next));fzCfg[l]={items:clean};render();write(function(){return DB.doc("config/fz_"+l).set({items:clean})})}
+function fzClick(e){var el=e.target.closest("[data-a],[data-fhist],[data-tall],[data-fft]");if(!el)return false;var l=S.area;
+  if(el.dataset.tall!==undefined){S.tall=!S.tall;render();return true}
+  if(el.dataset.fhist){S.fhist=S.fhist===el.dataset.fhist?null:el.dataset.fhist;render();return true}
+  var a=el.dataset.a,li=el.closest("li.row"),c=li?+li.dataset.c:null;
+  if(a==="t-xls"){excelTotal();return true}
+  if(el.dataset.fft){S.fft=el.dataset.fft;render();return true}
+  if(a&&a.indexOf("fz-")!==0&&a!=="f+"&&a!=="f-"&&a!=="f-ok")return false;
+  if(a==="fz-exp"){exportarFz(l);return true}
+  if(S.readOnly&&a!=="fz-limpiar-no"){toast("No se pueden guardar cambios desde este equipo.");return true}
+  if(a==="f+"||a==="f-"){var s=fzStock(l,c),d=a==="f+"?1:-1;fzSet(l,c,s===null?(d>0?1:0):Math.max(0,s+d));fzRerow(c,true);fzRefresh();return true}
+  if(a==="f-ok"){fzTick(l,[c],!fzOk(l,c));fzRerow(c,true);fzRefresh();return true}
+  if(a==="fz-ceros"){var cs0=fzProd(l).filter(function(i){return i.r===el.dataset.r&&!fzOk(l,i.c)&&fzStock(l,i.c)===null}).map(function(i){return i.c});
+    var csv=fzProd(l).filter(function(i){return i.r===el.dataset.r&&!fzOk(l,i.c)&&fzStock(l,i.c)!==null}).map(function(i){return i.c});
+    if(cs0.length)fzTick(l,cs0,true);if(csv.length)fzTick(l,csv,true);render();return true}
+  if(a==="fz-limpiar"){if(!fzProd(l).some(function(i){return fzStock(l,i.c)!==null||fzOk(l,i.c)})){toast("Todavía no hay cantidades cargadas.");return true}S.flimpiar=true;render();return true}
+  if(a==="fz-limpiar-no"){S.flimpiar=false;render();return true}
+  if(a==="fz-limpiar-si"){var xa=fzAbierto(l);if(!xa)return true;clearTimeout(fzTimer);fzTimer=null;delete fzPend[xa.id];delete fzOv[xa.id];xa.stock={};S.flimpiar=false;render();delete fzOkOv[xa.id];xa.ok={};write(function(){return DB.doc("fzconteos/"+xa.id).set({local:l,fecha:xa.fecha,estado:"abierto",stock:{},ok:{}})}).then(function(ok){if(ok)toast("Conteo limpio. Podés empezar de nuevo.")});return true}
+  if(a==="fz-nuevo"){var id=l+"_"+hoy(),n=1;while(fzCont.some(function(x){return x.id===id})){n++;id=l+"_"+hoy()+"-"+n}write(function(){return DB.doc("fzconteos/"+id).set({local:l,fecha:hoy(),estado:"abierto",stock:{},ok:{}})});return true}
+  if(a==="fz-cerrar"){S.fconfirm=true;barFz();return true}
+  if(a==="fz-no"){S.fconfirm=false;barFz();return true}
+  if(a==="fz-si"){var x=fzAbierto(l);if(!x)return true;fzFlush();var st={},okm={};fzProd(l).forEach(function(i){var v=fzStock(l,i.c);if(v!==null)st[i.c]=v;var k=fzOk(l,i.c);if(k)okm[i.c]=k});
+    S.fconfirm=false;S.fhist=x.id;S.ftab="historial";write(function(){return DB.doc("fzconteos/"+x.id).set({local:l,fecha:x.fecha,estado:"cerrado",stock:st,ok:okm,cerrado:new Date().toISOString()})});delete fzOv[x.id];render();toast("Conteo de "+FZN[l]+" guardado.");return true}
+  if(a==="fz-add"){if(!fzItems(l).some(function(x){return x.c===c}))fzGuardarItems(l,fzItems(l).concat([{c:c}]));return true}
+  if(a==="fz-quitar"){fzGuardarItems(l,fzItems(l).filter(function(x){return x.c!==c}));return true}
+  if(a==="fz-add-otro"){var cod=parse($("fz-cod").value),nom=$("fz-nom").value.trim().toUpperCase();if(!cod||!nom){toast("Completá el código y el nombre.");return true}
+    if(fzItems(l).some(function(x){return x.c===cod})){toast("Ese código ya está en este freezer.");return true}
+    var en=catBy()[cod];fzGuardarItems(l,fzItems(l).concat([en?{c:cod}:{c:cod,n:nom}]));if(en)toast("Ese código ya existe en la cámara: se agregó "+en.n+".");return true}
+  return false}
+/* ---------- total ---------- */
+function totalRows(){var by=catBy(),codes={},mx={cm:"",ca:"",sm:""};
+  items().forEach(function(i){codes[i.c]={c:i.c,n:i.n,r:i.r,ub:num(i.ub),tu:i.tu}});["carcano","sanmartin"].forEach(function(l){fzProd(l).forEach(function(i){if(!codes[i.c])codes[i.c]=i})});
+  var rows=[];Object.keys(codes).forEach(function(k){var i=codes[k],c=i.c,U1=camUltimo(c),U2=fzUltimo("carcano",c),U3=fzUltimo("sanmartin",c),cm=U1?U1.v:null,ca=U2?U2.v:null,sm=U3?U3.v:null;if(U1&&U1.at>mx.cm)mx.cm=U1.at;if(U2&&U2.at>mx.ca)mx.ca=U2.at;if(U3&&U3.at>mx.sm)mx.sm=U3.at;
+    var r={c:c,n:i.n,r:i.r,cm:cm,ca:ca,sm:sm,b:(ca||0)+(sm||0),ub:i.ub||null,tu:i.tu};r.cu=cm!==null&&r.ub?Math.round(cm*r.ub*100)/100:null;r.any=(cm||0)+(ca||0)+(sm||0)>0;rows.push(r)});
+  var F=function(a){return a?{fecha:String(a).slice(0,10),curso:false}:null};return {rows:rows,cf:F(mx.cm),fc:F(mx.ca),fs:F(mx.sm)}}
+function srcBox(lbl,f,unit,tot){return '<div><span>'+lbl+'</span><b>'+(f?tot:"–")+'</b><small>'+(f?unit+" · "+(f.curso?"en curso ":"")+fmtC(f.fecha):"sin conteo")+'</small></div>'}
+function vTotal(){var T=totalRows(),rows=T.rows,tc=0,ta=0,ts=0;rows.forEach(function(r){tc+=r.cm||0;ta+=r.ca||0;ts+=r.sm||0});
+  var base=rows.filter(function(r){return S.tall||r.any}),list=base.filter(function(r){return (!S.rubro||r.r===S.rubro)&&fzMatch(r,S.tq)});
+  var h='<div class="head"><h2>Stock total</h2><p>Cámara en cajas cerradas; Cárcano y San Martín en unidades sueltas. Se usa el último dato de cada producto: el conteo o el último pedido de reposición, el que sea más nuevo.</p></div>'+
+    '<div class="src">'+srcBox("Cámara",T.cf,"cajas",tc)+srcBox("Cárcano",T.fc,"unidades",ta)+srcBox("San Martín",T.fs,"unidades",ts)+'</div>'+
+    '<div class="tools"><input id="tbuscar" type="search" placeholder="Buscar producto o código" value="'+esc(S.tq)+'" aria-label="Buscar producto"><button type="button" class="btn" data-tall="1" aria-pressed="'+S.tall+'">'+(S.tall?"Ocultar los que están en 0":"Ver también los que están en 0")+'</button>'+(window.XLSX?'<button type="button" class="btn" data-a="t-xls">Excel</button>':"")+'</div>'+
+    '<div class="chips">'+chipsHTML(base,function(x){return x.length})+'</div>';
+  if(!list.length)return h+'<div class="empty"><p>'+(rows.some(function(r){return r.any})?"Ningún producto coincide con la búsqueda.":"Todavía no hay conteos cargados en ningún lugar.")+'</p></div>';
+  var v=function(x){return x===null||x===undefined?'<span class="nil">–</span>':x};
+  h+='<div class="ttbl"><table><thead><tr><th>Producto</th><th class="num">Cámara<small>cajas / unid.</small></th><th class="num">Cárcano<small>unid.</small></th><th class="num">S.Martín<small>unid.</small></th><th class="num tsum">Locales<small>unid.</small></th></tr></thead><tbody>';
+  fzRubros(list).forEach(function(r){var l=list.filter(function(x){return x.r===r});
+    h+='<tr class="sec"><td colspan="5">'+esc(r)+'</td></tr>'+l.map(function(x){return '<tr><td><span class="tn">'+esc(x.n)+'</span><span class="tc">'+x.c+'</span></td><td class="num">'+v(x.cm)+(x.cu!==null?'<span class="cu">'+x.cu.toLocaleString("es-AR")+(x.tu==="K"?" kg":" u")+'</span>':"")+'</td><td class="num">'+v(x.ca)+'</td><td class="num">'+v(x.sm)+'</td><td class="num tsum"><b>'+(x.ca===null&&x.sm===null?"–":x.b)+'</b></td></tr>'}).join("")});
+  return h+'</tbody></table></div>'}
+/* Exportar lo contado hasta ahora (aunque no esté completo), para cargarlo en el sistema */
+function ahoraTxt(){var d=new Date();return hoy()+"_"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")}
+function bajarXlsx(rows,cols,nombre,hoja){if(!window.XLSX){toast("No se pudo armar el Excel (falta conexión).");return}
+  var ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=cols.map(function(w){return {wch:w}});var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,hoja);
+  DL.save({filename:nombre,data:XLSX.write(wb,{type:"array",bookType:"xlsx"})}).then(function(){toast("Excel descargado")},function(){toast("No se pudo descargar el Excel.")})}
+function exportarFz(l){var a=fzAbierto(l);if(!a)return;fzFlush();var by=catBy(),rows=[["Local","Código","Producto","Familia","Unidades contadas","Contado (fecha y hora)"]],n=0;
+  fzProd(l).slice().sort(function(x,y){return x.c-y.c}).forEach(function(i){var k=fzOk(l,i.c);if(!k)return;var v=fzStock(l,i.c);rows.push([FZN[l],i.c,i.n,i.r,v===null?0:v,hm(k)]);n++});
+  if(!n){toast("Todavía no hay productos tildados como contados.");return}
+  bajarXlsx(rows,[11,9,46,26,17,21],"Conteo_"+(l==="carcano"?"Carcano":"SanMartin")+"_"+ahoraTxt()+".xlsx","Conteo "+FZN[l])}
+function exportarCam(){var a=abierto();if(!a)return;flush();var rows=[["Lugar","Código","Producto","Familia","Cajas contadas","Unidades por caja","Unidades"]],n=0;
+  activos().slice().sort(function(x,y){return x.c-y.c}).forEach(function(i){var s=stockOf(i.c);if(s===null)return;var ub=num(i.ub);rows.push(["Cámara",i.c,i.n,i.r,s,ub||"",ub&&i.tu!=="K"?s*ub:""]);n++});
+  if(!n){toast("Todavía no hay cantidades cargadas.");return}
+  bajarXlsx(rows,[9,9,46,26,14,16,10],"Conteo_Camara_"+ahoraTxt()+".xlsx","Conteo cámara")}
+function excelTotal(){var T=totalRows(),rows=[["Código","Producto","Rubro","Cámara (cajas)","Cámara (unidades)","Cárcano (unidades)","San Martín (unidades)","Total locales (unidades)"]];
+  T.rows.filter(function(r){return r.any}).sort(function(a,b){return a.c-b.c}).forEach(function(r){rows.push([r.c,r.n,r.r,r.cm===null?"":r.cm,r.cu===null?"":(r.tu==="K"?r.cu+" kg":r.cu),r.ca===null?"":r.ca,r.sm===null?"":r.sm,r.ca===null&&r.sm===null?"":r.b])});
+  var ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[{wch:9},{wch:48},{wch:26},{wch:14},{wch:17},{wch:18},{wch:20},{wch:22}];var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Stock total");
+  DL.save({filename:"Stock_total_FRIOTEKA_"+hoy()+".xlsx",data:XLSX.write(wb,{type:"array",bookType:"xlsx"})}).then(function(){toast("Excel guardado")},function(){toast("No se pudo descargar el Excel.")})}
+
+
+/* ---------- pedidos de reposición de los locales (conteo por ciclos) ----------
+   Cada pedido, envío, recepción o anulación se guarda como su propia hoja en cam_movs
+   (nunca se reescribe una lista entera): {tipo, local, by, at, fecha, ref, items}.
+   tipo: "pedido" (lo pide el local, con lo que HAY), "enviado" (sale de Cárcano/cámara),
+   "recibido" (lo confirma San Martín), "anulado". */
+var movs=[], RP={draft:{carcano:{},sanmartin:{}}, sending:false, open:null, form:null, warn:null};
+try{var dr=JSON.parse(localStorage.getItem("rp_draft")||"null");if(dr&&dr.carcano&&dr.sanmartin)RP.draft=dr}catch(e){}
+function rpSaveDraft(){try{localStorage.setItem("rp_draft",JSON.stringify(RP.draft))}catch(e){}}
+function usuario(){return window.FRIO_USUARIO||"?"}
+RP.resp="";
+function empleados(){var l=(window.EMPLEADOS||[]).filter(function(n){return n!=="Pol"});if(l.indexOf("Esteban")<0)l=l.concat(["Esteban"]);return l}
+function selResp(){return '<label class="resp"><span>Responsable</span><select data-resp="1"><option value="">¿Quién sos?</option>'+empleados().map(function(n){return '<option'+(n===RP.resp?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></label>'}
+function quien(m){return esc(m.resp||m.by)+(m.resp&&m.by&&m.resp.toLowerCase()!==String(m.by).toLowerCase()?" <small>(usuario "+esc(m.by)+")</small>":"")}
+function movId(tipo,l){var d=new Date().toISOString().replace(/[^0-9]/g,"").slice(0,17);return d+"_"+l+"_"+tipo+"_"+Math.random().toString(36).slice(2,6)}
+function rpPedidos(l){return movs.filter(function(m){return m.tipo==="pedido"&&m.local===l}).sort(function(a,b){return a.at<b.at?1:-1})}
+function rpHijos(id){return movs.filter(function(m){return m.ref===id})}
+function rpEstado(p){var h=rpHijos(p.id),an=h.filter(function(m){return m.tipo==="anulado"})[0],en=h.filter(function(m){return m.tipo==="enviado"}).sort(function(a,b){return a.at<b.at?1:-1})[0],re=h.filter(function(m){return m.tipo==="recibido"}).sort(function(a,b){return a.at<b.at?1:-1})[0];
+  return {anulado:an||null,enviado:en||null,recibido:re||null,est:an?"anulado":re?"recibido":en?"enviado":"pedido"}}
+function qty(o){o=o||{};return {u:num(o.u)||0,cj:num(o.cj)||0}}
+function txtQ(q,ub){var p=[];if(q.cj)p.push(cj(q.cj)+(ub?" ("+q.cj*ub+"u)":""));if(q.u)p.push(q.u+" unid.");return p.join(" + ")||"0"}
+/* Último dato de cada producto: el más nuevo entre el conteo completo y los pedidos de reposición */
+function fzUltimo(l,c){var best=null;
+  fzCerrados(l).forEach(function(x){var v=num(x.stock[c]);if(v!==null){var at=(x.ok&&x.ok[c])||x.fecha;if(!best||at>best.at)best={v:v,at:at,src:"conteo"}}});
+  var a=fzAbierto(l);if(a){var v=fzStock(l,c),k=fzOk(l,c);if(v!==null&&k&&(!best||k>best.at))best={v:v,at:k,src:"conteo"}}
+  movs.forEach(function(m){if((m.tipo!=="pedido"&&m.tipo!=="conteo")||m.local!==l||!m.items[c])return;var e=rpEstado(m);if(e.est==="anulado")return;var v=num(m.items[c].hay);if(v===null)return;var at=m.at,src=m.tipo==="conteo"?"conteo":"pedido";
+    var lleg=l==="sanmartin"?e.recibido:(e.recibido||e.enviado);if(lleg&&lleg.items[c]){var q=qty(lleg.items[c]),ub=num((catBy()[c]||{}).ub)||0;v+=q.u+q.cj*ub;at=lleg.at;src=l==="sanmartin"?"recibido":"repuesto"}
+    if(!best||at>best.at)best={v:v,at:at,src:src}});
+  return best}
+function camUltimo(c){var best=null,a=abierto();
+  if(a){var s=stockOf(c);if(s!==null)best={v:s,at:(a.guardado&&a.guardado.at)||a.fecha,src:"recuento"}}
+  if(!best){var p=previo();if(p&&p.stock&&num(p.stock[c])!==null)best={v:num(p.stock[c]),at:p.fecha,src:"recuento"}}
+  movs.forEach(function(m){if((m.tipo!=="pedido"&&m.tipo!=="conteo")||m.local!=="carcano"||!m.items[c])return;if(rpEstado(m).est==="anulado")return;var v=num(m.items[c].cam);if(v!==null&&(!best||m.at>best.at))best={v:v,at:m.at,src:"pedido"}});
+  return best}
+function fechaCorta(at){return String(at).length>10?hm(at):fmtC(at)}
+
+/* --- formulario de pedido --- */
+function rpVal(l,c,k){var d=RP.draft[l][c];return d&&num(d[k])!==null?d[k]:null}
+function rpSet(l,c,k,v){var d=RP.draft[l][c]||(RP.draft[l][c]={});if(v===null)delete d[k];else d[k]=v;if(!Object.keys(d).length)delete RP.draft[l][c];rpSaveDraft()}
+function rpCampos(l){return l==="carcano"?[["hay","Hay en freezer","unid."],["cam","Hay en cámara","cajas"],["u","Pido","unid."],["cj","Pido","cajas"]]:[["hay","Hay en freezer","unid."],["u","Pido","unid."],["cj","Pido","cajas"]]}
+function rowRp(l,it){var ult=fzUltimo(l,it.c),d=RP.draft[l][it.c]||{},any=Object.keys(d).length;
+  return '<li class="row rp'+(any?" done":"")+'" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(ult?'<span>Último: '+ult.v+' u · '+fechaCorta(ult.at)+'</span>':"")+'</span></div>'+
+  '<div class="rpgrid">'+rpCampos(l).map(function(f){var v=rpVal(l,it.c,f[0]);return '<div class="fld"><span>'+f[1]+'<small>'+f[2]+'</small></span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input id="r'+f[0]+'-'+it.c+'" data-rk="'+f[0]+'" type="text" inputmode="numeric" autocomplete="off" value="'+(v===null?"":v)+'" placeholder="–"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div>'}).join("")+'</div></li>'}
+function rpCargados(l){return Object.keys(RP.draft[l]).length}
+function vRpPedido(l){var ps=fzProd(l),n=rpCargados(l);
+  var list=ps.filter(function(i){return (!S.rubro||i.r===S.rubro)&&fzMatch(i,S.fq)&&(S.fft==="cargados"?!!RP.draft[l][i.c]:true)});
+  var ff=[["todos","Todos"],["cargados","Cargados ("+n+")"]];
+  return '<div class="head"><h2>Pedido de '+FZN[l]+'</h2><p>Por cada producto que pedís: cuántas unidades <b>hay</b> en el freezer'+(l==="carcano"?", cuántas cajas hay en la cámara":"")+' y cuánto querés. Así el freezer queda contado.</p><p class="meta">¿Solo querés contar? Cargá nada más lo que hay y tocá <b>Guardar conteo</b>: no se arma pedido.</p><p class="meta">Lo que cargás queda guardado en este celular aunque se corte la señal, hasta que lo mandes.</p></div>'+
+  '<div class="chips">'+ff.map(function(x){return '<button type="button" class="chip" data-fft="'+x[0]+'" aria-pressed="'+((S.fft||"todos")===x[0]?"true":"false")+'">'+x[1]+'</button>'}).join("")+'</div>'+
+  '<div class="tools"><input id="fbuscar" type="search" placeholder="Buscar producto o código" value="'+esc(S.fq)+'" aria-label="Buscar producto"></div><div class="chips" id="fchips">'+chipsHTML(ps,function(x){return x.filter(function(i){return RP.draft[l][i.c]}).length+"/"+x.length})+'</div>'+
+  (list.length?fzGroups(list,function(it){return rowRp(l,it)}):'<div class="empty"><p>'+(S.fft==="cargados"?"Todavía no cargaste ningún producto.":"Ningún producto coincide con la búsqueda.")+'</p></div>')}
+/* Avisos de cosas raras antes de mandar */
+function rpAvisos(l){var by=catBy(),w=[];Object.keys(RP.draft[l]).forEach(function(c){var d=RP.draft[l][c],it=by[c]||{n:c},ub=num(it.ub);
+  var u=num(d.u)||0,k=num(d.cj)||0,h=num(d.hay);
+  if((u||k)&&h===null)w.push(it.n+": falta cuántas hay en el freezer");
+  if(h!==null&&h>200)w.push(it.n+": "+h+" unidades en el freezer es mucho, revisalo");
+  if(u>60)w.push(it.n+": "+u+" unidades pedidas es mucho, revisalo");
+  if(ub&&u>=ub)w.push(it.n+": pediste "+u+" unidades y la caja trae "+ub+". ¿No eran cajas?");
+  if(k>15)w.push(it.n+": "+k+" cajas es mucho, revisalo");
+  if(l==="carcano"&&num(d.cam)!==null&&num(d.cam)>150)w.push(it.n+": "+d.cam+" cajas en la cámara es mucho, revisalo")});return w}
+function barRp(){var l=S.area,n=rpCargados(l),pd=0;Object.keys(RP.draft[l]).forEach(function(c){var q=qty(RP.draft[l][c]);if(q.u||q.cj)pd++});
+  var h='<div class="wrap">'+selResp()+'<div class="tot"><b>'+(pd?pd+(pd===1?" producto pedido":" productos pedidos"):"Solo conteo")+'</b><span>'+n+' contados'+(pd?'':' · si no pedís nada, se guarda solo el conteo')+'</span></div>';
+  if(RP.warn&&RP.warn.length)h+='<div class="confirm warnbox"><span><b>Revisá antes de mandar:</b><br>'+RP.warn.map(esc).join("<br>")+'</span><button type="button" class="btn" data-a="rp-corregir">Corregir</button><button type="button" class="btn pri" data-a="rp-mandar-igual">Mandar igual</button></div>';
+  else h+='<div class="acts"><button type="button" class="btn danger hold" data-a="rp-borrar"'+(n?"":" disabled")+'><span>Mantené apretado para borrar</span></button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-mandar"'+(n&&!RP.sending&&!S.readOnly?"":" disabled")+'><span>'+(RP.sending?"Guardando…":pd?"Mandar pedido":"Guardar conteo")+'</span><i></i></button></div>';
+  bar.innerHTML=h+"</div>";bar.hidden=false}
+function rpMandar(l){var items={},by=catBy();Object.keys(RP.draft[l]).forEach(function(c){var d=RP.draft[l][c],o={};["hay","cam","u","cj"].forEach(function(k){if(num(d[k])!==null)o[k]=d[k]});if(Object.keys(o).length)items[c]=o});
+  if(!Object.keys(items).length)return;
+  var pide=Object.keys(items).some(function(c){return num(items[c].u)||num(items[c].cj)}),tipo=pide?"pedido":"conteo";var id=movId(tipo,l),now=new Date().toISOString(),doc={tipo:tipo,local:l,by:usuario(),resp:RP.resp,at:now,fecha:hoy(),items:items};
+  RP.sending=true;RP.warn=null;barRp();
+  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.draft[l]={};rpSaveDraft();var rsp=RP.resp;RP.resp="";if(!pide){S.ftab="stock";render();toast("Conteo guardado: el freezer quedó actualizado.");return}S.ftab="pedidos";RP.open=id;render();toast(msg);abrirTxt(rpTexto({tipo:"pedido",at:now,resp:rsp,items:items},"Pedido "+FZN[l]))};
+  write(function(){return DB.doc("movs/"+id).set(doc)}).then(function(ok){if(ok)fin("Pedido mandado.");else{done=true;RP.sending=false;barRp()}});
+  setTimeout(function(){fin("Pedido guardado en el teléfono: se sube solo cuando vuelva la señal.")},2500)}
+
+/* --- lista de pedidos, envío y recepción --- */
+function rpTexto(m,titulo){var by=catBy(),out=["*"+titulo+"* – "+hm(m.at)+" h"+(m.resp?" – "+m.resp:""),""];
+  Object.keys(m.items).sort(function(a,b){return a-b}).forEach(function(c){var it=by[c]||{n:c},x=m.items[c],q=qty(x),ex=[];if(m.tipo==="pedido"){if(num(x.hay)!==null)ex.push("hay "+x.hay+" u en freezer");if(num(x.cam)!==null)ex.push(x.cam+" cj en cámara")}if(!q.u&&!q.cj&&!ex.length)return;out.push("• #"+c+" "+it.n+(ex.length?" ("+ex.join(", ")+")":"")+": *"+(q.u||q.cj?"pide "+txtQ(q,num(it.ub)):"no pide")+"*")});return out.join("\n")}
+function txtEntrega(p,m){var by=catBy(),l=p.local,out=["*"+(l==="sanmartin"?"Entregado Cárcano → San Martín":"Repuesto en Cárcano")+"* – "+hm(m.at)+" h"+(m.resp?" – "+m.resp:""),"Pedido del "+hm(p.at)+" h"+(p.resp?" ("+p.resp+")":""),""],falta=[];
+  Object.keys(p.items).concat(Object.keys(m.items)).filter(function(c,i,a){return a.indexOf(c)===i}).sort(function(a,b){return a-b}).forEach(function(c){var it=by[c]||{n:c},q=qty(m.items[c]),pq=qty(p.items[c]);
+    if(q.u||q.cj)out.push("• #"+c+" "+it.n+": *"+txtQ(q,num(it.ub))+"*"+((pq.u!==q.u||pq.cj!==q.cj)&&(pq.u||pq.cj)?" (pidió "+txtQ(pq)+")":""));
+    else if(pq.u||pq.cj)falta.push("#"+c+" "+it.n)});
+  if(falta.length)out.push("","No había: "+falta.join(", "));return out.join("\n")}
+function tablaRp(p,cols){var by=catBy(),codes=Object.keys(p.items).sort(function(a,b){return a-b});
+  return '<div class="tbl"><table><thead><tr><th>Producto</th>'+cols.map(function(c){return '<th class="num">'+c[0]+'</th>'}).join("")+'</tr></thead><tbody>'+codes.map(function(c){var it=by[c]||{n:c};
+    return '<tr><td><small>#'+c+'</small><br>'+esc(it.n)+'</td>'+cols.map(function(col){return '<td class="num">'+col[1](c,it)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+function difs(a,b){var out=[],by=catBy(),ks={};Object.keys(a||{}).concat(Object.keys(b||{})).forEach(function(k){ks[k]=1});
+  Object.keys(ks).forEach(function(c){var x=qty(a&&a[c]),y=qty(b&&b[c]);if(x.u!==y.u||x.cj!==y.cj)out.push((by[c]||{n:c}).n+": salió "+txtQ(x)+", llegó "+txtQ(y))});return out}
+function rpForm(p,tipo){var base=tipo==="recibido"?(rpEstado(p).enviado||p).items:p.items,f={};Object.keys(base).forEach(function(c){var q=qty(base[c]);if(q.u||q.cj)f[c]={u:q.u,cj:q.cj}});RP.form={id:p.id,tipo:tipo,items:f}}
+function vRpPedidos(l){var ps=rpPedidos(l);
+  if(!ps.length)return '<div class="empty"><p>Cuando '+FZN[l]+' mande el primer pedido va a aparecer acá.</p></div>';
+  var lbl={pedido:"Pendiente de entrega",enviado:l==="sanmartin"?"Pedido enviado":"Repuesto",recibido:"Recibido",anulado:"Anulado"};
+  return '<div class="head"><h2>Pedidos de '+FZN[l]+'</h2><p>'+ps.length+' pedidos · tocá uno para ver el detalle</p></div>'+ps.slice(0,40).map(function(p){var e=rpEstado(p),op=RP.open===p.id,pd=0;
+    Object.keys(p.items).forEach(function(c){var q=qty(p.items[c]);if(q.u||q.cj)pd++});
+    var dif=e.recibido&&e.enviado?difs(e.enviado.items,e.recibido.items):[];
+    var h='<section class="hist rpc est-'+e.est+'"><button type="button" data-rpopen="'+esc(p.id)+'" aria-expanded="'+op+'"><span class="d">'+fechaCorta(p.at)+'</span><span class="n">'+pd+' prod. · '+esc(p.resp||p.by)+' · '+hm(p.at).slice(6)+'</span><span class="tag '+(e.est==="recibido"?"ok":e.est==="anulado"?"out":"wait")+'">'+lbl[e.est]+(dif.length?" ⚠":"")+'</span></button>';
+    if(!op)return h+'</section>';
+    h+='<div class="hbody">';
+    if(dif.length)h+='<div class="notice">No coincide lo que salió con lo que llegó:<br>'+dif.map(esc).join("<br>")+'</div>';
+    var cols=[["Hay",function(c){var v=num(p.items[c].hay);return v===null?"–":v+" u"}]];
+    if(l==="carcano")cols.push(["Cámara",function(c){var v=num(p.items[c].cam);return v===null?"–":v+" cj"}]);
+    cols.push(["Pidió",function(c){return "<b>"+txtQ(qty(p.items[c]))+"</b>"}]);
+    if(e.enviado)cols.push([lbl.enviado,function(c){return txtQ(qty(e.enviado.items[c]))}]);
+    if(e.recibido)cols.push(["Llegó",function(c){return txtQ(qty(e.recibido.items[c]))}]);
+    h+=tablaRp(p,cols);
+    h+='<p class="meta">Pedido por '+quien(p)+' el '+hm(p.at)+' h'+(e.enviado?" · "+lbl.enviado.toLowerCase()+" por "+quien(e.enviado)+" el "+hm(e.enviado.at)+" h":"")+(e.recibido?" · recibido por "+quien(e.recibido)+" el "+hm(e.recibido.at)+" h":"")+(e.anulado?" · anulado por "+quien(e.anulado)+" el "+hm(e.anulado.at)+" h":"")+'</p>';
+    if(RP.form&&RP.form.id===p.id)h+=vRpForm(p);
+    else if(!e.anulado){h+='<div class="acts">';
+      h+='<button type="button" class="btn" data-a="rp-wsp" data-id="'+esc(p.id)+'">WhatsApp</button>';
+      if(e.est==="pedido")h+='<button type="button" class="btn pri" data-a="rp-env" data-id="'+esc(p.id)+'">Marcar '+lbl.enviado.toLowerCase()+'</button>';
+      if(e.est==="enviado"&&l==="sanmartin")h+='<button type="button" class="btn pri" data-a="rp-rec" data-id="'+esc(p.id)+'">Marcar recibido</button>';
+      if(e.est==="pedido")h+='<button type="button" class="btn danger hold" data-a="rp-anular" data-id="'+esc(p.id)+'"><span>Mantené apretado para anular</span></button>';
+      h+='</div>'}
+    return h+'</div></section>'}).join("")}
+function vRpForm(p){var f=RP.form,by=catBy(),t=f.tipo==="enviado"?(p.local==="sanmartin"?"Lo que sale para San Martín":"Lo que se repuso"):"Lo que llegó";
+  return '<div class="rpform"><h3>'+t+'</h3><p class="meta">Viene cargado con lo pedido: cambiá lo que no haya o no alcance (poné 0 si no hay). Al confirmar se arma el WhatsApp con lo que de verdad sale. El pedido original no se toca.</p><ul>'+Object.keys(f.items).sort(function(a,b){return a-b}).map(function(c){var it=by[c]||{n:c},q=f.items[c];
+    return '<li class="row" data-c="'+c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+c+'</span></span></div><div class="rpgrid"><div class="fld"><span>Unid.</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="u" type="text" inputmode="numeric" value="'+q.u+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div><div class="fld"><span>Cajas</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="cj" type="text" inputmode="numeric" value="'+q.cj+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div></div></li>'}).join("")+'</ul>'+
+  selResp()+'<div class="acts"><button type="button" class="btn" data-a="rp-form-no">Cancelar</button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-form-ok"'+(RP.sending?" disabled":"")+'><span>Confirmar</span><i></i></button></div></div>'}
+function rpGuardarForm(){var f=RP.form;if(!f||RP.sending)return;var p=movs.filter(function(m){return m.id===f.id})[0];if(!p)return;var items={};
+  Object.keys(f.items).forEach(function(c){var q=f.items[c];if(q.u||q.cj)items[c]={u:q.u,cj:q.cj}});
+  var id=movId(f.tipo,p.local),now=new Date().toISOString(),rsp=RP.resp;RP.sending=true;render();
+  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.form=null;RP.resp="";render();toast(msg);if(f.tipo==="enviado")abrirTxt(txtEntrega(p,{at:now,resp:rsp,items:items}))};
+  write(function(){return DB.doc("movs/"+id).set({tipo:f.tipo,local:p.local,ref:p.id,by:usuario(),resp:rsp,at:now,fecha:hoy(),items:items})}).then(function(ok){if(ok)fin(f.tipo==="recibido"?"Recepción guardada.":"Envío guardado.");else{done=true;RP.sending=false;render()}});
+  setTimeout(function(){fin("Guardado en el teléfono: se sube cuando vuelva la señal.")},2500)}
+function rpAnular(id){var p=movs.filter(function(m){return m.id===id})[0];if(!p)return;write(function(){return DB.doc("movs/"+movId("anulado",p.local)).set({tipo:"anulado",local:p.local,ref:id,by:usuario(),resp:RP.resp,at:new Date().toISOString(),fecha:hoy(),items:{}})}).then(function(ok){if(ok)toast("Pedido anulado.")})}
+
+/* --- stock del freezer (último dato de cada producto) --- */
+function vRpStock(l){var ps=fzProd(l).filter(function(i){return fzMatch(i,S.fq)}),con=0,viejo=0,lim=new Date(Date.now()-21*864e5).toISOString();
+  var rows=ps.map(function(it){var u=fzUltimo(l,it.c);if(u){con++;if(String(u.at)<lim.slice(0,String(u.at).length))viejo++}return {it:it,u:u}});
+  return '<div class="head"><h2>Freezer de '+FZN[l]+'</h2><p>'+con+' de '+ps.length+' productos tienen dato. Se actualiza con cada pedido y con el conteo completo.</p>'+(viejo?'<p class="meta">'+viejo+' productos con dato de hace más de 3 semanas (marcados en naranja): conviene contarlos.</p>':"")+'</div>'+
+  '<div class="tools"><input id="fbuscar" type="search" placeholder="Buscar producto o código" value="'+esc(S.fq)+'" aria-label="Buscar producto"></div>'+
+  fzGroups(rows.map(function(r){return r.it}),function(it){var u=fzUltimo(l,it.c),old=u&&String(u.at)<lim.slice(0,String(u.at).length);
+    return '<li class="row" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(u?'<span class="tag '+(old?"warn":"ok")+'">'+({pedido:"Pedido ",recibido:"Recibido ",repuesto:"Repuesto "}[u.src]||"Conteo ")+fechaCorta(u.at)+'</span>':'<span class="tag out">Sin dato</span>')+'</span></div><b class="big">'+(u?u.v:"–")+'</b></li>'})+
+  '<div class="acts"><button type="button" class="btn" data-a="fz-hist-ver">Ver conteos completos anteriores</button></div>'}
+
+/* --- mantener apretado para confirmar (borrar / anular) --- */
+(function(){var t=null,el0=null;function stop(){clearTimeout(t);t=null;if(el0)el0.classList.remove("holding");el0=null}
+  document.addEventListener("pointerdown",function(e){var el=e.target.closest(".hold");if(!el||el.disabled)return;el0=el;el.classList.add("holding");t=setTimeout(function(){var a=el.dataset.a,id=el.dataset.id;stop();
+    if(a==="rp-borrar"){RP.draft[S.area]={};rpSaveDraft();render();toast("Pedido borrado.")}
+    if(a==="rp-anular")rpAnular(id)},1200)});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){document.addEventListener(ev,stop)})})();
+
+function rpClick(e){var st=e.target.closest("[data-rs]");if(st){var inp=st.parentNode.querySelector("input"),v=parse(inp.value),d=st.dataset.rs==="+"?1:-1;v=v===null?(d>0?1:0):Math.max(0,v+d);inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}));return true}var el=e.target.closest("[data-a],[data-rpopen],[data-fft]");if(!el)return false;var l=S.area;
+  if(el.dataset.rpopen){RP.open=RP.open===el.dataset.rpopen?null:el.dataset.rpopen;RP.form=null;render();return true}
+  if(el.dataset.fft){S.fft=el.dataset.fft;render();return true}
+  var a=el.dataset.a;if(!a||(a.indexOf("rp-")!==0&&a!=="fz-hist-ver"))return false;
+  if(a==="fz-hist-ver"){S.ftab="historial";render();return true}
+  if(a==="rp-borrar"||a==="rp-anular")return true;
+  if(S.readOnly){toast("No se pueden guardar cambios desde este equipo.");return true}
+  if(a==="rp-mandar"){if(!RP.resp){toast("Elegí quién es el responsable del conteo.");return true}var w=rpAvisos(l);if(w.length){RP.warn=w;barRp();return true}rpMandar(l);return true}
+  if(a==="rp-mandar-igual"){rpMandar(l);return true}
+  if(a==="rp-corregir"){RP.warn=null;barRp();return true}
+  var p=movs.filter(function(m){return m.id===el.dataset.id})[0];
+  if(a==="rp-wsp"&&p){var e2=rpEstado(p);abrirTxt(e2.enviado?txtEntrega(p,e2.enviado):rpTexto(p,"Pedido "+FZN[l]));return true}
+  if(a==="rp-env"&&p){rpForm(p,"enviado");render();return true}
+  if(a==="rp-rec"&&p){rpForm(p,"recibido");render();return true}
+  if(a==="rp-form-no"){RP.form=null;render();return true}
+  if(a==="rp-form-ok"){if(!RP.resp){toast("Elegí quién es el responsable.");return true}rpGuardarForm();return true}
+  return true}
+function abrirTxt(txt){sheet.innerHTML='<div role="dialog" aria-label="Texto para WhatsApp"><h2>Para mandar por WhatsApp</h2><textarea id="wtxt" readonly></textarea><div class="acts"><button type="button" class="btn pri" data-a="copiar">Copiar texto</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Abrir WhatsApp</a><button type="button" class="btn" data-a="cerrar-sheet">Cerrar</button></div></div>';sheet.hidden=false;$("wtxt").value=txt}
+function rpInput(e){var inp=e.target;if(inp.tagName!=="INPUT")return false;var li=inp.closest("li.row");if(!li)return false;var c=+li.dataset.c;
+  if(inp.dataset.rk){rpSet(S.area,c,inp.dataset.rk,parse(inp.value));li.classList.toggle("done",!!RP.draft[S.area][c]);RP.warn=null;barRp();var ch=$("fchips");if(ch){var l=S.area,sl=ch.scrollLeft;ch.innerHTML=chipsHTML(fzProd(l),function(x){return x.filter(function(i){return RP.draft[l][i.c]}).length+"/"+x.length});ch.scrollLeft=sl}return true}
+  if(inp.dataset.fk&&RP.form){var v=parse(inp.value)||0;(RP.form.items[c]=RP.form.items[c]||{u:0,cj:0})[inp.dataset.fk]=v;return true}
+  return false}
+
+/* ---------- eventos ---------- */
+$("areas").addEventListener("click",function(e){var b=e.target.closest("button[data-area]");if(!b)return;flush();fzFlush();S.area=b.dataset.area;S.q="";S.fq="";S.rubro="";S.confirm=false;S.fconfirm=false;S.limpiar=false;S.flimpiar=false;S.fft="todos";try{localStorage.setItem("area",S.area)}catch(x){}render();window.scrollTo(0,0)});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;if(S.area!=="camara"){S.ftab=b.dataset.tab;S.fq="";S.fconfirm=false;S.flimpiar=false;try{localStorage.setItem("ftab",S.ftab)}catch(x){}render();window.scrollTo(0,0);return}S.tab=b.dataset.tab;S.q="";S.confirm=false;S.limpiar=false;S.gmsg=null;try{localStorage.setItem("tab",S.tab)}catch(x){}render();window.scrollTo(0,0)});
+function parse(v){v=String(v).replace(/[^\d]/g,"");return v===""?null:Math.min(9999,parseInt(v,10))}
+function onClick(e){if(S.area!=="camara"&&S.area!=="total"&&rpClick(e))return;if(S.area!=="camara"&&fzClick(e))return;var el=e.target.closest("[data-a],[data-rubro],[data-filtro],[data-hist],[data-hv],[data-tend],[data-hcg]");if(!el)return;
+  if(el.dataset.hcg){S.hcg=S.hcg===el.dataset.hcg?null:el.dataset.hcg;S.cgRec=null;render();return}
+  if(el.dataset.hv){S.hv=el.dataset.hv;S.q="";render();return}
+  if(el.dataset.tend){S.tend=el.dataset.tend;render();return}
+  if(el.dataset.rubro!==undefined&&!el.dataset.a){S.rubro=el.dataset.rubro;render();return}
+  if(el.dataset.filtro){S.filtro=el.dataset.filtro;render();return}
+  if(el.dataset.hist){S.hist=S.hist===el.dataset.hist?null:el.dataset.hist;render();return}
+  var a=el.dataset.a,li=el.closest("li.row"),c=li?+li.dataset.c:null;
+  if(a==="+"||a==="-"){if(S.readOnly){toast("No se pueden guardar cambios desde este equipo.");return}var d=a==="+"?1:-1;
+    if(S.tab==="conteo"){var s=stockOf(c);setStock(c,s===null?(d>0?1:0):Math.max(0,s+d))}
+    else{var it=items().filter(function(i){return i.c===c})[0];setAjuste(c,Math.max(0,pedidoDe(it)+d))}
+    rerow(c,true);refresh();return}
+  if(a==="ide"){S.ide=S.ide===c?null:c;render();return}
+  if(a==="reset"){setAjuste(c,null);rerow(c,true);refresh();return}
+  if(a==="ceros"){activos().forEach(function(i){if(i.r===el.dataset.r&&i.sc!==false&&stockOf(i.c)===null)setStock(i.c,0)});render();return}
+  if(a==="nuevo"){nuevo();return}
+  if(a==="wsp"){abrirTexto(el.dataset.id);return}
+  if(a==="xls"){excel(el.dataset.id);return}
+  if(a==="pdf"){pdf(el.dataset.id);return}
+  if(a==="guardar"){guardarConteo();return}
+  if(a==="exp-cam"){exportarCam();return}
+  if(a==="cg-rec"){S.cgRec=el.dataset.id;render();return}
+  if(a==="cg-no"){S.cgRec=null;render();return}
+  if(a==="cg-si"){var g=guardados.filter(function(x){return x.id===el.dataset.id})[0],ab=abierto();if(!g||!ab)return;flush();var nst=JSON.parse(JSON.stringify(g.stock));
+    clearTimeout(timer);timer=null;pend={stock:{},ajuste:{}};ov.stock={};ab.stock=nst;S.cgRec=null;write(function(){return DB.doc("pedidos/"+ab.id).set({fecha:ab.fecha,estado:"abierto",stock:nst,ajuste:ab.ajuste||{},guardado_at:ab.guardado?ab.guardado.at:null,guardado_n:ab.guardado?ab.guardado.n:0})});S.tab="conteo";render();toast("Conteo recuperado.");return}
+  if(a==="limpiar"){if(!activos().some(function(i){return stockOf(i.c)!==null})){toast("Todavía no hay cantidades cargadas.");return}S.limpiar=true;render();return}
+  if(a==="limpiar-no"){S.limpiar=false;render();return}
+  if(a==="limpiar-si"){limpiar();return}
+  if(a==="cerrar"){S.confirm=true;barPedido();return}
+  if(a==="no"){S.confirm=false;barPedido();return}
+  if(a==="si"){cerrar();return}
+  if(a==="reabrir"){reabrir(el.dataset.id);return}
+  if(a==="cerrar-sheet"){sheet.hidden=true;return}
+  if(a==="copiar"){var ta=$("wtxt");var sel=function(){ta.focus();ta.select();toast("Texto seleccionado: copialo con el menú del teléfono.")};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(function(){toast("Pedido copiado")},sel);else sel();return}
+  if(a==="add"){S.adding=true;render();return}
+  if(a==="add-no"){S.adding=false;render();return}
+  if(a==="add-ok"){var cod=parse($("n-cod").value),nom=$("n-nom").value.trim().toUpperCase();
+    if(!cod||!nom){toast("Completá el código y el nombre.");return}
+    if(items().some(function(i){return i.c===cod})){toast("Ya existe un producto con el código "+cod+".");return}
+    var nx=items().concat([{c:cod,n:nom,r:$("n-rub").value,a:true,sc:$("n-sc").checked}]);S.adding=false;guardarCat(nx);return}
+  if(a==="edit"){S.edit=S.edit===c?null:c;render();return}
+  if(a==="edit-ok"){var nm=$("e-nom").value.trim().toUpperCase();if(!nm){toast("El nombre no puede quedar vacío.");return}
+    var ec=S.edit,nx2=items().map(function(i){if(i.c!==ec)return i;var o={c:i.c,n:nm,r:$("e-rub").value,a:$("e-a").checked,sc:$("e-sc").checked},ub=dec($("e-ub").value),kg=dec($("e-kg").value);if(ub)o.ub=ub;if(i.tu)o.tu=i.tu;if(kg)o.kg=kg;return o});S.edit=null;guardarCat(nx2);return}}
+function onResp(e){if(!e.target.dataset||!e.target.dataset.resp)return;RP.resp=e.target.value;}
+document.addEventListener("change",onResp);window.addEventListener("empleados",function(){if(S.area==="carcano"||S.area==="sanmartin"){if(S.ftab==="pedido")barRp();else if(RP.form)render()}});
+view.addEventListener("click",onClick);bar.addEventListener("click",onClick);sheet.addEventListener("click",function(e){if(e.target===sheet)sheet.hidden=true;else onClick(e)});
+view.addEventListener("change",function(e){if(S.area!=="camara"&&rpInput(e))return;var inp=e.target;if(inp.tagName!=="INPUT")return;var li=inp.closest("li.row");if(li&&/^f\d/.test(inp.id)){var fc=+li.dataset.c;fzSet(S.area,fc,parse(inp.value));fzRerow(fc,true);fzRefresh();return}if(!li||!/^[sp]\d/.test(inp.id))return;
+  var c=+li.dataset.c,v=parse(inp.value);if(inp.id.charAt(0)==="s")setStock(c,v);else setAjuste(c,v===null?0:v);rerow(c,true);refresh()});
+view.addEventListener("focusin",function(e){if(e.target.tagName==="INPUT"&&e.target.closest(".step"))e.target.select()});
+view.addEventListener("input",function(e){if(S.area!=="camara"&&(e.target.dataset.rk||e.target.dataset.fk)){rpInput(e);return}if(e.target.id==="fbuscar"||e.target.id==="tbuscar"){var k=e.target.id==="fbuscar"?"fq":"tq",id=e.target.id;S[k]=e.target.value;clearTimeout(onClick.t);onClick.t=setTimeout(function(){render();var b=$(id);if(b){b.focus();b.setSelectionRange(b.value.length,b.value.length)}},250);return}if(e.target.id!=="buscar")return;S.q=e.target.value;clearTimeout(onClick.t);onClick.t=setTimeout(function(){render();var b=$("buscar");if(b){b.focus();b.setSelectionRange(b.value.length,b.value.length)}},250)});
+window.addEventListener("pagehide",function(){flush();fzFlush()});document.addEventListener("visibilitychange",function(){if(document.hidden){flush();fzFlush()}});
+
+/* ---------- arranque ---------- */
+function start(){
+  DL={save:function(r){var ext=r.filename.split(".").pop(),mime={pdf:"application/pdf",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}[ext]||"application/octet-stream";
+    var url=URL.createObjectURL(new Blob([r.data],{type:mime})),el=document.createElement("a");el.href=url;el.download=r.filename;document.body.appendChild(el);el.click();el.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);return Promise.resolve({status:"saved"})}};
+  var go=function(db){if(DB)return;DB=db;
+    var bad=function(){loaded.cat=loaded.ped=true;S.readOnly=true;setSync();render()};
+    db.doc("config/catalogo").onSnapshot(function(s){var d=s.exists?s.data():null;cat=d&&Array.isArray(d.items)?{items:d.items.map(function(i){return {c:i.c,n:i.n,r:i.r,a:i.a,sc:i.sc,ub:i.ub,tu:i.tu,kg:i.kg}})}:null;loaded.cat=true;render()},bad);
+    db.collection("pedidos").onSnapshot(function(q){var first=!loaded.ped;pedidos=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,fecha:x.fecha||d.id,estado:x.estado,stock:x.stock,pedido:x.pedido,ajuste:x.ajuste,guardado:x.guardado_at?{at:x.guardado_at,n:x.guardado_n||0}:null}});
+      pedidos.sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.id<b.id?-1:1)});settle();loaded.ped=true;setSync();if(first)render();else soft()},bad)};
+  var goFz=function(db){["carcano","sanmartin"].forEach(function(l){db.doc("config/fz_"+l).onSnapshot(function(s){var d=s.exists?s.data():null;fzCfg[l]=d&&Array.isArray(d.items)?{items:d.items}:{items:[]};if(S.area!=="camara")render()},function(){})});
+    db.collection("fzconteos").onSnapshot(function(q){fzCont=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,local:x.local,fecha:x.fecha||"",estado:x.estado,stock:x.stock||{},ok:x.ok||{}}});
+      fzCont.sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.id<b.id?-1:1)});fzSettle();setSync();if(S.area!=="camara")fzSoft()},function(){})};
+  var goMv=function(db){db.collection("movs").onSnapshot(function(q){movs=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,tipo:x.tipo,local:x.local,by:x.by||"",resp:x.resp||"",at:x.at||"",fecha:x.fecha||"",ref:x.ref||null,items:x.items||{}}});setSync();if(S.area==="total"||((S.area==="carcano"||S.area==="sanmartin")&&S.ftab!=="pedido"&&!RP.form))render()},function(){})};
+  var goCg=function(db){db.collection("conteos_guardados").onSnapshot(function(q){guardados=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,fecha:x.fecha||"",at:x.at||"",pedido:x.pedido||"",stock:x.stock||{}}});guardados.sort(function(a,b){return a.at<b.at?1:-1});if(S.area==="camara"&&S.tab==="historial")render()},function(){})};
+  var go0=go;go=function(db){if(DB)return;go0(db);goFz(db);goCg(db);goMv(db)};
+  if(window.CAMDB)go(window.CAMDB);else window.addEventListener("cam-ready",function(){go(window.CAMDB)});
+  setTimeout(function(){if(!DB){loaded.cat=loaded.ped=true;setSync();render()}},12000)}
+start();
+})();
+</script>
+</body>
+</html>
