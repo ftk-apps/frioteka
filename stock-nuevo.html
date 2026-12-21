@@ -702,7 +702,9 @@ function txtQ(q,ub){var p=[];if(q.cj)p.push(cj(q.cj)+(ub?" ("+q.cj*ub+"u)":""));
 function fzUltimo(l,c){var best=null;
   fzCerrados(l).forEach(function(x){var v=num(x.stock[c]);if(v!==null){var at=(x.ok&&x.ok[c])||x.fecha;if(!best||at>best.at)best={v:v,at:at,src:"conteo"}}});
   var a=fzAbierto(l);if(a){var v=fzStock(l,c),k=fzOk(l,c);if(v!==null&&k&&(!best||k>best.at))best={v:v,at:k,src:"conteo"}}
-  movs.forEach(function(m){if(m.tipo!=="pedido"||m.local!==l||!m.items[c])return;if(rpEstado(m).est==="anulado")return;var v=num(m.items[c].hay);if(v!==null&&(!best||m.at>best.at))best={v:v,at:m.at,src:"pedido"}});
+  movs.forEach(function(m){if(m.tipo!=="pedido"||m.local!==l||!m.items[c])return;var e=rpEstado(m);if(e.est==="anulado")return;var v=num(m.items[c].hay);if(v===null)return;var at=m.at,src="pedido";
+    var lleg=l==="sanmartin"?e.recibido:(e.recibido||e.enviado);if(lleg&&lleg.items[c]){var q=qty(lleg.items[c]),ub=num((catBy()[c]||{}).ub)||0;v+=q.u+q.cj*ub;at=lleg.at;src=l==="sanmartin"?"recibido":"repuesto"}
+    if(!best||at>best.at)best={v:v,at:at,src:src}});
   return best}
 function camUltimo(c){var best=null,a=abierto();
   if(a){var s=stockOf(c);if(s!==null)best={v:s,at:(a.guardado&&a.guardado.at)||a.fecha,src:"recuento"}}
@@ -800,7 +802,7 @@ function vRpStock(l){var ps=fzProd(l).filter(function(i){return fzMatch(i,S.fq)}
   return '<div class="head"><h2>Freezer de '+FZN[l]+'</h2><p>'+con+' de '+ps.length+' productos tienen dato. Se actualiza con cada pedido y con el conteo completo.</p>'+(viejo?'<p class="meta">'+viejo+' productos con dato de hace más de 3 semanas (marcados en naranja): conviene contarlos.</p>':"")+'</div>'+
   '<div class="tools"><input id="fbuscar" type="search" placeholder="Buscar producto o código" value="'+esc(S.fq)+'" aria-label="Buscar producto"></div>'+
   fzGroups(rows.map(function(r){return r.it}),function(it){var u=fzUltimo(l,it.c),old=u&&String(u.at)<lim.slice(0,String(u.at).length);
-    return '<li class="row" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(u?'<span class="tag '+(old?"warn":"ok")+'">'+(u.src==="pedido"?"Pedido ":"Conteo ")+fechaCorta(u.at)+'</span>':'<span class="tag out">Sin dato</span>')+'</span></div><b class="big">'+(u?u.v:"–")+'</b></li>'})+
+    return '<li class="row" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(u?'<span class="tag '+(old?"warn":"ok")+'">'+({pedido:"Pedido ",recibido:"Recibido ",repuesto:"Repuesto "}[u.src]||"Conteo ")+fechaCorta(u.at)+'</span>':'<span class="tag out">Sin dato</span>')+'</span></div><b class="big">'+(u?u.v:"–")+'</b></li>'})+
   '<div class="acts"><button type="button" class="btn" data-a="fz-hist-ver">Ver conteos completos anteriores</button></div>'}
 
 /* --- mantener apretado para confirmar (borrar / anular) --- */
