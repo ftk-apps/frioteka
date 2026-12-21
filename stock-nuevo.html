@@ -773,7 +773,7 @@ function difs(a,b){var out=[],by=catBy(),ks={};Object.keys(a||{}).concat(Object.
 function rpForm(p,tipo){var base=tipo==="recibido"?(rpEstado(p).enviado||p).items:p.items,f={};Object.keys(base).forEach(function(c){var q=qty(base[c]);if(q.u||q.cj)f[c]={u:q.u,cj:q.cj}});RP.form={id:p.id,tipo:tipo,items:f}}
 function vRpPedidos(l){var ps=rpPedidos(l);
   if(!ps.length)return '<div class="empty"><p>Cuando '+FZN[l]+' mande el primer pedido va a aparecer acá.</p></div>';
-  var lbl={pedido:"Pedido",enviado:l==="sanmartin"?"Enviado":"Repuesto",recibido:"Recibido",anulado:"Anulado"};
+  var lbl={pedido:"Pendiente de entrega",enviado:l==="sanmartin"?"Pedido enviado":"Repuesto",recibido:"Recibido",anulado:"Anulado"};
   return '<div class="head"><h2>Pedidos de '+FZN[l]+'</h2><p>'+ps.length+' pedidos · tocá uno para ver el detalle</p></div>'+ps.slice(0,40).map(function(p){var e=rpEstado(p),op=RP.open===p.id,pd=0;
     Object.keys(p.items).forEach(function(c){var q=qty(p.items[c]);if(q.u||q.cj)pd++});
     var dif=e.recibido&&e.enviado?difs(e.enviado.items,e.recibido.items):[];
