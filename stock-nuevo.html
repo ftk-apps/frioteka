@@ -194,8 +194,8 @@ h1 span{color:#CFE3FA}
 .mini button{flex:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--sunk);font-size:24px;font-weight:800;color:var(--accent);padding:0}
 .mini button:active{background:var(--accent);color:#fff}
 .mini input{flex:1;min-width:0}
-.rpgrid label{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
-.rpgrid label small{font-weight:600;margin-left:3px}
+.rpgrid .fld{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
+.rpgrid .fld small{font-weight:600;margin-left:3px}
 .rpgrid input{height:46px;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-family:var(--display);font-size:22px;padding:0;width:100%}
 .rpgrid input:focus{border-color:var(--accent);outline:none}
 .row.rp.done{background:#EAF2FB}
@@ -717,7 +717,7 @@ function rpSet(l,c,k,v){var d=RP.draft[l][c]||(RP.draft[l][c]={});if(v===null)de
 function rpCampos(l){return l==="carcano"?[["hay","Hay en freezer","unid."],["cam","Hay en cámara","cajas"],["u","Pido","unid."],["cj","Pido","cajas"]]:[["hay","Hay en freezer","unid."],["u","Pido","unid."],["cj","Pido","cajas"]]}
 function rowRp(l,it){var ult=fzUltimo(l,it.c),d=RP.draft[l][it.c]||{},any=Object.keys(d).length;
   return '<li class="row rp'+(any?" done":"")+'" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(ult?'<span>Último: '+ult.v+' u · '+fechaCorta(ult.at)+'</span>':"")+'</span></div>'+
-  '<div class="rpgrid">'+rpCampos(l).map(function(f){var v=rpVal(l,it.c,f[0]);return '<label><span>'+f[1]+'<small>'+f[2]+'</small></span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input id="r'+f[0]+'-'+it.c+'" data-rk="'+f[0]+'" type="text" inputmode="numeric" autocomplete="off" value="'+(v===null?"":v)+'" placeholder="–"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></label>'}).join("")+'</div></li>'}
+  '<div class="rpgrid">'+rpCampos(l).map(function(f){var v=rpVal(l,it.c,f[0]);return '<div class="fld"><span>'+f[1]+'<small>'+f[2]+'</small></span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input id="r'+f[0]+'-'+it.c+'" data-rk="'+f[0]+'" type="text" inputmode="numeric" autocomplete="off" value="'+(v===null?"":v)+'" placeholder="–"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div>'}).join("")+'</div></li>'}
 function rpCargados(l){return Object.keys(RP.draft[l]).length}
 function vRpPedido(l){var ps=fzProd(l),n=rpCargados(l);
   var list=ps.filter(function(i){return (!S.rubro||i.r===S.rubro)&&fzMatch(i,S.fq)&&(S.fft==="cargados"?!!RP.draft[l][i.c]:true)});
@@ -784,7 +784,7 @@ function vRpPedidos(l){var ps=rpPedidos(l);
     return h+'</div></section>'}).join("")}
 function vRpForm(p){var f=RP.form,by=catBy(),t=f.tipo==="enviado"?(p.local==="sanmartin"?"Lo que sale para San Martín":"Lo que se repuso"):"Lo que llegó";
   return '<div class="rpform"><h3>'+t+'</h3><p class="meta">Corregí lo que no coincida con lo pedido. Se guarda como un movimiento nuevo, el pedido no se toca.</p><ul>'+Object.keys(f.items).sort(function(a,b){return a-b}).map(function(c){var it=by[c]||{n:c},q=f.items[c];
-    return '<li class="row" data-c="'+c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+c+'</span></span></div><div class="rpgrid"><label><span>Unid.</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="u" type="text" inputmode="numeric" value="'+q.u+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></label><label><span>Cajas</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="cj" type="text" inputmode="numeric" value="'+q.cj+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></label></div></li>'}).join("")+'</ul>'+
+    return '<li class="row" data-c="'+c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+c+'</span></span></div><div class="rpgrid"><div class="fld"><span>Unid.</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="u" type="text" inputmode="numeric" value="'+q.u+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div><div class="fld"><span>Cajas</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="cj" type="text" inputmode="numeric" value="'+q.cj+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></div></div></li>'}).join("")+'</ul>'+
   '<div class="acts"><button type="button" class="btn" data-a="rp-form-no">Cancelar</button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-form-ok"'+(RP.sending?" disabled":"")+'><span>Confirmar</span><i></i></button></div></div>'}
 function rpGuardarForm(){var f=RP.form;if(!f||RP.sending)return;var p=movs.filter(function(m){return m.id===f.id})[0];if(!p)return;var items={};
   Object.keys(f.items).forEach(function(c){var q=f.items[c];if(q.u||q.cj)items[c]={u:q.u,cj:q.cj}});
