@@ -189,7 +189,11 @@ h1 span{color:#CFE3FA}
 /* ===== Pedido de reposición ===== */
 .row.rp{flex-wrap:wrap}
 .row.rp .info{flex:1 1 100%}
-.rpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;width:100%}
+.rpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%}
+.mini{display:flex;align-items:center;gap:4px}
+.mini button{flex:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--sunk);font-size:24px;font-weight:800;color:var(--accent);padding:0}
+.mini button:active{background:var(--accent);color:#fff}
+.mini input{flex:1;min-width:0}
 .rpgrid label{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
 .rpgrid label small{font-weight:600;margin-left:3px}
 .rpgrid input{height:46px;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-family:var(--display);font-size:22px;padding:0;width:100%}
@@ -713,7 +717,7 @@ function rpSet(l,c,k,v){var d=RP.draft[l][c]||(RP.draft[l][c]={});if(v===null)de
 function rpCampos(l){return l==="carcano"?[["hay","Hay en freezer","unid."],["cam","Hay en cámara","cajas"],["u","Pido","unid."],["cj","Pido","cajas"]]:[["hay","Hay en freezer","unid."],["u","Pido","unid."],["cj","Pido","cajas"]]}
 function rowRp(l,it){var ult=fzUltimo(l,it.c),d=RP.draft[l][it.c]||{},any=Object.keys(d).length;
   return '<li class="row rp'+(any?" done":"")+'" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(ult?'<span>Último: '+ult.v+' u · '+fechaCorta(ult.at)+'</span>':"")+'</span></div>'+
-  '<div class="rpgrid">'+rpCampos(l).map(function(f){var v=rpVal(l,it.c,f[0]);return '<label><span>'+f[1]+'<small>'+f[2]+'</small></span><input id="r'+f[0]+'-'+it.c+'" data-rk="'+f[0]+'" type="text" inputmode="numeric" autocomplete="off" value="'+(v===null?"":v)+'" placeholder="–"></label>'}).join("")+'</div></li>'}
+  '<div class="rpgrid">'+rpCampos(l).map(function(f){var v=rpVal(l,it.c,f[0]);return '<label><span>'+f[1]+'<small>'+f[2]+'</small></span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input id="r'+f[0]+'-'+it.c+'" data-rk="'+f[0]+'" type="text" inputmode="numeric" autocomplete="off" value="'+(v===null?"":v)+'" placeholder="–"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></label>'}).join("")+'</div></li>'}
 function rpCargados(l){return Object.keys(RP.draft[l]).length}
 function vRpPedido(l){var ps=fzProd(l),n=rpCargados(l);
   var list=ps.filter(function(i){return (!S.rubro||i.r===S.rubro)&&fzMatch(i,S.fq)&&(S.fft==="cargados"?!!RP.draft[l][i.c]:true)});
@@ -780,7 +784,7 @@ function vRpPedidos(l){var ps=rpPedidos(l);
     return h+'</div></section>'}).join("")}
 function vRpForm(p){var f=RP.form,by=catBy(),t=f.tipo==="enviado"?(p.local==="sanmartin"?"Lo que sale para San Martín":"Lo que se repuso"):"Lo que llegó";
   return '<div class="rpform"><h3>'+t+'</h3><p class="meta">Corregí lo que no coincida con lo pedido. Se guarda como un movimiento nuevo, el pedido no se toca.</p><ul>'+Object.keys(f.items).sort(function(a,b){return a-b}).map(function(c){var it=by[c]||{n:c},q=f.items[c];
-    return '<li class="row" data-c="'+c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+c+'</span></span></div><div class="rpgrid"><label><span>Unid.</span><input data-fk="u" type="text" inputmode="numeric" value="'+q.u+'"></label><label><span>Cajas</span><input data-fk="cj" type="text" inputmode="numeric" value="'+q.cj+'"></label></div></li>'}).join("")+'</ul>'+
+    return '<li class="row" data-c="'+c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+c+'</span></span></div><div class="rpgrid"><label><span>Unid.</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="u" type="text" inputmode="numeric" value="'+q.u+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></label><label><span>Cajas</span><div class="mini"><button type="button" data-rs="-" aria-label="Restar">−</button><input data-fk="cj" type="text" inputmode="numeric" value="'+q.cj+'"><button type="button" data-rs="+" aria-label="Sumar">+</button></div></label></div></li>'}).join("")+'</ul>'+
   '<div class="acts"><button type="button" class="btn" data-a="rp-form-no">Cancelar</button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-form-ok"'+(RP.sending?" disabled":"")+'><span>Confirmar</span><i></i></button></div></div>'}
 function rpGuardarForm(){var f=RP.form;if(!f||RP.sending)return;var p=movs.filter(function(m){return m.id===f.id})[0];if(!p)return;var items={};
   Object.keys(f.items).forEach(function(c){var q=f.items[c];if(q.u||q.cj)items[c]={u:q.u,cj:q.cj}});
@@ -806,7 +810,7 @@ function vRpStock(l){var ps=fzProd(l).filter(function(i){return fzMatch(i,S.fq)}
     if(a==="rp-anular")rpAnular(id)},1200)});
   ["pointerup","pointerleave","pointercancel"].forEach(function(ev){document.addEventListener(ev,stop)})})();
 
-function rpClick(e){var el=e.target.closest("[data-a],[data-rpopen],[data-fft]");if(!el)return false;var l=S.area;
+function rpClick(e){var st=e.target.closest("[data-rs]");if(st){var inp=st.parentNode.querySelector("input"),v=parse(inp.value),d=st.dataset.rs==="+"?1:-1;v=v===null?(d>0?1:0):Math.max(0,v+d);inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}));return true}var el=e.target.closest("[data-a],[data-rpopen],[data-fft]");if(!el)return false;var l=S.area;
   if(el.dataset.rpopen){RP.open=RP.open===el.dataset.rpopen?null:el.dataset.rpopen;RP.form=null;render();return true}
   if(el.dataset.fft){S.fft=el.dataset.fft;render();return true}
   var a=el.dataset.a;if(!a||(a.indexOf("rp-")!==0&&a!=="fz-hist-ver"))return false;
