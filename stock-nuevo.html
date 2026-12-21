@@ -744,13 +744,13 @@ function rpMandar(l){var items={},by=catBy();Object.keys(RP.draft[l]).forEach(fu
   if(!Object.keys(items).length)return;
   var id=movId("pedido",l),now=new Date().toISOString(),doc={tipo:"pedido",local:l,by:usuario(),at:now,fecha:hoy(),items:items};
   RP.sending=true;RP.warn=null;barRp();
-  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.draft[l]={};rpSaveDraft();S.ftab="pedidos";RP.open=id;render();toast(msg)};
+  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.draft[l]={};rpSaveDraft();S.ftab="pedidos";RP.open=id;render();toast(msg);abrirTxt(rpTexto({tipo:"pedido",at:now,items:items},"Pedido "+FZN[l]))};
   write(function(){return DB.doc("movs/"+id).set(doc)}).then(function(ok){if(ok)fin("Pedido mandado.");else{done=true;RP.sending=false;barRp()}});
   setTimeout(function(){fin("Pedido guardado en el teléfono: se sube solo cuando vuelva la señal.")},2500)}
 
 /* --- lista de pedidos, envío y recepción --- */
 function rpTexto(m,titulo){var by=catBy(),out=["*"+titulo+"* – "+fechaCorta(m.at),""];
-  Object.keys(m.items).sort(function(a,b){return a-b}).forEach(function(c){var it=by[c]||{n:c},q=qty(m.items[c]);if(!q.u&&!q.cj)return;out.push("• #"+c+" "+it.n+": *"+txtQ(q,num(it.ub))+"*")});return out.join("\n")}
+  Object.keys(m.items).sort(function(a,b){return a-b}).forEach(function(c){var it=by[c]||{n:c},x=m.items[c],q=qty(x),ex=[];if(m.tipo==="pedido"){if(num(x.hay)!==null)ex.push("hay "+x.hay+" u en freezer");if(num(x.cam)!==null)ex.push(x.cam+" cj en cámara")}if(!q.u&&!q.cj&&!ex.length)return;out.push("• #"+c+" "+it.n+(ex.length?" ("+ex.join(", ")+")":"")+": *"+(q.u||q.cj?"pide "+txtQ(q,num(it.ub)):"no pide")+"*")});return out.join("\n")}
 function tablaRp(p,cols){var by=catBy(),codes=Object.keys(p.items).sort(function(a,b){return a-b});
   return '<div class="tbl"><table><thead><tr><th>Producto</th>'+cols.map(function(c){return '<th class="num">'+c[0]+'</th>'}).join("")+'</tr></thead><tbody>'+codes.map(function(c){var it=by[c]||{n:c};
     return '<tr><td><small>#'+c+'</small><br>'+esc(it.n)+'</td>'+cols.map(function(col){return '<td class="num">'+col[1](c,it)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
