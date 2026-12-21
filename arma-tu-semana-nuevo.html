@@ -740,7 +740,7 @@ function totalPlan(sl){return sl.reduce(function(a,s){return a+slotCost(s);},0)*
 function nuevoSlot(v,base){var b=base||{};return {v:v,sel:{},off:defOff(v),dia:base?b.dia:null,com:base?b.com:null,sc:!!b.sc,rt:b.rt||null,dr:b.dr||null,doble:!!b.doble,sobra:!!b.sobra,de:b.de||null};}
 /* para cada lugar del menú: los días sin cocinar solo platos listos */
 function poolDe(E,d){/* Banchi 20/12: el chorizo de cerdo con guarnición puede ser, pero no es lo común: no lo pongo solo en la semana (sí si el cliente lo elige) */var Ec=E.filter(function(c){return c.p[0]!=="PRO38";});if(Ec.length)E=Ec;if(d&&d.sc){var L=E.filter(function(c){return c.listo;});return L.length?L:E;}
-  if(d&&d.rt){var R=E.filter(function(c){return rtOk(c,d.rt);});if(!R.length&&d.rt==="asado")R=E.filter(function(c){return rtOk(c,"pasta");});if(d.rt==="gusto"&&(d.com!=="Almuerzo")){var Ch=R.filter(function(c){return /^Choripán/.test(c.n);});if(Ch.length)R=Ch;}/* Banchi 20/12: viernes a la noche, choripán *//* sin cerdo: el domingo vuelve a ser de pastas */if(R.length)return R;}if(!(d&&d.rt==="gusto"))E=E.filter(function(c){return tipoDe(c)!=="picada"&&!/^Choripán/.test(c.n);});/* el choripán, solo el viernes a la noche; el asadito, solo el domingo */if(!(d&&d.rt==="asado"))E=E.filter(function(c){return !/^Asadito/.test(c.n);});return E;}
+  if(d&&d.rt){var R=E.filter(function(c){return rtOk(c,d.rt);});if(!R.length&&d.rt==="asado")R=E.filter(function(c){return rtOk(c,"pasta");});if(d.rt==="gusto"&&(d.com!=="Almuerzo")){var Ch=R.filter(function(c){return /^Choripán/.test(c.n);});if(Ch.length){var sinCh=R.filter(function(c){return !/^Choripán/.test(c.n);});R=(Math.random()<0.33||!sinCh.length)?Ch:sinCh;}}/* Banchi 20/12: el choripán es UNA de las opciones del viernes a la noche (más o menos 1 de cada 3 semanas), no todos los viernes *//* sin cerdo: el domingo vuelve a ser de pastas */if(R.length)return R;}if(!(d&&d.rt==="gusto"))E=E.filter(function(c){return tipoDe(c)!=="picada"&&!/^Choripán/.test(c.n);});/* el choripán, solo el viernes a la noche; el asadito, solo el domingo */if(!(d&&d.rt==="asado"))E=E.filter(function(c){return !/^Asadito/.test(c.n);});return E;}
 /* arma el menú que entra en la plata: primero platos (sin repetir proteína), después marcas */
 
 /* guardar sin perder qué plato era (las variantes se recalculan) */
@@ -1559,7 +1559,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261220h">❄ Congelados</a><a href="almacen-nuevo.html?v=20261220h">🧂 Almacén</a><a href="combos-nuevo.html?v=20261220h">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261220i">❄ Congelados</a><a href="almacen-nuevo.html?v=20261220i">🧂 Almacén</a><a href="combos-nuevo.html?v=20261220i">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1578,7 +1578,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261220h";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261220i";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1854,7 +1854,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261220h"},{src:"combos.js?v=20261220h"},{src:"salvador.js?v=20261220h"},{src:"nav.js?v=20261220h"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261220i"},{src:"combos.js?v=20261220i"},{src:"salvador.js?v=20261220i"},{src:"nav.js?v=20261220i"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
