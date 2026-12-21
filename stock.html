@@ -478,7 +478,7 @@ function vProductos(){var list=items().filter(match),h='<div class="head"><h2>Pr
     if(S.edit===it.c)r+='<li class="edit"><div class="form"><input id="e-nom" class="grow" type="text" value="'+esc(it.n)+'" aria-label="Nombre">'+selRubro("e-rub",it.r)+'<label>Unid. por caja <input id="e-ub" type="text" inputmode="decimal" style="width:70px" value="'+(num(it.ub)||"")+'"></label><label>Kg por caja <input id="e-kg" type="text" inputmode="decimal" style="width:80px" value="'+(num(it.kg)?String(it.kg).replace(".",","):"")+'"></label><label><input id="e-a" type="checkbox"'+(it.a!==false?" checked":"")+'> Activo</label><label><input id="e-sc" type="checkbox"'+(it.sc!==false?" checked":"")+'> Se cuenta en cámara</label><button type="button" class="btn pri" data-a="edit-ok"'+(S.readOnly?" disabled":"")+'>Guardar</button></div></li>';
     return r})}
 function renderTabs(){document.querySelectorAll("#areas button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.area===S.area?"true":"false")});
-  var t=$("tabs"),list=S.area==="camara"?[["conteo","Conteo"],["pedido","Pedido"],["historial","Historial"],["productos","Productos"]]:S.area==="total"?[]:[["pedido","Pedido"],["pedidos","Pedidos"],["stock","Freezer"],["conteo","Conteo mes"]],cur=S.area==="camara"?S.tab:S.ftab;
+  var t=$("tabs"),list=S.area==="camara"?[["conteo","Conteo"],["pedido","Pedido"],["historial","Historial"],["productos","Productos"]]:S.area==="total"?[]:[["pedido","Pedido / conteo"],["pedidos","Pedidos"],["stock","Freezer"],["conteo","Conteo mes"]],cur=S.area==="camara"?S.tab:S.ftab;
   t.hidden=!list.length;t.innerHTML=list.map(function(x){return '<button role="tab" data-tab="'+x[0]+'" aria-selected="'+(x[0]===cur?"true":"false")+'">'+x[1]+'</button>'}).join("")}
 function render(){renderTabs();
   if(!loaded.cat||!loaded.ped){return}
@@ -709,14 +709,14 @@ function txtQ(q,ub){var p=[];if(q.cj)p.push(cj(q.cj)+(ub?" ("+q.cj*ub+"u)":""));
 function fzUltimo(l,c){var best=null;
   fzCerrados(l).forEach(function(x){var v=num(x.stock[c]);if(v!==null){var at=(x.ok&&x.ok[c])||x.fecha;if(!best||at>best.at)best={v:v,at:at,src:"conteo"}}});
   var a=fzAbierto(l);if(a){var v=fzStock(l,c),k=fzOk(l,c);if(v!==null&&k&&(!best||k>best.at))best={v:v,at:k,src:"conteo"}}
-  movs.forEach(function(m){if(m.tipo!=="pedido"||m.local!==l||!m.items[c])return;var e=rpEstado(m);if(e.est==="anulado")return;var v=num(m.items[c].hay);if(v===null)return;var at=m.at,src="pedido";
+  movs.forEach(function(m){if((m.tipo!=="pedido"&&m.tipo!=="conteo")||m.local!==l||!m.items[c])return;var e=rpEstado(m);if(e.est==="anulado")return;var v=num(m.items[c].hay);if(v===null)return;var at=m.at,src=m.tipo==="conteo"?"conteo":"pedido";
     var lleg=l==="sanmartin"?e.recibido:(e.recibido||e.enviado);if(lleg&&lleg.items[c]){var q=qty(lleg.items[c]),ub=num((catBy()[c]||{}).ub)||0;v+=q.u+q.cj*ub;at=lleg.at;src=l==="sanmartin"?"recibido":"repuesto"}
     if(!best||at>best.at)best={v:v,at:at,src:src}});
   return best}
 function camUltimo(c){var best=null,a=abierto();
   if(a){var s=stockOf(c);if(s!==null)best={v:s,at:(a.guardado&&a.guardado.at)||a.fecha,src:"recuento"}}
   if(!best){var p=previo();if(p&&p.stock&&num(p.stock[c])!==null)best={v:num(p.stock[c]),at:p.fecha,src:"recuento"}}
-  movs.forEach(function(m){if(m.tipo!=="pedido"||m.local!=="carcano"||!m.items[c])return;if(rpEstado(m).est==="anulado")return;var v=num(m.items[c].cam);if(v!==null&&(!best||m.at>best.at))best={v:v,at:m.at,src:"pedido"}});
+  movs.forEach(function(m){if((m.tipo!=="pedido"&&m.tipo!=="conteo")||m.local!=="carcano"||!m.items[c])return;if(rpEstado(m).est==="anulado")return;var v=num(m.items[c].cam);if(v!==null&&(!best||m.at>best.at))best={v:v,at:m.at,src:"pedido"}});
   return best}
 function fechaCorta(at){return String(at).length>10?hm(at):fmtC(at)}
 
@@ -731,7 +731,7 @@ function rpCargados(l){return Object.keys(RP.draft[l]).length}
 function vRpPedido(l){var ps=fzProd(l),n=rpCargados(l);
   var list=ps.filter(function(i){return (!S.rubro||i.r===S.rubro)&&fzMatch(i,S.fq)&&(S.fft==="cargados"?!!RP.draft[l][i.c]:true)});
   var ff=[["todos","Todos"],["cargados","Cargados ("+n+")"]];
-  return '<div class="head"><h2>Pedido de '+FZN[l]+'</h2><p>Por cada producto que pedís: cuántas unidades <b>hay</b> en el freezer'+(l==="carcano"?", cuántas cajas hay en la cámara":"")+' y cuánto querés. Así el freezer queda contado.</p><p class="meta">Lo que cargás queda guardado en este celular aunque se corte la señal, hasta que lo mandes.</p></div>'+
+  return '<div class="head"><h2>Pedido de '+FZN[l]+'</h2><p>Por cada producto que pedís: cuántas unidades <b>hay</b> en el freezer'+(l==="carcano"?", cuántas cajas hay en la cámara":"")+' y cuánto querés. Así el freezer queda contado.</p><p class="meta">¿Solo querés contar? Cargá nada más lo que hay y tocá <b>Guardar conteo</b>: no se arma pedido.</p><p class="meta">Lo que cargás queda guardado en este celular aunque se corte la señal, hasta que lo mandes.</p></div>'+
   '<div class="chips">'+ff.map(function(x){return '<button type="button" class="chip" data-fft="'+x[0]+'" aria-pressed="'+((S.fft||"todos")===x[0]?"true":"false")+'">'+x[1]+'</button>'}).join("")+'</div>'+
   '<div class="tools"><input id="fbuscar" type="search" placeholder="Buscar producto o código" value="'+esc(S.fq)+'" aria-label="Buscar producto"></div><div class="chips" id="fchips">'+chipsHTML(ps,function(x){return x.filter(function(i){return RP.draft[l][i.c]}).length+"/"+x.length})+'</div>'+
   (list.length?fzGroups(list,function(it){return rowRp(l,it)}):'<div class="empty"><p>'+(S.fft==="cargados"?"Todavía no cargaste ningún producto.":"Ningún producto coincide con la búsqueda.")+'</p></div>')}
@@ -745,15 +745,15 @@ function rpAvisos(l){var by=catBy(),w=[];Object.keys(RP.draft[l]).forEach(functi
   if(k>15)w.push(it.n+": "+k+" cajas es mucho, revisalo");
   if(l==="carcano"&&num(d.cam)!==null&&num(d.cam)>150)w.push(it.n+": "+d.cam+" cajas en la cámara es mucho, revisalo")});return w}
 function barRp(){var l=S.area,n=rpCargados(l),pd=0;Object.keys(RP.draft[l]).forEach(function(c){var q=qty(RP.draft[l][c]);if(q.u||q.cj)pd++});
-  var h='<div class="wrap">'+selResp()+'<div class="tot"><b>'+pd+(pd===1?" producto pedido":" productos pedidos")+'</b><span>'+n+' cargados (con lo que hay)</span></div>';
+  var h='<div class="wrap">'+selResp()+'<div class="tot"><b>'+(pd?pd+(pd===1?" producto pedido":" productos pedidos"):"Solo conteo")+'</b><span>'+n+' contados'+(pd?'':' · si no pedís nada, se guarda solo el conteo')+'</span></div>';
   if(RP.warn&&RP.warn.length)h+='<div class="confirm warnbox"><span><b>Revisá antes de mandar:</b><br>'+RP.warn.map(esc).join("<br>")+'</span><button type="button" class="btn" data-a="rp-corregir">Corregir</button><button type="button" class="btn pri" data-a="rp-mandar-igual">Mandar igual</button></div>';
-  else h+='<div class="acts"><button type="button" class="btn danger hold" data-a="rp-borrar"'+(n?"":" disabled")+'><span>Mantené apretado para borrar</span></button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-mandar"'+(n&&!RP.sending&&!S.readOnly?"":" disabled")+'><span>'+(RP.sending?"Mandando…":"Mandar pedido")+'</span><i></i></button></div>';
+  else h+='<div class="acts"><button type="button" class="btn danger hold" data-a="rp-borrar"'+(n?"":" disabled")+'><span>Mantené apretado para borrar</span></button><button type="button" class="btn pri send'+(RP.sending?" busy":"")+'" data-a="rp-mandar"'+(n&&!RP.sending&&!S.readOnly?"":" disabled")+'><span>'+(RP.sending?"Guardando…":pd?"Mandar pedido":"Guardar conteo")+'</span><i></i></button></div>';
   bar.innerHTML=h+"</div>";bar.hidden=false}
 function rpMandar(l){var items={},by=catBy();Object.keys(RP.draft[l]).forEach(function(c){var d=RP.draft[l][c],o={};["hay","cam","u","cj"].forEach(function(k){if(num(d[k])!==null)o[k]=d[k]});if(Object.keys(o).length)items[c]=o});
   if(!Object.keys(items).length)return;
-  var id=movId("pedido",l),now=new Date().toISOString(),doc={tipo:"pedido",local:l,by:usuario(),resp:RP.resp,at:now,fecha:hoy(),items:items};
+  var pide=Object.keys(items).some(function(c){return num(items[c].u)||num(items[c].cj)}),tipo=pide?"pedido":"conteo";var id=movId(tipo,l),now=new Date().toISOString(),doc={tipo:tipo,local:l,by:usuario(),resp:RP.resp,at:now,fecha:hoy(),items:items};
   RP.sending=true;RP.warn=null;barRp();
-  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.draft[l]={};rpSaveDraft();var rsp=RP.resp;RP.resp="";S.ftab="pedidos";RP.open=id;render();toast(msg);abrirTxt(rpTexto({tipo:"pedido",at:now,resp:rsp,items:items},"Pedido "+FZN[l]))};
+  var done=false,fin=function(msg){if(done)return;done=true;RP.sending=false;RP.draft[l]={};rpSaveDraft();var rsp=RP.resp;RP.resp="";if(!pide){S.ftab="stock";render();toast("Conteo guardado: el freezer quedó actualizado.");return}S.ftab="pedidos";RP.open=id;render();toast(msg);abrirTxt(rpTexto({tipo:"pedido",at:now,resp:rsp,items:items},"Pedido "+FZN[l]))};
   write(function(){return DB.doc("movs/"+id).set(doc)}).then(function(ok){if(ok)fin("Pedido mandado.");else{done=true;RP.sending=false;barRp()}});
   setTimeout(function(){fin("Pedido guardado en el teléfono: se sube solo cuando vuelva la señal.")},2500)}
 
