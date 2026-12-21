@@ -7,7 +7,11 @@
    ============================================================ */
 (function(){
   var K="ftkSalvador",st={};try{st=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
-  st.tour=st.tour||{};st.una=st.una||{};
+  st.tour=st.tour||{};st.una=st.una||{};st.vistas=st.vistas||{};st.frases=st.frases||{};
+  /* Banchi 20/12: Salvador habla menos. Un solo consejo por pantalla, cada pantalla habla solo la primera vez
+     y ninguna frase automática se repite. Si el cliente toca a Salvador, le vuelve a decir lo último. */
+  var dichoAca=false;
+  function yaDicha(t){var k=String(t).slice(0,60);if(st.frases[k])return true;st.frases[k]=1;guardar();return false;}
   function guardar(){try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}}
   var TOUR={
     1:["saluda","¡Hola! Soy Salvador, el chef de FRIOTEKA 👨‍🍳. Te ayudo a armar tus comidas de la semana con lo que vendemos, y te digo cuánto te sale cada plato."],
@@ -71,12 +75,13 @@
       fr=document.createElement("div");fr.className="salvf";var mn=document.getElementById("main")||document.querySelector("main")||document.getElementById("lista");if(mn&&mn.parentNode)mn.parentNode.insertBefore(fr,mn);else document.body.appendChild(fr);}
     fr.innerHTML='<img alt="" src="img/salvador/chef-'+(m.p||"explica")+'.webp" onerror="this.remove()"><div><b>Salvador:</b> '+esc(m.t)+(m.b&&m.b.length?'<div class="salv-bt">'+m.b.map(function(x,i){return '<button data-i="'+i+'">'+esc(x.t)+'</button>';}).join("")+'</div>':'')+'</div>';
     fr.hidden=false;fr.onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.i!=null){var f=m.b[+b.dataset.i].fn;if(f)f();}};}
-  function mostrar(m,forzar){montar();if(st.off&&!forzar)return;ultimo=m;if(FRANJA){if(root)root.style.display="none";franja(m);return;}pose(m.p||"explica");
+  function mostrar(m,forzar){montar();if(st.off&&!forzar)return;ultimo=m;
+    if(!forzar){var conBotones=m.b&&m.b.length;if(dichoAca&&!conBotones)return;if(!conBotones&&yaDicha(m.t))return;dichoAca=true;}if(FRANJA){if(root)root.style.display="none";franja(m);return;}pose(m.p||"explica");
     bub.innerHTML='<small>Salvador, el chef de FRIOTEKA</small>'+esc(m.t)+(m.b&&m.b.length?'<div class="salv-bt">'+m.b.map(function(x,i){return '<button data-i="'+i+'">'+esc(x.t)+'</button>';}).join("")+'</div>':'')+
       '<button class="salv-x" aria-label="Cerrar">✕</button>'+(st.off?'<button class="salv-off" data-on="1">Volver a mostrar consejos</button>':'<button class="salv-off" data-off="1">No mostrar más consejos</button>');
     bub.hidden=false;clearTimeout(timer);
     /* el globito se va solo para no tapar la pantalla (los que tienen botones esperan un poco más) */
-    timer=setTimeout(function(){bub.hidden=true;},m.b&&m.b.length?20000:9000);
+    timer=setTimeout(function(){bub.hidden=true;},m.b&&m.b.length?15000:6000);
     bub.onclick=function(e){var t=e.target.closest("button");if(!t)return;
       if(t.className==="salv-x"){bub.hidden=true;return;}
       if(t.dataset.off){st.off=1;guardar();bub.hidden=true;return;}
@@ -93,10 +98,11 @@
     saludoDelDia:function(){var hoy=new Date().toDateString();if(st.dia===hoy||st.off)return false;st.dia=hoy;guardar();mostrar({t:DIA[new Date().getDay()],p:"saluda"});return true;},
     tip:function(t){mostrar({t:t,p:"guino"});},
     /* globito de la pantalla: sale cada vez que se entra a otra pantalla; si la pantalla no está en la hoja, no dice nada */
-    pantalla:function(k,vars){if(k===pantAct)return false;pantAct=k;var x=PANT[k];montar();
+    pantalla:function(k,vars){if(k===pantAct)return false;pantAct=k;dichoAca=false;var x=PANT[k];montar();
       if(!x){bub.hidden=true;if(fr)fr.hidden=true;ultimo=null;pose("saluda");return false;}
       if(st.off){pose(x[0]);ultimo={t:x[1].replace("$X",vars&&vars.X||"$X"),p:x[0]};return false;}
-      mostrar({t:x[1].replace("$X",vars&&vars.X||"$X"),p:x[0]});return true;},
+      if(st.vistas[k]){bub.hidden=true;if(fr)fr.hidden=true;pose(x[0]);ultimo={t:x[1].replace("$X",vars&&vars.X||"$X"),p:x[0]};return false;}
+      st.vistas[k]=1;guardar();mostrar({t:x[1].replace("$X",vars&&vars.X||"$X"),p:x[0]});return true;},
     montar:montar
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",montar);else montar();
