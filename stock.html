@@ -11,13 +11,13 @@
 <link rel="manifest" href="stock.webmanifest">
 <meta name="description" content="Conteo de cámara y freezers, y pedidos entre locales">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stock FRIOTEKA">
+<meta property="og:title" content="Stock Congelados">
 <meta property="og:description" content="Conteo de cámara y freezers, y pedidos entre locales">
-<meta property="og:image" content="https://ftk-apps.github.io/frioteka/img/stock/og-stock.jpg?v=2">
+<meta property="og:image" content="https://ftk-apps.github.io/frioteka/img/stock/og-stock.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ftk-apps.github.io/frioteka/stock.html">
 
-<title>Stock FRIOTEKA</title>
+<title>Stock Congelados</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 /* Layout: barra fija arriba con pestañas, lista larga de una columna con controles grandes para cargar parado en la cámara, barra de acción abajo. */
@@ -237,6 +237,22 @@ h1 span{color:#CFE3FA}
 .skel i:first-child{height:34px;width:60%}
 @keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel i,.btn.send.busy i{animation:none}.btn.hold.holding::after{transition:none}}
+
+/* ===== color y onda ===== */
+.top{background:linear-gradient(120deg,#1565C0 0%,#1E88E5 55%,#00ACC1 100%)}
+.areas button{font-size:14px}
+.grp h3{font-family:var(--display);font-weight:400;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink);padding:6px 12px;border-radius:14px;background:color-mix(in srgb,var(--rc) 22%,#fff);border-left:6px solid var(--rc)}
+.grp .row{border-left:4px solid color-mix(in srgb,var(--rc) 55%,#fff)}
+.tag{border-radius:999px;text-transform:none;letter-spacing:0;font-weight:700;padding:2px 10px}
+.tag.st-pedido{background:#FFF3C4;color:#8A6100}
+.tag.st-enviado{background:#D6ECFF;color:#0D5BA8}
+.tag.st-recibido{background:#D9F5E1;color:#1B7A3D}
+.tag.st-anulado{background:#ECECEC;color:#777}
+.head h2{color:#1565C0}
+.chip[aria-pressed="true"]{background:linear-gradient(120deg,#1565C0,#00ACC1);border:0}
+.btn.pri{background:linear-gradient(120deg,#1565C0,#1E88E5);border:0}
+.row.rp.done{background:#E6F4FF;border-left-color:#1E88E5}
+.mini button{color:#1565C0;background:#EAF3FD;border-color:#CFE3FA}
 </style>
 </head>
 <body>
@@ -256,7 +272,7 @@ const app = initializeApp({
   messagingSenderId: "212598423220",
   appId: "1:212598423220:web:aee51bc39626b3c08621e1"
 }, "camara");
-await requireLogin(app, { color: "#1565C0", titulo: "Stock FRIOTEKA" });
+await requireLogin(app, { color: "#1565C0", titulo: "Stock Congelados" });
 let db;
 try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
 catch (e) { db = getFirestore(app); }
@@ -294,12 +310,12 @@ window.dispatchEvent(new Event("cam-ready"));
 })();
 </script>
 <header class="top"><div class="wrap">
-  <div class="brand"><h1>Stock <span>Frioteka</span></h1><span class="sync" id="sync" role="status">Conectando…</span></div>
+  <div class="brand"><h1>Stock <span>Congelados</span></h1><span class="sync" id="sync" role="status">Conectando…</span></div>
   <nav class="areas" id="areas" aria-label="Lugar">
-    <button type="button" data-area="camara" aria-pressed="true">Cámara</button>
-    <button type="button" data-area="carcano" aria-pressed="false">Cárcano</button>
-    <button type="button" data-area="sanmartin" aria-pressed="false">S. Martín</button>
-    <button type="button" data-area="total" aria-pressed="false">Total</button>
+    <button type="button" data-area="camara" aria-pressed="true">🧊 Cámara</button>
+    <button type="button" data-area="carcano" aria-pressed="false">🏪 Cárcano</button>
+    <button type="button" data-area="sanmartin" aria-pressed="false">🏬 S. Martín</button>
+    <button type="button" data-area="total" aria-pressed="false">📊 Total</button>
   </nav>
   <nav class="tabs" role="tablist" id="tabs">
   </nav>
@@ -322,6 +338,8 @@ var ov={stock:{},ajuste:{}}, pend={stock:{},ajuste:{}}, chain=Promise.resolve(),
 try{var t=localStorage.getItem("tab"); if(t) S.tab=t; var ar=localStorage.getItem("area"); if(ar) S.area=ar; var ft=localStorage.getItem("ftab"); if(["pedido","pedidos","stock","conteo","historial"].indexOf(ft)>=0) S.ftab=ft;}catch(e){}
 
 /* ---------- datos ---------- */
+var RUB={"CARNES":["🍗","#E57373"],"COMIDAS LISTAS":["🍲","#FFB74D"],"FINGER FOOD":["🧆","#BA68C8"],"FRUTAS / VERDURAS":["🥦","#81C784"],"HAMBURGUESAS / MEDALLONES":["🍔","#A1887F"],"HELADOS / POSTRES":["🍦","#F06292"],"MILANESAS Y REBOZADOS":["🥩","#FF8A65"],"PANIFICADOS":["🥐","#FFD54F"],"PAPAS":["🍟","#FFCA28"],"PASTAS":["🍝","#FFB300"],"PESCADOS / MARISCOS":["🐟","#4FC3F7"],"SALUDABLE":["🥗","#AED581"],"OTROS PRODUCTOS":["📦","#90A4AE"]};
+function rEmo(r){return (RUB[r]||["📦"])[0]}function rCol(r){return (RUB[r]||[0,"#90A4AE"])[1]}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(f){var p=String(f).slice(0,10).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function fmtC(f){var p=String(f).slice(0,10).split("-");return p[2]+"/"+p[1]}
@@ -390,7 +408,7 @@ function rowPedido(it){var s=stockOf(it.c),p=pedidoDe(it),b=idealPrevio(it.c),sg
   return '<li class="row'+(p===0?" zero":"")+'" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+m+'</span></div>'+stepper("p",it.c,p,"0","Cajas a pedir de "+esc(it.n))+'</li>'}
 function match(it){if(S.rubro&&it.r!==S.rubro)return false;if(S.q){var q=S.q.toLowerCase();if(it.n.toLowerCase().indexOf(q)<0&&String(it.c).indexOf(q)<0)return false}return true}
 function groups(list,rowFn,extra,mode){var h="";rubros().forEach(function(r){var l=list.filter(function(i){return i.r===r});if(!l.length)return;
-  h+='<section class="grp"><h3><span>'+esc(r)+'</span>'+(extra?extra(r,l):"")+'</h3><ul>'+l.map(rowFn).join("")+'</ul>'+(mode?'<div class="gtot" data-gm="'+mode+'" data-gr="'+esc(r)+'">'+gtot(mode,r)+'</div>':"")+'</section>'});return h}
+  h+='<section class="grp" style="--rc:'+rCol(r)+'"><h3><span>'+rEmo(r)+' '+esc(r)+'</span>'+(extra?extra(r,l):"")+'</h3><ul>'+l.map(rowFn).join("")+'</ul>'+(mode?'<div class="gtot" data-gm="'+mode+'" data-gr="'+esc(r)+'">'+gtot(mode,r)+'</div>':"")+'</section>'});return h}
 /* Subtotal de cada familia (sobre la familia entera, no solo lo filtrado) */
 function gtot(mode,r){var nm=r.toLowerCase().replace(/^./,function(c){return c.toUpperCase()});
   if(mode==="conteo"){var l=activos().filter(function(i){return i.r===r&&i.sc!==false}),t=0,n=0;l.forEach(function(i){var s=stockOf(i.c);if(s!==null){t+=s;n++}});
@@ -594,7 +612,7 @@ function rowFz(l,it){var s=fzStock(l,it.c),ks=fzOkState(l,it.c),ki=fzOk(l,it.c);
   var tick='<button type="button" class="tick '+ks+'" data-a="f-ok" aria-pressed="'+(ks?"true":"false")+'" aria-label="'+(ks?"Quitar el tilde de contado":"Marcar como contado")+'">'+(ks==="pend"?"↑":"✓")+'</button>';
   return '<li class="row'+(ks?" done":"")+'" data-c="'+it.c+'"><div class="info"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(s===0?'<span class="tag out">Sin stock</span>':"")+(ks==="ok"?'<span class="tag ok">Contado '+hm(ki)+'</span>':ks==="pend"?'<span class="tag wait">Subiendo…</span>':"")+'</span></div>'+tick+
   '<div class="step"><button type="button" data-a="f-" aria-label="Restar una unidad">−</button><input id="f'+it.c+'" type="text" inputmode="numeric" autocomplete="off" value="'+(s===null?"":s)+'" placeholder="–" aria-label="Unidades de '+esc(it.n)+'"><button type="button" data-a="f+" aria-label="Sumar una unidad">+</button></div></li>'}
-function fzGroups(list,rowFn,extra,mode){var h="";fzRubros(list).forEach(function(r){var l=list.filter(function(i){return i.r===r});h+='<section class="grp"><h3><span>'+esc(r)+'</span>'+(extra?extra(r,l):"")+'</h3><ul>'+l.map(rowFn).join("")+'</ul>'+(mode?'<div class="gtot" data-gm="'+mode+'" data-gr="'+esc(r)+'">'+gtot(mode,r)+'</div>':"")+'</section>'});return h}
+function fzGroups(list,rowFn,extra,mode){var h="";fzRubros(list).forEach(function(r){var l=list.filter(function(i){return i.r===r});h+='<section class="grp" style="--rc:'+rCol(r)+'"><h3><span>'+rEmo(r)+' '+esc(r)+'</span>'+(extra?extra(r,l):"")+'</h3><ul>'+l.map(rowFn).join("")+'</ul>'+(mode?'<div class="gtot" data-gm="'+mode+'" data-gr="'+esc(r)+'">'+gtot(mode,r)+'</div>':"")+'</section>'});return h}
 function fzMatch(it,q){if(!q)return true;q=q.toLowerCase();return it.n.toLowerCase().indexOf(q)>=0||String(it.c).indexOf(q)>=0}
 function vFzConteo(l){var ps=fzProd(l),a=fzAbierto(l),cs=fzCerrados(l),u=cs[cs.length-1];
   if(!a){var t=u?sum(u.stock):null;return '<div class="empty"><div class="head"><h2>Freezers de '+FZN[l]+'</h2></div><p>'+(u?"Último conteo: "+fmt(u.fecha)+", "+t.t+" unidades.":"Todavía no se contaron los freezers de este local.")+' Acá se cuentan unidades sueltas (bolsas), no cajas.</p><button type="button" class="btn pri" data-a="fz-nuevo"'+(S.readOnly?" disabled":"")+'>Empezar el conteo de hoy</button></div>'}
@@ -789,7 +807,7 @@ function vRpPedidos(l){var ps=rpPedidos(l);
   return '<div class="head"><h2>Pedidos de '+FZN[l]+'</h2><p>'+ps.length+' pedidos · tocá uno para ver el detalle</p></div>'+ps.slice(0,40).map(function(p){var e=rpEstado(p),op=RP.open===p.id,pd=0;
     Object.keys(p.items).forEach(function(c){var q=qty(p.items[c]);if(q.u||q.cj)pd++});
     var dif=e.recibido&&e.enviado?difs(e.enviado.items,e.recibido.items):[];
-    var h='<section class="hist rpc est-'+e.est+'"><button type="button" data-rpopen="'+esc(p.id)+'" aria-expanded="'+op+'"><span class="d">'+fechaCorta(p.at)+'</span><span class="n">'+pd+' prod. · '+esc(p.resp||p.by)+' · '+hm(p.at).slice(6)+'</span><span class="tag '+(e.est==="recibido"?"ok":e.est==="anulado"?"out":"wait")+'">'+lbl[e.est]+(dif.length?" ⚠":"")+'</span></button>';
+    var h='<section class="hist rpc est-'+e.est+'"><button type="button" data-rpopen="'+esc(p.id)+'" aria-expanded="'+op+'"><span class="d">'+fechaCorta(p.at)+'</span><span class="n">'+pd+' prod. · '+esc(p.resp||p.by)+' · '+hm(p.at).slice(6)+'</span><span class="tag st-'+e.est+'">'+lbl[e.est]+(dif.length?" ⚠":"")+'</span></button>';
     if(!op)return h+'</section>';
     h+='<div class="hbody">';
     if(dif.length)h+='<div class="notice">No coincide lo que salió con lo que llegó:<br>'+dif.map(esc).join("<br>")+'</div>';
