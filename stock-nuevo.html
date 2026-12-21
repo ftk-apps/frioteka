@@ -11,13 +11,13 @@
 <link rel="manifest" href="stock.webmanifest">
 <meta name="description" content="Conteo de cámara y freezers, y pedidos entre locales">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stock FRIOTEKA">
+<meta property="og:title" content="Stock Congelados">
 <meta property="og:description" content="Conteo de cámara y freezers, y pedidos entre locales">
-<meta property="og:image" content="https://ftk-apps.github.io/frioteka/img/stock/og-stock.jpg?v=2">
+<meta property="og:image" content="https://ftk-apps.github.io/frioteka/img/stock/og-stock.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ftk-apps.github.io/frioteka/stock.html">
 
-<title>Stock FRIOTEKA</title>
+<title>Stock Congelados</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 /* Layout: barra fija arriba con pestañas, lista larga de una columna con controles grandes para cargar parado en la cámara, barra de acción abajo. */
@@ -272,7 +272,7 @@ const app = initializeApp({
   messagingSenderId: "212598423220",
   appId: "1:212598423220:web:aee51bc39626b3c08621e1"
 }, "camara");
-await requireLogin(app, { color: "#1565C0", titulo: "Stock FRIOTEKA" });
+await requireLogin(app, { color: "#1565C0", titulo: "Stock Congelados" });
 let db;
 try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
 catch (e) { db = getFirestore(app); }
@@ -310,7 +310,7 @@ window.dispatchEvent(new Event("cam-ready"));
 })();
 </script>
 <header class="top"><div class="wrap">
-  <div class="brand"><h1>Stock <span>Frioteka</span></h1><span class="sync" id="sync" role="status">Conectando…</span></div>
+  <div class="brand"><h1>Stock <span>Congelados</span></h1><span class="sync" id="sync" role="status">Conectando…</span></div>
   <nav class="areas" id="areas" aria-label="Lugar">
     <button type="button" data-area="camara" aria-pressed="true">🧊 Cámara</button>
     <button type="button" data-area="carcano" aria-pressed="false">🏪 Cárcano</button>
