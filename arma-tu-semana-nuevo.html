@@ -362,6 +362,21 @@ var FECHA_LISTA=(LISTA.lista&&LISTA.lista.fecha)||"";
 var D2={pieces:{},combos:[],prodsChef:{},almacen:{},pasos:{}};
 (function(){try{var x=new XMLHttpRequest();x.open("GET","arma-tu-semana-v2.json?v="+Date.now(),false);x.send();if(x.status===200){D2=JSON.parse(x.responseText);try{localStorage.setItem("ftkAts2Dat",x.responseText);}catch(e){}}}catch(e){}
   if(!D2.combos.length){try{D2=JSON.parse(localStorage.getItem("ftkAts2Dat"))||D2;}catch(e){}}})();
+/* Banchi 21/12: un solo plato por nombre, sin "o" ni paréntesis. "Tallarines o mostacholes con crema de brócoli (Ravioles de ricota)" → "Ravioles de ricota con crema de brócoli"; "Albóndigas con tuco y pasta (Fideos de espinaca)" → "Albóndigas con tuco y fideos de espinaca". n0 guarda el nombre de Chef (fotos). */
+(function(){(D2.combos||[]).forEach(function(c){var m;
+  if((m=/^Tallarines o mostacholes con crema de brócoli \((.+)\)$/.exec(c.n))){c.n0=c.n;c.n=m[1]+" con crema de brócoli";}
+  else if((m=/^Albóndigas con tuco y pasta \((.+)\)$/.exec(c.n))){c.n0=c.n;c.n="Albóndigas con tuco y "+m[1].charAt(0).toLowerCase()+m[1].slice(1);}});})();
+/* Banchi 21/12: nunca arroz blanco ni integral SOLO. El arroz blanco solo pasa a arroz con manteca o con aceite de oliva (se alternan); el integral ya lleva oliva y se nombra así. */
+(function(){var P=D2.pieces||{};(D2.combos||[]).forEach(function(c){var g=c.p.filter(function(x){return /^(BAS|VER|AGR)/.test(x);});
+  if(g.length===1&&g[0]==="BAS01"&&/ con arroz blanco$/.test(c.n)&&P.BAS10&&P.BAS11){var k=(c.f%2)?"BAS11":"BAS10";c.n0=c.n0||c.n;c.p=c.p.map(function(x){return x==="BAS01"?k:x;});c.n=c.n.replace(/ con arroz blanco$/,k==="BAS10"?" con arroz con manteca":" con arroz con aceite de oliva");}
+  else if(g.length===1&&g[0]==="BAS17"&&/ con arroz integral$/.test(c.n)){c.n0=c.n0||c.n;c.n=c.n+" al aceite de oliva";}});})();
+/* Banchi 21/12: "Picadita completa" pasa a "Picadita finger food": sin pechuguitas; formitas de pollo, croquetas de papa jyq, bastoncitos de muzzarella, croquetas de espinaca y queso y aros de cebolla (60 g c/u) + papas 120 g + ketchup y mayonesa. Avisar a Chef para RECETAS. */
+(function(){var z=D2.pieces&&D2.pieces.PIC03;if(!z)return;var U=function(n,c){return {i:n,o:[{nv:"Única",cs:[{c:c,q:60}]}],nota:null};};
+  var pap=null,sal=[];z.ings.forEach(function(i){if(/^Papas/.test(i.i))pap=i;else if(/Ketchup|Mayonesa/.test(i.i))sal.push(i);});
+  if(pap)pap=JSON.parse(JSON.stringify(pap)),pap.o.forEach(function(o){o.cs.forEach(function(x){x.q=120;});});
+  z.n="Picadita finger food";z.ings=[U("Formitas de pollo","3523"),U("Croquetas de papa, jamón y queso","3512"),U("Bastoncitos de muzzarella","3510"),U("Croquetas de espinaca y queso","3520"),U("Aros de cebolla","3039")].concat(pap?[pap]:[],sal);
+  z.ps="1. Precalentá la air fryer a 200 °C (u horno a 220 °C).\n2. Primero las papas congeladas: 15 a 18 minutos, sacudiendo a la mitad.\n3. Después los finger food, en una sola capa y sin amontonar: formitas y croquetas 10 minutos, aros de cebolla 8 minutos y bastoncitos de muzzarella 5 a 6 minutos (al final, que se derriten). Si entra todo junto en el horno, van en bandejas separadas.\n4. Serví todo en una tabla o fuente grande con las salsas en compotera.";
+  (D2.combos||[]).forEach(function(c){if(c.n==="Picadita completa"){c.n0=c.n0||c.n;c.n="Picadita finger food";}});})();
 var PZ=D2.pieces;
 /* ---------- Mariscos al disco o al wok (Banchi 15/12): elegís arroz o pasta y le sumás los frutos de mar que quieras ----------
    Piezas armadas acá hasta que Chef cargue las recetas: MRA = arroz para el wok; MRX_<códigos> = los mariscos elegidos (150 g por persona en total). */
@@ -1005,6 +1020,8 @@ var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k
 /* Banchi 13/12: fotos enteras nuevas, por nombre exacto del plato (mandan sobre las agrupadas) */
 var FOTO_ENTERA={"Pastel de carne con puré de calabaza":"img/menus/pastel-de-carne-con-pure-de-calabaza.webp","Pastel de carne con puré de papa":"img/menus/pastel-de-carne-con-pure-de-papa.webp",/* Banchi 15/12 */"Empanadas de carne":"img/menus/empanadas-de-carne.webp","Empanadas de jamón y queso":"img/menus/empanadas-de-jamon-y-queso.webp","Empanadas de verdura":"img/menus/empanadas-de-verdura.webp","Empanadas de pollo":"img/menus/empanadas-de-pollo.webp"};
 /* Banchi 15/12: una foto para todos los platos de un tipo (ej. todos los ravioles con salsa rosa) */
+/* Banchi 21/12: fotos nuevas (por nombre exacto, ganan a las de grupo) */
+FOTO_ENTERA["Fideos al huevo con salsa blanca"]="img/menus/fideos-al-huevo-con-salsa-blanca.webp";FOTO_ENTERA["Fideos de espinaca con salsa lista de tuco"]="img/menus/fideos-de-espinaca-con-salsa-lista-de-tuco.webp";FOTO_ENTERA["Mostacholes con crema de brócoli"]="img/menus/mostacholes-con-crema-de-brocoli.webp";FOTO_ENTERA["Moñitos con parisienne"]="img/menus/monitos-con-parisienne.webp";FOTO_ENTERA["Ñoquis con salsa Caruso"]="img/menus/noquis-con-salsa-caruso.webp";FOTO_ENTERA["Celentanos con crema de espinaca"]="img/menus/celentanos-con-crema-de-espinaca.webp";FOTO_ENTERA["Picadita de mar"]="img/menus/picadita-de-mar.webp";FOTO_ENTERA["Fideos de morrón con salsa rosa"]="img/menus/fideos-de-morron-con-salsa-rosa.webp";FOTO_ENTERA["Ñoquis tricolor con crema de espinaca"]="img/menus/noquis-tricolor-con-crema-de-espinaca.webp";
 var FOTO_RX=[/* Banchi 20/12 tanda 3 (van primero) */[/^Ensalada de langostinos y palta/,"img/menus/ensalada-de-langostinos-y-palta.webp"],/* Banchi 20/12 */
  [/^Fideos con mariscos a la crema/,"img/menus/fideos-con-mariscos-a-la-crema.webp"],
  [/^Ñoquis( tricolor)? con (salsa lista de tuco|tuco)$/,"img/menus/noquis-con-salsa-lista-de-tuco.webp"],
@@ -1049,7 +1066,7 @@ function ravFoto(v){var m=RAV_RE.exec(v.n);if(!m)return null;var own=D2.fotos&&v
   if(!RAV){RAV={"al ajillo":"img/menus/ravioles-de-ricota-al-ajillo.webp","con crema de choclo":"img/menus/ravioles-de-ricota-con-crema-de-choclo.webp","con parisienne":"img/menus/ravioles-de-ricota-con-parisienne.webp","con crema de espinaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con pesto de albahaca":"img/menus/ravioles-con-crema-de-espinaca.webp"};D2.combos.forEach(function(c){var k=RAV_RE.exec(c.n),A=D2.fotos&&c.f&&D2.fotos[String(c.f)];if(k&&A&&A.length&&!RAV[k[1]])RAV[k[1]]=A[0];});}
   if(!RAV[m[1]]&&/salsa roja|fileto|filetto|tuco|pomarola/i.test(m[1]))return "img/menus/ravioles-con-salsa-roja.webp";/* Banchi 17/12: cualquier salsa roja */
   return RAV[m[1]]||null;}
-function fotoEntera(v){if(!v||!v.n)return null;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(v.n))return FOTO_RX[i][1];return ravFoto(v);}
+function fotoEntera(v){if(!v||!v.n)return null;var N=v.n0||v.n;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];if(FOTO_ENTERA[N])return FOTO_ENTERA[N];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(N))return FOTO_RX[i][1];return ravFoto(v);}
 function fotoUrl(v){var fe=fotoEntera(v);if(fe)return fe;var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length){if(mitDe(v)&&D2.mit)return "img/mitades/"+D2.mit[v.m[1]]+".webp";
   /* Banchi 17/12: los platos listos que son congelados de FRIOTEKA (tartas caseras, ricota y choclo…) sin foto propia usan la foto del producto, la misma de Congelados */
   if(v.listo){var cp=codPrincipal(v);if(cp)return img(cp);}return null;}var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
@@ -1560,7 +1577,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261220k">❄ Congelados</a><a href="almacen-nuevo.html?v=20261220k">🧂 Almacén</a><a href="combos-nuevo.html?v=20261220k">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261221a">❄ Congelados</a><a href="almacen-nuevo.html?v=20261221a">🧂 Almacén</a><a href="combos-nuevo.html?v=20261221a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1579,7 +1596,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261220k";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261221a";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1789,6 +1806,7 @@ document.addEventListener("click",function(e){
   if(t.dataset.arx){var ax=t.dataset.arx;toggle(EYARX,ax);if(ax==="manteca"&&EYARX.indexOf("oliva")>=0)toggle(EYARX,"oliva");if(ax==="oliva"&&EYARX.indexOf("manteca")>=0)toggle(EYARX,"manteca");repintarQuieto();return;}
   if(t.dataset.mrx){toggle(EYMRX,t.dataset.mrx);repintarQuieto();return;}
   if(t.id==="bMrxOk"){if(!EYMRX.length)return;EY=EY.filter(function(c){return c.k!=="mx";});EY.push({k:"mx",v:EYMRX.join(",")});pintar();if(window.SALVADOR)SALVADOR.decir("¡Qué lindo plato de mar! 🦐 Fuego fuerte y en pocos minutos está","cocina");return;}
+  if(t.id==="bArxOk"&&!EYARX.length&&eyVal("arz")!=="integral"&&PZ.BAS10&&!PZ.BAS10.sinPrecio)EYARX=["manteca"];/* Banchi 21/12: arroz blanco solo, nunca: como mínimo con manteca */
   if(t.id==="bArxOk"){EY=EY.filter(function(c){return c.k!=="arx";});EY.push({k:"arx",v:EYARX.join(",")});pintar();if(window.SALVADOR)SALVADOR.decir(EYARX.length?"¡Así me gusta, un arroz bien completo! 🍚":"Arroz solo, simple y rico 🍚","ok");return;}
   if(t.dataset.fil){toggle(MFIL,t.dataset.fil);repintarQuieto();return;}
   if(t.dataset.quiero){var vn=t.dataset.quiero,f3=foto0(),yaEst=eligEn(vn)>=0;if(!yaEst){var E2=eligible(filtros(VISTA!=="receta"||TAB==="menu")).concat(eligible(filtrosAbiertos())),vv=null;E2.some(function(x){if(x.n===vn){vv=x;return true;}});
@@ -1855,7 +1873,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261220k"},{src:"combos.js?v=20261220k"},{src:"salvador.js?v=20261220k"},{src:"nav.js?v=20261220k"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261221a"},{src:"combos.js?v=20261221a"},{src:"salvador.js?v=20261221a"},{src:"nav.js?v=20261221a"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
