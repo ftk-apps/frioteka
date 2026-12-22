@@ -377,6 +377,15 @@ var D2={pieces:{},combos:[],prodsChef:{},almacen:{},pasos:{}};
   z.n="Picadita finger food";z.ings=[U("Formitas de pollo","3523"),U("Croquetas de papa, jamón y queso","3512"),U("Bastoncitos de muzzarella","3510"),U("Croquetas de espinaca y queso","3520"),U("Aros de cebolla","3039")].concat(pap?[pap]:[],sal);
   z.ps="1. Precalentá la air fryer a 200 °C (u horno a 220 °C).\n2. Primero las papas congeladas: 15 a 18 minutos, sacudiendo a la mitad.\n3. Después los finger food, en una sola capa y sin amontonar: formitas y croquetas 10 minutos, aros de cebolla 8 minutos y bastoncitos de muzzarella 5 a 6 minutos (al final, que se derriten). Si entra todo junto en el horno, van en bandejas separadas.\n4. Serví todo en una tabla o fuente grande con las salsas en compotera.";
   (D2.combos||[]).forEach(function(c){if(c.n==="Picadita completa"){c.n0=c.n0||c.n;c.n="Picadita finger food";}});})();
+/* Banchi 22/12: medallones Natufans en Elijo yo (vegetariano): van al horno, air fryer o a la plancha (antes solo air fryer y no salían). Los de acelga y arroz yamaní se separan: rebozados (1802) y sin rebozar (1806). */
+(function(){var P=D2.pieces||{};["PRO21","PRO22","PRO23","PRO24"].forEach(function(k){if(P[k])P[k].coc=["Al horno","Air fryer","A la plancha","Rápido"];});if(P.PRO21&&!/Natufans/.test(P.PRO21.n))P.PRO21.n+=" Natufans";
+  var z=P.PRO24;if(!z||P.PRO24S)return;var sin=JSON.parse(JSON.stringify(z));
+  z.n="Medallones de acelga y arroz yamaní rebozados Natufans";z.ings=[{i:"Medallones acelga y arroz yamaní rebozados x380 g",o:[{nv:"Única",cs:[{c:"1802",q:z.ings[0].o[0].cs[0].q}]}],nota:null}];
+  sin.n="Medallones de acelga y arroz yamaní sin rebozar Natufans";sin.ings=[{i:"Medallones acelga y arroz yamaní sin rebozar x340 g",o:[{nv:"Única",cs:[{c:"1806",q:z.ings[0].o[0].cs[0].q}]}],nota:null}];P.PRO24S=sin;
+  var nuevos=[];(D2.combos||[]).forEach(function(c){if(c.p.indexOf("PRO24")<0)return;var d=JSON.parse(JSON.stringify(c));c.n0=c.n0||c.n;d.n0=c.n0;
+    c.n=c.n.replace("Medallones de acelga y arroz yamaní Natufans","Medallones de acelga y arroz yamaní rebozados Natufans");
+    d.n=d.n.replace("Medallones de acelga y arroz yamaní Natufans","Medallones de acelga y arroz yamaní sin rebozar Natufans");d.p=d.p.map(function(x){return x==="PRO24"?"PRO24S":x;});nuevos.push(d);});
+  D2.combos=D2.combos.concat(nuevos);})();
 var PZ=D2.pieces;
 /* ---------- Mariscos al disco o al wok (Banchi 15/12): elegís arroz o pasta y le sumás los frutos de mar que quieras ----------
    Piezas armadas acá hasta que Chef cargue las recetas: MRA = arroz para el wok; MRX_<códigos> = los mariscos elegidos (150 g por persona en total). */
@@ -1268,6 +1277,8 @@ function eyCoc(v){var o={},ps=v.p;
     if(Object.keys(o).length>1)delete o.rapido;}
   /* Banchi 20/12: ya no hay "Algo rápido" como forma de cocinar (a la plancha ya es rápido). Lo que solo era "rápido" pasa a lo suyo: wok → al disco o al wok; pollo, cerdo o carne → a la plancha */
   if(o.rapido&&Object.keys(o).length===1){if(/wok|salteado/i.test(v.n))o.disco=1;else if(/^(Pollo|Cerdo|Vaca)$/.test(carneOf(v.p)))o.plancha=1;}
+  /* Banchi 22/12: medallones Natufans y milanesas de soja sin preparación: se cocinan como dice su proteína (horno, air fryer, plancha) */
+  if(C&&C.length&&/^PRO(19|2[0-4]|24S|28)$/.test(v.pro)&&!v.p.some(function(p){return /^PRE/.test(p)&&p!=="PRE08";})){C.forEach(function(x){var M2={"Al horno":"horno","Air fryer":"airfryer","A la plancha":"plancha"};if(M2[x])o[M2[x]]=1;});if(Object.keys(o).length>1)delete o.rapido;}
   return o;}
 function eySal(v){var x=null;v.p.some(function(p){if(PZ[p]&&(PZ[p].t==="Salsa"||SALSA_PRE.test(p)||p==="PRE25"||/^U0[23]$/.test(p))){x=p;return true;}});return x||"sin";}
 function pastaTipo(v){var ps=v.p,x=null;ps.some(function(p){if(/^PAS\d\d$/.test(p)){x=p;return true;}});if(x)return x;
@@ -1577,7 +1588,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261221a">❄ Congelados</a><a href="almacen-nuevo.html?v=20261221a">🧂 Almacén</a><a href="combos-nuevo.html?v=20261221a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261222a">❄ Congelados</a><a href="almacen-nuevo.html?v=20261222a">🧂 Almacén</a><a href="combos-nuevo.html?v=20261222a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1596,7 +1607,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261221a";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261222a";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1873,7 +1884,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261221a"},{src:"combos.js?v=20261221a"},{src:"salvador.js?v=20261221a"},{src:"nav.js?v=20261221a"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261222a"},{src:"combos.js?v=20261222a"},{src:"salvador.js?v=20261222a"},{src:"nav.js?v=20261222a"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
