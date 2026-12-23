@@ -319,6 +319,11 @@ body{background:var(--bg)}
 .nodesp{margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#E8F7EC 0%,#CDEFD8 100%);border:2px solid #4CAF6E;color:#14532D;font-size:14px;font-weight:700;line-height:1.35}
 .nodesp b{display:block;font-family:'Fredoka One',Nunito,sans-serif;font-weight:400;font-size:18px;color:#15803D;margin-bottom:6px}
 .nodesp div{display:flex;gap:8px;align-items:flex-start;margin:3px 0}.nodesp div i{font-style:normal;width:20px;text-align:center;flex:none}
+/* Banchi 23/12: portada con foto grande */
+.hero{position:relative;margin:2px 0 14px;min-height:190px;border-radius:22px;overflow:hidden;padding:22px 20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#3a2a20 var(--foto) center/cover no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.72) 100%)}
+.hero>*{position:relative}.hero h2{margin:0 0 4px;font-family:'Fredoka One',Nunito,sans-serif;font-weight:400;font-size:28px;line-height:1.1;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hero p{margin:0 0 6px;font-size:17px;font-weight:800;line-height:1.25}.hero small{font-size:13.5px;font-weight:600;opacity:.92}
 </style>
 </head>
 <body>
@@ -610,9 +615,12 @@ var PREG=[
   h:function(){return '<div class="dias">'+DL.map(function(d,i){return '<button class="dia'+(S.dias[i]?" on":"")+'" data-dia="'+i+'">'+d+'</button>';}).join("")+'</div><div class="sub" style="text-align:center;margin-top:14px">'+nSlots()+' comida'+(nSlots()>1?"s":"")+' en la semana</div>';}},
  {t:"¿Comés de todo?",s:"Así sé qué platos mostrarte.",ok:function(){return !!S.dieta;},
   /* Chef 12/12: Como de todo, Keto, Sin gluten (sin TACC) y Vegetariano. Vegano por ahora no. Sin TACC queda "muy pronto" hasta la lista certificada (CHEF-P41) */
-  h:function(){return '<div class="opts g2">'+[["todo","😋","Sí, como de todo",""],["keto","🥑","Keto","Sin arroz, papas ni pasta"]].map(function(x){return op("dieta",x[0],x[1],x[2],x[3],S.dieta===x[0]);}).join("")+
-   '<button class="op" disabled style="opacity:.55;cursor:default"><span class="e">🌾</span><span>Sin gluten (sin TACC)<small>Muy pronto: productos con sello sin TACC</small></span></button>'+
-   op("dieta","veg","🥕","Vegetariano","",S.dieta==="veg")+'</div>';}},
+  /* Banchi 23/12: una abajo de la otra, apaisadas y con la foto difuminada (como "¿Qué carnes comés?") */
+  h:function(){var F=function(f){return function(h){return h.replace('class="op','style="--foto:url('+f+'?v=1)" class="op dif');};};
+   return '<div class="opts car1">'+F("img/menus/milanesa-de-carne-a-la-napolitana-con-papas-noisette.webp")(op("dieta","todo","😋","Sí, como de todo","",S.dieta==="todo"))+
+   F("img/menus/bife-de-pechuga-a-la-plancha-con-ensalada-de-chauchas-con-huevo-duro.webp")(op("dieta","keto","🥑","Keto","Sin arroz, papas ni pasta",S.dieta==="keto"))+
+   F("img/inicio/q-veg.webp")(op("dieta","veg","🥕","Vegetariano","Medallones, milanesas de soja, omelettes",S.dieta==="veg"))+
+   '<button class="op dif" disabled style="--foto:url(img/menus/ensalada-de-langostinos-y-palta.webp?v=1);opacity:.55;cursor:default"><span class="e">🌾</span><span>Sin gluten (sin TACC)<small>Muy pronto: productos con sello sin TACC</small></span></button></div>';}},
  {t:"¿Alguna alergia o restricción?",s:"Tocá lo que corresponda. Si no, seguí.",ok:function(){return true;},
   h:function(){return '<div class="opts g2">'+op("alerg","","✅","Ninguna","",!S.alerg.length&&!S.otra)+
    op("alerg","leche","🥛","Sin lactosa","",S.alerg.indexOf("leche")>=0)+'</div>'+
@@ -1114,7 +1122,7 @@ function tagsPlato(v){try{var ps=(v.p||[]).filter(function(p){return PZ[p];}),o=
   if(ps.length&&carneOf(ps)==="Vegetariano"&&!ps.some(function(p){var z=PZ[p];return (z.carne&&z.carne!=="—"&&z.carne!=="Vegetariano")||/^No vegetariana/i.test(String(z.dieta||""));})&&!/jam[oó]n|panceta|at[uú]n|pollo|carne|hamburgues|chorizo|salchicha|morcilla|bolognesa/i.test(v.n))o.push('🌱 Vegetariano');
   if(ps.length&&ps.every(function(p){return PZ[p].tacc===true;}))o.push('🌾 Sin TACC');
   return o.slice(0,3).map(function(x){return '<span class="chip tg">'+x+'</span>';}).join("");}catch(e){return "";}}
-function chipsPlato(v,s,full){/* Banchi 20/12 (menos para leer): 'Se hace en' solo en Ver plato */var h='<div class="chips">';if(s&&s.sc)h+='<span class="chip">😌 Día sin cocinar</span>';if(s&&s.doble)h+='<span class="chip">🍲 Porción doble: lo que sobra va al freezer</span>';if(s&&s.sobra)h+='<span class="chip">😌 Sobró de ayer: solo calentás</span>';if(v.listo)h+='<span class="chip">🔥 Plato listo, solo calentar</span>';if(v.rec)h+='<span class="chip">⭐ Te la recomiendo</span>';if(v.keto)h+='<span class="chip g">Keto</span>';
+function chipsPlato(v,s,full){/* Banchi 20/12 (menos para leer): 'Se hace en' solo en Ver plato */var h='<div class="chips">'+(v.min>0?'<span class="chip">⏱ '+v.min+' min</span>':'')/* Banchi 23/12: tiempo en cada plato */;if(s&&s.sc)h+='<span class="chip">😌 Día sin cocinar</span>';if(s&&s.doble)h+='<span class="chip">🍲 Porción doble: lo que sobra va al freezer</span>';if(s&&s.sobra)h+='<span class="chip">😌 Sobró de ayer: solo calentás</span>';if(v.listo)h+='<span class="chip">🔥 Plato listo, solo calentar</span>';if(v.rec)h+='<span class="chip">⭐ Te la recomiendo</span>';if(v.keto)h+='<span class="chip g">Keto</span>';
   h+=tagsPlato(v);
   if(full)h+='<span class="chip gr">Se hace en: '+esc(usa(v).join(" + "))+'</span>';if(ST.nut){var n=nutOf(v,s?s.off:null);h+='<span class="chip gr">'+n[0]+' kcal</span><span class="chip gr">'+n[1]+' g proteína</span>';}return h+'</div>';}
 function hayEspecial(){return S.dieta==="keto"||S.alerg.indexOf("tacc")>=0||(ST.nut&&ST.cal)||MFIL.indexOf("keto")>=0||MFIL.indexOf("tacc")>=0;}
@@ -1163,7 +1171,7 @@ function pintarBase(){
   if(VISTA==="listo"){$("tit").innerHTML="¡Pedido enviado!<small>FRIOTEKA</small>";$("bAtras").style.visibility="visible";pie.innerHTML="";
     m.innerHTML='<div class="listo"><div class="e">🎉</div><h2 class="ff" style="font-size:26px;margin:10px 0">'+esc(PREV.nombre)+', ¡ya lo tenemos!</h2><p style="font-weight:800;font-size:17px;margin:6px 0">¡Gracias por tu compra! 🙌</p><p style="font-weight:700;line-height:1.45;margin:8px 0">📦 Enseguida un asesor de <b>FRIOTEKA</b> se pone en contacto con vos para coordinar la transferencia y la entrega.</p><p style="color:var(--gris);font-weight:600;font-size:14px">'+(PREV.abrio?'Acordate de tocar <b>Enviar</b> en el WhatsApp que se abrió.':'Último paso: abrí WhatsApp y tocá <b>Enviar</b>.')+'</p>'+(PREV.wa?'<a class="big" style="display:block;text-align:center;text-decoration:none;background:#1E8E3E;margin:12px 0" href="'+esc(PREV.wa)+'" target="_blank" rel="noopener">📲 '+(PREV.abrio?'Abrir WhatsApp de nuevo':'Abrir WhatsApp y mandarlo')+'</a>':'')+'<p class="ff" style="font-size:24px;color:var(--rojo);margin:14px 0">'+fmt(PREV.total)+'</p><button class="big sec" id="bVolverSem">Volver a mi semana</button></div>';return;}
   if(VISTA==="inicio"){$("tit").innerHTML="Armá tu semana<small>FRIOTEKA</small>";$("bAtras").style.visibility=tieneAlgo()?"visible":"hidden";$("bCero").style.visibility=tieneAlgo()?"visible":"hidden";pie.innerHTML="";
-    m.innerHTML=entradas()+pvCard()+'<div class="q"><h2>'+saludo()+'</h2><div class="sub" style="font-size:17px;font-weight:800;color:var(--rojo)">'+fraseInicio()+'</div><div class="sub">Te decimos qué cocinar con nuestros productos y cuánto gastás.</div></div>'/* frase: Banchi 14/12 (idea HelloFresh) */+
+    m.innerHTML=entradas()+pvCard()+'<div class="hero" style="--foto:url(img/inicio/semana.webp?v=1)"><h2>'+saludo()+'</h2><p>'+fraseInicio()+'</p><small>Te decimos qué cocinar con nuestros productos y cuánto gastás.</small></div>'/* Banchi 23/12: portada con foto grande y letras blancas (idea ViandaVip) *//* frase: Banchi 14/12 (idea HelloFresh) */+
       (ST.ult&&ST.respondio?'<div class="opts g2" style="margin-bottom:10px"><button class="op mini" id="bComoAntes"><span class="e">🔁</span><span>Como la semana pasada<small>Los mismos platos</small></span></button><button class="op mini" id="bNuevoMismo"><span class="e">✨</span><span>Menú nuevo con lo mismo<small>Mismas respuestas y monto</small></span></button></div>':'')+
       frzBanner()+
       '<button class="ini" id="bIniQ" style="--foto:url(img/inicio/armala.webp?v=1);--pos:15%"><span class="e">🍳</span><span><b>Armala vos</b><small>Contestás unas preguntas, elegís cuánto gastar y yo te armo las comidas.</small></span><span class="ir" aria-hidden="true">›</span></button>'+
@@ -1594,7 +1602,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261222b">❄ Congelados</a><a href="almacen-nuevo.html?v=20261222b">🧂 Almacén</a><a href="combos-nuevo.html?v=20261222b">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261223b">❄ Congelados</a><a href="almacen-nuevo.html?v=20261223b">🧂 Almacén</a><a href="combos-nuevo.html?v=20261223b">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1613,7 +1621,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261222b";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261223b";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1890,7 +1898,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261222b"},{src:"combos.js?v=20261222b"},{src:"salvador.js?v=20261222b"},{src:"nav.js?v=20261222b"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261223b"},{src:"combos.js?v=20261223b"},{src:"salvador.js?v=20261223b"},{src:"nav.js?v=20261223b"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
