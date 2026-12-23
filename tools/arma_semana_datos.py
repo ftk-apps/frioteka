@@ -213,6 +213,10 @@ for p in json.load(open(almacen, encoding="utf-8"))["productos"]:
 #   hasta que Precios almacén las dé de alta. Ningún otro producto lleva precio propio.
 A_CONFIRMAR = {"7797470002292", "7797470196137", "7797470197523", "7797470008348", "7790580138721", "7790580138738",
                "7790580126315", "7790580126322", "7790580155025", "7798125300367"}
+# Banchi 23/12: si el nombre de Chef no trae el tamaño (ej. "AJI MOLIDO LA CANASTA"), se toma del nombre del almacén ("x 25 g")
+for c, v in D["prods"].items():
+    if not v.get("k") and c in alm:
+        v["k"] = tam_de(alm[c]["n"]) or 0
 prods = {c: dict({"n": v["n"], "k": v["k"]}, **({"w": 1} if v.get("w") else {}), **({"pc": v["p"]} if c in A_CONFIRMAR and v.get("p") else {}))
          for c, v in D["prods"].items()}
 # Chef 05/12 (CHEF-0017): el paso a paso va en cada pieza (ps/cj); el de la receta entera queda solo si alguna pieza no lo tiene
