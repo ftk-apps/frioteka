@@ -253,6 +253,27 @@ h1 span{color:#CFE3FA}
 .btn.pri{background:linear-gradient(120deg,#1565C0,#1E88E5);border:0}
 .row.rp.done{background:#E6F4FF;border-left-color:#1E88E5}
 .mini button{color:#1565C0;background:#EAF3FD;border-color:#CFE3FA}
+/* ===== Inicio (bento) ===== */
+.brand .home{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;padding:0}
+.brand .home svg{width:24px;height:24px}
+.brand h1{flex:1;min-width:0}
+.brand:has(.home:not([hidden])){align-items:center}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:16px}
+.bt{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;color:var(--ink);box-shadow:0 2px 8px rgba(34,32,29,.05)}
+.bt:active{background:#EAF3FD;border-color:#1565C0}
+.bt .t{font-weight:800;font-size:16px;line-height:1.2}
+.bt .n{font-family:var(--display);font-weight:400;color:#1565C0;line-height:1;font-size:38px;font-variant-numeric:tabular-nums}
+.bt .n small{font-family:var(--body);font-weight:700;font-size:15px;color:var(--muted);margin-left:6px}
+.bt .s{font-size:14px;font-weight:600;color:var(--muted)}
+.bt .d{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.bt.xl{grid-column:1/-1;min-height:196px;padding:20px}
+.bt.xl .t{font-size:20px}.bt.xl .n{font-size:68px}.bt.xl .n small{font-size:18px}.bt.xl .s{font-size:16px}
+.bt.md{min-height:150px}.bt.md .n{font-size:34px}.bt.md .n small{margin-left:4px;font-size:14px}
+.bt.sm{min-height:112px;padding:14px 16px}.bt.sm .t{font-size:15px}.bt.sm .n{font-size:30px}
+.bt.avisa{background:var(--warn-bg);border-color:var(--warn)}
+.bt.avisa .n,.bt.avisa .s{color:var(--warn)}
+.bento-pie{padding:12px 0 24px}.bento-pie .btn{width:100%}
+@media (min-width:640px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.bt.xl{grid-column:span 2;grid-row:span 2}.bt.md,.bt.sm{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -310,7 +331,7 @@ window.dispatchEvent(new Event("cam-ready"));
 })();
 </script>
 <header class="top"><div class="wrap">
-  <div class="brand"><h1>Stock <span>Congelados</span></h1><span class="sync" id="sync" role="status">Conectando…</span></div>
+  <div class="brand"><button type="button" class="home" id="home" aria-label="Volver al inicio" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button><h1>Stock <span>Congelados</span></h1><span class="sync" id="sync" role="status">Conectando…</span></div>
   <nav class="areas" id="areas" aria-label="Lugar">
     <button type="button" data-area="camara" aria-pressed="true">🧊 Cámara</button>
     <button type="button" data-area="carcano" aria-pressed="false">🏪 Cárcano</button>
@@ -332,10 +353,10 @@ window.dispatchEvent(new Event("cam-ready"));
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var view=$("view"), bar=$("bar"), sheet=$("sheet");
-var S={gmsg:null,hcg:null,cgRec:null,area:"camara",ftab:"conteo",fq:"",fhist:null,fconfirm:false,tq:"",tall:false,tab:"conteo",rubro:"",q:"",filtro:"todos",hv:"pedidos",tend:"todos",ide:null,hist:null,edit:null,confirm:false,limpiar:false,adding:false,readOnly:false};
+var S={gmsg:null,hcg:null,cgRec:null,area:"inicio",ftab:"conteo",fq:"",fhist:null,fconfirm:false,tq:"",tall:false,tab:"conteo",rubro:"",q:"",filtro:"todos",hv:"pedidos",tend:"todos",ide:null,hist:null,edit:null,confirm:false,limpiar:false,adding:false,readOnly:false};
 var DB=null, DL=null, cat=null, pedidos=[], guardados=[], loaded={cat:false,ped:false};
 var ov={stock:{},ajuste:{}}, pend={stock:{},ajuste:{}}, chain=Promise.resolve(), timer=null, saving=0;
-try{var t=localStorage.getItem("tab"); if(t) S.tab=t; var ar=localStorage.getItem("area"); if(ar) S.area=ar; var ft=localStorage.getItem("ftab"); if(["pedido","pedidos","stock","conteo","historial"].indexOf(ft)>=0) S.ftab=ft;}catch(e){}
+try{var t=localStorage.getItem("tab"); if(t) S.tab=t; var ar=sessionStorage.getItem("area"); if(ar) S.area=ar; var ft=localStorage.getItem("ftab"); if(["pedido","pedidos","stock","conteo","historial"].indexOf(ft)>=0) S.ftab=ft;}catch(e){}
 
 /* ---------- datos ---------- */
 var RUB={"CARNES":["🍗","#E57373"],"COMIDAS LISTAS":["🍲","#FFB74D"],"FINGER FOOD":["🧆","#BA68C8"],"FRUTAS / VERDURAS":["🥦","#81C784"],"HAMBURGUESAS / MEDALLONES":["🍔","#A1887F"],"HELADOS / POSTRES":["🍦","#F06292"],"MILANESAS Y REBOZADOS":["🥩","#FF8A65"],"PANIFICADOS":["🥐","#FFD54F"],"PAPAS":["🍟","#FFCA28"],"PASTAS":["🍝","#FFB300"],"PESCADOS / MARISCOS":["🐟","#4FC3F7"],"SALUDABLE":["🥗","#AED581"],"OTROS PRODUCTOS":["📦","#90A4AE"]};
@@ -507,13 +528,13 @@ function vProductos(){var list=items().filter(match),h='<div class="head"><h2>Pr
   return h+groups(list,function(it){var r='<li class="row'+(it.a===false?" off":"")+'" data-c="'+it.c+'"><button type="button" class="info" data-a="edit"><span class="nm">'+esc(it.n)+'</span><span class="meta"><span>'+it.c+'</span>'+(num(it.ub)?"<span>caja x "+it.ub+(it.tu==="K"?" kg":"")+"</span>":"")+(num(it.kg)?"<span>"+String(it.kg).replace(".",",")+" kg/caja</span>":'<span class="tag wait">Sin peso</span>')+(it.a===false?"<span>Oculto</span>":"")+(it.sc===false?"<span>Sin conteo</span>":"")+'</span></button></li>';
     if(S.edit===it.c)r+='<li class="edit"><div class="form"><input id="e-nom" class="grow" type="text" value="'+esc(it.n)+'" aria-label="Nombre">'+selRubro("e-rub",it.r)+'<label>Unid. por caja <input id="e-ub" type="text" inputmode="decimal" style="width:70px" value="'+(num(it.ub)||"")+'"></label><label>Kg por caja <input id="e-kg" type="text" inputmode="decimal" style="width:80px" value="'+(num(it.kg)?String(it.kg).replace(".",","):"")+'"></label><label><input id="e-a" type="checkbox"'+(it.a!==false?" checked":"")+'> Activo</label><label><input id="e-sc" type="checkbox"'+(it.sc!==false?" checked":"")+'> Se cuenta en cámara</label><button type="button" class="btn pri" data-a="edit-ok"'+(S.readOnly?" disabled":"")+'>Guardar</button></div></li>';
     return r})}
-function renderTabs(){document.querySelectorAll("#areas button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.area===S.area?"true":"false")});
-  var t=$("tabs"),list=S.area==="camara"?[["conteo","Conteo"],["pedido","Pedido"],["historial","Historial"],["productos","Productos"]]:S.area==="total"?[]:[["pedido","Pedido / conteo"],["pedidos","Pedidos"],["stock","Freezer"],["conteo","Conteo mes"]],cur=S.area==="camara"?S.tab:S.ftab;
+function renderTabs(){var ini=S.area==="inicio";$("areas").hidden=ini;$("home").hidden=ini;document.querySelectorAll("#areas button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.area===S.area?"true":"false")});
+  var t=$("tabs"),list=S.area==="camara"?[["conteo","Conteo"],["pedido","Pedido"],["historial","Historial"],["productos","Productos"]]:S.area==="total"||ini?[]:[["pedido","Pedido / conteo"],["pedidos","Pedidos"],["stock","Freezer"],["conteo","Conteo mes"]],cur=S.area==="camara"?S.tab:S.ftab;
   t.hidden=!list.length;t.innerHTML=list.map(function(x){return '<button role="tab" data-tab="'+x[0]+'" aria-selected="'+(x[0]===cur?"true":"false")+'">'+x[1]+'</button>'}).join("")}
 function render(){renderTabs();
   if(!loaded.cat||!loaded.ped){return}
   if(S.area!=="camara"){var top0=!DB?'<div class="notice">No se pudo conectar con la base de datos. Revisá la conexión a internet y recargá la página.</div>':S.readOnly?'<div class="notice">Estás en solo lectura: la base no acepta cambios desde este equipo.</div>':"";
-    view.innerHTML=top0+(S.area==="total"?vTotal():vFz(S.area));barPedido();return}
+    view.innerHTML=top0+(S.area==="inicio"?vInicio():S.area==="total"?vTotal():vFz(S.area));barPedido();return}
   var top=!DB?'<div class="notice">No se pudo conectar con la base de datos. Revisá la conexión a internet y recargá la página.</div>':S.readOnly?'<div class="notice">Estás en solo lectura: la base no acepta cambios desde este equipo.</div>':"";
   if(DB&&!cat){view.innerHTML=top+'<div class="empty"><p>Todavía no hay productos cargados. La lista se carga una sola vez desde la planilla de pedidos.</p></div>';bar.hidden=true;return}
   view.innerHTML=top+(S.tab==="conteo"?vConteo():S.tab==="pedido"?vPedido():S.tab==="historial"?vHistorial():vProductos());barPedido()}
@@ -525,7 +546,7 @@ function refresh(){gtotRefresh();if(S.tab==="conteo"&&abierto()){var cont=activo
     var pt=$("prog-t"),pb=$("prog-b");if(pt){pt.textContent=h+" de "+cont.length+" productos contados";pb.style.width=(cont.length?h/cont.length*100:0)+"%"}
     var ch=$("chips");if(ch){var sl=ch.scrollLeft;ch.innerHTML=chipsHTML(cont,function(l){return l.filter(function(i){return stockOf(i.c)!==null}).length+"/"+l.length});ch.scrollLeft=sl}}
   barPedido()}
-function soft(){if(S.area!=="camara"){if(S.area==="total")render();return}if((S.tab==="conteo"||S.tab==="pedido")&&abierto()&&view.querySelector("li.row")){view.querySelectorAll("li.row").forEach(function(li){rerow(+li.dataset.c,false)});refresh()}else render()}
+function soft(){if(S.area!=="camara"){if(S.area==="total"||S.area==="inicio")render();return}if((S.tab==="conteo"||S.tab==="pedido")&&abierto()&&view.querySelector("li.row")){view.querySelectorAll("li.row").forEach(function(li){rerow(+li.dataset.c,false)});refresh()}else render()}
 
 /* ---------- salida ---------- */
 function mapaActual(){var m={};activos().forEach(function(it){var p=pedidoDe(it);if(p>0)m[it.c]=p});return m}
@@ -647,7 +668,7 @@ function fzRerow(c,force){var li=view.querySelector('li.row[data-c="'+c+'"]');if
   li.outerHTML=rowFz(S.area,it);if(foc){var b=view.querySelector('li.row[data-c="'+c+'"] [data-a="'+foc+'"]');if(b)b.focus()}}
 function fzRefresh(){gtotRefresh();var l=S.area,ps=fzProd(l),h=fzHechos(l,ps),pt=$("fprog-t"),pb=$("fprog-b");if(pt){pt.textContent=h+" de "+ps.length+" productos contados (con tilde)";pb.style.width=(ps.length?h/ps.length*100:0)+"%"}
   var ch=$("fchips");if(ch){var sl=ch.scrollLeft;ch.innerHTML=chipsHTML(ps,function(x){return fzHechos(l,x)+"/"+x.length});ch.scrollLeft=sl}barFz()}
-function fzSoft(){if(S.area==="total"){render();return}if(S.ftab==="pedido"){barRp();return}if(S.ftab==="conteo"&&fzAbierto(S.area)&&view.querySelector("li.row")){view.querySelectorAll("li.row").forEach(function(li){fzRerow(+li.dataset.c,false)});fzRefresh()}else render()}
+function fzSoft(){if(S.area==="total"||S.area==="inicio"){render();return}if(S.ftab==="pedido"){barRp();return}if(S.ftab==="conteo"&&fzAbierto(S.area)&&view.querySelector("li.row")){view.querySelectorAll("li.row").forEach(function(li){fzRerow(+li.dataset.c,false)});fzRefresh()}else render()}
 function fzGuardarItems(l,next){var clean=JSON.parse(JSON.stringify(next));fzCfg[l]={items:clean};render();write(function(){return DB.doc("config/fz_"+l).set({items:clean})})}
 function fzClick(e){var el=e.target.closest("[data-a],[data-fhist],[data-tall],[data-fft]");if(!el)return false;var l=S.area;
   if(el.dataset.tall!==undefined){S.tall=!S.tall;render();return true}
@@ -877,8 +898,41 @@ function rpInput(e){var inp=e.target;if(inp.tagName!=="INPUT")return false;var l
   if(inp.dataset.fk&&RP.form){var v=parse(inp.value)||0;(RP.form.items[c]=RP.form.items[c]||{u:0,cj:0})[inp.dataset.fk]=v;return true}
   return false}
 
+/* ---------- inicio: tarjetas ---------- */
+var listo={fz:false,mv:false,cg:false};
+function diaDe(at){at=String(at);if(at.length<=10)return at;var d=new Date(at);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function hace(at){var n=Math.round((new Date(hoy()+"T12:00")-new Date(diaDe(at)+"T12:00"))/864e5);return n<=0?"hoy":n===1?"ayer":"hace\u00a0"+n+"\u00a0días"}
+function cuando(at){return fmtC(diaDe(at))+" · "+hace(at)}
+function nf(n){return n.toLocaleString("es-AR")}
+/* Último conteo de cámara: el más nuevo entre los guardados, el del último pedido y el que está abierto y ya se guardó */
+function camConteo(){var l=[],a=abierto(),p=previo();
+  var con=function(st){return Object.keys(st||{}).filter(function(c){return num(st[c])!==null}).length};
+  guardados.forEach(function(g){if(con(g.stock))l.push({at:g.at||g.fecha,stock:g.stock})});
+  if(p&&con(p.stock))l.push({at:p.fecha,stock:p.stock});
+  if(a&&a.guardado&&con(a.stock))l.push({at:a.guardado.at,stock:a.stock});
+  l.sort(function(x,y){var dx=diaDe(x.at),dy=diaDe(y.at);return dx===dy?(x.at<y.at?1:-1):dx<dy?1:-1});
+  var u=l[0]||null;return u?{at:u.at,cj:sum(u.stock).t}:null}
+function camEnCurso(){var a=abierto();if(!a||a.guardado)return null;var cont=activos().filter(function(i){return i.sc!==false}),n=cont.filter(function(i){return stockOf(i.c)!==null}).length;return n?{n:n,de:cont.length}:null}
+function fzResumen(l){var t=0,n=0,at="";fzProd(l).forEach(function(i){var u=fzUltimo(l,i.c);if(!u)return;n++;t+=u.v;if(String(u.at)>at)at=String(u.at)});return {t:t,n:n,at:at}}
+function tarj(cls,ir,t,n,un,s){return '<button type="button" class="bt '+cls+'" '+ir+'><span class="t">'+t+'</span><span class="d"><span class="n">'+n+(un?'<small>'+un+'</small>':"")+'</span><span class="s">'+s+'</span></span></button>'}
+function vInicio(){var u=camConteo(),k=camEnCurso(),h='<div class="bento">',carga="Cargando…";
+  h+=tarj("xl",'data-ir="camara"',"Conteo de cámara",u?nf(u.cj):"–",u?"cajas":"",(u?"Último conteo: "+cuando(u.at):listo.cg?"Todavía no hay conteos":carga)+(k?'<br>En curso: '+k.n+" de "+k.de+" contados":""));
+  ["carcano","sanmartin"].forEach(function(l){var f=listo.fz&&listo.mv?fzResumen(l):null;
+    h+=tarj("md",'data-ir="'+l+'" data-ft="stock"',"Freezer "+FZN[l],f&&f.n?nf(f.t):"–",f&&f.n?"unid.":"",!f?carga:f.n?"Actualizado: "+cuando(f.at):"Sin contar")});
+  var por={carcano:[],sanmartin:[]},sin=[];
+  if(listo.mv){["carcano","sanmartin"].forEach(function(l){rpPedidos(l).forEach(function(p){var e=rpEstado(p);if(e.est==="pedido")por[l].push(p);else if(e.est==="enviado"&&l==="sanmartin")sin.push({p:p,at:e.enviado.at})})})}
+  var np=por.carcano.length+por.sanmartin.length,dl=!por.sanmartin.length&&por.carcano.length?"carcano":"sanmartin",vp=por[dl][por[dl].length-1];
+  h+=tarj("sm",'data-ir="'+dl+'" data-ft="pedidos"'+(vp?' data-op="'+esc(vp.id)+'"':""),"Pedidos entre locales",listo.mv?np:"–","",!listo.mv?carga:!np?"Nada por entregar":"Por entregar: "+[["sanmartin","S. Martín"],["carcano","Cárcano"]].filter(function(x){return por[x[0]].length}).map(function(x){return x[1]+(por.carcano.length&&por.sanmartin.length?" "+por[x[0]].length:"")}).join(" · "));
+  sin.sort(function(a,b){return a.at<b.at?-1:1});
+  h+=tarj("sm"+(sin.length?" avisa":""),'data-ir="sanmartin" data-ft="pedidos"'+(sin.length?' data-op="'+esc(sin[0].p.id)+'"':""),"Traslados",listo.mv?sin.length:"–","",!listo.mv?carga:sin.length?"Sin recibir · salió "+hace(sin[0].at):"Todo recibido");
+  return h+'</div><div class="bento-pie"><button type="button" class="btn" data-ir="total">Ver stock total</button></div>'}
+
 /* ---------- eventos ---------- */
-$("areas").addEventListener("click",function(e){var b=e.target.closest("button[data-area]");if(!b)return;flush();fzFlush();S.area=b.dataset.area;S.q="";S.fq="";S.rubro="";S.confirm=false;S.fconfirm=false;S.limpiar=false;S.flimpiar=false;S.fft="todos";try{localStorage.setItem("area",S.area)}catch(x){}render();window.scrollTo(0,0)});
+/* Ir a un lugar de la app (lo usan la barra de arriba, el botón de inicio y las tarjetas) */
+$("areas").addEventListener("click",function(e){var b=e.target.closest("button[data-area]");if(b)irA(b.dataset.area)});
+$("home").addEventListener("click",function(){irA("inicio")});
+view.addEventListener("click",function(e){var b=e.target.closest("[data-ir]");if(!b)return;e.stopImmediatePropagation();var d=b.dataset;if(d.ir==="camara")S.tab="conteo";else if(d.ft)S.ftab=d.ft;if(d.op)RP.open=d.op;irA(d.ir)});
+function irA(area){flush();fzFlush();S.area=area;S.q="";S.fq="";S.rubro="";S.confirm=false;S.fconfirm=false;S.limpiar=false;S.flimpiar=false;S.fft="todos";try{sessionStorage.setItem("area",S.area)}catch(x){}render();window.scrollTo(0,0)}
 $("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;if(S.area!=="camara"){S.ftab=b.dataset.tab;S.fq="";S.fconfirm=false;S.flimpiar=false;try{localStorage.setItem("ftab",S.ftab)}catch(x){}render();window.scrollTo(0,0);return}S.tab=b.dataset.tab;S.q="";S.confirm=false;S.limpiar=false;S.gmsg=null;try{localStorage.setItem("tab",S.tab)}catch(x){}render();window.scrollTo(0,0)});
 function parse(v){v=String(v).replace(/[^\d]/g,"");return v===""?null:Math.min(9999,parseInt(v,10))}
 function onClick(e){if(S.area!=="camara"&&S.area!=="total"&&rpClick(e))return;if(S.area!=="camara"&&fzClick(e))return;var el=e.target.closest("[data-a],[data-rubro],[data-filtro],[data-hist],[data-hv],[data-tend],[data-hcg]");if(!el)return;
@@ -945,9 +999,9 @@ function start(){
       pedidos.sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.id<b.id?-1:1)});settle();loaded.ped=true;setSync();if(first)render();else soft()},bad)};
   var goFz=function(db){["carcano","sanmartin"].forEach(function(l){db.doc("config/fz_"+l).onSnapshot(function(s){var d=s.exists?s.data():null;fzCfg[l]=d&&Array.isArray(d.items)?{items:d.items}:{items:[]};if(S.area!=="camara")render()},function(){})});
     db.collection("fzconteos").onSnapshot(function(q){fzCont=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,local:x.local,fecha:x.fecha||"",estado:x.estado,stock:x.stock||{},ok:x.ok||{}}});
-      fzCont.sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.id<b.id?-1:1)});fzSettle();setSync();if(S.area!=="camara")fzSoft()},function(){})};
-  var goMv=function(db){db.collection("movs").onSnapshot(function(q){movs=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,tipo:x.tipo,local:x.local,by:x.by||"",resp:x.resp||"",at:x.at||"",fecha:x.fecha||"",ref:x.ref||null,items:x.items||{}}});setSync();if(S.area==="total"||((S.area==="carcano"||S.area==="sanmartin")&&S.ftab!=="pedido"&&!RP.form))render()},function(){})};
-  var goCg=function(db){db.collection("conteos_guardados").onSnapshot(function(q){guardados=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,fecha:x.fecha||"",at:x.at||"",pedido:x.pedido||"",stock:x.stock||{}}});guardados.sort(function(a,b){return a.at<b.at?1:-1});if(S.area==="camara"&&S.tab==="historial")render()},function(){})};
+      fzCont.sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.id<b.id?-1:1)});fzSettle();listo.fz=true;setSync();if(S.area!=="camara")fzSoft()},function(){})};
+  var goMv=function(db){db.collection("movs").onSnapshot(function(q){movs=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,tipo:x.tipo,local:x.local,by:x.by||"",resp:x.resp||"",at:x.at||"",fecha:x.fecha||"",ref:x.ref||null,items:x.items||{}}});listo.mv=true;setSync();if(S.area==="total"||S.area==="inicio"||((S.area==="carcano"||S.area==="sanmartin")&&S.ftab!=="pedido"&&!RP.form))render()},function(){})};
+  var goCg=function(db){db.collection("conteos_guardados").onSnapshot(function(q){guardados=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,fecha:x.fecha||"",at:x.at||"",pedido:x.pedido||"",stock:x.stock||{}}});guardados.sort(function(a,b){return a.at<b.at?1:-1});listo.cg=true;if(S.area==="inicio"||(S.area==="camara"&&S.tab==="historial"))render()},function(){})};
   var go0=go;go=function(db){if(DB)return;go0(db);goFz(db);goCg(db);goMv(db)};
   if(window.CAMDB)go(window.CAMDB);else window.addEventListener("cam-ready",function(){go(window.CAMDB)});
   setTimeout(function(){if(!DB){loaded.cat=loaded.ped=true;setSync();render()}},12000)}
