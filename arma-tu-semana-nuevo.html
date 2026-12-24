@@ -433,7 +433,7 @@ function mrxPieza(k){if(PZ[k])return PZ[k];
   pc.cj="Fuego medio, nunca fuerte: si no, se queman por fuera y quedan crudos adentro.";PZ.PRE_CHP=pc;
   D2.prodsChef["1050"]=D2.prodsChef["1050"]||{n:"Pan Frances x kg",k:1000,w:1};D2.prodsChef["1051"]=D2.prodsChef["1051"]||{n:"Pan Livianito x kg",k:1000,w:1};
   /* Banchi 24/12: el omelette de calabaza y queso no existe: se saca de la app (avisado a Chef) */
-  D2.combos=D2.combos.filter(function(c){return c.p.indexOf("OME05")<0;});
+  D2.combos=D2.combos.filter(function(c){return c.p.indexOf("OME05")<0;});/* Banchi 24/12: el pastel de papa con atún (PRE20) no va */D2.combos=D2.combos.filter(function(c){return c.p.indexOf("PRE20")<0;});
   /* Banchi 20/12 22:08: SIN CHORIPÁN. Se sacó el plato de la app (no sale en ningún menú). */
   D2.combos.push({n:"Asadito: bondiola, chorizo y morcilla con ensalada jardinera",p:["ASA_B","ASA_C","ASA_M","PRE_ASA","BAS15"],rec:false,drop:[],es:["De toda la vida"],r:"PRE_ASA",f:9001});})();
 /* Banchi 20/12: medallones de pollo REBOZADOS (Fenovo 3607, x4 320 g), copiando los de espinaca y queso (PRO07) hasta que Chef los cargue en RECETAS */
@@ -659,9 +659,10 @@ function slotsDef(todas){var s=[],on=[];S.dias.forEach(function(x,i){if(x)on.pus
   on.forEach(function(i){var l=sc.indexOf(i)>=0,k=R[i]||null;
     if(S.plan==="ac"){
       var a={dia:i,com:"Almuerzo",sc:l,dr:k,rt:k==="cuido"||k==="poco"||k==="pasta"||k==="asado"?k:null}/* el asadito del domingo, al mediodía */,c={dia:i,com:"Cena",sc:l,dr:k,rt:k==="cuido"||k==="poco"||k==="gusto"?k:null};
+      if(k==="feriado"){a.rt=Math.random()<0.6?"asado":"pasta";c.rt="gusto";}
       if(k==="olla"){c.rt="olla";c.doble=true;}
       s.push(a);s.push(c);}
-    else{var com=S.plan==="a"?"Almuerzo":"Cena",x={dia:i,com:com,sc:l,dr:k,rt:k&&k!=="sobra"?k:null};
+    else{var com=S.plan==="a"?"Almuerzo":"Cena",x={dia:i,com:com,sc:l,dr:k,rt:k&&k!=="sobra"?k:null};if(k==="feriado")x.rt=com==="Almuerzo"?"asado":"gusto";
       if(k==="olla")x.doble=true;s.push(x);}});
   if(!todas&&ST.maxCom&&ST.maxCom<s.length)s=s.slice(0,ST.maxCom);
   return s;}
@@ -669,7 +670,14 @@ function slotsDef(todas){var s=[],on=[];S.dias.forEach(function(x,i){if(x)on.pus
 /* ritmo por día: viernes de gustito, domingo de pastas, un día de olla con porción doble (Chef 12/12: lo que sobra va al freezer, NO se come al día siguiente), 1-2 días "me cuido", 2 días "cocino poco"; menos días: se achica */
 /* Banchi 23/12: "acá no existe lo fijo": cada semana cambia. El viernes de gustito y el domingo de pastas salen a veces, el asadito a cada tanto, y los días de olla, "me cuido" y "cocino poco" caen en días distintos */
 function mezcla(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* Banchi 24/12: la semana va de la mano del calendario: los feriados salen marcados y ese día va comida de finde (asado o pastas al mediodía, gustito a la noche).
+   Feriados nacionales 2027 según Ley 27.399; faltan el decreto de días turísticos y el traslado del 20/11 (actualizar cuando salgan). La semana que se arma: esta si hoy es lunes a jueves; la que viene si es viernes a domingo */
+var FERIADOS={"2026-12-25":"Navidad","2027-01-01":"Año Nuevo","2027-02-08":"Carnaval","2027-02-09":"Carnaval","2027-03-24":"Día de la Memoria","2027-03-26":"Viernes Santo","2027-04-02":"Malvinas","2027-05-01":"Día del Trabajador","2027-05-25":"25 de Mayo","2027-06-20":"Día de la Bandera","2027-06-21":"Güemes","2027-07-09":"Día de la Independencia","2027-08-16":"San Martín","2027-10-11":"Día de la Diversidad Cultural","2027-11-20":"Día de la Soberanía","2027-12-08":"Inmaculada Concepción","2027-12-25":"Navidad"};
+function lunesSem(){var d=new Date();d.setHours(12,0,0,0);var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w+(w>=4?7:0));return d;}
+function fechaDia(i){var d=lunesSem();d.setDate(d.getDate()+i);return d;}
+function ferDe(i){var d=fechaDia(i),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return FERIADOS[k]||null;}
 function ritmoDias(on){var r={},n=on.length;function toma(d,k){if(r[d]==null&&on.indexOf(d)>=0){r[d]=k;return true;}return false;}
+  on.forEach(function(d){if(ferDe(d))r[d]="feriado";});
   if(n>=2){if(Math.random()<0.6)toma(4,"gusto");var dom=Math.random();if(dom<0.2)toma(6,"asado");else if(dom<0.7)toma(6,"pasta");}
   if(n>=3&&S.poco!=="si"){var c=mezcla([2,1,3,0,5]).filter(function(d){return r[d]==null&&on.indexOf(d)>=0;})[0];if(c!=null)r[c]="olla";}
   var nc=n>=6?2:n>=3?1:0,np=S.poco==="si"?0:n>=5?2:n>=4?1:0;
@@ -678,10 +686,12 @@ function ritmoDias(on){var r={},n=on.length;function toma(d,k){if(r[d]==null&&on
   return r;}
 var RT_TXT={cuido:["🥗 Hoy te cuidás","Hoy te puse algo liviano para compensar la semana."],poco:["⚡ Hoy cocinás poco","Hoy te dejé algo rápido: en un ratito estás comiendo."],
   gusto:["🍕 Viernes de gustito","¡Es viernes! Te armé algo para darte un gusto."],pasta:["🍝 Domingo de pastas","Domingo de mesa larga: te puse pastas."],asado:["🔥 Domingo de asadito","Domingo de asadito: bondiola, chorizo y morcilla a la parrilla."],
+  feriado:["🎉 Feriado","Es feriado: te puse algo para disfrutar en casa."],
   olla:["🍲 Hoy cocinás de más","Hoy cocinás porción doble: lo que sobra va al freezer y lo comés cuando quieras (no mañana)."]};
 function esDe(v,re){return (v.es||[]).some(function(x){return re.test(x);});}
 function etDe(v,re){return v.p.some(function(p){return PZ[p]&&(PZ[p].et||[]).some(function(x){return re.test(x);});});}
 function rtOk(v,rt){var t=tipoDe(v);
+  if(rt==="feriado")return rtOk(v,"asado")||rtOk(v,"pasta")||rtOk(v,"gusto");
   if(rt==="cuido")return t!=="picada"&&t!=="listo"&&(esDe(v,/^Livian/)||etDe(v,/^Livian/))&&!esDe(v,/Tipo delivery/);
   if(rt==="poco")return t!=="picada"&&(v.listo||(v.min||0)<=20||esDe(v,/^Rápid/));
   if(rt==="olla")return t==="cocinar"&&!v.listo&&(esDe(v,/De olla/)||etDe(v,/^(De olla|Olla|Bodegón)$/)||v.p.some(function(p){return /^(CAC01|GON03)$/.test(p);}));
@@ -844,6 +854,9 @@ function vegSem(){return S.dieta==="veg"||S.dieta==="vgn";}
 function okSlot(sl,i,v,d){if(d&&d.sobra)return true;var car=carneOf(v.p),g=guarDe(v),sp=soloPescado(),np=0,ng=0,npro=0,tp=tipoDe(v),nt=0,nc=0,mv=esMilaV(v),nmv=0;
   for(var j=0;j<sl.length;j++){if(j===i||!sl[j]||sl[j].sobra)continue;var w=sl[j].v,cj=carneOf(w.p),gj=guarDe(w);
     if(w.n===v.n)return false;
+    /* Banchi 24/12: un solo omelette por semana, y la pasta no repite salsa en la semana (fileto y fileto no: que cambie, ej. salsa blanca) */
+    if(/^omelette/i.test(v.n)&&/^omelette/i.test(w.n))return false;
+    if(esPastaPlato(v)&&esPastaPlato(w)){var s1=eySal(v),s2=eySal(w);if(s1!=="sin"&&s1===s2)return false;}
     if(mv&&esMilaV(w))nmv++;
     if(w.pro===v.pro)npro++;
     if(tp!=="cocinar"&&tipoDe(w)===tp)nt++;
@@ -1254,7 +1267,7 @@ function pintarSemana(m){
   if(ST.elig.length){h+='<div class="dlab">🍽 Elegidos por vos</div>';ST.elig.forEach(function(e,i){h+=platoCard(e,i,"e");});h+='<button class="cam" data-tab="menu" style="margin:0 4px 6px">＋ Elegir más platos</button>';}
   var dAnt=-1;
   if(ST.mvis==="lista"){if(hayPlan)h+='<div class="card" style="padding:6px 12px">'+ST.plan.map(function(s,i){return '<div class="li" data-slot="p'+i+'" style="cursor:pointer"><div class="x"><span class="meta">'+esc(DIAS[s.dia]+" · "+(s.com||""))+'</span><br>'+esc(s.v.n)+'</div><b style="white-space:nowrap">'+fmt(slotCost(s))+' ›</b></div>';}).join("")+'</div>';}
-  else (ST.plan||[]).forEach(function(s,i){if(s.dia!==dAnt){var rk=ritmoDe(s.dia);h+='<div class="dlab">'+DIAS[s.dia]+(rk?' <span class="rtl">'+RT_TXT[rk][0]+'</span>':'')+'</div>'+(rk==="olla"?'<div class="salvd"><span>👨‍🍳</span>'+esc(RT_TXT[rk][1])+'</div>':'');dAnt=s.dia;}h+=platoCard(s,i,"p");});
+  else (ST.plan||[]).forEach(function(s,i){if(s.dia!==dAnt){var rk=ritmoDe(s.dia);var fer=ferDe(s.dia);h+='<div class="dlab">'+DIAS[s.dia]+(fer?' <span class="rtl">🎉 Feriado: '+esc(fer)+'</span>':rk?' <span class="rtl">'+RT_TXT[rk][0]+'</span>':'')+'</div>'+(rk==="olla"?'<div class="salvd"><span>👨‍🍳</span>'+esc(RT_TXT[rk][1])+'</div>':'');dAnt=s.dia;}h+=platoCard(s,i,"p");});
   if(R.F.length){h+='<details class="card frzd" style="font-size:14px;font-weight:600"><summary>🧊 Lo que te queda en el freezer</summary>'+noDesp()+R.F.map(function(x){return '<div>• '+esc(x.txt)+' <span class="meta">cód. '+esc(x.c)+'</span></div>';}).join("")+'</details>';}
   if(R.X.casi.length){h+='<div class="dlab">➕ Sumando una sola cosa, te sale otro plato</div>';
     R.X.casi.forEach(function(x,i){var pl2=R.platos+S.pers,t2=P.total+x.miss.cost;h+='<div class="pl" data-casi="'+i+'" role="button" tabindex="0" aria-label="Ver la receta de '+esc(x.v.n)+'" style="cursor:pointer">'+foto(x.v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(x.v.n)+'</div><div class="meta">Usás '+esc(lindo(PR[x.fk].n).replace(/\s+x\s*[\d.,]+\s*(kg|gr?|u|un)?\.?\s*$/i,"").toLowerCase())+' que te sobra y sumás '+esc(x.miss.i.toLowerCase())+' por '+fmt(x.miss.cost)+'. Pagás '+fmt(t2)+' y te salen '+pl2+' platos a '+fmt(t2/pl2)+' cada uno.</div><button class="cam" data-casi="'+i+'">Ver receta y sumarlo ›</button></div></div>';});}
@@ -1640,7 +1653,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224e">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224e">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224e">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224f">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224f">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224f">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1659,7 +1672,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261224e";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261224f";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1936,7 +1949,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224e"},{src:"combos.js?v=20261224e"},{src:"salvador.js?v=20261224e"},{src:"nav.js?v=20261224e"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224f"},{src:"combos.js?v=20261224f"},{src:"salvador.js?v=20261224f"},{src:"nav.js?v=20261224f"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
