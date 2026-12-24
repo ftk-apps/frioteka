@@ -432,6 +432,8 @@ function mrxPieza(k){if(PZ[k])return PZ[k];
   pc.ps="1. Descongelá los chorizos en la heladera la noche anterior.\n2. Parrilla o plancha a fuego medio, sin aceite: 20 a 25 minutos dando vuelta varias veces, sin pincharlos.\n3. Están listos cuando por dentro ya no están rosados. Si querés, abrilos al medio (mariposa) los últimos minutos.\n4. Calentá el pan un minuto en la parrilla, poné el chorizo adentro y servilo con chimichurri o salsa criolla.";
   pc.cj="Fuego medio, nunca fuerte: si no, se queman por fuera y quedan crudos adentro.";PZ.PRE_CHP=pc;
   D2.prodsChef["1050"]=D2.prodsChef["1050"]||{n:"Pan Frances x kg",k:1000,w:1};D2.prodsChef["1051"]=D2.prodsChef["1051"]||{n:"Pan Livianito x kg",k:1000,w:1};
+  /* Banchi 24/12: el omelette de calabaza y queso no existe: se saca de la app (avisado a Chef) */
+  D2.combos=D2.combos.filter(function(c){return c.p.indexOf("OME05")<0;});
   /* Banchi 20/12 22:08: SIN CHORIPÁN. Se sacó el plato de la app (no sale en ningún menú). */
   D2.combos.push({n:"Asadito: bondiola, chorizo y morcilla con ensalada jardinera",p:["ASA_B","ASA_C","ASA_M","PRE_ASA","BAS15"],rec:false,drop:[],es:["De toda la vida"],r:"PRE_ASA",f:9001});})();
 /* Banchi 20/12: medallones de pollo REBOZADOS (Fenovo 3607, x4 320 g), copiando los de espinaca y queso (PRO07) hasta que Chef los cargue en RECETAS */
@@ -537,6 +539,7 @@ Object.keys(PZ).forEach(function(id){var z=PZ[id];(z.ings||[]).forEach(function(
 var PASTA_ORD=["PAS11","PAS12","PAS10","PAS13","PAS14","PAS07","PAS09","PAS08","BAS08","PAS15","PAS01","PAS02","PAS03","PAS04","PAS05","PAS06","polenta"],
   PASTA_FRESCA=/^(PAS0[7-9]|PAS1\d|BAS08)$/,FOTO_PASTA=/^(Tallarines|Spaghetti|Fideos al huevo|Fideos de morrón|Fideos de espinaca) con /;
 function pastaNom(k){if(k==="polenta")return "Polenta";var z=PZ[k];return z?z.n.replace(/\s*\((frescos?|secos?)\)\s*$/i,"").replace(/ secos$/i,"").replace(/^Ñoquis$/,"Ñoquis de papa"):k;}
+function esPastaPlato(v){return !!v&&(tipoDe(v)==="pastas"||v.p.some(esPasta));}
 function esPasta(p){return p==="BAS07"||p==="BAS08"||/^PAS\d/.test(p);}
 function carneOf(p){var ps=[].concat(p);for(var i=0;i<ps.length;i++){var z=PZ[ps[i]];if(!z)continue;if(z.t==="Plato único")return /pollo/i.test(z.n)?"Pollo":"Vegetariano";if(z.carne&&z.carne!=="—")return z.carne;}return "Vegetariano";}
 function apOf(p){if(!(PZ[p]&&PZ[p].ap))return null;var a=PZ[p].ap.split(" · ").filter(function(x){return x&&x!=="Sin fuego";});return a.length?a:null;}/* "Sin fuego" (ej. pesto): no pide aparato */
@@ -844,7 +847,7 @@ function okSlot(sl,i,v,d){if(d&&d.sobra)return true;var car=carneOf(v.p),g=guarD
     if(cj===car)nc++;
     if(cj==="Pescado"&&car==="Pescado"){np++;if(sl[j].dia===d.dia&&!sp)return false;}
     if(g&&gj===g)ng++;
-    if(sl[j].dia===d.dia){if(cj===car&&!sp&&NTIPOS>1)return false;if(g&&gj===g)return false;}
+    if(sl[j].dia===d.dia){if(cj===car&&!sp&&NTIPOS>1)return false;if(g&&gj===g)return false;/* Banchi 24/12: nunca pasta al mediodía y a la noche el mismo día */if(esPastaPlato(v)&&esPastaPlato(w))return false;}
     if(Math.abs(j-i)===1&&g&&gj===g)return false;}
   if(npro>=2)return false;
   if(nmv>=(vegSem()?2:1))return false;/* vegetariano: hasta 2 milanesas vegetales, para que haya variedad */
@@ -1622,7 +1625,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224a">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224a">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224b">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224b">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224b">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1641,7 +1644,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261224a";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261224b";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1918,7 +1921,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224a"},{src:"combos.js?v=20261224a"},{src:"salvador.js?v=20261224a"},{src:"nav.js?v=20261224a"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224b"},{src:"combos.js?v=20261224b"},{src:"salvador.js?v=20261224b"},{src:"nav.js?v=20261224b"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
