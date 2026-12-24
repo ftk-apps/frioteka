@@ -523,7 +523,7 @@ function pzTxt(p,b){var n=Math.round(b/p.paso);return (n===1?"1 "+p.pz:n+" "+p.p
   [["BAS90","Puré de zanahoria","zanahoria","3018","Zanahoria en cubos",[118,2,6,14,4,200],"No","pure-de-zanahoria"],["BAS91","Puré de arvejas","arvejas","3003","Arvejas",[170,8,6,21,7,200],"No","pure-de-arvejas"]].forEach(function(a){
     if(!PR[a[3]])return;var z=JSON.parse(JSON.stringify(b));z.n=a[1];z.nut=a[5];z.keto=a[6];
     z.ings.forEach(function(g){g.o.forEach(function(o){o.cs.forEach(function(c){if(c.c==="3004"){c.c=a[3];g.i=a[4];}});});});
-    PZ[a[0]]=z;
+    PZ[a[0]]=z;/* Banchi 24/12: Chef ya cargó los purés de zanahoria y arveja (BAS18/BAS19): la pieza queda (semanas guardadas) pero no se arman platos nuevos con esta (salían repetidos) */if(PZ.BAS18||PZ.BAS19)return;
     var hay={};D2.combos.forEach(function(c){hay[c.n]=1;});
     D2.combos.slice().forEach(function(c){if(c.p.indexOf("BAS06")<0||c.n.indexOf("puré de calabaza")<0)return;var n=c.n.replace("puré de calabaza","puré de "+a[2]);if(hay[n])return;
       var x=JSON.parse(JSON.stringify(c));x.n=n;x.p=c.p.map(function(p){return p==="BAS06"?a[0]:p;});if(x.m){if(D2.mit){var mi=D2.mit.indexOf(a[7]);if(mi<0){D2.mit.push(a[7]);mi=D2.mit.length-1;}x.m=[x.m[0],mi];}else delete x.m;}if(x.r==="BAS06")x.r=a[0];D2.combos.push(x);hay[n]=1;});
@@ -1275,7 +1275,7 @@ function tipoDe(v){var ps=v.p,T=function(t){return ps.some(function(p){return PZ
 function guarDe(v){var ps=v.p;
   if(ps.some(function(p){return /^BAS(01|10|11|16|17)$/.test(p)||p==="PRE21"||p==="PRE23";}))return "arroz";/* 12/12: el integral (BAS17) y el arroz con huevo (BAS16) también son arroz */
   if(ps.some(function(p){return /^BAS0[2-5]$/.test(p);}))return "papas";
-  if(ps.some(function(p){return p==="BAS06"||p==="BAS09"||p==="BAS14"||p==="BAS90"||p==="BAS91"||p==="PRE12"||p==="PRE20";}))return "pure";
+  if(ps.some(function(p){return p==="BAS06"||p==="BAS09"||p==="BAS14"||p==="BAS90"||p==="BAS91"||p==="BAS18"||p==="BAS19"||p==="PRE12"||p==="PRE20";}))return "pure";
   if(ps.indexOf("BAS15")>=0)return "verdura";
   if(ps.some(function(p){return PZ[p]&&PZ[p].t==="Verdura";}))return "verdura";
   return null;}
@@ -1288,7 +1288,7 @@ var EY=[];/* elecciones: [{k,v}] */
 var EY_Q=[["Pollo","🍗","Pollo","q-pollo"],["Cerdo","🍖","Cerdo","q-cerdo"],["Vaca","🥩","Carne de ternera","q-ternera"],["Pescado","🐟","Pescado","q-pescado"],["pastas","🍝","Pastas","q-pastas"],["Vegetariano","🥗","Vegetariano","q-veg"]];
 var EY_OTRAS=[["sopa","🍲","Sopas"],["listo","🔥","Platos listos"],["picada","🧀","Picaditas"]];
 var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","A la cacerola"]/* Banchi 20/12: "braseado" no se dice; es "a la cacerola" */,["disco","🥘","Al disco o al wok"]]/* Banchi 20/12: sin "Algo rápido": a la plancha ya es rápido; no hace falta separarlo (el ⚡ Rápido sigue como etiqueta del plato) */;
-var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés: de papa, calabaza, mixto, zanahoria o arvejas"],["ensalada","🥗","Ensaladas"],["verdura","🥦","Verduras"],["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
+var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés: de papa, calabaza, mixto, zanahoria o arvejas"],["ensalada","🥗","Ensaladas y verduras"],/* Banchi 24/12: verduras y ensaladas van juntas (no se veía la diferencia) */["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
 var SALSA_PRE=/^PRE(02|03|09|10|11|17|32|33)$/;
 /* Chef 12/12 19 h: coberturas de milanesas y medallones — "¿Le sumás algo arriba?" (sin nada, a la napolitana, gratinada, a la suiza) */
 var COB_PRE=/^PRE(07|31|34)$/;function eyCob(v){var x="sin";v.p.some(function(p){if(COB_PRE.test(p)){x=p;return true;}});return x;}
@@ -1319,12 +1319,17 @@ function eyCoc(v){var o={},ps=v.p;
   if(o.rapido&&Object.keys(o).length===1){if(/wok|salteado/i.test(v.n))o.disco=1;else if(/^(Pollo|Cerdo|Vaca)$/.test(carneOf(v.p)))o.plancha=1;}
   /* Banchi 22/12: medallones Natufans y milanesas de soja sin preparación: se cocinan como dice su proteína (horno, air fryer, plancha) */
   if(C&&C.length&&/^PRO(19|2[0-4]|24S|28)$/.test(v.pro)&&!v.p.some(function(p){return /^PRE/.test(p)&&p!=="PRE08";})){C.forEach(function(x){var M2={"Al horno":"horno","Air fryer":"airfryer","A la plancha":"plancha"};if(M2[x])o[M2[x]]=1;});if(Object.keys(o).length>1)delete o.rapido;}
+  /* Banchi 24/12: la carne picada no se hace en air fryer (albóndigas, pastel de carne): fuera de "Air fryer" */
+  if(v.p.indexOf("PRO13")>=0)delete o.airfryer;
   return o;}
 function eySal(v){var x=null;v.p.some(function(p){if(PZ[p]&&(PZ[p].t==="Salsa"||SALSA_PRE.test(p)||p==="PRE25"||/^U0[23]$/.test(p))){x=p;return true;}});return x||"sin";}
 function pastaTipo(v){var ps=v.p,x=null;ps.some(function(p){if(/^PAS\d\d$/.test(p)){x=p;return true;}});if(x)return x;
   if(ps.indexOf("BAS08")>=0)return "BAS08";if(ps.some(function(p){return /^(BAS12|BAS13|PRE25)$/.test(p);}))return "polenta";if(ps.indexOf("U03")>=0)return "PAS11";if(ps.indexOf("U02")>=0)return "PAS07";return "otra";}
 function eyFam(v){var o={};
-  v.p.forEach(function(p){if(/^BAS(01|10|11|16|17)$/.test(p))o.arroz=1;else if(/^BAS0[2-5]$/.test(p))o.papas=1;else if(p==="BAS09"||p==="PRE12"||p==="PRE20"||p==="BAS14"||p==="BAS06"||p==="BAS90"||p==="BAS91")o.pure=1;else if(p==="BAS15"||p==="VER06"||p==="VER07"||p==="AGR03")o.ensalada=1;else if(/^VER0[1-5]$/.test(p))o.verdura=1;});
+  v.p.forEach(function(p){if(/^BAS(01|10|11|16|17)$/.test(p))o.arroz=1;else if(/^BAS0[2-5]$/.test(p))o.papas=1;else if(p==="BAS09"||p==="PRE12"||p==="PRE20"||p==="BAS14"||p==="BAS06"||p==="BAS90"||p==="BAS91"||p==="BAS18"||p==="BAS19")o.pure=1;else if(p==="BAS15"||p==="VER06"||p==="VER07"||p==="AGR03")o.ensalada=1;else if(/^VER0[1-5]$/.test(p))o.verdura=1;});
+  /* Banchi 24/12: lo que lleva arroz (arroz con brócoli, con chauchas, con ensalada primavera) va solo en Arroces, no en Verduras ni Ensaladas; los purés de zanahoria y arveja de Chef (BAS18/19) van en Purés */
+  if(o.verdura){delete o.verdura;o.ensalada=1;}
+  if(o.arroz){delete o.verdura;delete o.ensalada;}
   if(!Object.keys(o).length)o.solo=1;return o;}
 function eyGuar(v){var g=v.p.filter(function(p){return /^(BAS|VER|AGR)/.test(p)&&!/^BAS(07|08|12|13)$/.test(p);}).map(function(p){return PZ[p].n.replace(/\s*\(.*\)$/,"");});
   if(!g.length)return "Va solo";return g[0]+(g.length>1?" con "+lista(g.slice(1).map(minus)):"");}
@@ -1628,7 +1633,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224c">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224c">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224c">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224d">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224d">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224d">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1647,7 +1652,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261224c";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261224d";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1924,7 +1929,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224c"},{src:"combos.js?v=20261224c"},{src:"salvador.js?v=20261224c"},{src:"nav.js?v=20261224c"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224d"},{src:"combos.js?v=20261224d"},{src:"salvador.js?v=20261224d"},{src:"nav.js?v=20261224d"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
