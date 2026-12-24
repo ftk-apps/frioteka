@@ -1115,7 +1115,7 @@ function fotoUrl(v){var fe=fotoEntera(v);if(fe)return fe;var A=D2.fotos&&v.f&&D2
   /* Banchi 17/12: los platos listos que son congelados de FRIOTEKA (tartas caseras, ricota y choclo…) sin foto propia usan la foto del producto, la misma de Congelados */
   if(v.listo){var cp=codPrincipal(v);if(cp)return img(cp);}return null;}var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
-var FOTO_OPC={coc:{horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.webp",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.webp",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.webp",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.webp",rapido:"img/menus/omelette-de-queso.webp"},
+var FOTO_OPC={coc:{frita:"img/menus/milanesa-de-carne-a-la-napolitana-con-papas-noisette.webp",horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.webp",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.webp",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.webp",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.webp",rapido:"img/menus/omelette-de-queso.webp"},
   fam:{arroz:"img/mitades/arroz-blanco.webp",papas:"img/mitades/papas-finitas.webp",pure:"img/mitades/pure-de-papa.webp",ensalada:"img/mitades/ensalada-de-chauchas-con-huevo-duro.webp",verdura:"img/mitades/revuelto-de-brocoli.webp"}};
 /* Banchi 13/12: en "¿Cómo lo cocinás?", el corte y "¿Le sumás algo arriba?" se ve el principal (mitad izquierda); en las guarniciones, la guarnición */
 var OPC_PRI={coc:1,pro:1,cob:1,sal:1},OPC_GUA={fam:1,g:1,arz:1};
@@ -1287,7 +1287,7 @@ function eligEn(n){for(var i=0;i<ST.elig.length;i++)if(ST.elig[i].v.n===n)return
 var EY=[];/* elecciones: [{k,v}] */
 var EY_Q=[["Pollo","🍗","Pollo","q-pollo"],["Cerdo","🍖","Cerdo","q-cerdo"],["Vaca","🥩","Carne de ternera","q-ternera"],["Pescado","🐟","Pescado","q-pescado"],["pastas","🍝","Pastas","q-pastas"],["Vegetariano","🥗","Vegetariano","q-veg"]];
 var EY_OTRAS=[["sopa","🍲","Sopas"],["listo","🔥","Platos listos"],["picada","🧀","Picaditas"]];
-var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","A la cacerola"]/* Banchi 20/12: "braseado" no se dice; es "a la cacerola" */,["disco","🥘","Al disco o al wok"]]/* Banchi 20/12: sin "Algo rápido": a la plancha ya es rápido; no hace falta separarlo (el ⚡ Rápido sigue como etiqueta del plato) */;
+var EY_COC=[["horno","♨️","Al horno"],["airfryer","🍟","Air fryer"],["plancha","🍳","A la plancha"],["braseado","🍲","A la cacerola"],["frita","🔥","Fritas"]/* Banchi 24/12: las milanesas también fritas (la receta de Chef ya lo explica) *//* Banchi 20/12: "braseado" no se dice; es "a la cacerola" */,["disco","🥘","Al disco o al wok"]]/* Banchi 20/12: sin "Algo rápido": a la plancha ya es rápido; no hace falta separarlo (el ⚡ Rápido sigue como etiqueta del plato) */;
 var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","Purés: de papa, calabaza, mixto, zanahoria o arvejas"],["ensalada","🥗","Ensaladas y verduras"],/* Banchi 24/12: verduras y ensaladas van juntas (no se veía la diferencia) */["solo","🍽","Va solo"]];/* Banchi 12/12: todos los purés juntos (papa, calabaza, mixto) y se elige cuál en el paso siguiente */
 var SALSA_PRE=/^PRE(02|03|09|10|11|17|32|33)$/;
 /* Chef 12/12 19 h: coberturas de milanesas y medallones — "¿Le sumás algo arriba?" (sin nada, a la napolitana, gratinada, a la suiza) */
@@ -1321,6 +1321,13 @@ function eyCoc(v){var o={},ps=v.p;
   if(C&&C.length&&/^PRO(19|2[0-4]|24S|28)$/.test(v.pro)&&!v.p.some(function(p){return /^PRE/.test(p)&&p!=="PRE08";})){C.forEach(function(x){var M2={"Al horno":"horno","Air fryer":"airfryer","A la plancha":"plancha"};if(M2[x])o[M2[x]]=1;});if(Object.keys(o).length>1)delete o.rapido;}
   /* Banchi 24/12: la carne picada no se hace en air fryer (albóndigas, pastel de carne): fuera de "Air fryer" */
   if(v.p.indexOf("PRO13")>=0)delete o.airfryer;
+  /* Banchi 24/12: las albóndigas son a la cacerola, no al horno (el pastel de carne sí va al horno) */
+  if(v.p.indexOf("PRE10")>=0)delete o.horno;
+  /* Banchi 24/12: las hamburguesas también a la plancha (la receta de Chef ya lo dice) */
+  if(v.p.indexOf("PRE16")>=0||v.p.indexOf("PRE15")>=0||(PZ[v.pro]&&/^Hamburguesa/i.test(PZ[v.pro].n)&&(o.horno||o.airfryer)))o.plancha=1;
+  if(v.p.indexOf("PRE10")>=0)o.braseado=1;
+  /* Banchi 24/12: las milanesas y rebozados ("En freidora u horno") también fritas */
+  if(v.p.indexOf("PRE06")>=0)o.frita=1;
   return o;}
 function eySal(v){var x=null;v.p.some(function(p){if(PZ[p]&&(PZ[p].t==="Salsa"||SALSA_PRE.test(p)||p==="PRE25"||/^U0[23]$/.test(p))){x=p;return true;}});return x||"sin";}
 function pastaTipo(v){var ps=v.p,x=null;ps.some(function(p){if(/^PAS\d\d$/.test(p)){x=p;return true;}});if(x)return x;
@@ -1435,7 +1442,7 @@ function sugBarras(){document.querySelectorAll(".sugs").forEach(function(r){var 
 /* Banchi 12/12: Salvador comenta cada elección (más vivo, como un cocinero al lado) */
 var SALV_EY={q:{Pollo:["¡Pollo! Nunca falla 🍗","ok"],Cerdo:["Uh, cerdo… ¡qué rica una bondiolita! 🍖","guino"],Vaca:["¡Carnecita de ternera, un clásico! 🥩","ok"],Pescado:["¡Bien! Un pescadito liviano y rico 🐟","ok"],
     pastas:["¡Qué rico unos tallarines! 🍝 ¿Y con salsa cuatro quesos? La tenemos 🧀","cocina",[{t:"🧀 Con cuatro quesos",fn:function(){if(eyVal("q")!=="pastas")return;EY=EY.filter(function(c){return c.k!=="sal";});EY.push({k:"sal",v:"SAL07"});pintar();}}]],Vegetariano:["¡Liviano y sano, me encanta! 🥗","ok"],sopa:["Una sopita calentita siempre reconforta 🍲","cocina"],listo:["Sin cocinar: solo calentás y a la mesa 🔥","guino"],picada:["¡Picadita! Esto huele a juntada 🧀","guino"]},
-  coc:{horno:["Al horno queda doradito y vos te despreocupás","cocina"],airfryer:["Air fryer: crocante y casi sin aceite","ok"],plancha:["A la plancha: rápido y sabroso","cocina"],braseado:["A la cacerola: cocción lenta, se deshace en la boca","cocina"],rapido:["Algo rápido: en un ratito estás comiendo ⚡","ok"]},
+  coc:{horno:["Al horno queda doradito y vos te despreocupás","cocina"],frita:["Fritas: bien crocantes, como las de casa","cocina"],airfryer:["Air fryer: crocante y casi sin aceite","ok"],plancha:["A la plancha: rápido y sabroso","cocina"],braseado:["A la cacerola: cocción lenta, se deshace en la boca","cocina"],rapido:["Algo rápido: en un ratito estás comiendo ⚡","ok"]},
   fam:{arroz:["El arroz, el compañero de siempre 🍚","ok"],papas:["¡Con papas! Nadie dice que no 🍟","guino"],pure:["Un purecito cremoso, qué rico","ok"],ensalada:["Una ensalada fresca para acompañar 🥗","ok"],calabaza:["La calabaza le da un toque dulce buenísimo 🎃","ok"],verdura:["Verduritas: ¡bien sano! 🥦","ok"],solo:["Va solito y alcanza","ok"]}};
 function salvEy(k,v){if(!window.SALVADOR)return;var x=SALV_EY[k]&&SALV_EY[k][v];
   if(!x){var n=EY_PASOS[k]?minus(EY_PASOS[k].nom(v)):"";x=k==="pro"?["¡Buena elección! "+n.charAt(0).toUpperCase()+n.slice(1)+", riquísimo","ok"]:k==="sal"?(v==="sin"?["Sin salsa, para sentir el sabor de verdad","ok"]:["¡Con "+n+" queda espectacular!","cocina"]):k==="g"?["¡Listo! Mirá cómo te queda el plato 👇","ok"]:null;}
@@ -1633,7 +1640,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224d">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224d">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224d">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224e">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224e">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224e">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1652,7 +1659,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261224d";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261224e";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1929,7 +1936,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224d"},{src:"combos.js?v=20261224d"},{src:"salvador.js?v=20261224d"},{src:"nav.js?v=20261224d"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224e"},{src:"combos.js?v=20261224e"},{src:"salvador.js?v=20261224e"},{src:"nav.js?v=20261224e"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
