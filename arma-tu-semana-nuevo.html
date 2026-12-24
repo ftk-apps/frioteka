@@ -790,7 +790,7 @@ function totalMenu(){return (ST.plan||[]).reduce(function(a,s){return a+slotCost
 function totalPlan(sl){return sl.reduce(function(a,s){return a+slotCost(s);},0)*eq();}
 function nuevoSlot(v,base){var b=base||{};return {v:v,sel:{},off:defOff(v),dia:base?b.dia:null,com:base?b.com:null,sc:!!b.sc,rt:b.rt||null,dr:b.dr||null,doble:!!b.doble,sobra:!!b.sobra,de:b.de||null};}
 /* para cada lugar del menú: los días sin cocinar solo platos listos */
-function poolDe(E,d){/* Banchi 20/12: el chorizo de cerdo con guarnición puede ser, pero no es lo común: no lo pongo solo en la semana (sí si el cliente lo elige) */var Ec=E.filter(function(c){return c.p[0]!=="PRO38";});if(Ec.length)E=Ec;if(d&&d.sc){var L=E.filter(function(c){return c.listo;});return L.length?L:E;}
+function poolDe(E,d){/* Banchi 20/12: el chorizo de cerdo con guarnición puede ser, pero no es lo común: no lo pongo solo en la semana (sí si el cliente lo elige) */var Ec=E.filter(function(c){return c.p[0]!=="PRO38";});if(Ec.length)E=Ec;/* Banchi 24/12: el puré de zanahoria y el de arveja salen pocas veces (1 de cada 4 veces pueden entrar; si los elige el cliente, sí) */if(Math.random()>=0.25){var Ep=E.filter(function(c){return c.p.indexOf("BAS18")<0&&c.p.indexOf("BAS19")<0;});if(Ep.length)E=Ep;}if(d&&d.sc){var L=E.filter(function(c){return c.listo;});return L.length?L:E;}
   if(d&&d.rt){var R=E.filter(function(c){return rtOk(c,d.rt);});if(!R.length&&d.rt==="asado")R=E.filter(function(c){return rtOk(c,"pasta");});if(d.rt==="gusto"&&(d.com!=="Almuerzo")){var Ch=R.filter(function(c){return /^Choripán/.test(c.n);});if(Ch.length){var sinCh=R.filter(function(c){return !/^Choripán/.test(c.n);});R=(Math.random()<0.33||!sinCh.length)?Ch:sinCh;}}/* Banchi 20/12: el choripán es UNA de las opciones del viernes a la noche (más o menos 1 de cada 3 semanas), no todos los viernes *//* sin cerdo: el domingo vuelve a ser de pastas */if(R.length)return R;}if(!(d&&d.rt==="gusto"))E=E.filter(function(c){return tipoDe(c)!=="picada"&&!/^Choripán/.test(c.n);});/* el choripán, solo el viernes a la noche; el asadito, solo el domingo */if(!(d&&d.rt==="asado"))E=E.filter(function(c){return !/^Asadito/.test(c.n);});return E;}
 /* arma el menú que entra en la plata: primero platos (sin repetir proteína), después marcas */
 
@@ -1059,6 +1059,7 @@ var FOTO_ENTERA={"Pastel de carne con puré de calabaza":"img/menus/pastel-de-ca
 /* Banchi 15/12: una foto para todos los platos de un tipo (ej. todos los ravioles con salsa rosa) */
 /* Banchi 21/12: fotos nuevas (por nombre exacto, ganan a las de grupo) */
 FOTO_ENTERA["Fideos al huevo con salsa blanca"]="img/menus/fideos-al-huevo-con-salsa-blanca.webp";FOTO_ENTERA["Fideos de espinaca con salsa lista de tuco"]="img/menus/fideos-de-espinaca-con-salsa-lista-de-tuco.webp";FOTO_ENTERA["Mostacholes con crema de brócoli"]="img/menus/mostacholes-con-crema-de-brocoli.webp";FOTO_ENTERA["Moñitos con parisienne"]="img/menus/monitos-con-parisienne.webp";FOTO_ENTERA["Ñoquis con salsa Caruso"]="img/menus/noquis-con-salsa-caruso.webp";FOTO_ENTERA["Celentanos con crema de espinaca"]="img/menus/celentanos-con-crema-de-espinaca.webp";FOTO_ENTERA["Picadita de mar"]="img/menus/picadita-de-mar.webp";FOTO_ENTERA["Fideos de morrón con salsa rosa"]="img/menus/fideos-de-morron-con-salsa-rosa.webp";FOTO_ENTERA["Ñoquis tricolor con crema de espinaca"]="img/menus/noquis-tricolor-con-crema-de-espinaca.webp";
+/* Banchi 24/12: fotos nuevas */FOTO_ENTERA["Fideos al huevo con pesto de espinaca"]="img/menus/fideos-al-huevo-con-pesto-de-espinaca.webp";FOTO_ENTERA["Sopa crema de champiñones"]="img/menus/sopa-crema-de-champinones.webp";FOTO_ENTERA["Sopa crema de brócoli"]="img/menus/sopa-crema-de-brocoli.webp";FOTO_ENTERA["Ñoquis al ajillo"]="img/menus/noquis-al-ajillo.webp";FOTO_ENTERA["Sopa de verduras con pollo"]="img/menus/sopa-de-verduras-con-pollo.webp";FOTO_ENTERA["Tortilla de papa"]="img/menus/tortilla-de-papa.webp";
 var FOTO_RX=[/* Banchi 20/12 tanda 3 (van primero) */[/^Ensalada de langostinos y palta/,"img/menus/ensalada-de-langostinos-y-palta.webp"],/* Banchi 20/12 */
  [/^Fideos con mariscos a la crema/,"img/menus/fideos-con-mariscos-a-la-crema.webp"],
  [/^Ñoquis( tricolor)? con (salsa lista de tuco|tuco)$/,"img/menus/noquis-con-salsa-lista-de-tuco.webp"],
@@ -1100,7 +1101,7 @@ var FOTO_RX=[/* Banchi 20/12 tanda 3 (van primero) */[/^Ensalada de langostinos 
    Si un raviol no tiene foto propia, usa la de cualquier raviol con la misma salsa. */
 var RAV_RE=/^Ravio(?:les|lón) de (?:ricota|pollo|verdura|4 quesos) (.+)$/,RAV=null;
 function ravFoto(v){var m=RAV_RE.exec(v.n);if(!m)return null;var own=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(own&&own.length)return null;
-  if(!RAV){RAV={"al ajillo":"img/menus/ravioles-de-ricota-al-ajillo.webp","con crema de choclo":"img/menus/ravioles-de-ricota-con-crema-de-choclo.webp","con parisienne":"img/menus/ravioles-de-ricota-con-parisienne.webp","con crema de espinaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con pesto de albahaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con salsa blanca":"img/menus/raviolon-de-verdura-con-salsa-blanca.webp"/* Banchi 23/12: misma foto para todos los ravioles con la misma salsa */};D2.combos.forEach(function(c){var k=RAV_RE.exec(c.n),A=D2.fotos&&c.f&&D2.fotos[String(c.f)];if(k&&A&&A.length&&!RAV[k[1]])RAV[k[1]]=A[0];});}
+  if(!RAV){RAV={"al ajillo":"img/menus/ravioles-de-ricota-al-ajillo.webp","con crema de choclo":"img/menus/ravioles-de-ricota-con-crema-de-choclo.webp","con parisienne":"img/menus/ravioles-de-ricota-con-parisienne.webp","con crema de espinaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con pesto de albahaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con salsa blanca":"img/menus/raviolon-de-verdura-con-salsa-blanca.webp","con pesto de espinaca":"img/menus/ravioles-de-ricota-con-pesto-de-espinaca.webp","con salsa mixta":"img/menus/ravioles-de-ricota-con-salsa-mixta.webp"/* Banchi 24/12 *//* Banchi 23/12: misma foto para todos los ravioles con la misma salsa */};D2.combos.forEach(function(c){var k=RAV_RE.exec(c.n),A=D2.fotos&&c.f&&D2.fotos[String(c.f)];if(k&&A&&A.length&&!RAV[k[1]])RAV[k[1]]=A[0];});}
   if(!RAV[m[1]]&&/salsa roja|fileto|filetto|tuco|pomarola|salsa de tomate|bolognesa/i.test(m[1]))return "img/menus/ravioles-con-salsa-roja.webp";/* Banchi 17/12: cualquier salsa roja */
   return RAV[m[1]]||null;}
 function fotoEntera(v){if(!v||!v.n)return null;var N=v.n0||v.n;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];if(FOTO_ENTERA[N])return FOTO_ENTERA[N];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(N))return FOTO_RX[i][1];return ravFoto(v);}
@@ -1285,7 +1286,12 @@ var EY_FAM=[["arroz","🍚","Arroces"],["papas","🍟","Papas"],["pure","🥔","
 var SALSA_PRE=/^PRE(02|03|09|10|11|17|32|33)$/;
 /* Chef 12/12 19 h: coberturas de milanesas y medallones — "¿Le sumás algo arriba?" (sin nada, a la napolitana, gratinada, a la suiza) */
 var COB_PRE=/^PRE(07|31|34)$/;function eyCob(v){var x="sin";v.p.some(function(p){if(COB_PRE.test(p)){x=p;return true;}});return x;}
-function eyQ(v){var t=tipoDe(v);if(t!=="cocinar")return t;return carneOf(v.p);}
+function eyQ(v){var t=tipoDe(v);if(t!=="cocinar")return t;var c=carneOf(v.p);
+  /* Banchi 24/12: en "Elijo yo > Cerdo" van solo los cortes de cerdo; el omelette de jamón, las salchichas o el guiso con chorizo siguen contando como cerdo para quien no come cerdo, pero no aparecen en ese grupo */
+  if(c==="Cerdo"&&!v.p.some(function(p){return CORTES_CERDO[p];}))return "otros";return c;}
+/* Banchi 24/12: un plato completo hecho con un corte (ej. solomillo braseado con cebolla, pimiento y papas) no es otro corte: entra dentro de ese corte */
+var PRO_DE_COMPLETO={CAC01:"PRO11"};
+var CORTES_CERDO={PRO09:1,PRO10:1,PRO11:1,PRO12:1,PRO37:1,PRO38:1,PRO39:1,CAC01:1,ASA_B:1};
 function eyCoc(v){var o={},ps=v.p;
   ps.forEach(function(p){var z=PZ[p];if(!z)return;
     if(/^PRE/.test(p)){var ap=String(z.ap||"");
@@ -1318,7 +1324,7 @@ function eyGuar(v){var g=v.p.filter(function(p){return /^(BAS|VER|AGR)/.test(p)&
   if(!g.length)return "Va solo";return g[0]+(g.length>1?" con "+lista(g.slice(1).map(minus)):"");}
 var EY_PASOS={
   coc:{t:"¿Cómo lo cocinás?",s:"Tocá cómo te gusta y te digo qué cortes van mejor.",ops:function(){return EY_COC;},f:function(v,k){return !!eyCoc(v)[k];}},
-  pro:{t:function(){return eyVal("q")==="pastas"?"¿Qué pasta?":"¿Qué corte?";},s:"Elegí el que más te tiente.",dyn:function(v){return eyVal("q")==="pastas"?pastaTipo(v):v.pro;},nom:function(k){return eyVal("q")==="pastas"?pastaNom(k):(PZ[k]?PZ[k].n.replace(/\s*\(.*\)$/,""):k);}},
+  pro:{t:function(){return eyVal("q")==="pastas"?"¿Qué pasta?":"¿Qué corte?";},s:"Elegí el que más te tiente.",dyn:function(v){return eyVal("q")==="pastas"?pastaTipo(v):(PRO_DE_COMPLETO[v.pro]||v.pro);},nom:function(k){return eyVal("q")==="pastas"?pastaNom(k):(PZ[k]?PZ[k].n.replace(/\s*\(.*\)$/,""):k);}},
   sal:{t:function(){return eyVal("q")==="pastas"?"¿Con qué salsa?":"¿Con salsa o sin?";},s:"Te muestro las que van con lo que elegiste.",dyn:eySal,nom:function(k){return k==="sin"?"Sin salsa":k==="PRE25"?"Gratinada al horno":PZ[k]&&PZ[k].t==="Plato único"?PZ[k].n.replace(/^.*? con /,"Con "):PZ[k]?PZ[k].n:k;}},
   fam:{t:"¿Con qué acompañás?",s:"Elegí el tipo de guarnición.",ops:function(){return EY_FAM;},f:function(v,k){return !!eyFam(v)[k];}},
   g:{t:"¿Cuál de estas?",s:"Afinemos la guarnición.",dyn:eyGuar,nom:function(k){return k;}},
@@ -1616,7 +1622,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261223g">❄ Congelados</a><a href="almacen-nuevo.html?v=20261223g">🧂 Almacén</a><a href="combos-nuevo.html?v=20261223g">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261224a">❄ Congelados</a><a href="almacen-nuevo.html?v=20261224a">🧂 Almacén</a><a href="combos-nuevo.html?v=20261224a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1635,7 +1641,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261223g";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261224a";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1912,7 +1918,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261223g"},{src:"combos.js?v=20261223g"},{src:"salvador.js?v=20261223g"},{src:"nav.js?v=20261223g"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261224a"},{src:"combos.js?v=20261224a"},{src:"salvador.js?v=20261224a"},{src:"nav.js?v=20261224a"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
