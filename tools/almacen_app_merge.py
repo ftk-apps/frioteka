@@ -30,6 +30,12 @@ def fam_de(nom, cat, kilo=False):
     if cat == "Limpieza":
         sub = "Detergentes" if "detergente" in n else "Repelentes" if "repelente" in n else "Pañuelos" if "pañuelo" in n else "Otros"
         return "Limpieza", sub
+    if re.match(r"sal\b|salero", n):  # Banchi 24/12
+        return "Condimentos", "Sal"
+    if "vinagre" in n:
+        return "Aderezos", "Vinagres y acetos"
+    if re.match(r"aceite|roc[ií]o", n):
+        return "Despensa", "Aceites"
     for rx, f, s in [(r"\barroz", "Arroces y polentas", "Arroces"), (r"polenta", "Arroces y polentas", "Polentas"),
                      (r"fideo", "Fideos secos", "Fideos"), (r"tomate|salsa", "Salsas", "Salsas de tomate"),
 (r"jam[oó]n|queso|salame|mortadela", "Fiambres y quesos", "Por kilo" if kilo else "Envasados"),

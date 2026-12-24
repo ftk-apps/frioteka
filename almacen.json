@@ -1,6 +1,6 @@
 {
 "fuente": "Sistema t051 (Almacén y Pesables, solo con stock), leído el 30/11/2026 + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén) + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén)",
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "familias": [
 "Lácteos y huevos",
 "Fiambres y quesos",
@@ -250,7 +250,7 @@
 {
 "cod": "7790742358509",
 "nom": "Leche La Serenísima Prebioticos Pet 1l",
-"precio": 3190.0,
+"precio": 2890.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -258,14 +258,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "sellos": "🌾",
 "info": "porción 200 ml (1 vaso) · 70 kcal · 9,7 g carb. · 6 g prot. · fibra prebiótica inulina para la digestión · 0% lactosa · 9 aminoácidos esenciales · vitaminas A, B12 y D"
 },
 {
 "cod": "7790742358608",
 "nom": "Leche La Serenísima Protein Pet 1l",
-"precio": 3190.0,
+"precio": 2890.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -273,14 +273,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "sellos": "🌾",
 "info": "porción 200 ml (1 vaso) · 83 kcal · 9,2 g carb. · 10 g prot. · 52 g de proteína por litro · 0% grasa · 0% lactosa, fácil digestión · 9 aminoácidos esenciales · proteínas de alto valor biológico · vitamina B12"
 },
 {
 "cod": "7790742363107",
 "nom": "Leche La Serenísima UAT Desc Fort x 1l",
-"precio": 2990.0,
+"precio": 2690.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -288,14 +288,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "sellos": "🌾",
 "info": "porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 6 g prot."
 },
 {
 "cod": "7790742363008",
 "nom": "Leche La Serenísima UAT Entera Fort x 1l",
-"precio": 2990.0,
+"precio": 2690.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -303,7 +303,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "sellos": "🌾",
 "info": "porción 200 ml (1 vaso) · 114 kcal · 9 g carb. · 6 g prot."
 },
@@ -362,7 +362,7 @@
 {
 "cod": "7790742335807",
 "nom": "Leche La Serenísima con Hierro Pet 1l",
-"precio": 3190.0,
+"precio": 2890.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -370,7 +370,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "sellos": "🌾",
 "info": "porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 6 g prot. · 21% del hierro y 38% de la vitamina C diarios por vaso · 9 aminoácidos esenciales"
 },
@@ -418,7 +418,7 @@
 {
 "cod": "7794820903117",
 "nom": "Leche Milkaut Descremada x 1 L",
-"precio": 2690.0,
+"precio": 2290.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Milkaut",
@@ -426,13 +426,13 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "info": "porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 6 g prot."
 },
 {
 "cod": "7794820903100",
 "nom": "Leche Milkaut Entera x 1 L",
-"precio": 2690.0,
+"precio": 2290.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Milkaut",
@@ -440,13 +440,13 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "info": "porción 200 ml (1 vaso) · 116 kcal · 9,6 g carb. · 6 g prot."
 },
 {
 "cod": "7793913001822",
 "nom": "Leche Entera Tregar x 1l",
-"precio": 2490.0,
+"precio": 2190.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Tregar",
@@ -454,14 +454,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "sellos": "🌾",
 "info": "porción 200 ml (1 vaso) · 116 kcal · 9,6 g carb. · 6 g prot."
 },
 {
 "cod": "7793913013009",
 "nom": "Leche Tregar Deslactosada x 1 L",
-"precio": 2790.0,
+"precio": 2390.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Tregar",
@@ -469,7 +469,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "sellos": "🌾",
 "info": "porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 6 g prot. · con ácido fólico y vitaminas A y D"
 },
@@ -2040,7 +2040,7 @@
 {
 "cod": "7795293101338",
 "nom": "Pascualina criolla Don Yeyo 380 g",
-"precio": 2390.0,
+"precio": 2490.0,
 "fam": "Tapas y masas",
 "sub": "Pascualinas",
 "marca": "Don Yeyo",
@@ -2048,12 +2048,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "17/12/2026"
 },
 {
 "cod": "7795293101314",
 "nom": "Pascualina hojaldre Don Yeyo 400 g",
-"precio": 2390.0,
+"precio": 2490.0,
 "fam": "Tapas y masas",
 "sub": "Pascualinas",
 "marca": "Don Yeyo",
@@ -2061,7 +2061,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "17/12/2026"
 },
 {
 "cod": "7795293001164",
@@ -2118,7 +2118,7 @@
 {
 "cod": "7795293000020",
 "nom": "Tapas empanadas criollas Don Yeyo x 12",
-"precio": 1790.0,
+"precio": 1890.0,
 "fam": "Tapas y masas",
 "sub": "Tapas de empanadas",
 "marca": "Don Yeyo",
@@ -2126,12 +2126,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "17/12/2026"
 },
 {
 "cod": "7795293101116",
 "nom": "Tapas empanadas horno Don Yeyo x 12",
-"precio": 1790.0,
+"precio": 1890.0,
 "fam": "Tapas y masas",
 "sub": "Tapas de empanadas",
 "marca": "Don Yeyo",
@@ -2139,7 +2139,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "17/12/2026"
 },
 {
 "cod": "7790070336552",
@@ -12129,7 +12129,7 @@
 {
 "cod": "7791564136863",
 "nom": "Leche Milkaut larga vida 0% lactosa 1 L",
-"precio": 3190.0,
+"precio": 2990.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Milkaut",
@@ -12137,7 +12137,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "info": "porción 200 ml (1 vaso) · 82 kcal · 9,6 g carb. · 6,4 g prot."
 },
 {
@@ -12158,7 +12158,7 @@
 {
 "cod": "7793913012996",
 "nom": "Leche Tregar parcialmente descremada 1 L",
-"precio": 2490.0,
+"precio": 2190.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Tregar",
@@ -12166,9 +12166,139 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "21/12/2026",
 "sellos": "🌾",
 "info": "porción 200 ml (1 vaso) · 80 kcal · 9,5 g carb. · 6 g prot."
+},
+{
+"cod": "77900661",
+"nom": "Sal fina corrediza Celusal 100 g (tarrito)",
+"precio": 1990.0,
+"fam": "Condimentos",
+"sub": "Sal",
+"marca": "Celusal",
+"tam": "100 g",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "77956262",
+"nom": "Salero Celusal fino 250 g",
+"precio": 2890.0,
+"fam": "Condimentos",
+"sub": "Sal",
+"marca": "Celusal",
+"tam": "250 g",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "7797470130346",
+"nom": "Sal gruesa Marolio 1 kg",
+"precio": 1890.0,
+"fam": "Condimentos",
+"sub": "Sal",
+"marca": "Marolio",
+"tam": "1 kg",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "7791004000822",
+"nom": "Sal gruesa Celusal 500 g",
+"precio": 1100.0,
+"fam": "Condimentos",
+"sub": "Sal",
+"marca": "Celusal",
+"tam": "500 g",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "7791004000839",
+"nom": "Sal parrillera entrefina Celusal 500 g",
+"precio": 1200.0,
+"fam": "Condimentos",
+"sub": "Sal",
+"marca": "Celusal",
+"tam": "500 g",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "7798138554351",
+"nom": "Rocío vegetal Molto oliva 120 g",
+"precio": 6590.0,
+"fam": "Despensa",
+"sub": "Aceites",
+"marca": "Molto",
+"tam": "120 g",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "7790272001029",
+"nom": "Aceite de girasol Natura 1,5 L",
+"precio": 7490.0,
+"fam": "Despensa",
+"sub": "Aceites",
+"marca": "Natura",
+"tam": "1,5 L",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "7797470005279",
+"nom": "Aceite de girasol Marolio 1,5 L",
+"precio": 5690.0,
+"fam": "Despensa",
+"sub": "Aceites",
+"marca": "Marolio",
+"tam": "1,5 L",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "7798138552623",
+"nom": "Aceite de girasol Molto 1,5 L",
+"precio": 6190.0,
+"fam": "Despensa",
+"sub": "Aceites",
+"marca": "Molto",
+"tam": "1,5 L",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
+},
+{
+"cod": "7797470132715",
+"nom": "Vinagre de manzana Marolio 500 cc",
+"precio": 1890.0,
+"fam": "Aderezos",
+"sub": "Vinagres y acetos",
+"marca": "Marolio",
+"tam": "500 cc",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "17/12/2026"
 }
 ]
 }
