@@ -334,6 +334,7 @@ body{background:var(--bg)}
 @keyframes gira{from{transform:rotate(-200deg) scale(.85)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.pl .ph img{transition:none}.pl:hover .ph img{transform:none}.pl .ph.gira img{animation:none}}
 </style>
+<script src="iconos.js?v=20261225c"></script><!-- Banchi 25/12: iconos de línea -->
 </head>
 <body>
 <div class="hdr">
@@ -1177,7 +1178,7 @@ function pintar(){sincSobras();if(FIXVIEJO){FIXVIEJO=0;revisarMenu();guardarTodo
   $("tit").innerHTML=tit;$("bAtras").style.visibility=atr;
   var k=vs+(vs==="receta"&&RECV?(RECV.id||RECV.v&&RECV.v.n):vs==="cambiar"?CAMI:""),mismo=SHK===k&&FTKNAV.abierto();SHK=k;
   FTKNAV.sheet({t:vs==="receta"?"Ver plato":vs==="lista"?"Resumen del pedido":"Cambiar plato",h:m2.innerHTML,foot:p2.innerHTML,keep:mismo,
-    onClose:function(){SHK="";if(VISTA==="receta"&&RECV&&RECV.desde&&BASEV==="sem")TAB=RECV.desde;VISTA=BASEV;repintarQuieto();}});}
+    onClose:function(){SHK="";var mc=VISTA==="receta"&&RECV&&RECV.menuc;if(VISTA==="receta"&&RECV&&RECV.desde&&BASEV==="sem")TAB=RECV.desde;VISTA=BASEV;repintarQuieto();if(mc)verMenuC();/* Banchi 25/12: vuelve a la lista de recetas de su pedido */}});}
 /* Cambiar un plato: opciones que respetan las reglas del menú (okSlot) */
 function pintarCambiar(m,pie){var i=CAMI,sl=ST.plan[i];if(!sl){m.innerHTML="";pie.innerHTML="";return;}
   var used={};ST.plan.forEach(function(s){used[s.v.n]=1;});
@@ -1656,7 +1657,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261225b">❄ Congelados</a><a href="almacen-nuevo.html?v=20261225b">🧂 Almacén</a><a href="combos-nuevo.html?v=20261225b">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261225c">❄ Congelados</a><a href="almacen-nuevo.html?v=20261225c">🧂 Almacén</a><a href="combos-nuevo.html?v=20261225c">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1671,11 +1672,11 @@ function salvHook(){if(!window.SALVADOR)return;try{
 }catch(e){}}
 /* CARRITO ÚNICO (prueba 04/12): lo de las recetas se suma al mismo pedido que congelados y almacén */
 function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){return !r.tengo;}).map(function(r){return {c:r.c,n:r.p.n,cant:r.cant,unid:r.unid,p:r.p.p,sub:r.sub};});
-  var sem=(ST.plan||[]).map(function(s){return {dia:DIAS[s.dia],comida:s.com,receta:s.v.n+(s.doble?" (porción doble: lo que sobra al freezer)":"")};}).concat(ST.elig.map(function(e){return {dia:"Elegido",comida:"Para "+e.pp+" persona"+(e.pp>1?"s":""),receta:e.v.n};}));
+  var sem=(ST.plan||[]).map(function(s){return {dia:DIAS[s.dia],comida:s.com,receta:s.v.n+(s.doble?" (porción doble: lo que sobra al freezer)":""),n:s.v.n,p:s.v.p};}).concat(ST.elig.map(function(e){return {dia:"Elegido",comida:"Para "+e.pp+" persona"+(e.pp>1?"s":""),receta:e.v.n,n:e.v.n,p:e.v.p};}));
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261225b";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261225c";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1829,7 +1830,8 @@ function cambiar(i){deshacerPar(i);var E=poolDe(eligible(filtros()),ST.plan[i]),
 function repintarQuieto(){var y=window.scrollY;pintar();window.scrollTo(0,y);}
 document.addEventListener("click",function(e){
   if(e.target.closest("summary"))return;/* abrir el detalle no abre la receta */
-  var t=e.target.closest("button,[data-slot],[data-ver],[data-camto],[data-casi],g[data-ap]");if(!t)return;
+  var t=e.target.closest("button,[data-slot],[data-ver],[data-camto],[data-casi],[data-menuc],g[data-ap]");if(!t)return;
+  if(t.dataset.menuc!=null){var xm=MENUC&&MENUC[+t.dataset.menuc];if(xm){RECV={v:xm.v,menuc:1};irSheet("receta");}return;}
   if(t.dataset.casi!=null){var cx1=XC&&XC.casi[+t.dataset.casi];if(cx1){RECV={v:cx1.v,desde:"sem",casi:+t.dataset.casi};irSheet("receta");}return;}
   if(t.dataset.ap){toggle(S.apar,t.dataset.ap);repintarQuieto();return;}/* Banchi 13/12: que la pantalla no salte al tocar */
   if(t.tagName==="BUTTON"&&!t.dataset.pvx)MSG="";
@@ -1924,7 +1926,25 @@ if(tieneAlgo()){VISTA="sem";}
 /* Tab bar y menú (Chef 05/12): Armá tu semana y ¿Qué comemos hoy? viven en esta misma página */
 function porHash(){var h=location.hash.replace("#","");
   if(h==="hoy"){VISTA="hoy";return true;}
-  if(h==="favoritos"){VISTA="sem";TAB="menu";MSEL=[];MFIL=["fav"];return true;}return false;}
+  if(h==="favoritos"){VISTA="sem";TAB="menu";MSEL=[];MFIL=["fav"];return true;}
+  if(/^(pedido|menu)=/.test(h)){menuDeHash(h);return true;}return false;}
+/* Banchi 25/12: el menú que compró queda guardado con sus recetas.
+   #pedido=<id> → de "Mis pedidos" (este celular) · #menu=<platos> → el link que va en el WhatsApp (sirve en cualquier celular) */
+var MENUC=null;
+function platoDe(n,ps){var v=n&&D2.combos.find(function(c){return c.n===n;});
+  if(!v&&ps&&ps.length){ps.forEach(function(p){if(/^MR/.test(p))mrxPieza(p);});var k=ps.join(".");
+    v=D2.combos.find(function(c){return c.p.join(".")===k;});
+    if(!v&&n&&ps.every(function(p){return PZ[p];})){v={n:n,p:ps,rec:false,drop:[],es:[],dyn:1};D2.combos.push(v);}}
+  return v||null;}
+function menuDeHash(h){var L=[],i=h.indexOf("="),k=h.slice(0,i),val=h.slice(i+1);try{val=decodeURIComponent(val);}catch(e){}
+  if(k==="pedido"){var P=[];try{P=JSON.parse(localStorage.getItem("ftkMisPedidos")||"[]");}catch(e){}
+    var p=P.find(function(x){return String(x.id||x.fecha)===val;}),s=p&&p.carrito&&p.carrito.ats&&p.carrito.ats.semana||[];
+    s.forEach(function(x){L.push({n:x.n||String(x.receta||"").replace(/ \(porción doble.*$/,""),p:x.p||null,t:x.dia==="Elegido"?x.comida:x.dia+" · "+x.comida});});}
+  else val.split("_").forEach(function(c){if(c)L.push({n:null,p:c.split("."),t:""});});
+  L=L.map(function(x){var v=platoDe(x.n,x.p);return v?{v:v,t:x.t}:null;}).filter(Boolean);
+  VISTA=tieneAlgo()?"sem":"inicio";TAB="sem";MENUC=L;setTimeout(verMenuC,0);}
+function verMenuC(){if(!MENUC||!window.FTKNAV)return;
+  FTKNAV.sheet({t:"Tu menú y las recetas",h:MENUC.length?'<div class="meta" style="margin:0 4px 10px">Tocá un plato para ver la receta y cocinarlo paso a paso.</div>'+MENUC.map(function(x,i){return '<div class="pl" role="button" tabindex="0" data-menuc="'+i+'">'+foto(x.v,"ph")+'<div style="flex:1;min-width:0">'+(x.t?'<div class="meta">'+esc(x.t)+'</div>':'')+'<div class="nm">'+esc(x.v.n)+'</div><div class="meta" style="color:var(--rojo);font-weight:800">Ver receta ›</div></div></div>';}).join(""):'<div class="vacio">No encontré los platos de este pedido.</div>',foot:"",onClose:function(){MENUC=null;}});}
 function limpiarHash(){if(location.hash)history.replaceState(null,"",location.pathname+location.search);}
 if(window.FTKNAV){FTKNAV.init(location.hash==="#hoy"?"hoy":"ats");
   FTKNAV.onTab=function(t){if(t==="ats"){limpiarHash();VISTA=tieneAlgo()?"sem":"inicio";TAB="sem";pintar();return true;}
@@ -1954,7 +1974,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261225b"},{src:"combos.js?v=20261225b"},{src:"salvador.js?v=20261225b"},{src:"nav.js?v=20261225b"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261225c"},{src:"combos.js?v=20261225c"},{src:"salvador.js?v=20261225c"},{src:"nav.js?v=20261225c"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}

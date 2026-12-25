@@ -10,7 +10,7 @@
    Un botón con atributo data-nav-menu abre el menú.
    ============================================================ */
 (function(){
-  var V="20261225b",WA="5493541613373";
+  var V="20261225c",WA="5493541613373";
   var TABS=[["inicio","🏠","Inicio","tienda-nuevo.html"],["ats","📅","Armá tu semana","arma-tu-semana-nuevo.html"],
     /* Banchi 13/12: "¿Qué comemos hoy?" sale de la barra: hacía lo mismo que las sugerencias de "Elijo yo" */["combo","🎉","Combo Salvador","combos-nuevo.html"],["pedido","🛒","Mi pedido","pedido-nuevo.html"]];
   /* Locales: al público siempre por dirección (nunca por número) */
@@ -21,14 +21,14 @@
     ".foot,.bar{bottom:var(--navH)!important}"+
     ".ftk-nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;height:var(--navH);padding-bottom:env(safe-area-inset-bottom);background:#fff;display:flex;border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.08);z-index:45;font-family:Nunito,sans-serif}"+
     ".ftk-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:#6F6F6F;font-size:10.5px;font-weight:800;line-height:1.08;text-align:center;position:relative;padding:4px 1px 0;min-width:0;letter-spacing:-.1px;-webkit-tap-highlight-color:transparent}"+
-    ".ftk-nav a span{font-size:20px;line-height:1.15;filter:grayscale(1);opacity:.7}.ftk-nav a i{font-style:normal;display:block;max-width:76px;height:23px;overflow:hidden}"+
-    ".ftk-nav a.on{color:#D90812}.ftk-nav a.on span{filter:none;opacity:1}"+
+    ".ftk-nav a span{font-size:20px;line-height:1.15}.ftk-nav a.on .ico2{color:#D90812}.ftk-nav a i{font-style:normal;display:block;max-width:76px;height:23px;overflow:hidden}"+
+    ".ftk-nav a.on{color:#D90812}"+
     /* Banchi 19/12: la rayita de la pestaña se desliza de la pestaña anterior a la nueva */".ftk-ind{position:absolute;top:0;left:0;height:3px;border-radius:0 0 3px 3px;background:#D90812;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.3,1),width .3s,background .3s}"+
     ".ftk-nav b{position:absolute;top:5px;left:50%;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#D90812;color:#fff;font-size:11px;line-height:18px;font-weight:800}"+
     ".ftk-nav b:empty{display:none}"+
-    /* Combo Salvador con acento mostaza (Chef 05/12): ícono en píldora mostaza y texto oscuro (blanco no tiene contraste) */
-    ".ftk-nav a[data-t=combo] span{filter:none;opacity:1;background:rgba(224,165,38,.28);border-radius:999px;padding:0 9px}"+
-    ".ftk-nav a[data-t=combo].on{color:#1F1F1F}.ftk-nav a[data-t=combo].on span{background:#E0A526}.ftk-ind.combo{background:#E0A526}"+
+    /* Banchi 25/12: Combo Salvador va igual que las otras pestañas (sin píldora mostaza), con icono de línea */
+    ""+
+    ""+
     ".ftk-velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}.ftk-velo.on{opacity:1;pointer-events:auto}"+
     ".ftk-dr{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;background:#fff;z-index:80;transform:scale(.4);opacity:0;visibility:hidden;transform-origin:var(--ox,24px) var(--oy,28px);transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .16s,visibility 0s .22s;overflow-y:auto;padding:18px 14px 30px;font-family:Nunito,sans-serif;box-shadow:4px 0 22px rgba(0,0,0,.15)}.ftk-dr.on{transform:none;opacity:1;visibility:visible;transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .16s}"+
     ".ftk-dr h2{font-family:'Fredoka One',Nunito,sans-serif;font-weight:400;color:#D90812;font-size:24px;margin:2px 4px 14px;display:flex;justify-content:space-between;align-items:center}"+
@@ -43,7 +43,8 @@
     ".ftk-sh .pie{padding:10px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #E7E3DE;background:#F4F2EF}.ftk-sh .pie:empty{display:none}"+
     ".ftk-sh .pie .foot{position:static!important;padding:0;background:none}"+
     ".ftk-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;font-size:15px;line-height:1.45}.ftk-card b{font-weight:800}.ftk-card small{display:block;color:#6F6F6F;font-weight:600;margin-top:2px}"+
-    ".ftk-btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;font-weight:800;background:#D90812;color:#fff;text-align:center;text-decoration:none;cursor:pointer;margin-top:8px}.ftk-btn.sec{background:#fff;color:#D90812;border:2px solid #D90812}"+
+    ".ftk-det{margin-top:6px;font-size:14px}.ftk-det summary{cursor:pointer;font-weight:800;padding:10px 0}.ftk-det>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed #E7E3DE}.ftk-det small{display:block;color:#6F6F6F;font-size:12px;font-weight:600}.ftk-det b{white-space:nowrap}"+
+    ".ftk-btn{display:block;box-sizing:border-box;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;font-weight:800;background:#D90812;color:#fff;text-align:center;text-decoration:none;cursor:pointer;margin-top:8px}.ftk-btn.sec{background:#fff;color:#D90812;border:2px solid #D90812}"+
     /* segmented control */
     ".seg{display:flex;background:#E9E5E0;border-radius:999px;padding:4px;gap:4px;margin:6px 0 12px}"+
     ".seg button{flex:1;border:0;background:none;border-radius:999px;padding:12px 6px;font:inherit;font-size:15px;font-weight:800;color:#6F6F6F;cursor:pointer;line-height:1.15}"+
@@ -127,7 +128,7 @@
     pintarBadge();}
   function itemsHtml(){
     return '<button class="ftk-it" data-ftk="fav"><i>❤️</i>Mis favoritos<em>›</em></button>'+
-      '<button class="ftk-it" data-ftk="pedidos"><i>🧾</i>Mis pedidos<em>›</em></button>'+
+      '<button class="ftk-it" data-ftk="pedidos"><i>🧾</i>Mis pedidos y recetas<em>›</em></button>'+
       '<button class="ftk-it" data-ftk="como"><i>💡</i>Cómo funciona<em>›</em></button>'+
       '<button class="ftk-it" data-ftk="locales"><i>📍</i>Locales y horarios<em>›</em></button>'+
       '<a class="ftk-it" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hola FRIOTEKA, necesito ayuda con mi pedido")+'" target="_blank" rel="noopener"><i>💬</i>Ayuda por WhatsApp<em>›</em></a>';}
@@ -165,10 +166,14 @@
   /* ---------- Mis pedidos (se guardan en este celular al enviar) ---------- */
   function leerPed(){try{return JSON.parse(localStorage.getItem("ftkMisPedidos")||"[]");}catch(e){return [];}}
   function guardarPedido(p){var L=leerPed();L.unshift(p);try{localStorage.setItem("ftkMisPedidos",JSON.stringify(L.slice(0,20)));}catch(e){}}
+  /* Banchi 25/12: en cada pedido queda lo que compró y, si llevó platos, su menú con las recetas */
+  function nPlatos(p){var a=p.carrito&&p.carrito.ats;return a&&a.semana?a.semana.length:0;}
+  function btnMenu(p){return nPlatos(p)?'<a class="ftk-btn" data-ftk="menu" href="'+esc("arma-tu-semana-nuevo.html?v="+V+"#pedido="+encodeURIComponent(p.id||p.fecha))+'">👨‍🍳 Ver mi menú y las recetas</a>':'';}
+  function compra(p){return p.items&&p.items.length?'<details class="ftk-det"><summary>🧾 Lo que compré ('+p.items.length+')</summary>'+p.items.map(function(x){return '<div><span>✔ '+esc(x.n)+'<small>Cód. '+esc(x.c)+' · '+esc(x.q)+'</small></span><b>'+fmt(x.s)+'</b></div>';}).join("")+'</details>':'<small>'+esc(p.resumen||"")+'</small>';}
   function misPedidos(){var L=leerPed();
-    sheet({t:"Mis pedidos",h:L.length?L.map(function(p,i){return '<div class="ftk-card"><b>'+esc(p.fecha)+' · '+fmt(p.total)+'</b><small>'+esc(p.resumen||"")+'</small>'+
+    sheet({t:"Mis pedidos y recetas",h:L.length?L.map(function(p,i){return '<div class="ftk-card"><b>'+esc(p.fecha)+' · '+fmt(p.total)+'</b>'+compra(p)+btnMenu(p)+
       (p.carrito?'<button class="ftk-btn sec" data-ftk="repetir" data-i="'+i+'">🔁 Repetir este pedido</button>':'')+'</div>';}).join(""):
-      '<div class="ftk-card">Todavía no hiciste pedidos desde este celular. Cuando mandes uno, lo vas a ver acá para repetirlo con un toque.</div>'});}
+      '<div class="ftk-card">Todavía no hiciste pedidos desde este celular. Cuando mandes uno, lo vas a ver acá con lo que compraste y las recetas de tus platos.</div>'});}
   function repetir(i){var p=leerPed()[i];if(!p||!p.carrito)return;
     var hay=nProductos();if(hay&&!confirm("Ya tenés productos en tu pedido. ¿Los reemplazamos por los de este pedido?"))return;
     try{localStorage.setItem("ftkCarrito",JSON.stringify(p.carrito));}catch(e){}location.href="pedido-nuevo.html?v="+V;}
@@ -217,5 +222,5 @@
     return Promise.race([Promise.resolve(window._guardarPendienteCliente(pend)).then(function(r){return r!==false;},function(){return false;}),
       new Promise(function(r){setTimeout(function(){r(false);},12000);})]);}
   window.FTKNAV={V:V,init:function(t){if(!dr)montar();ACT=t||"";var n=$("ftkNav");if(n)[].forEach.call(n.querySelectorAll("a"),function(a){a.classList.toggle("on",a.dataset.t===ACT);});moverInd(ACT,true);},marcar:marcar,sheet:sheet,cerrarSheet:cerrarSheet,abierto:function(){return !!(sh&&sh.classList.contains("on"));},
-    abrirMenu:abrirMenu,cerrarMenu:cerrarMenu,itemsHtml:itemsHtml,guardarPedido:guardarPedido,snack:snack,enviarCon:enviarCon,guardarWeb:guardarWeb,badge:pintarBadge,onTab:null,onFav:null};
+    abrirMenu:abrirMenu,cerrarMenu:cerrarMenu,itemsHtml:itemsHtml,guardarPedido:guardarPedido,btnMenu:btnMenu,snack:snack,enviarCon:enviarCon,guardarWeb:guardarWeb,badge:pintarBadge,onTab:null,onFav:null};
 })();
