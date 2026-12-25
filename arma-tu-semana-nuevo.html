@@ -119,7 +119,7 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:34px}
 .ind.gran{grid-column:1/-1;background:var(--rojo);color:#fff}.ind.gran small,.ind.gran b,.ind.gran>span{color:#fff}.ind.gran b{font-size:38px}
 /* Banchi 25/12: una tonalidad por cuadrado, de la misma paleta */
 .ind.tmo{background:#FCEBB6}.ind.tro{background:#FBDAD8}.ind.tve{background:#DCEFDD}.ind.tmo small,.ind.tmo>span,.ind.tro small,.ind.tro>span,.ind.tve small,.ind.tve>span{color:#4f4a45}
-.mas{margin:0 0 12px}.mas>summary{list-style:none;cursor:pointer;text-align:center;background:#fff;color:var(--rojo);border:2px solid var(--linea);border-radius:999px;font-weight:800;font-size:15px;padding:11px;min-height:46px}.mas>summary::-webkit-details-marker{display:none}.mas>summary::after{content:" ▾"}.mas[open]>summary::after{content:" ▴"}.mas[open]>summary{margin-bottom:10px}.mas[data-mas=rec]>summary{background:var(--rojo);color:#fff;border-color:var(--rojo);border-radius:18px;font-size:19px;padding:15px;box-shadow:0 4px 14px rgba(217,8,18,.25)}
+.mas{margin:0 0 12px}.mas>summary{list-style:none;cursor:pointer;text-align:center;background:#fff;color:var(--rojo);border:2px solid var(--linea);border-radius:999px;font-weight:800;font-size:15px;padding:11px;min-height:46px}.mas>summary::-webkit-details-marker{display:none}.mas>summary::after{content:" ▾"}.mas[open]>summary::after{content:" ▴"}.mas[open]>summary{margin-bottom:10px}.mas[data-mas=plato]>summary small{display:block;font-size:13px;font-weight:700;opacity:.92}.mas[data-mas=plato]>summary::after{position:absolute;right:20px;top:50%;transform:translateY(-50%)}.mas[data-mas=plato]>summary{position:relative;background:var(--rojo);color:#fff;border-color:var(--rojo);border-radius:18px;font-size:19px;padding:15px;box-shadow:0 4px 14px rgba(217,8,18,.25)}
 .ind.anc,.ind.todo{grid-column:1/-1}.ind.anc summary{cursor:pointer;list-style:none;font-weight:800;font-size:15px;color:var(--rojo)}.ind.anc summary::-webkit-details-marker{display:none}.ind.anc summary::after{content:"▾";float:right}.ind.anc[open] summary::after{content:"▴"}.ind.anc[open] summary{margin-bottom:8px}
 .pl.ter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:stretch}.pl.ter>.tz{display:flex;gap:10px;align-items:center;min-width:0}.pl.ter>.bz{display:flex;flex-direction:column;gap:8px;justify-content:center}.pl.ter>.bz button{width:100%;padding:8px 4px;min-height:46px;border-radius:14px;font-size:14px}
 @media (max-width:480px){.pl.ter .ph{width:62px;height:62px}}
@@ -343,8 +343,8 @@ body{background:var(--bg)}
 @keyframes gira{from{transform:rotate(-200deg) scale(.85)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.pl .ph img{transition:none}.pl:hover .ph img{transform:none}.pl .ph.gira img{animation:none}}
 </style>
-<script src="iconos.js?v=20261225k"></script><!-- Banchi 25/12: iconos de línea -->
-<script src="portada.js?v=20261225k"></script>
+<script src="iconos.js?v=20261225l"></script><!-- Banchi 25/12: iconos de línea -->
+<script src="portada.js?v=20261225l"></script>
 </head>
 <body>
 <div class="hdr">
@@ -1623,7 +1623,7 @@ function pintarReceta(m,pie){var s=RECV.id?slotDe(RECV.id):null,v=s?s.v:RECV.v,k
     hr+='<div class="card"><h3>Para tener en cuenta</h3><div style="font-size:14px;line-height:1.5">'+(alergDe(v,ps)?'<b>'+(/^Si ten/.test(alergDe(v,ps))?'Alérgenos:':'Contiene:')+'</b> '+esc(alergDe(v,ps))+'<br>':'')+(ps.dura?'<b>Cuánto dura:</b> '+esc(ps.dura):'')+'</div></div>';}
   else{var al=v.p.map(function(p){return PZ[p].alerg;}).filter(Boolean);hr+='<div class="card"><h3>Paso a paso</h3><div style="font-size:14px;color:var(--gris);font-weight:600">Esta combinación todavía no tiene el paso a paso escrito. Lo está preparando FRIOTEKA.</div>'+(al.length?'<div style="font-size:14px;margin-top:8px"><b>Contiene:</b> '+esc(al.join(" · "))+'</div>':'')+'</div>';}
   if(kind==="p")h+='<div class="card pmc">'+((carneOf(v.p)==="Cerdo"||carneOf(v.p)==="Vaca")&&S.carnes.indexOf("Pollo")>=0&&S.dieta!=="veg"&&S.dieta!=="vgn"?'<button class="cam" data-apollo="'+RECV.id.slice(1)+'">🐔 Cambialo por pollo</button>':'')+'<button class="cam" style="color:var(--gris)" data-sacap="'+RECV.id.slice(1)+'" data-hold="sacar">🗑 Sacar este plato <small>(mantené apretado)</small></button></div>';
-  h=hv+mas('rec','📋 Receta',hr)+mas('plato','Ver más',h);
+  h=hv+mas('plato','Ver más',h).replace('Ver más</summary>','Ver más<small>Toda la info</small></summary>')+mas('rec','📋 Receta',hr);/* Banchi 25/12: Ver más arriba y destacado; Receta abajo */
   m.innerHTML=h;
   pie.innerHTML=kind==="p"?'<div class="foot"><button class="big sec" data-cam="'+RECV.id.slice(1)+'">🔄 Cambiar plato</button></div>':kind==="e"?'<div class="foot"><button class="big sec" data-saca="'+RECV.id.slice(1)+'" data-hold="sacar">✓ Elegido · Sacar <small style="display:block;font-size:12px;font-weight:700;opacity:.75">mantené apretado</small></button></div>':((JSON.stringify(s.off.slice().sort())!==JSON.stringify(defOff(v).slice().sort())||Object.keys(s.sel||{}).some(function(k){return s.sel[k];}))?
      /* Banchi 13/12: si sacaste o cambiaste algo, el botón es "Guardar": vuelve a la tarjeta con el precio nuevo, y ahí lo sumás */
@@ -1723,7 +1723,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261225k">❄ Congelados</a><a href="almacen-nuevo.html?v=20261225k">🧂 Almacén</a><a href="combos-nuevo.html?v=20261225k">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261225l">❄ Congelados</a><a href="almacen-nuevo.html?v=20261225l">🧂 Almacén</a><a href="combos-nuevo.html?v=20261225l">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1742,7 +1742,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261225k";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261225l";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -2041,7 +2041,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261225k"},{src:"combos.js?v=20261225k"},{src:"salvador.js?v=20261225k"},{src:"nav.js?v=20261225k"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261225l"},{src:"combos.js?v=20261225l"},{src:"salvador.js?v=20261225l"},{src:"nav.js?v=20261225l"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
