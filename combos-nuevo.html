@@ -106,7 +106,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.sk-t:after,.sk-i:after,.sk-l i:after{animation:none}}
 .calc{background:#FFF6E0;border-radius:10px;padding:7px 10px;margin:6px 0;font-size:13.5px;font-weight:800;color:#7a5600}
 </style>
-<script src="iconos.js?v=20261225i"></script><!-- Banchi 25/12: iconos de línea -->
+<script src="iconos.js?v=20261225j"></script><!-- Banchi 25/12: iconos de línea -->
 </head>
 <body>
 <header class="hdr">
@@ -114,7 +114,7 @@ a{color:inherit;text-decoration:none}
   <div class="tabs"><button class="tab on" data-tab="arma">Armalo vos</button><button class="tab" data-tab="evento">Modo evento</button></div>
 </header>
 <main class="wrap" id="main"><div class="sk" aria-busy="true" aria-label="Cargando…"><div class="sk-t"></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div><div class="sk-c"><div class="sk-i"></div><div class="sk-l"><i></i><i></i><i></i></div></div></div></main>
-<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261225i"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
+<div class="foot"><div class="envio" id="envio"></div><a class="big" id="bPed" href="pedido-nuevo.html?v=20261225j"><span id="pTxt">🛒 Mi pedido</span><span id="pTot"></span></a></div>
 <script type="text/x-ftk-late" id="ftkMain">
 /* ============================================================
    COMBO SALVADOR (Chef 05/12, OK de Banchi): todo lo que es combo armado.
@@ -284,7 +284,7 @@ if(window.FTKNAV)FTKNAV.init("combo");
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261225i"},{src:"combos.js?v=20261225i"},{src:"salvador.js?v=20261225i"},{src:"nav.js?v=20261225i"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261225j"},{src:"combos.js?v=20261225j"},{src:"salvador.js?v=20261225j"},{src:"nav.js?v=20261225j"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
