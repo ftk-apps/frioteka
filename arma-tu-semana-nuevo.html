@@ -333,7 +333,7 @@ body{background:var(--bg)}
 @keyframes gira{from{transform:rotate(-200deg) scale(.85)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.pl .ph img{transition:none}.pl:hover .ph img{transform:none}.pl .ph.gira img{animation:none}}
 </style>
-<script src="iconos.js?v=20261225d"></script><!-- Banchi 25/12: iconos de línea -->
+<script src="iconos.js?v=20261225e"></script><!-- Banchi 25/12: iconos de línea -->
 </head>
 <body>
 <div class="hdr">
@@ -1153,7 +1153,10 @@ function fotoOpc0(k,x,L){if(k==="coc"&&x==="disco"&&eyVal("q")==="Pescado")retur
   return m||(FOTO_OPC[k]&&FOTO_OPC[k][x])||pr||((k==="g"||k==="arz")&&g?FOTO_OPC.fam[g]:null)||null;}
 /* Banchi 12-13/12: plato en dos mitades — mitad izquierda del principal + mitad derecha de la guarnición (fotos normalizadas en img/mitades/) */
 /* platos guardados de antes (semana ya armada) no traen v.m: se busca por nombre */
-var MIT_N=null;function mitDe(v){if(fotoEntera(v))return null;/* foto entera manda sobre las mitades */if(v.m)return v.m;if(!D2.mit)return null;if(!MIT_N){MIT_N={};D2.combos.forEach(function(c){if(c.m)MIT_N[c.n]=c.m;});}var m=v.n===(v.base||v.n)?MIT_N[v.n]:null;if(m)v.m=m;return m||null;}
+var MIT_N=null;function mitDe(v){if(fotoEntera(v))return null;/* foto entera manda sobre las mitades */if(v.m)return v.m;if(!D2.mit)return null;if(!MIT_N){MIT_N={};D2.combos.forEach(function(c){if(c.m)MIT_N[c.n]=c.m;});}var m=v.n===(v.base||v.n)?MIT_N[v.n]:null;
+  /* Banchi 25/12: si la app le cambia la guarnición (keto), la foto se arma igual: el principal del plato de origen + la foto de la guarnición nueva */
+  if(!m&&v.base&&MIT_N[v.base]&&v.n.indexOf(" con ")>0){var sg=sinTil(v.n.slice(v.n.indexOf(" con ")+5)).toLowerCase().replace(/[^a-z0-9]+/g,"-"),ig=D2.mit.indexOf(sg);if(ig>=0)m=[MIT_N[v.base][0],ig];}
+  if(m)v.m=m;return m||null;}
 function mitUrl(v,i){return mitDe(v)&&D2.mit?"img/mitades/"+D2.mit[v.m[i]]+".webp":null;}
 function foto(v,cl){if(mitDe(v)&&D2.mit)return '<div class="'+cl+' mitad"><img class="mia" src="'+mitUrl(v,0)+'" alt="" loading="lazy"><img class="mib" src="'+mitUrl(v,1)+'" alt="" loading="lazy"></div>';
   var fm=fotoUrl(v);if(fm)return '<div class="'+cl+'"><img src="'+fm+'?v=1" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+emo(v)+'\'"></div>';
@@ -1670,7 +1673,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261225d">❄ Congelados</a><a href="almacen-nuevo.html?v=20261225d">🧂 Almacén</a><a href="combos-nuevo.html?v=20261225d">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261225e">❄ Congelados</a><a href="almacen-nuevo.html?v=20261225e">🧂 Almacén</a><a href="combos-nuevo.html?v=20261225e">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1689,7 +1692,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261225d";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261225e";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1989,7 +1992,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261225d"},{src:"combos.js?v=20261225d"},{src:"salvador.js?v=20261225d"},{src:"nav.js?v=20261225d"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261225e"},{src:"combos.js?v=20261225e"},{src:"salvador.js?v=20261225e"},{src:"nav.js?v=20261225e"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
