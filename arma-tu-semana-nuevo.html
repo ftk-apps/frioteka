@@ -345,8 +345,8 @@ body{background:var(--bg)}
 @keyframes gira{from{transform:rotate(-120deg) scale(.96)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.pl .ph img{transition:none}.pl:hover .ph img{transform:none}.pl .ph.gira img{animation:none}}
 </style>
-<script src="iconos.js?v=20261228a"></script><!-- Banchi 25/12: iconos de línea -->
-<script src="portada.js?v=20261228a"></script>
+<script src="iconos.js?v=20261228b"></script><!-- Banchi 25/12: iconos de línea -->
+<script src="portada.js?v=20261228b"></script>
 </head>
 <body>
 <div class="hdr">
@@ -691,14 +691,19 @@ function cocina(){/* Banchi 17/12: ilustración nueva de la cocina; se toca cada
 
 /* ---------- motor (lógica de Chef, PRUEBA_ARMA_TU_SEMANA.html) ---------- */
 function eq(){var ch=Math.min(S.chicos,S.pers);return (S.pers-ch)+ch*0.6;}
+/* Banchi 28/12: el feriado no es siempre asadito: 1 de cada 3 veces asadito, si no pastas o algo rico; y si la semana anterior ya lo traía, esta no */
+function rtFer(R){var x=Math.random();if(x<0.34&&!ST.asadoAnt&&!Object.keys(R).some(function(d){return R[d]==="asado";}))return "asado";return x<0.67?"pasta":"gusto";}
+function hayAsadito(P){return (P||[]).some(function(s){return s&&s.v&&/^Asadito/.test(s.v.n);});}
+/* al cambiar el asadito a mano, ese día queda libre: antes la única opción para ese lugar era otra vez el asadito */
+function soltarAsado(s){if(s&&s.rt==="asado")s.rt=null;return s;}
 function slotsDef(todas){var s=[],on=[];S.dias.forEach(function(x,i){if(x)on.push(i);});var sc=on.slice(on.length-Math.min(S.sc||0,on.length)),R=ritmoDias(on);
   on.forEach(function(i){var l=sc.indexOf(i)>=0,k=R[i]||null;
     if(S.plan==="ac"){
       var a={dia:i,com:"Almuerzo",sc:l,dr:k,rt:k==="cuido"||k==="poco"||k==="pasta"||k==="asado"?k:null}/* el asadito del domingo, al mediodía */,c={dia:i,com:"Cena",sc:l,dr:k,rt:k==="cuido"||k==="poco"||k==="gusto"?k:null};
-      if(k==="feriado"){a.rt=Math.random()<0.6?"asado":"pasta";c.rt="gusto";}
+      if(k==="feriado"){a.rt=rtFer(R);c.rt="gusto";}
       if(k==="olla"){c.rt="olla";c.doble=true;}
       s.push(a);s.push(c);}
-    else{var com=S.plan==="a"?"Almuerzo":"Cena",x={dia:i,com:com,sc:l,dr:k,rt:k&&k!=="sobra"?k:null};if(k==="feriado")x.rt=com==="Almuerzo"?"asado":"gusto";
+    else{var com=S.plan==="a"?"Almuerzo":"Cena",x={dia:i,com:com,sc:l,dr:k,rt:k&&k!=="sobra"?k:null};if(k==="feriado")x.rt=com==="Almuerzo"?rtFer(R):"gusto";
       if(k==="olla")x.doble=true;s.push(x);}});
   if(!todas&&ST.maxCom&&ST.maxCom<s.length)s=s.slice(0,ST.maxCom);
   return s;}
@@ -714,7 +719,7 @@ function fechaDia(i){var d=lunesSem();d.setDate(d.getDate()+i);return d;}
 function ferDe(i){var d=fechaDia(i),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return FERIADOS[k]||null;}
 function ritmoDias(on){var r={},n=on.length;function toma(d,k){if(r[d]==null&&on.indexOf(d)>=0){r[d]=k;return true;}return false;}
   on.forEach(function(d){if(ferDe(d))r[d]="feriado";});
-  if(n>=2){if(Math.random()<0.6)toma(4,"gusto");var dom=Math.random();if(dom<0.2)toma(6,"asado");else if(dom<0.7)toma(6,"pasta");}
+  if(n>=2){if(Math.random()<0.6)toma(4,"gusto");var dom=Math.random();if(dom<0.2&&!ST.asadoAnt)toma(6,"asado");else if(dom<0.7)toma(6,"pasta");}
   if(n>=3&&S.poco!=="si"){var c=mezcla([2,1,3,0,5]).filter(function(d){return r[d]==null&&on.indexOf(d)>=0;})[0];if(c!=null)r[c]="olla";}
   var nc=n>=6?2:n>=3?1:0,np=S.poco==="si"?0:n>=5?2:n>=4?1:0;
   mezcla([0,3,2,1,5]).forEach(function(d){if(nc>0&&toma(d,"cuido"))nc--;});
@@ -832,7 +837,7 @@ function nutOf(v,off){var n=[0,0,0,0,0,0];v.p.forEach(function(p){var z=PZ[p];va
 /* Banchi 23/12: la sopa sola no es almuerzo ni cena. Solo quedan como plato las que llenan: con pollo (SOP11), minestrón con fideos (SOP02) y sopa de fideos munición (GON04). Las demás, más adelante como entrada. */
 /* Banchi 23/12: el puré de calabaza no es keto (azúcar natural): en keto se cambia por verdura */if(PZ.BAS06)PZ.BAS06.keto="No";
 var SOPA_PLATO={SOP11:1,SOP02:1,GON04:1};function sopaSola(c){return c.p.length&&c.p.every(function(x){return PZ[x]&&(PZ[x].t==="Sopa"||/^Sopa/.test(PZ[x].n));})&&!c.p.some(function(x){return SOPA_PLATO[x];});}
-function eligible(F){aprenderGustos();var seen={},out=[];D2.combos.forEach(function(c){if(sopaSola(c))return;var v=variant(c,F);/* Banchi 23/12: en keto no puede quedar nada con arroz, polenta, pasta ni papas en el nombre (salía "Arroz con revuelto de brócoli y chauchas") */if(v&&F.keto&&/(^|[\s(])(arroz|polenta|ñoquis?|tallarines|mostacholes|moñitos|fideos|ravioles|raviolón|celentanos|tirabuzones|pasta|papas?|empanadas?|tartas?|pizzas?|milanesas?|rebozad[oa]s?)([\s,.)]|$)/i.test(v.n))return;/* Banchi 23/12: "Arroz con revuelto de brócoli y chauchas" no es un plato: fuera */if(v&&/^Arroz con revuelto de brócoli y chauchas/.test(v.n))return;if(v&&!seen[v.n]){seen[v.n]=1;out.push(v);}});return out;}
+function eligible(F){aprenderGustos();var seen={},out=[];D2.combos.forEach(function(c){if(sopaSola(c))return;var v=variant(c,F);/* Banchi 23/12: en keto no puede quedar nada con arroz, polenta, pasta ni papas en el nombre (salía "Arroz con revuelto de brócoli y chauchas") */if(v&&F.keto&&/(^|[\s(])(arroz|polenta|ñoquis?|tallarines|spagh?ett?is?|espaguetis?|lasa[gñ]n?as?|canelones|sorrentinos|tacos?|mostacholes|moñitos|fideos|ravioles|raviolón|celentanos|tirabuzones|pasta|papas?|empanadas?|tartas?|pizzas?|milanesas?|rebozad[oa]s?)([\s,.)]|$)/i.test(v.n))return;/* Banchi 28/12: albóndigas con ravioles o raviolón, no (pasta rellena con carne aparte) */if(v&&/^Albóndigas .*raviol/i.test(v.n))return;/* Banchi 28/12: ninguna pasta con revuelto (salía "Spaghetti con revuelto de brócoli y chauchas"), en ninguna dieta */if(v&&/^(tallarines|spagh?ett?is?|celentanos|mostacholes|tirabuzones|moñitos|fideos|ñoquis|ravioles|raviol[oó]n|pasta)/i.test(v.n)&&/revuelto/i.test(v.n))return;/* Banchi 23/12: "Arroz con revuelto de brócoli y chauchas" no es un plato: fuera */if(v&&/^Arroz con revuelto de brócoli y chauchas/.test(v.n))return;if(v&&!seen[v.n]){seen[v.n]=1;out.push(v);}});return out;}
 function pick(list,n,key,desc){var s=list.slice().sort(function(a,b){return (desc?b[key]-a[key]:a[key]-b[key])||(b.rec-a.rec);});var o=[],up={},un={};
   s.forEach(function(v){if(o.length<n&&!up[v.pro]){o.push(v);up[v.pro]=1;un[v.n]=1;}});
   s.forEach(function(v){if(o.length<n&&!un[v.n]){o.push(v);un[v.n]=1;}});
@@ -981,7 +986,7 @@ function rango(E){var def=slotsDef(),L=build(E,def,null),keep=ST.plan;ST.plan=L;
   var hi=Math.max(lo+500,Math.ceil(pedOf(H)/500)*500);return {lo:lo,hi:hi,L:L};}
 /* cuántas comidas alcanzan con B (para el aviso "con $X no llegás") */
 function alcanza(E,B){var def=slotsDef(true),k=def.length;while(k>0&&pedOf(build(E,def.slice(0,k),null))>B)k--;return k;}
-function armar(E){ST.plus={};var R=rango(E),B=ST.budget,def=slotsDef(),sl=null;
+function armar(E){ST.plus={};if(hayAsadito(ST.plan))ST.asadoAnt=1;var R=rango(E),B=ST.budget,def=slotsDef(),sl=null;
   franjas(E);var pos=B==null||R.hi<=R.lo?0.5:(B-R.lo)/(R.hi-R.lo);TIER_T=pos<0.34?0:pos<0.67?1:2;
   if(B>R.lo*1.03)for(var tr=0;tr<6;tr++){var t1=build(E,def,B,true);if(t1.length===def.length&&pedOf(t1)<=B){sl=t1;break;}}
   if(!sl&&Object.keys(EXCL_SEM).length){var E2=E.filter(function(c){return !EXCL_SEM[c.n]||ST.fav.indexOf(c.n)>=0;});if(E2.length>=def.length){var t2=build(E2,def,B);if(t2.length===def.length&&pedOf(t2)<=B)sl=t2;}
@@ -995,7 +1000,7 @@ function armar(E){ST.plus={};var R=rango(E),B=ST.budget,def=slotsDef(),sl=null;
       tg.forEach(function(s){s.sel[c.k]=c.j+1;});var d=pedOf(sl)-base;tg.forEach(function(s){s.sel[c.k]=c.j;});opts.push({c:c,tg:tg,d:d});});
     opts.sort(function(a,b){return a.d-b.d;});
     for(var q=0;q<opts.length;q++){var o=opts[q];if(base+o.d<=B){o.tg.forEach(function(s){s.sel[o.c.k]=o.c.j+1;});up=true;break;}}}
-  ST.plan=sl;sincSobras();revisarMenu();asegurarMila(E,B);paqueteJusto(ST.plan);anotarVistos();EXCL_SEM={};TIER_T=null;}
+  ST.plan=sl;sincSobras();revisarMenu();asegurarMila(E,B);paqueteJusto(ST.plan);anotarVistos();EXCL_SEM={};TIER_T=null;ST.asadoAnt=hayAsadito(ST.plan)?1:0;}
 /* Chef 12/12: al menos UNA milanesa (carne, cerdo o pollo) en la semana, salvo vegetariano. Si no entra en la plata, se saca otro plato, nunca la milanesa */
 function asegurarMila(E,B,P0){var P=P0||ST.plan;if(!P||!P.length||vegSem()||P.some(function(s){return esMila(s.v);}))return;
   var M=E.filter(function(v){return esMila(v)&&tipoDe(v)==="cocinar";});if(!M.length)return;
@@ -1234,7 +1239,7 @@ function pintar0(){igualarPp();sincSobras();if(FIXVIEJO){FIXVIEJO=0;revisarMenu(
 /* Cambiar un plato: opciones que respetan las reglas del menú (okSlot) */
 function pintarCambiar(m,pie){var i=CAMI,sl=ST.plan[i];if(!sl){m.innerHTML="";pie.innerHTML="";return;}
   var used={};ST.plan.forEach(function(s){used[s.v.n]=1;});
-  var sl0={dia:sl.dia,com:sl.com,rt:sl.rt},E=poolDe(eligible(filtros()),sl0).filter(function(v){return !used[v.n]&&okSlot(ST.plan,i,v,sl0);});
+  var sl0=soltarAsado({dia:sl.dia,com:sl.com,rt:sl.rt}),E=poolDe(eligible(filtros()),sl0).filter(function(v){return !used[v.n]&&okSlot(ST.plan,i,v,sl0);});
   E.sort(function(a,b){return (b.gusto||0)-(a.gusto||0);});E=E.slice(0,8);
   m.innerHTML='<div class="meta" style="margin:0 4px 10px">'+esc(DIAS[sl.dia]+" · "+(sl.com||""))+' · hoy tenés <b>'+esc(sl.v.n)+'</b>. Elegí por cuál lo cambiamos:</div>'+
     (E.length?E.map(function(v){var ns=nuevoSlot(v,sl);return '<div class="pl" data-camto="'+i+'|'+esc(v.n)+'">'+foto(v,"ph")+'<div style="flex:1;min-width:0"><div class="nm">'+esc(v.n)+'</div>'+
@@ -1734,7 +1739,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261228a">❄ Congelados</a><a href="almacen-nuevo.html?v=20261228a">🧂 Almacén</a><a href="combos-nuevo.html?v=20261228a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261228b">❄ Congelados</a><a href="almacen-nuevo.html?v=20261228b">🧂 Almacén</a><a href="combos-nuevo.html?v=20261228b">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1753,7 +1758,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261228a";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261228b";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -1772,7 +1777,7 @@ function abaratar(){var antes=pedido().total;
   MSG=d>=1?"💲 Abaratado: ahorrás "+fmt(d)+". Pagás "+fmt(pedido().total)+".":"💲 Ya es lo más barato que encontré con tus respuestas.";
   if(d>=1)ST.budget=Math.max(500,Math.ceil(pedido().total/500)*500);}
 /* "¿No querés cerdo? Te lo cambio por pollo" (V2 7.3) */
-function aPollo(i){deshacerPar(i);var s=ST.plan[i],E=poolDe(eligible(filtros()),s).filter(function(v){return carneOf(v.p)==="Pollo";}),used={};ST.plan.forEach(function(x){used[x.v.n]=1;});
+function aPollo(i){deshacerPar(i);soltarAsado(ST.plan[i]);var s=ST.plan[i],E=poolDe(eligible(filtros()),s).filter(function(v){return carneOf(v.p)==="Pollo";}),used={};ST.plan.forEach(function(x){used[x.v.n]=1;});
   var m=mapaDe(ST.plan.filter(function(x,k){return k!==i;}),true),best=null,bd=Infinity;
   E.forEach(function(v){if(used[v.n])return;var d=marg(m,usoDe({v:v,sel:{},off:defOff(v)},eq()));if(d<bd){bd=d;best=v;}});
   if(best){ST.plan[i]=nuevoSlot(best,s);MSG="🍗 Cambiado por "+best.n+".";}else MSG="No encontré un plato de pollo para ese día con tus respuestas.";}
@@ -1900,7 +1905,7 @@ function pvCard(){var u=ST.ult;if(!u)return "";var dd=Math.floor((Date.now()-u.f
 function toggle(arr,v,max){var i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else{if(max&&arr.length>=max)return;arr.push(v);}}
 function sig(d){var p=PASO+d;while(p>=0&&p<PREG.length&&PREG[p].skip&&PREG[p].skip())p+=d;return p;}
 function rearmar(){var E=eligible(filtros());if(!E.length){ST.plan=[];return;}var R=rango(E);if(ST.budget==null||ST.budget<R.lo||ST.budget>R.hi)ST.budget=r500((R.lo+R.hi)/2);armar(E);}
-function cambiar(i){deshacerPar(i);var E=poolDe(eligible(filtros()),ST.plan[i]),used={},usedP={};ST.plan.forEach(function(s){used[s.v.n]=1;usedP[s.v.pro]=1;});
+function cambiar(i){deshacerPar(i);soltarAsado(ST.plan[i]);var E=poolDe(eligible(filtros()),ST.plan[i]),used={},usedP={};ST.plan.forEach(function(s){used[s.v.n]=1;usedP[s.v.pro]=1;});
   var cur=-1;E.forEach(function(v,k){if(v.n===ST.plan[i].v.n)cur=k;});
   for(var d=1;d<=E.length;d++){var c=E[(cur+d+E.length)%E.length];if(okSlot(ST.plan,i,c,ST.plan[i])){ST.plan[i]=nuevoSlot(c,ST.plan[i]);return;}}
   for(var d2=1;d2<=E.length;d2++){var c2=E[(cur+d2+E.length)%E.length];if((!used[c2.n]&&(!usedP[c2.pro]||d2>E.length/2))||E.length<=ST.plan.length){ST.plan[i]=nuevoSlot(c2,ST.plan[i]);break;}}}
@@ -2052,7 +2057,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261228a"},{src:"combos.js?v=20261228a"},{src:"salvador.js?v=20261228a"},{src:"nav.js?v=20261228a"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261228b"},{src:"combos.js?v=20261228b"},{src:"salvador.js?v=20261228b"},{src:"nav.js?v=20261228b"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
