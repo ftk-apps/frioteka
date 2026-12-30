@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TOGO · Gestión</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%235B6B3A'/><text x='50' y='62' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>TG</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F4F2EF;--card:#fff;--main:#5B6B3A;--main2:#7C8C55;--txt:#2D2A26;--muted:#7A746C;--ok:#2E7D4F;--warn:#B7791F;--bad:#C0392B;--line:#E7E2DA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:'Nunito',sans-serif;font-size:16px}
+  header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:14px 16px 16px;border-radius:0 0 22px 22px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  header h1{font-family:'Fredoka One',cursive;font-weight:400;margin:0;font-size:24px;letter-spacing:.5px}
+  header .sub{font-size:13px;opacity:.85}
+  header .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .salir{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:700 14px 'Nunito';cursor:pointer}
+  main{max-width:900px;margin:0 auto;padding:14px 12px 60px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+  .tab{border:0;background:#fff;color:var(--main);border-radius:999px;padding:10px 16px;font:800 15px 'Nunito';white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer}
+  .tab.on{background:var(--main);color:#fff}
+  .card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .btn{display:block;width:100%;border:0;border-radius:14px;background:var(--main);color:#fff;padding:14px;font:800 17px 'Nunito';cursor:pointer}
+  .btn.sec{background:#fff;color:var(--main);border:2px solid var(--main)}
+  .btn:disabled{opacity:.5}
+  input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:600 16px 'Nunito';background:#fff;color:var(--txt)}
+  label{display:block;font-weight:700;margin:10px 0 4px;font-size:14px;color:var(--muted)}
+  .muted{color:var(--muted);font-size:14px}
+  .err{color:var(--bad);font-weight:700;margin-top:8px}
+  .okmsg{color:var(--ok);font-weight:700;margin-top:8px}
+  .prod{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
+  .prod .n{font-weight:800}
+  .prod .c{font-size:13px;color:var(--muted)}
+  .prod .p{text-align:right;white-space:nowrap}
+  .prod .p b{font-size:18px}
+  .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-top:4px}
+  .pill.g{background:#E3F1E7;color:var(--ok)} .pill.y{background:#FBF0DC;color:var(--warn)} .pill.r{background:#F9E1DE;color:var(--bad)} .pill.gr{background:#EEE;color:#666}
+  .fam{font-family:'Fredoka One',cursive;color:var(--main);font-size:19px;margin:18px 4px 2px}
+  .lines div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .lines div:last-child{border:0}
+  .big{font-size:15px;line-height:1.9}
+  .hide{display:none}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .stat b{display:block;font-size:22px;font-family:'Fredoka One';color:var(--main);font-weight:400}
+  .stat span{font-size:12px;color:var(--muted)}
+  dialog{border:0;border-radius:20px;padding:18px;width:min(520px,94vw);max-height:88vh;overflow:auto}
+  dialog::backdrop{background:rgba(0,0,0,.35)}
+  .x{float:right;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted)}
+  .search{margin:4px 0 6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div><h1>TOGO · Gestión</h1><div class="sub" id="quien">Entrá con tu usuario</div></div>
+    <button class="salir hide" id="btnSalir">Salir</button>
+  </div>
+</header>
+<main>
+  <!-- LOGIN -->
+  <section id="vLogin" class="card">
+    <h2 style="font-family:'Fredoka One';font-weight:400;color:var(--main);margin:4px 0 8px">Entrar</h2>
+    <label for="em">Usuario</label>
+    <input id="em" type="email" autocomplete="username" placeholder="nombre@togo.app">
+    <label for="pw">Contraseña</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <div style="height:12px"></div>
+    <button class="btn" id="btnEntrar">Entrar</button>
+    <div id="loginErr" class="err"></div>
+  </section>
+
+  <!-- APP -->
+  <section id="vApp" class="hide">
+    <nav class="tabs">
+      <button class="tab on" data-t="tProd">🍽 Productos</button>
+      <button class="tab" data-t="tIns">🧺 Insumos</button>
+      <button class="tab" data-t="tImp">⬆️ Importar</button>
+    </nav>
+
+    <div id="tProd">
+      <div class="stats" id="stats"></div>
+      <input class="search" id="qProd" placeholder="Buscar por nombre o código">
+      <div id="listaProd"></div>
+    </div>
+
+    <div id="tIns" class="hide">
+      <input class="search" id="qIns" placeholder="Buscar insumo o código">
+      <div id="listaIns"></div>
+    </div>
+
+    <div id="tImp" class="hide">
+      <div class="card big">
+        <b>Importar datos</b><br>
+        ✅ Para cargar de una vez lo que te preparo (recetario, productos nuevos, pasos).<br>
+        📁 Elegí el archivo que te pase (ej. <b>togo_import_2.json</b>) de la carpeta ELABORACIONES › APP TOGO.<br>
+        🔁 Los archivos de agregado suman y actualizan: no borran los precios ni lo que ya cambiaste.
+        <div style="height:10px"></div>
+        <input type="file" id="archivo" accept=".json,application/json">
+        <div style="height:10px"></div>
+        <button class="btn" id="btnImportar" disabled>Importar</button>
+        <div id="impMsg" class="muted" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"><button class="x" onclick="document.getElementById('dlg').close()" aria-label="Cerrar">×</button><div id="dlgBody"></div></dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, collection, writeBatch, updateDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD_geQV2vjEXl2Gtm9mOdQvUmLchIzMfNY",
+  authDomain: "togo-f574b.firebaseapp.com",
+  projectId: "togo-f574b",
+  storageBucket: "togo-f574b.firebasestorage.app",
+  messagingSenderId: "612207883586",
+  appId: "1:612207883586:web:a8df914cf8cdcf710d44db"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const IVA = 1.21;
+const $ = id => document.getElementById(id);
+const pesos = n => (n==null||isNaN(n)) ? '—' : '$' + Math.round(n).toLocaleString('es-AR');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let INS = {}, PROD = [], REC = {};
+
+// ---------- Login ----------
+$('btnEntrar').onclick = async () => {
+  $('loginErr').textContent = '';
+  try { await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value); }
+  catch(e){ $('loginErr').textContent = 'Usuario o contraseña incorrectos.'; }
+};
+$('pw').addEventListener('keydown', e => { if(e.key==='Enter') $('btnEntrar').click(); });
+$('btnSalir').onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  if(!user){ $('vLogin').classList.remove('hide'); $('vApp').classList.add('hide'); $('btnSalir').classList.add('hide'); $('quien').textContent='Entrá con tu usuario'; return; }
+  let rol = null;
+  try { const u = await getDoc(doc(db,'usuarios',user.uid)); rol = u.exists() ? u.data().rol : null; } catch(e){}
+  if(rol !== 'gestion'){ $('loginErr').textContent = 'Este usuario no es de Gestión.'; await signOut(auth); return; }
+  $('quien').textContent = user.email;
+  $('vLogin').classList.add('hide'); $('vApp').classList.remove('hide'); $('btnSalir').classList.remove('hide');
+  cargar();
+});
+
+// ---------- Pestañas ----------
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  ['tProd','tIns','tImp'].forEach(t => $(t).classList.toggle('hide', t !== b.dataset.t));
+});
+
+// ---------- Cálculos ----------
+function costoUtil(i){ if(!i || i.costo==null) return null; const m = i.merma||0; return m>=1 ? 0 : i.costo/(1-m); }
+function costoProducto(cod){
+  const r = REC[cod]; if(!r) return {costo:null, faltan:[], supuestos:[]};
+  let t = 0; const faltan=[], supuestos=[];
+  for(const l of r.lineas){
+    const i = INS[l.insumo]; const cu = costoUtil(i);
+    if(cu==null){ faltan.push(l.insumo); continue; }
+    if(i.estado && i.estado!=='OK') supuestos.push(i.nombre);
+    t += (i.unidad==='kg' ? l.cant/1000 : l.cant) * cu;
+  }
+  return {costo:t, faltan, supuestos};
+}
+
+// ---------- Carga ----------
+async function cargar(){
+  $('listaProd').innerHTML = '<div class="card muted">Cargando…</div>';
+  const [si, sp, sr] = await Promise.all([getDocs(collection(db,'insumos')), getDocs(collection(db,'productos')), getDocs(collection(db,'recetas'))]);
+  INS = {}; si.forEach(d => INS[d.id] = d.data());
+  PROD = []; sp.forEach(d => PROD.push({id:d.id, ...d.data()}));
+  REC = {}; sr.forEach(d => REC[d.id] = d.data());
+  pintarProd(); pintarIns();
+}
+
+function pintarProd(){
+  const q = $('qProd').value.toLowerCase();
+  if(!PROD.length){ $('stats').innerHTML=''; $('listaProd').innerHTML = '<div class="card big">📭 Todavía no hay productos.<br>👉 Andá a <b>Importar</b> y cargá el recetario.</div>'; return; }
+  const ver = PROD.filter(p => !q || (p.nombre||'').toLowerCase().includes(q) || (p.cod||'').includes(q));
+  const conPrecio = PROD.filter(p => p.precio);
+  const activos = PROD.filter(p => p.activo).length;
+  $('stats').innerHTML = `<div class="stat"><b>${PROD.length}</b><span>productos</span></div><div class="stat"><b>${conPrecio.length}</b><span>con precio</span></div><div class="stat"><b>${activos}</b><span>visibles al cliente</span></div>`;
+  const fams = {}; ver.forEach(p => (fams[p.familia||'OTROS'] ||= []).push(p));
+  let h='';
+  for(const f of Object.keys(fams)){
+    h += `<div class="fam">${esc(f)}</div>`;
+    for(const p of fams[f].sort((a,b)=>(a.cod||'').localeCompare(b.cod||''))){
+      const {costo} = costoProducto(p.cod);
+      const precio = p.precio || p.precioSug;
+      const gan = (precio && costo!=null) ? precio/IVA - costo : null;
+      const mk = (gan!=null && costo) ? (gan/costo*100) : null;
+      const pill = mk==null ? '<span class="pill gr">sin datos</span>' : mk>=50 ? `<span class="pill g">markup ${mk.toFixed(0)}%</span>` : mk>=30 ? `<span class="pill y">markup ${mk.toFixed(0)}%</span>` : `<span class="pill r">markup ${mk.toFixed(0)}%</span>`;
+      h += `<div class="card prod" data-cod="${esc(p.cod)}"><div><div class="n">${esc(p.cod)} · ${esc(p.nombre)}</div><div class="c">Costo ${pesos(costo)} · Ganás ${pesos(gan)}</div>${pill}${p.activo?' <span class="pill g">visible</span>':''}</div><div class="p"><b>${pesos(precio)}</b><div class="c">${p.precio?(p.porKg?'por kg':'precio actual'):'sugerido'}</div></div></div>`;
+    }
+  }
+  $('listaProd').innerHTML = h;
+  document.querySelectorAll('.prod').forEach(el => el.onclick = () => detalle(el.dataset.cod));
+}
+$('qProd').oninput = pintarProd;
+
+function opcionesIns(sel){ return Object.entries(INS).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,i])=>`<option value="${esc(k)}" ${k===sel?'selected':''}>${esc(k)} · ${esc(i.nombre)}</option>`).join(''); }
+function detalle(cod){
+  const p = PROD.find(x => x.cod===cod); const r = REC[cod] || {lineas:[], pasos:[]};
+  const {costo, faltan, supuestos} = costoProducto(cod);
+  const precio = p.precio || p.precioSug;
+  const gan = (precio && costo!=null) ? precio/IVA - costo : null;
+  let lineas = '';
+  (r.lineas||[]).forEach((l,ix) => { const i = INS[l.insumo]; const cu = costoUtil(i); const c = cu==null?null:(i.unidad==='kg'?l.cant/1000:l.cant)*cu;
+    lineas += `<div><span>${esc(i?.nombre||l.nombre||l.insumo)} · ${l.cant}${i?.unidad==='kg'?' g':i?.unidad==='min'?' min':' u'}</span><span>${pesos(c)}</span></div>`; });
+  const extra = p.porKg ? `<br>📦 Mayorista ${esc(p.codMay||'—')}: <b>${pesos(p.precioMay)}</b><br>🧀 Pieza ${esc(p.codPieza||'—')}: <b>${pesos(p.precioPieza)}</b>` : '';
+  $('dlgBody').innerHTML = `
+    <h2 style="font-family:'Fredoka One';font-weight:400;color:var(--main);margin:0 0 6px">${esc(p.cod)} · ${esc(p.nombre)}</h2>
+    <div class="big">💰 Costo${p.porKg?' por kg':''}: <b>${pesos(costo)}</b><br>🏷 Precio${p.porKg?' por kg':''}: <b>${pesos(precio)}</b> ${p.precio?'':'(sugerido)'}<br>✅ Ganás: <b>${pesos(gan)}</b>${p.porKg?' por kg':' por unidad'}${extra}</div>
+    ${supuestos.length?`<div class="muted">⚠️ Con costo supuesto: ${esc(supuestos.join(', '))}</div>`:''}
+    ${faltan.length?`<div class="err">Falta costo de: ${esc(faltan.join(', '))}</div>`:''}
+    <div class="fam" style="font-size:16px">Receta</div><div class="lines">${lineas||'<div>Sin receta</div>'}</div>
+    <button class="btn sec" id="btnEditRec" style="margin-top:8px">✏️ Editar receta y pasos</button>
+    <div id="editRec" class="hide"></div>
+    <label for="nPrecio">Cambiar precio de venta${p.porKg?' (por kg)':''}</label><input id="nPrecio" type="number" inputmode="numeric" value="${p.precio||''}" placeholder="${p.precioSug||''}">
+    <label><input type="checkbox" id="nActivo" style="width:auto" ${p.activo?'checked':''}> Visible para el cliente</label>
+    <div style="height:10px"></div><button class="btn" id="btnGuardar">Guardar precio</button><div id="gMsg"></div>`;
+  $('btnGuardar').onclick = async () => {
+    const v = $('nPrecio').value ? Math.round(Number($('nPrecio').value)) : null;
+    try { await updateDoc(doc(db,'productos',p.id), {precio:v, activo:$('nActivo').checked}); p.precio=v; p.activo=$('nActivo').checked; $('gMsg').innerHTML='<div class="okmsg">Guardado ✔</div>'; pintarProd(); }
+    catch(e){ $('gMsg').innerHTML='<div class="err">No se pudo guardar.</div>'; }
+  };
+  $('btnEditRec').onclick = () => editarReceta(cod);
+  $('dlg').showModal();
+}
+function editarReceta(cod){
+  const r = REC[cod] || {lineas:[], pasos:[]};
+  let L = (r.lineas||[]).map(l => ({...l}));
+  const box = $('editRec'); box.classList.remove('hide'); $('btnEditRec').classList.add('hide');
+  const pintar = () => {
+    box.innerHTML = `<div class="card" style="background:#FAF8F5">
+      ${L.map((l,ix)=>`<div style="display:grid;grid-template-columns:1fr 90px 40px;gap:6px;margin:6px 0">
+        <select data-ix="${ix}" class="selIns">${opcionesIns(l.insumo)}</select>
+        <input data-ix="${ix}" class="cantIns" type="number" inputmode="decimal" value="${l.cant}" aria-label="Cantidad">
+        <button data-ix="${ix}" class="btn sec delIns" style="padding:6px" aria-label="Quitar">✕</button></div>`).join('')}
+      <div class="muted">Cantidad en gramos para insumos por kg, en unidades para los demás y en minutos para mano de obra.</div>
+      <button class="btn sec" id="addIns" style="margin:8px 0">➕ Agregar ingrediente</button>
+      <label for="pasosTxt">Pasos (uno por renglón)</label>
+      <textarea id="pasosTxt" rows="7" style="width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:600 15px 'Nunito'">${esc((r.pasos||[]).join('\n'))}</textarea>
+      <div style="height:8px"></div><button class="btn" id="saveRec">Guardar receta</button><div id="rMsg"></div></div>`;
+    box.querySelectorAll('.selIns').forEach(e => e.onchange = () => { L[e.dataset.ix].insumo = e.value; });
+    box.querySelectorAll('.cantIns').forEach(e => e.oninput = () => { L[e.dataset.ix].cant = Number(e.value); });
+    box.querySelectorAll('.delIns').forEach(e => e.onclick = () => { L.splice(Number(e.dataset.ix),1); pintar(); });
+    $('addIns').onclick = () => { L.push({insumo:Object.keys(INS).sort()[0], cant:0}); pintar(); };
+    $('saveRec').onclick = async () => {
+      const lineas = L.filter(l => l.insumo && l.cant>0).map(l => ({insumo:l.insumo, cant:l.cant, nombre:INS[l.insumo]?.nombre||l.insumo, unidad:INS[l.insumo]?.unidad||''}));
+      const pasos = $('pasosTxt').value.split('\n').map(x=>x.trim()).filter(Boolean);
+      try { await setDoc(doc(db,'recetas',cod), {producto:cod, lineas, pasos}, {merge:true}); REC[cod] = {...(REC[cod]||{}), producto:cod, lineas, pasos}; $('rMsg').innerHTML='<div class="okmsg">Receta guardada ✔ El costo se recalculó.</div>'; pintarProd(); setTimeout(()=>detalle(cod),700); }
+      catch(e){ $('rMsg').innerHTML='<div class="err">No se pudo guardar.</div>'; }
+    };
+  };
+  pintar();
+}
+
+function pintarIns(){
+  const q = $('qIns').value.toLowerCase();
+  const arr = Object.entries(INS).filter(([k,i]) => !q || k.toLowerCase().includes(q) || (i.nombre||'').toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
+  if(!arr.length){ $('listaIns').innerHTML = '<div class="card muted">Sin insumos.</div>'; return; }
+  $('listaIns').innerHTML = arr.map(([k,i]) => `<div class="card prod" data-ins="${esc(k)}"><div><div class="n">${esc(k)} · ${esc(i.nombre)}</div><div class="c">${esc(i.fuente||'')}</div>${i.estado==='OK'?'':`<span class="pill y">${esc(i.estado||'sin dato')}</span>`}</div><div class="p"><b>${pesos(i.costo)}</b><div class="c">por ${esc(i.unidad)}${i.merma?` · merma ${(i.merma*100).toFixed(0)}%`:''}</div></div></div>`).join('');
+  document.querySelectorAll('[data-ins]').forEach(el => el.onclick = () => editarIns(el.dataset.ins));
+}
+$('qIns').oninput = pintarIns;
+
+function editarIns(k){
+  const i = INS[k];
+  $('dlgBody').innerHTML = `<h2 style="font-family:'Fredoka One';font-weight:400;color:var(--main);margin:0 0 6px">${esc(k)} · ${esc(i.nombre)}</h2>
+    <label for="iCosto">Costo por ${esc(i.unidad)} (sin IVA)</label><input id="iCosto" type="number" inputmode="decimal" value="${i.costo??''}">
+    <label for="iMerma">Merma %</label><input id="iMerma" type="number" inputmode="decimal" value="${((i.merma||0)*100).toFixed(1)}">
+    <label for="iFuente">De dónde sale el dato</label><input id="iFuente" value="${esc(i.fuente||'')}">
+    <div style="height:10px"></div><button class="btn" id="btnGIns">Guardar</button><div id="giMsg"></div>`;
+  $('btnGIns').onclick = async () => {
+    const nv = {costo:Number($('iCosto').value), merma:Number($('iMerma').value)/100, fuente:$('iFuente').value, estado:'OK'};
+    try { await updateDoc(doc(db,'insumos',k), nv); Object.assign(i,nv); $('giMsg').innerHTML='<div class="okmsg">Guardado ✔ Los costos se recalculan solos.</div>'; pintarIns(); pintarProd(); }
+    catch(e){ $('giMsg').innerHTML='<div class="err">No se pudo guardar.</div>'; }
+  };
+  $('dlg').showModal();
+}
+
+// ---------- Importar ----------
+let DATA = null;
+$('archivo').onchange = async e => {
+  DATA = null; $('btnImportar').disabled = true; $('impMsg').textContent = '';
+  try {
+    const j = JSON.parse(await e.target.files[0].text());
+    if(!Array.isArray(j.insumos)||!Array.isArray(j.productos)||!Array.isArray(j.recetas)) throw 0;
+    DATA = j; $('btnImportar').disabled = false;
+    $('impMsg').innerHTML = `📄 ${esc(j.version||'')}<br>🧺 ${j.insumos.length} insumos<br>🍽 ${j.productos.length} productos<br>📋 ${j.recetas.length} recetas`;
+  } catch(err){ $('impMsg').innerHTML = '<span class="err">Ese archivo no es el del recetario.</span>'; }
+};
+$('btnImportar').onclick = async () => {
+  if(!DATA) return;
+  $('btnImportar').disabled = true; $('impMsg').textContent = 'Importando…';
+  try {
+    const ops = [];
+    const merge = !!DATA.merge;
+    DATA.insumos.forEach(i => { const {cod, ...r} = i; ops.push([doc(db,'insumos',cod), r]); });
+    DATA.productos.forEach(p => ops.push([doc(db,'productos',p.cod), p]));
+    DATA.recetas.forEach(r => { const d = {producto:r.producto, lineas:r.lineas}; if(r.pasos) d.pasos = r.pasos; if(r.tipo) d.tipo = r.tipo; if(!merge){ d.pasos = r.pasos||[]; d.rinde = r.rinde??null; d.tiempoMin = r.tiempoMin??null; } ops.push([doc(db,'recetas',r.producto), d]); });
+    for(let k=0; k<ops.length; k+=400){ const b = writeBatch(db); ops.slice(k,k+400).forEach(([ref,d]) => merge ? b.set(ref,d,{merge:true}) : b.set(ref,d)); await b.commit(); }
+    $('impMsg').innerHTML = `<div class="okmsg">Listo ✔ ${ops.length} datos cargados.</div>`;
+    await cargar();
+    document.querySelector('[data-t="tProd"]').click();
+  } catch(e){ $('impMsg').innerHTML = '<div class="err">No se pudo importar: '+esc(e.code||e.message)+'</div>'; $('btnImportar').disabled = false; }
+};
+</script>
+</body>
+</html>

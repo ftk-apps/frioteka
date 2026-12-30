@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5B6B3A">
+<title>TOGO · Elaborador</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%235B6B3A'/><text x='50' y='62' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>TG</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F4F2EF;--card:#fff;--main:#5B6B3A;--main2:#7C8C55;--soft:#EEF1E6;--txt:#2D2A26;--muted:#6F695F;--ok:#2E7D4F;--warn:#9A6514;--bad:#B03224;--line:#E7E2DA}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  button,input,.item{touch-action:manipulation;-webkit-tap-highlight-color:rgba(91,107,58,.15)}
+  @media (hover:hover){.btn:not(:disabled):hover{filter:brightness(1.08)}.item:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}.tab:not(.on):hover{background:var(--soft)}}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:'Nunito',sans-serif;font-size:17px;line-height:1.35}
+  header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:14px 16px 16px;padding-top:max(14px,env(safe-area-inset-top));border-radius:0 0 22px 22px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  header h1{font-family:'Fredoka One',cursive;font-weight:400;margin:0;font-size:24px;letter-spacing:.5px}
+  header .sub{font-size:14px;opacity:.9}
+  header .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .salir{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 15px 'Nunito';cursor:pointer;min-height:44px}
+  main{max-width:640px;margin:0 auto;padding:14px 12px 90px}
+  .tabs{display:flex;gap:8px;padding:4px 0 10px}
+  .tab{flex:1;border:0;background:#fff;color:var(--main);border-radius:999px;padding:12px 10px;font:800 16px 'Nunito';box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .tab.on{background:var(--main);color:#fff}
+  .card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--main);color:#fff;padding:16px;font:800 18px 'Nunito';cursor:pointer;min-height:56px}
+  .btn.big{font-size:20px;min-height:72px;border-radius:20px}
+  .btn.sec{background:#fff;color:var(--main);border:2px solid var(--main)}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.28);transition:width 1.2s ease}
+  .btn.sending .bar{width:90%}
+  input,select,textarea{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:12px;font:600 17px 'Nunito';background:#fff;color:var(--txt)}
+  input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--main2);outline-offset:1px}
+  button:focus-visible{outline:3px solid #C9D3B0;outline-offset:2px}
+  label{display:block;font-weight:800;margin:12px 0 5px;font-size:15px;color:var(--muted)}
+  .muted{color:var(--muted);font-size:15px}
+  .err{color:var(--bad);font-weight:800;margin-top:8px}
+  .okmsg{color:var(--ok);font-weight:800;margin-top:8px}
+  .hide{display:none!important}
+  .fam{font-family:'Fredoka One',cursive;color:var(--main);font-size:20px;margin:20px 4px 4px;font-weight:400}
+  .item{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-radius:16px;padding:14px;margin:8px 0;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer;font:inherit;color:inherit;min-height:64px}
+  .item .n{font-weight:800}
+  .item .c{font-size:14px;color:var(--muted);margin-top:2px}
+  .item .p{text-align:right;white-space:nowrap}
+  .item .p b{font-size:19px;display:block}
+  .item .p small{font-size:12px;color:var(--muted)}
+  .ask{color:var(--warn);font-weight:800;font-size:14px}
+  .rows div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .rows div:last-child{border:0}
+  .rows b{white-space:nowrap}
+  ol.pasos{padding-left:0;list-style:none;counter-reset:p;margin:6px 0}
+  ol.pasos li{counter-increment:p;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line)}
+  ol.pasos li:last-child{border:0}
+  ol.pasos li::before{content:counter(p);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--main);font:400 17px 'Fredoka One';display:flex;align-items:center;justify-content:center}
+  .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+  .code{background:var(--soft);border-radius:14px;padding:10px;text-align:center}
+  .code span{display:block;font-size:13px;color:var(--muted);font-weight:700}
+  .code b{display:block;font:400 24px 'Fredoka One';color:var(--main)}
+  .code i{font-style:normal;font-weight:800}
+  .qty{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .qty button{width:56px;height:56px;border-radius:50%;border:2px solid var(--main);background:#fff;color:var(--main);font:800 26px 'Nunito';cursor:pointer;flex:none}
+  .qty input{text-align:center;font:400 26px 'Fredoka One';color:var(--main)}
+  .resumen{background:var(--soft);border-radius:14px;padding:12px;margin-top:12px;line-height:1.8}
+  .hoy .h{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .hoy .h:last-child{border:0}
+  .hoy .h small{display:block;color:var(--muted);font-size:14px}
+  .sk{background:linear-gradient(90deg,#ECE8E2 25%,#F6F3EF 50%,#ECE8E2 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:12px;height:58px;margin:8px 0}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){.sk{animation:none}.btn .bar{transition:none}}
+  dialog{border:0;border-radius:22px;padding:18px;width:min(560px,96vw);max-height:92vh;overflow:auto;overscroll-behavior:contain}
+  dialog::backdrop{background:rgba(0,0,0,.35)}
+  .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .dhead h2{font:400 22px 'Fredoka One';color:var(--main);margin:2px 0}
+  .x{background:none;border:0;cursor:pointer;color:var(--muted);width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
+  .search{margin:4px 0 6px}
+  svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--soft);color:var(--main);margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div><h1>TOGO · Elaborador</h1><div class="sub" id="quien">Entrá con tu usuario</div></div>
+    <button class="salir hide" id="btnSalir" type="button">Salir</button>
+  </div>
+</header>
+
+<main>
+  <!-- ENTRADA -->
+  <section id="vLogin" class="card">
+    <h2 style="font-family:'Fredoka One';font-weight:400;color:var(--main);margin:4px 0 8px">Entrar</h2>
+    <form id="fLogin">
+      <label for="em">Usuario</label>
+      <input id="em" name="usuario" type="email" inputmode="email" autocomplete="username" placeholder="nombre@togo.app…" spellcheck="false" required>
+      <label for="pw">Contraseña</label>
+      <input id="pw" name="clave" type="password" autocomplete="current-password" required>
+      <div style="height:14px"></div>
+      <button class="btn" id="btnEntrar" type="submit">Entrar</button>
+      <div id="loginErr" class="err" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <section id="vApp" class="hide">
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab on" data-t="tInicio" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+      <button class="tab" data-t="tRecetas" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></svg>Recetas</button>
+    </nav>
+
+    <div id="tInicio">
+      <button class="btn big" id="btnCargar" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cargar lo que hice</button>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <b style="font-family:'Fredoka One';font-weight:400;color:var(--main);font-size:19px">Hoy cargaste</b>
+          <span class="muted" id="hoyFecha"></span>
+        </div>
+        <div id="hoyLista" class="hoy" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div id="tRecetas" class="hide">
+      <input class="search" id="qRec" type="search" aria-label="Buscar receta por nombre o código" placeholder="Buscar por nombre o código…" autocomplete="off">
+      <div id="listaRec"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Receta -->
+<dialog id="dRec" aria-labelledby="dRecT"><div id="dRecBody"></div></dialog>
+<!-- Carga -->
+<dialog id="dCarga" aria-labelledby="dCargaT"><div id="dCargaBody"></div></dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, collection, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD_geQV2vjEXl2Gtm9mOdQvUmLchIzMfNY",
+  authDomain: "togo-f574b.firebaseapp.com",
+  projectId: "togo-f574b",
+  storageBucket: "togo-f574b.firebasestorage.app",
+  messagingSenderId: "612207883586",
+  appId: "1:612207883586:web:a8df914cf8cdcf710d44db"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const pesos = n => (n==null||isNaN(n)) ? null : '$' + Math.round(n).toLocaleString('es-AR');
+const num = (n, d=0) => Number(n).toLocaleString('es-AR', {maximumFractionDigits:d});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoyISO = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const ICON_X = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ORDEN = ['FIAMBRES Y QUESOS','PIZZAS','SÁNDWICHES','ENSALADAS','COMIDAS LISTAS','TARTAS','PICADAS','DULCES'];
+
+let USER = null, NOMBRE = '', PROD = [], REC = {};
+
+// ---------- Entrada ----------
+$('fLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginErr').textContent = '';
+  $('btnEntrar').disabled = true;
+  try { await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value); }
+  catch(err){ $('loginErr').textContent = 'Usuario o contraseña incorrectos. Probá de nuevo.'; }
+  $('btnEntrar').disabled = false;
+});
+$('btnSalir').onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  if(!user){
+    USER = null;
+    $('vLogin').classList.remove('hide'); $('vApp').classList.add('hide'); $('btnSalir').classList.add('hide');
+    $('quien').textContent = 'Entrá con tu usuario'; return;
+  }
+  let u = null;
+  try { const s = await getDoc(doc(db,'usuarios',user.uid)); u = s.exists() ? s.data() : null; } catch(e){}
+  if(!u || !['elaborador','gestion'].includes(u.rol)){
+    $('loginErr').textContent = 'Este usuario no tiene acceso. Pedíselo a Banchi.';
+    await signOut(auth); return;
+  }
+  USER = user;
+  NOMBRE = u.nombre || user.email.split('@')[0].replace(/^./, c => c.toUpperCase());
+  $('quien').textContent = 'Hola, ' + NOMBRE;
+  $('vLogin').classList.add('hide'); $('vApp').classList.remove('hide'); $('btnSalir').classList.remove('hide');
+  cargar();
+});
+
+// ---------- Pestañas ----------
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  ['tInicio','tRecetas'].forEach(t => $(t).classList.toggle('hide', t !== b.dataset.t));
+});
+
+// ---------- Datos ----------
+const esqueleto = n => Array.from({length:n}, () => '<div class="sk"></div>').join('');
+async function cargar(){
+  $('listaRec').innerHTML = esqueleto(6);
+  $('hoyLista').innerHTML = esqueleto(2);
+  $('hoyFecha').textContent = new Date().toLocaleDateString('es-AR', {weekday:'long', day:'numeric', month:'numeric'});
+  try {
+    const [sp, sr] = await Promise.all([getDocs(collection(db,'productos')), getDocs(collection(db,'recetas'))]);
+    PROD = []; sp.forEach(d => { const p = {id:d.id, ...d.data()}; if(p.estado === 'Activo') PROD.push(p); });
+    REC = {}; sr.forEach(d => REC[d.id] = d.data());
+    PROD.sort((a,b) => (ORDEN.indexOf(a.familia)+99)%99 - (ORDEN.indexOf(b.familia)+99)%99 || String(a.id).localeCompare(String(b.id)));
+    pintarRecetas();
+  } catch(e){ $('listaRec').innerHTML = '<div class="card err">No se pudieron traer las recetas. Revisá internet y volvé a entrar.</div>'; }
+  pintarHoy();
+}
+
+const esFraccionado = p => (REC[p.id] && REC[p.id].tipo === 'fraccionado') || p.porKg === true;
+
+function precioHTML(p){
+  const pr = pesos(p.precio);
+  if(!pr) return '<span class="ask">Preguntale a Banchi</span>';
+  return `<b>${pr}</b><small>${esFraccionado(p) ? 'el kilo' : 'balanza'}</small>`;
+}
+
+function pintarRecetas(){
+  const q = $('qRec').value.trim().toLowerCase();
+  const lista = PROD.filter(p => !q || String(p.id).includes(q) || String(p.nombre||'').toLowerCase().includes(q));
+  if(!lista.length){ $('listaRec').innerHTML = '<div class="card muted">No hay recetas con ese nombre o código.</div>'; return; }
+  let html = '', fam = null;
+  for(const p of lista){
+    if(p.familia !== fam){ fam = p.familia; html += `<h3 class="fam">${esc(fam || 'Otros')}</h3>`; }
+    html += `<button class="item" type="button" data-cod="${esc(p.id)}">
+      <div><div class="n">${esc(p.nombre)}</div><div class="c">Código ${esc(p.id)}</div></div>
+      <div class="p">${precioHTML(p)}</div></button>`;
+  }
+  $('listaRec').innerHTML = html;
+  $('listaRec').querySelectorAll('.item').forEach(b => b.onclick = () => abrirReceta(b.dataset.cod));
+}
+$('qRec').addEventListener('input', pintarRecetas);
+
+// ---------- Receta ----------
+function cantTxt(l, n){
+  const c = Number(l.cant) * n;
+  if(l.unidad === 'kg') return c >= 1000 ? num(c/1000, 2) + ' kg' : num(c, 0) + ' g';
+  if(l.unidad === 'min') return num(c, 0) + ' min';
+  return num(c, 1) + (c === 1 ? ' unidad' : ' unidades');
+}
+function abrirReceta(cod){
+  const p = PROD.find(x => x.id === cod); if(!p) return;
+  const r = REC[cod] || {};
+  const frac = esFraccionado(p);
+  const lineas = (r.lineas || []).filter(l => l.insumo !== 'MO');
+  const codes = [`<div class="code"><span>Código balanza</span><b>${esc(p.id)}</b><i>${pesos(p.precio) || 'Preguntale a Banchi'}</i>${frac && p.precio ? '<span>el kilo</span>' : ''}</div>`];
+  if(p.codMay && p.precioMay) codes.push(`<div class="code"><span>Mayorista</span><b>${esc(p.codMay)}</b><i>${pesos(p.precioMay)}</i></div>`);
+  if(p.codPieza && p.precioPieza) codes.push(`<div class="code"><span>Pieza</span><b>${esc(p.codPieza)}</b><i>${pesos(p.precioPieza)}</i></div>`);
+  let html = `<div class="dhead"><h2 id="dRecT">${esc(p.nombre)}</h2><button class="x" type="button" aria-label="Cerrar" onclick="this.closest('dialog').close()">${ICON_X}</button></div>
+    ${p.descripcion ? `<div class="muted">${esc(p.descripcion)}</div>` : ''}
+    <div class="codes">${codes.join('')}</div>`;
+  if(!frac && lineas.length){
+    html += `<label for="nCant">¿Cuántas vas a hacer?</label>
+      <div class="qty"><button type="button" id="menos" aria-label="Una menos">−</button>
+      <input id="nCant" type="text" inputmode="numeric" value="1" aria-label="Cantidad"><button type="button" id="mas" aria-label="Una más">+</button></div>
+      <div class="rows" id="ingr"></div>`;
+  } else if(frac){
+    html += `<div class="resumen">Pieza entera → limpiar → pesar la merma → porciones al vacío.<br>Al terminar, cargá: pieza, merma, bolsas y minutos.</div>`;
+  }
+  if(r.pasos && r.pasos.length){
+    html += `<h3 class="fam" style="margin-top:16px">Paso a paso</h3><ol class="pasos">${r.pasos.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+  } else {
+    html += `<div class="muted" style="margin-top:12px">Los pasos de esta receta todavía no están cargados.</div>`;
+  }
+  html += `<div style="height:12px"></div><button class="btn" type="button" id="btnCargarEsta">Cargar esta elaboración</button>`;
+  $('dRecBody').innerHTML = html;
+  const pinta = () => {
+    const n = Math.max(1, parseInt($('nCant').value) || 1);
+    $('ingr').innerHTML = lineas.map(l => `<div><span>${esc(l.nombre || l.insumo)}</span><b>${cantTxt(l, n)}</b></div>`).join('');
+  };
+  if($('nCant')){
+    pinta();
+    $('nCant').oninput = pinta;
+    $('menos').onclick = () => { $('nCant').value = Math.max(1, (parseInt($('nCant').value)||1) - 1); pinta(); };
+    $('mas').onclick = () => { $('nCant').value = (parseInt($('nCant').value)||0) + 1; pinta(); };
+  }
+  $('btnCargarEsta').onclick = () => { $('dRec').close(); abrirCarga(cod); };
+  $('dRec').showModal();
+}
+
+// ---------- Carga ----------
+$('btnCargar').onclick = () => abrirCarga(null);
+
+function abrirCarga(cod){
+  if(!cod){
+    $('dCargaBody').innerHTML = `<div class="dhead"><h2 id="dCargaT">¿Qué hiciste?</h2><button class="x" type="button" aria-label="Cerrar" onclick="this.closest('dialog').close()">${ICON_X}</button></div>
+      <input class="search" id="qCarga" type="search" placeholder="Buscar por nombre o código…" autocomplete="off" aria-label="Buscar producto">
+      <div id="listaCarga"></div>`;
+    const pinta = () => {
+      const q = $('qCarga').value.trim().toLowerCase();
+      const l = PROD.filter(p => !q || String(p.id).includes(q) || String(p.nombre||'').toLowerCase().includes(q));
+      $('listaCarga').innerHTML = l.length ? l.map(p => `<button class="item" type="button" data-cod="${esc(p.id)}"><div><div class="n">${esc(p.nombre)}</div><div class="c">Código ${esc(p.id)}</div></div></button>`).join('') : '<div class="muted">No hay productos con ese nombre o código.</div>';
+      $('listaCarga').querySelectorAll('.item').forEach(b => b.onclick = () => abrirCarga(b.dataset.cod));
+    };
+    pinta(); $('qCarga').oninput = pinta;
+    if(!$('dCarga').open) $('dCarga').showModal();
+    return;
+  }
+  const p = PROD.find(x => x.id === cod); if(!p) return;
+  const frac = esFraccionado(p);
+  const campo = (id, txt, extra='', modo='decimal') => `<label for="${id}">${txt}</label><input id="${id}" type="text" inputmode="${modo}" autocomplete="off" ${extra}>`;
+  $('dCargaBody').innerHTML = `<div class="dhead"><div><h2 id="dCargaT">${esc(p.nombre)}</h2><span class="tag">Código ${esc(p.id)}</span></div><button class="x" type="button" aria-label="Cerrar" onclick="this.closest('dialog').close()">${ICON_X}</button></div>
+    <form id="fCarga" novalidate>
+      ${frac
+        ? campo('cPieza','Peso de la pieza (kg)','placeholder="ej. 3,5…" required') + campo('cMerma','Merma que se tiró (kg)','placeholder="ej. 0,3…" required') + campo('cBolsas','Bolsas que salieron','placeholder="ej. 12…" required','numeric')
+        : campo('cCant','Cantidad que hiciste','placeholder="ej. 10…" required','numeric') + campo('cDesc','Se tiraron o salieron mal (opcional)','placeholder="0"','numeric')}
+      ${campo('cMin','Minutos que tardaste','placeholder="ej. 40…" required','numeric')}
+      <label for="cNota">Nota (opcional)</label>
+      <input id="cNota" type="text" maxlength="200" autocomplete="off" placeholder="Algo que Banchi tenga que saber…">
+      <div class="resumen" id="cRes"></div>
+      <div id="cErr" class="err" aria-live="polite"></div>
+      <div style="height:12px"></div>
+      <button class="btn" id="btnGuardar" type="submit"><span class="bar"></span><span id="btnGuardarTxt" aria-live="polite">Guardar</span></button>
+      <div style="height:8px"></div>
+      <button class="btn sec" type="button" id="btnOtro">Elegir otro producto</button>
+    </form>`;
+  const v = id => { const el = $(id); if(!el || el.value === '') return null; const n = Number(String(el.value).replace(',', '.')); return isNaN(n) ? NaN : n; };
+  const resumen = () => {
+    const min = v('cMin');
+    let r = '';
+    if(frac){
+      const pz = v('cPieza'), mm = v('cMerma'), bo = v('cBolsas');
+      if(pz > 0 && mm != null && mm >= 0 && mm < pz){
+        const neto = pz - mm;
+        r += `Quedó: <b>${num(neto, 3)} kg</b><br>Merma: <b>${num(mm/pz*100, 1)}%</b>`;
+        if(bo > 0) r += `<br>Cada bolsa: <b>${num(neto/bo*1000, 0)} g</b>`;
+      }
+    } else {
+      const c = v('cCant'), d = v('cDesc') || 0;
+      if(c > 0) r += `Hiciste: <b>${num(c)}</b>${d > 0 ? `<br>Para vender: <b>${num(Math.max(0, c - d))}</b>` : ''}`;
+    }
+    if(min > 0) r += (r ? '<br>' : '') + `Tiempo: <b>${num(min)} min</b>`;
+    $('cRes').innerHTML = r || 'Completá los datos y acá ves el resumen.';
+  };
+  $('fCarga').addEventListener('input', resumen); resumen();
+  $('btnOtro').onclick = () => abrirCarga(null);
+  $('fCarga').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('cErr').textContent = '';
+    const min = v('cMin');
+    const data = { uid: USER.uid, email: USER.email, quien: NOMBRE, fecha: hoyISO(), creado: serverTimestamp(),
+      producto: p.id, productoNombre: p.nombre || '', tipo: frac ? 'fraccionado' : 'elaborado', minutos: min };
+    const nota = $('cNota').value.trim(); if(nota) data.nota = nota;
+    if(frac){
+      const pz = v('cPieza'), mm = v('cMerma'), bo = v('cBolsas');
+      if(!(pz > 0)) return falla('Poné el peso de la pieza.', 'cPieza');
+      if(mm == null || !(mm >= 0)) return falla('Poné la merma (si no hubo, poné 0).', 'cMerma');
+      if(mm >= pz) return falla('La merma no puede ser igual o mayor que la pieza.', 'cMerma');
+      if(!(bo > 0) || !Number.isInteger(bo)) return falla('Poné cuántas bolsas salieron.', 'cBolsas');
+      Object.assign(data, { piezaKg: pz, mermaKg: mm, netoKg: +(pz - mm).toFixed(3), bolsas: bo, mermaPct: +(mm/pz*100).toFixed(1) });
+    } else {
+      const c = v('cCant'), d = v('cDesc') || 0;
+      if(!(c > 0) || !Number.isInteger(c)) return falla('Poné cuántas hiciste.', 'cCant');
+      if(d < 0 || d > c || !Number.isInteger(d)) return falla('Lo que se tiró no puede ser más de lo que hiciste.', 'cDesc');
+      Object.assign(data, { cantidad: c, descarte: d });
+    }
+    if(!(min > 0)) return falla('Poné los minutos que tardaste.', 'cMin');
+    const b = $('btnGuardar');
+    b.disabled = true; b.classList.add('sending'); $('btnGuardarTxt').textContent = 'Guardando…';
+    try {
+      await addDoc(collection(db,'elaboraciones'), data);
+      $('btnGuardarTxt').textContent = 'Guardado';
+      setTimeout(() => { $('dCarga').close(); pintarHoy(); }, 500);
+    } catch(err){
+      b.disabled = false; b.classList.remove('sending'); $('btnGuardarTxt').textContent = 'Guardar';
+      $('cErr').textContent = 'No se pudo guardar. Revisá internet y probá de nuevo.';
+    }
+  });
+  function falla(msg, id){ $('cErr').textContent = msg; if($(id)) $(id).focus(); return false; }
+  if(!$('dCarga').open) $('dCarga').showModal();
+  setTimeout(() => { const f = $(frac ? 'cPieza' : 'cCant'); if(f) f.focus(); }, 50);
+}
+
+// ---------- Hoy ----------
+async function pintarHoy(){
+  if(!USER) return;
+  try {
+    const s = await getDocs(query(collection(db,'elaboraciones'), where('uid','==',USER.uid), where('fecha','==',hoyISO())));
+    const l = []; s.forEach(d => l.push(d.data()));
+    l.sort((a,b) => (b.creado?.seconds||0) - (a.creado?.seconds||0));
+    if(!l.length){ $('hoyLista').innerHTML = '<div class="muted" style="padding:8px 0">Todavía no cargaste nada hoy.</div>'; return; }
+    $('hoyLista').innerHTML = l.map(x => {
+      const hora = x.creado?.seconds ? new Date(x.creado.seconds*1000).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}) : '';
+      const det = x.tipo === 'fraccionado'
+        ? `${num(x.bolsas)} bolsas · ${num(x.netoKg, 3)} kg · merma ${num(x.mermaPct, 1)}%`
+        : `${num(x.cantidad)} hechas${x.descarte ? ` · ${num(x.descarte)} se tiraron` : ''}`;
+      return `<div class="h"><div><b>${esc(x.productoNombre)}</b><small>${esc(x.producto)} · ${det}</small></div><div class="muted" style="text-align:right;white-space:nowrap">${hora}<br>${num(x.minutos)} min</div></div>`;
+    }).join('');
+  } catch(e){ $('hoyLista').innerHTML = '<div class="err">No se pudo traer lo de hoy.</div>'; }
+}
+</script>
+</body>
+</html>
