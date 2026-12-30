@@ -214,7 +214,8 @@ function envioMinOk(t){return false;}/* minorista: sin "miércoles más de $60.0
 var CAT={"HAMBURGUESAS Y MEDALLONES":["🍔","Hamburguesas"],"MILANESAS Y REBOZADOS":["🍗","Milanesas"],"EMPANADAS":["🥟","Empanadas"],"PIZZAS":["🍕","Pizzas"],"TARTAS Y TORTILLAS":["🥧","Tartas"],"PASTAS":["🍝","Pastas"],"COMIDAS LISTAS":["🍱","Comidas listas"],"PESCADOS":["🐟","Pescados"],"CARNES":["🥩","Carnes y pollo"],"PAPAS":["🍟","Papas"],"FINGER FOOD":["🧆","Finger food"],"PANIFICACION":["🥐","Panificación"],"HELADOS Y POSTRES":["🍦","Helados y postres"],"SALUDABLES":["🥗","Saludables"],"SIN GLUTEN":["🌾","Sin gluten"],"FRUTAS Y VERDURAS":["🥦","Frutas y verduras"]};
 /* Sin la familia "al por mayor" (a propósito) */
 var ORDEN=["HAMBURGUESAS Y MEDALLONES","MILANESAS Y REBOZADOS","EMPANADAS","PIZZAS","TARTAS Y TORTILLAS","PASTAS","COMIDAS LISTAS","PESCADOS","CARNES","PAPAS","FINGER FOOD","PANIFICACION","HELADOS Y POSTRES","SALUDABLES","SIN GLUTEN","FRUTAS Y VERDURAS"];
-var P=(PRECIOS.P||[]).filter(function(p){return ORDEN.indexOf(p.categoria)>=0;});
+/* Banchi 30/12: "soloActual" en precios.json = cambio pedido solo para las 4 apps en uso (1563 nueva; 1557 y 3068 sin stock); la tienda nueva queda como estaba */
+var P=(PRECIOS.P||[]).filter(function(p){return ORDEN.indexOf(p.categoria)>=0&&!(p.soloActual&&!p.sinStock);});
 var TOGO=PRECIOS.TOGO||[];
 var TOGO_IMG={8148:"especial",8149:"muzza",8150:"queso-azul",8151:"fugazza",8152:"jamon"};
 
@@ -231,7 +232,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 var prods={};
 /* Nombres para mostrar que aclaran el corte (WhatsApp y pendientes siguen con el nombre del sistema) */
 var NOMBRE={1557:"Papas bastón Cool Mind x 2 kg · 9 mm",3068:"Papas bastón Cool Mind x 2,5 kg · 12 mm"};
-P.forEach(function(p){prods[p.codigo]={k:String(p.codigo),c:p.codigo,raw:p.nombre,n:NOMBRE[p.codigo]||lindo(p.nombre),p:p.precioMinorista,pm:p.precioMayorista,caja:p.unidadesCaja,kg:p.unidad==="K",cat:p.categoria,ss:!!p.sinStock,img:"https://files-fenovo.sfo3.cdn.digitaloceanspaces.com/imagenes-web/"+p.codigo+"/"+p.codigo+"-o1.jpg"};});
+P.forEach(function(p){prods[p.codigo]={k:String(p.codigo),c:p.codigo,raw:p.nombre,n:NOMBRE[p.codigo]||lindo(p.nombre),p:p.precioMinorista,pm:p.precioMayorista,caja:p.unidadesCaja,kg:p.unidad==="K",cat:p.categoria,ss:!!p.sinStock&&!p.soloActual,img:"https://files-fenovo.sfo3.cdn.digitaloceanspaces.com/imagenes-web/"+p.codigo+"/"+p.codigo+"-o1.jpg"};});
 TOGO.forEach(function(t){prods["T"+t.codigo]={k:"T"+t.codigo,togo:true,c:(t.codigoMin||t.codigo),raw:t.nombre,n:t.nombre,det:t.detalle,p:t.precioMin,cat:"TOGO",img:"img/togo/"+(TOGO_IMG[t.codigo]||"base")+"-mini.jpg",big:"img/togo/"+(TOGO_IMG[t.codigo]||"base")+".jpg"};});
 function vendeMay(k){var p=prods[k];return p&&!p.togo&&p.pm>0&&p.caja>0;}
 function existe(k){return !!prods[k];}
