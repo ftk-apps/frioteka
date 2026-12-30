@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="precios.js"></script>
-<script src="carrito.js?v=20261228d"></script>
-<script src="salvador.js?v=20261228d"></script>
-<script src="nav.js?v=20261228d"></script>
+<script src="carrito.js?v=20261230a"></script>
+<script src="salvador.js?v=20261230a"></script>
+<script src="nav.js?v=20261230a"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -85,6 +85,7 @@ a{color:inherit;text-decoration:none}
 .row>.ph{position:absolute;left:0;top:0;bottom:0;width:40%;height:auto;border-radius:0;background:#fff;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
 .row>.ph img{object-fit:cover;transform:scale(1.15);transition:transform .5s}
 .row>.ph img.togo{object-fit:cover}
+.row>.ph img.bolsa{object-fit:contain;object-position:left center;padding:5px 0 5px 8px;box-sizing:border-box;transform:none}.row:active>.ph img.bolsa{transform:scale(1.06)}/* Banchi 30/12: la bolsa se ve entera */
 .row:active>.ph img{transform:scale(1.3)}
 .row>.info{margin-left:36%;text-shadow:0 0 6px #fff,0 0 2px #fff}
 .info{flex:1;min-width:0}
@@ -158,7 +159,7 @@ button:focus-visible,a:focus-visible,.campo input:focus-visible{outline:3px soli
 @media (prefers-reduced-motion:reduce){.menu,.hoja,.velo,.b,.tab,.mit,.verped,.pago,.wa,.waof,.listo button{transition:none}}
 body:not(.may) .bar,body:not(.may) #bCarro{display:none!important}
 </style>
-<script src="iconos.js?v=20261228d"></script><!-- Banchi 25/12: iconos de línea -->
+<script src="iconos.js?v=20261230a"></script><!-- Banchi 25/12: iconos de línea -->
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -232,7 +233,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 var prods={};
 /* Nombres para mostrar que aclaran el corte (WhatsApp y pendientes siguen con el nombre del sistema) */
 var NOMBRE={1557:"Papas bastón Cool Mind x 2 kg · 9 mm",3068:"Papas bastón Cool Mind x 2,5 kg · 12 mm"};
-P.forEach(function(p){prods[p.codigo]={k:String(p.codigo),c:p.codigo,raw:p.nombre,n:NOMBRE[p.codigo]||lindo(p.nombre),p:p.precioMinorista,pm:p.precioMayorista,caja:p.unidadesCaja,kg:p.unidad==="K",cat:p.categoria,ss:!!p.sinStock&&!p.soloActual,img:"https://files-fenovo.sfo3.cdn.digitaloceanspaces.com/imagenes-web/"+p.codigo+"/"+p.codigo+"-o1.jpg"};});
+/* Banchi 30/12: en Congelados va la foto de la BOLSA (recortada del catálogo y los carteles, img/bolsas/<código>.webp), no la del plato hecho. Los que faltan siguen con la foto de la web hasta tener la suya */
+var BOLSA={};[1154,1505,1506,1512,1520,1521,1548,1550,1557,1564,1703,1714,1719,1720,1721,1728,1802,1805,1806,1807,1808,1809,1810,1811,1812,2610,2611,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3017,3018,3020,3021,3022,3023,3024,3025,3026,3033,3034,3038,3039,3040,3041,3044,3049,3052,3053,3058,3064,3065,3066,3067,3305,3311,3314,3319,3320,3329,3353,3356,3378,3410,3411,3412,3413,3414,3417,3418,3419,3423,3424,3440,3510,3511,3512,3513,3514,3515,3516,3520,3521,3522,3523,3525,3554,3555,3600,3601,3605,3607,3609,3620,3621,3705,3706,3820,3821,3822,3826,3827].forEach(function(c){BOLSA[c]=1;});
+P.forEach(function(p){prods[p.codigo]={k:String(p.codigo),c:p.codigo,raw:p.nombre,n:NOMBRE[p.codigo]||lindo(p.nombre),p:p.precioMinorista,pm:p.precioMayorista,caja:p.unidadesCaja,kg:p.unidad==="K",cat:p.categoria,ss:!!p.sinStock&&!p.soloActual,img:"https://files-fenovo.sfo3.cdn.digitaloceanspaces.com/imagenes-web/"+p.codigo+"/"+p.codigo+"-o1.jpg"};if(BOLSA[p.codigo]){prods[p.codigo].bolsa=1;prods[p.codigo].img="img/bolsas/"+p.codigo+".webp";}});
 TOGO.forEach(function(t){prods["T"+t.codigo]={k:"T"+t.codigo,togo:true,c:(t.codigoMin||t.codigo),raw:t.nombre,n:t.nombre,det:t.detalle,p:t.precioMin,cat:"TOGO",img:"img/togo/"+(TOGO_IMG[t.codigo]||"base")+"-mini.jpg",big:"img/togo/"+(TOGO_IMG[t.codigo]||"base")+".jpg"};});
 function vendeMay(k){var p=prods[k];return p&&!p.togo&&p.pm>0&&p.caja>0;}
 function existe(k){return !!prods[k];}
@@ -259,7 +262,7 @@ function armar(){
 function $(id){return document.getElementById(id);}
 
 function fila(k){var p=prods[k];if(!p)return "";var n=ped[k]||0;var may=esMay();var cod=Number(p.c);var of=!may&&!p.togo&&OFERTAS.indexOf(cod)>=0;var mv=!may&&!p.togo&&MAS_VENDIDOS.indexOf(cod)>=0;
-  var foto=p.togo?'<button class="zoombtn" data-zoom="'+p.big+'" data-zn="'+esc(p.n)+'" aria-label="Ver foto grande de '+esc(p.n)+'"><img class="togo" loading="lazy" src="'+p.img+'" alt=""></button>':'<img loading="lazy" src="'+p.img+'" alt="" onerror="this.parentNode.innerHTML=\'❄\'">';
+  var foto=p.togo?'<button class="zoombtn" data-zoom="'+p.big+'" data-zn="'+esc(p.n)+'" aria-label="Ver foto grande de '+esc(p.n)+'"><img class="togo" loading="lazy" src="'+p.img+'" alt=""></button>':'<img loading="lazy"'+(p.bolsa?' class="bolsa"':'')+' src="'+p.img+'" alt="" onerror="this.parentNode.innerHTML=\'❄\'">';
   return '<div class="row"><div class="ph">'+foto+'</div><div class="info"><div class="nom">'+esc(p.n)+'</div>'+
     '<div class="cod">Cód. '+p.c+(p.ss?'<span class="tag ss">Sin stock</span>':of?'<span class="tag">Oferta</span>':mv?'<span class="tag mv">Top</span>':"")+'</div>'+
     (p.det&&!may?'<div class="cod">'+esc(p.det)+'</div>':"")+
@@ -295,7 +298,7 @@ function marco(){var may=esMay();
   $("modoTxt").style.display=may?"inline-block":"none";
   var fijos=may?'<button class="mit" data-ir="destmay"><i>⭐</i>Destacados mayoristas<span>›</span></button>':'<button class="mit" data-ir="ofertas"><i>🔥</i>Ofertas del mes<span>›</span></button><button class="mit" data-ir="masvendidos"><i>⭐</i>Más vendidos<span>›</span></button>';
   $("mItems").innerHTML='<button class="mit dest" data-modo="'+(may?"min":"may")+'"><i>'+(may?"🛒":"📦")+'</i>'+(may?"Volver a compra minorista":"Compra mayorista (por caja)")+'<span>›</span></button>'+
-    '<div class="mtit">'+(may?"Compra mayorista":"Congelados")+'</div>'+(may?'':'<a class="mit" href="almacen-nuevo.html?v=20261228d"><i>🧂</i>Ir a Almacén<span>›</span></a>')+fijos+(may?'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido por caja<span>›</span></button>':'')+'<div class="mtit">Familias</div>'+
+    '<div class="mtit">'+(may?"Compra mayorista":"Congelados")+'</div>'+(may?'':'<a class="mit" href="almacen-nuevo.html?v=20261230a"><i>🧂</i>Ir a Almacén<span>›</span></a>')+fijos+(may?'<button class="mit" data-ped="1"><i>🧾</i>Mi pedido por caja<span>›</span></button>':'')+'<div class="mtit">Familias</div>'+
     secciones.filter(function(s){return ["ofertas","masvendidos","destmay"].indexOf(s.id)<0;}).map(function(s){return '<button class="mit" data-ir="'+s.id+'"><i>'+s.ic+'</i>'+s.t+'<span>›</span></button>';}).join("")+
     '<div class="mtit">Más</div>'+(window.FTKNAV?FTKNAV.itemsHtml():'');
   setTimeout(medir,0);}
@@ -332,7 +335,7 @@ function hoja(){var ks=Object.keys(ped);var r=totales();var may=esMay();var prev
     '<button class="wa" id="bWa">Enviar pedido por WhatsApp</button>'
     :'<div class="vacio">Todavía no agregaste productos.<br>Tocá + en lo que quieras llevar.</div>';
   Object.keys(prev).forEach(function(i){if($(i))$(i).value=prev[i];});}
-function verPed(){if(!esMay()){location.href="pedido-nuevo.html?v=20261228d";return;}hoja();abrir("hoja",true);}
+function verPed(){if(!esMay()){location.href="pedido-nuevo.html?v=20261230a";return;}hoja();abrir("hoja",true);}
 
 /* ===== Envío: mismo mensaje, mismo número y mismo pendiente en Firebase que cliente.html ===== */
 function fecha(){var d=new Date();return {fecha:d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}),hora:d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})};}
