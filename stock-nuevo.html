@@ -1075,7 +1075,11 @@ function b(t,ok,cl){return '<button type="button" class="'+(cl||"")+(ok?" dale":
 function lugares(k){return '<div class="lin">'+[["camara","Cámara"],["carcano","Cárcano"],["sanmartin","S. Martín"],["total","Total"]].map(function(x){return b(x[1],x[0]===k)}).join("")+'</div>'}
 function solapas(k){return '<div class="lin">'+[["pedido","Pedido / conteo"],["pedidos","Pedidos"],["stock","Freezer"],["conteo","Conteo mes"]].map(function(x){return b(x[1],x[0]===k)}).join("")+'</div>'}
 var PAPA='<div class="pr">Papas bastón 9 mm<small>3044</small></div>';
-function cuenta(t,u,s){var d=s.a>s.de?1:-1;return PAPA+'<div class="cta"><span>'+t+'<br><small>'+u+'</small></span>'+(d<0?'<button type="button" class="dale" data-ay="n" aria-label="Restar">−</button>':'<button type="button" data-ay="no" aria-label="Restar">−</button>')+'<output aria-live="polite">'+A.n+'</output>'+(d>0?'<button type="button" class="dale" data-ay="n" aria-label="Sumar">+</button>':'<button type="button" data-ay="no" aria-label="Sumar">+</button>')+'</div>'}
+var FRUTO='<div class="pr">Mix frutos rojos 400 g<small>3009</small></div>';
+/* contador para practicar; x = {p: producto, o: [otro campo, unidad, valor], arriba: el otro campo va primero} */
+function cuenta(t,u,s,x){x=x||{};var d=s.a>s.de?1:-1,bt=function(si,n){return si?'<button type="button" class="dale" data-ay="n" aria-label="'+n+'">':'<button type="button" data-ay="no" aria-label="'+n+'">'};
+  var fila=function(t,u,v,act){return '<div class="cta"><span>'+t+'<br><small>'+u+'</small></span>'+bt(act&&d<0,"Restar")+'−</button><output'+(act?' aria-live="polite"':"")+'>'+v+'</output>'+bt(act&&d>0,"Sumar")+'+</button></div>'};
+  var a=fila(t,u,A.n,true),o=x.o?fila(x.o[0],x.o[1],x.o[2],false):"";return (x.p||PAPA)+(x.arriba?o+a:a+o)}
 function tarjeta(t,c){return '<button type="button" class="gr iz dale" data-ay="ok"><span>Hoy · 1 prod.</span><span class="et '+c+'">'+t+'</span></button>'}
 function nombre(){return '<div class="pr">Responsable</div>'+b("¿Quién sos?",true,"gr")}
 /* guías: d = qué hacer · v = pantalla · de/a = contador */
@@ -1084,7 +1088,8 @@ var G={
   {d:"Tocá S. Martín",v:function(){return lugares("sanmartin")}},
   {d:"Tocá Pedido / conteo",v:function(){return solapas("pedido")}},
   {d:"En el freezer hay 4 bolsas. Sumá hasta 4",de:0,a:4,v:function(s){return cuenta("Hay en freezer","unid.",s)}},
-  {d:"Necesitás 2 cajas. Sumá hasta 2",de:0,a:2,v:function(s){return cuenta("Pido","cajas",s)}},
+  {d:"¿Querés bolsas sueltas? Pedí 3 unidades",de:0,a:3,v:function(s){return cuenta("Pido","unidades",s,{o:["Pido","cajas","–"]})}},
+  {d:"¿Querés cajas enteras? Pedí 2 cajas",de:0,a:2,v:function(s){return cuenta("Pido","cajas",s,{p:FRUTO,o:["Pido","unidades","–"],arriba:1})}},
   {d:"Elegí tu nombre",v:nombre},
   {d:"Tocá Mandar pedido",v:function(){return b("Mandar pedido",true,"gr az")}}],
   fin:"Cárcano ya lo ve.<br>Avisale con el botón de WhatsApp.",ir:["sanmartin","pedido"]},
@@ -1093,7 +1098,7 @@ var G={
   {d:"Tocá Pedidos",v:function(){return solapas("pedidos")}},
   {d:"Abrí el pedido pendiente",v:function(){return tarjeta("Pendiente de entrega","p")}},
   {d:"Ya juntaste todo. Tocá el botón azul",v:function(){return b("WhatsApp",false,"gr")+b("Marcar pedido enviado",true,"gr az")}},
-  {d:"Pidió 2 cajas y hay 1 sola. Bajá a 1",de:2,a:1,v:function(s){return cuenta("Cajas","lo que sale",s)}},
+  {d:"Pidió 3 bolsas y hay 2. Bajá a 2",de:3,a:2,v:function(s){return cuenta("Unid.","lo que sale",s,{o:["Cajas","lo que sale",0]})}},
   {d:"Elegí tu nombre",v:nombre},
   {d:"Tocá Confirmar",v:function(){return b("Cancelar",false,"gr")+b("Confirmar",true,"gr az")}}],
   fin:"Queda anotado lo que salió de verdad.<br>Si algo no había, va en 0.",ir:["sanmartin","pedidos"]},
@@ -1102,7 +1107,7 @@ var G={
   {d:"Tocá Pedidos",v:function(){return solapas("pedidos")}},
   {d:"Abrí el pedido que llegó",v:function(){return tarjeta("Pedido enviado","e")}},
   {d:"Contaste todo. Tocá Marcar recibido",v:function(){return b("WhatsApp",false,"gr")+b("Marcar recibido",true,"gr az")}},
-  {d:"Decía 2 cajas y llegó 1. Bajá a 1",de:2,a:1,v:function(s){return cuenta("Cajas","lo que llegó",s)}},
+  {d:"Decía 2 cajas y llegó 1. Bajá a 1",de:2,a:1,v:function(s){return cuenta("Cajas","lo que llegó",s,{p:FRUTO,o:["Unid.","lo que llegó",0],arriba:1})}},
   {d:"Elegí tu nombre",v:nombre},
   {d:"Tocá Confirmar",v:function(){return b("Cancelar",false,"gr")+b("Confirmar",true,"gr az")}}],
   fin:"El pedido queda como Recibido.<br>Si algo no coincide, la app lo marca.",ir:["sanmartin","pedidos"]},
@@ -1122,7 +1127,7 @@ var G={
   {d:"Tocá Guardar conteo",v:function(){return b("Guardar conteo",true,"gr az")}}],
   fin:"El freezer quedó actualizado.<br>Como no pediste nada, no se arma pedido.",ir:["carcano","pedido"]}};
 var Q=[
- ["¿Cajas o unidades?",["Cámara: cajas.","Freezer: unidades sueltas.","Para pedir: las dos sirven."]],
+ ["¿Cajas o unidades?",["Cámara: cajas.","Freezer: unidades sueltas.","Para pedir: unidades, cajas o las dos juntas."]],
  ["Me quedé sin señal",["Seguí cargando tranquilo.","Queda guardado en el celular.","No cierres la app hasta que diga “Guardado en la nube”."]],
  ["Mandé mal un pedido",["Entrá a Pedidos y abrilo.","Mantené apretado el botón de anular.","Solo se puede si está pendiente."]],
  ["No encuentro un producto",["Buscalo por el código.","Si no está, avisale al administrador."]],
