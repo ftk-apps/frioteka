@@ -223,7 +223,7 @@ const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(
 const dm = f => f ? f.slice(8, 10) + "/" + f.slice(5, 7) : "";
 const dmy = f => f ? dm(f) + "/" + f.slice(0, 4) : "";
 const dias = f => Math.round((new Date(hoy()) - new Date(f)) / 864e5);
-const num = v => parseInt(String(v || "").replace(/\D/g, ""), 10) || 0;
+const num = v => { const t = String(v || "").replace(/[^\d,.]/g, "").replace(/\./g, "").replace(",", "."); return Math.round((parseFloat(t) || 0) * 100) / 100; };
 const rol = () => BANCHI.includes(ME) ? "banchi" : (S.roles[ME] || "equipo");
 const puede = r => r === "fer" ? ["fer", "banchi"].includes(rol()) : rol() === r;
 const ROLN = { banchi: "Administrador", fer: "Tesorería", equipo: "Equipo" };
@@ -246,7 +246,7 @@ function cuenta(cid) {
   const ini = cargos.find(c => c.tipo === "inicial");
   return { ms, fac, imp, saldo, aCuenta, vieja: imp[0] ? imp[0].fecha : null, ini };
 }
-function ultPago(cid) { let u = null; for (const m of S.movs) if (m.cliente === cid && m.tipo === "cobro" && !m.anulado && (!u || m.fecha > u.fecha)) u = m; return u; }
+function ultPago(cid) { let u = null; for (const m of S.movs) if (m.cliente === cid && m.tipo === "cobro" && !m.anulado && m.medio !== ACT && (!u || m.fecha > u.fecha)) u = m; return u; }
 function nombre(cid) { const c = S.clientes.find(x => x.id === cid); return c ? c.nombre : "?"; }
 function pendientes() {
   const imput = S.movs.filter(m => m.tipo === "cobro" && !m.anulado && m.indico === "propuesta" && !m.imputOk);
@@ -355,7 +355,7 @@ function fila(m, r) {
   const sig = esCargo(m) ? "" : "− ";
   const t = { factura: "Fac " + m.nro, inicial: "Saldo inicial", cobro: "Cobro " + (m.recibo || ""), nc: "Nota de crédito " + (m.nro || ""), ajuste: "Ajuste" }[m.tipo];
   let chips = m.deInicial ? ' <span class="chip g">del saldo inicial</span>' : "";
-  if (m.tipo === "cobro") { chips += ` <span class="chip g">${esc(m.medio)}</span>`;
+  if (m.tipo === "cobro") { chips += ` <span class="chip g">${esc(m.medio)}</span>`; if (m.aclaracion) chips += `<br><span class="s">${esc(m.aclaracion)}</span>`;
     if (m.indico === "propuesta" && !m.imputOk) chips += ' <span class="chip w">imputación a aprobar</span>';
     if (m.medio === "Efectivo") chips += m.sobre === "entregado" ? ' <span class="chip o">sobre entregado</span>' : ' <span class="chip w">sobre a Fer</span>';
     if (["Transferencia", "Mercado Pago"].includes(m.medio)) chips += m.verificado ? ' <span class="chip o">verificada</span>' : ' <span class="chip w">sin verificar</span>';
@@ -365,7 +365,7 @@ function fila(m, r) {
   const det = m.anulado ? "Anulado por " + esc(m.anulado.por) + ": " + esc(m.anulado.motivo) : (m.motivo ? esc(m.motivo) : (m.imput && m.imput.length ? "Aplica a " + m.imput.map(i => esc(etq(i.f))).join(", ") : ""));
   const puedeAnular = !m.anulado && (r === "banchi" || (r === "fer" && m.tipo === "cobro"));
   return `<div class="item ${m.anulado ? "anul" : ""}"><span><span class="n">${esc(t)}</span>${chips}<br><span class="s">${dm(m.fecha)} · cargó ${esc(m.usuario)}${det ? " · " + det : ""}</span>
-  ${m.tipo === "cobro" && !m.anulado ? `<br><button class="mini" data-recibo="${m.id}" style="margin-top:6px">Ver recibo</button>` : ""}${puedeAnular ? ` <button class="mini hold" data-hold="${m.id}" style="margin-top:6px;color:var(--bad)"><i></i>Mantené apretado para anular</button>` : ""}</span><b>${sig}${$$(m.monto)}</b></div>`;
+  ${m.tipo === "cobro" && !m.anulado && m.medio !== ACT ? `<br><button class="mini" data-recibo="${m.id}" style="margin-top:6px">Ver recibo</button>` : ""}${puedeAnular ? ` <button class="mini hold" data-hold="${m.id}" style="margin-top:6px;color:var(--bad)"><i></i>Mantené apretado para anular</button>` : ""}</span><b>${sig}${$$(m.monto)}</b></div>`;
 }
 function etq(id) { const m = S.movs.find(x => x.id === id); return !m ? "?" : m.tipo === "inicial" ? "Saldo anterior" : m.tipo === "ajuste" ? "Ajuste" : "Fac " + m.nro; }
 
@@ -380,13 +380,15 @@ V.venta = () => { const c = S.clientes.find(x => x.id === S.cli), k = cuenta(S.c
   <div class="note">Solo 3 datos, sin productos. Cuentas corrientes la controla después contra el sistema.</div></div>
   <button class="pri" data-do="guardarVenta">Guardar venta</button>`; };
 
-const MEDIOS = ["Efectivo", "Transferencia", "Mercado Pago", "Cheque", "E-cheq"];
+const ACT = "Actualización cta. cte.";
+const MEDIOS = ["Efectivo", "Transferencia", "Mercado Pago", "Cheque", "E-cheq", ACT];
 V.cobro = () => { const c = S.clientes.find(x => x.id === S.cli), k = cuenta(S.cli), f = S.f;
   const monto = num(f.monto), ap = aplicar(k, monto, f);
   return `<button class="back" data-go="cliente">‹ ${esc(c.nombre)}</button><h2>Registrar cobro</h2><button class="como" data-ayuda="cobro">¿Cómo se hace?</button>
   <div class="panel"><div class="field"><label for="c-monto">Monto que pagó</label><input id="c-monto" data-f="monto" inputmode="numeric" value="${esc(f.monto || "")}" placeholder="Ej: 500000…"></div>
   <span class="lbl">Medio</span><div class="pills">${MEDIOS.map(m => `<button data-medio="${m}" aria-pressed="${f.medio === m}">${m}</button>`).join("")}</div>
-  ${f.medio === "Efectivo" ? "" : `<label class="foto" for="c-foto">${f.foto ? `<img src="${f.foto}" alt="Comprobante">` : "Sacar foto del comprobante (obligatoria)"}</label>`}<input id="c-foto" type="file" accept="image/*" capture="environment" hidden>
+  ${f.medio === ACT ? `<div class="aviso i">No es plata: sirve para dejar el saldo igual que en la app de Gestión. No genera recibo.</div><div class="field"><label for="c-acl">Aclaración (obligatoria)</label><input id="c-acl" data-f="aclaracion" value="${esc(f.aclaracion || "")}" placeholder="Ej.: actualización según Gestión"></div>` : ""}
+  ${f.medio === "Efectivo" || f.medio === ACT ? "" : `<label class="foto" for="c-foto">${f.foto ? `<img src="${f.foto}" alt="Comprobante">` : "Sacar foto del comprobante (obligatoria)"}</label>`}<input id="c-foto" type="file" accept="image/*" capture="environment" hidden>
   ${["Cheque", "E-cheq"].includes(f.medio) ? `<div class="field"><label for="c-fcobro">Fecha de cobro del ${f.medio === "E-cheq" ? "e-cheq" : "cheque"}</label><input id="c-fcobro" type="date" data-f="fechaCobro" value="${esc(f.fechaCobro || "")}"></div>${(() => { const pl = plazo20(k, ap, f); return pl && f.fechaCobro > pl.lim ? `<div class="aviso">Pasa los 20 días: ${esc(pl.et)} es del ${dm(pl.fec)}, así que el ${f.medio === "E-cheq" ? "e-cheq" : "cheque"} tendría que cobrarse hasta el ${dm(pl.lim)}.</div>` : ""; })()}` : ""}
   <div class="field"><label for="c-fecha">Fecha</label><input id="c-fecha" type="date" data-f="fecha" value="${esc(f.fecha || hoy())}"></div></div>
   <div class="panel"><span class="lbl">¿El cliente dijo qué facturas paga?</span>
@@ -396,7 +398,7 @@ V.cobro = () => { const c = S.clientes.find(x => x.id === S.cli), k = cuenta(S.c
   ${monto && f.indico ? `<div>${ap.lista.map(a => `<div class="row" style="font-size:14px;font-weight:700;padding:3px 0"><span>${esc(etq(a.f))} · ${a.m >= a.pend ? "cancela" : "parcial"}</span><b>${$$(a.m)}</b></div>`).join("")}${ap.resto > 0 ? `<div class="row" style="font-size:14px;font-weight:700"><span>A cuenta (sin factura)</span><b>${$$(ap.resto)}</b></div>` : ""}</div>` : ""}
   <div class="row" style="font-weight:800;border-top:1px solid var(--line);padding-top:8px"><span>Saldo después del cobro</span><b>${$$(k.saldo - monto)}</b></div></div>
   ${f.medio === "Efectivo" ? '<div class="aviso">Efectivo: va en un sobre aparte con el Nº de recibo y se le entrega a Fer. No va al cajón de la caja.</div>' : ""}
-  <button class="pri" data-do="guardarCobro">Generar recibo</button>`; };
+  <button class="pri" data-do="guardarCobro">${f.medio === ACT ? "Guardar actualización" : "Generar recibo"}</button>`; };
 function plazo20(k, ap, f) { const ids = ap.lista.length ? ap.lista.map(a => a.f) : k.imp.map(x => x.id);
   const xs = k.imp.filter(x => ids.includes(x.id)).sort((a, b) => a.fecha < b.fecha ? -1 : 1); if (!xs.length) return null;
   const x = xs[0], d = new Date(x.fecha + "T12:00:00"); d.setDate(d.getDate() + 20);
@@ -452,7 +454,7 @@ const AYUDA = [
  { k: "estado", t: "Mandar el estado de cuenta", q: "Cualquiera del equipo", d: ["Tocá el cliente y después “Estado de cuenta”.", "Revisá que estén las facturas impagas y el saldo.", "Tocá “Mandar por WhatsApp” o “Imprimir / PDF”."], x: "Va siempre al responsable del cliente." },
  { k: "cobro", t: "Registrar un cobro", q: "El que cobra", d: ["Tocá el cliente y después “Registrar cobro”.", "Poné el monto y elegí el medio.", "Transferencia, Mercado Pago o cheque: sacá la foto del comprobante (el cheque de los dos lados).", "E-cheq: subí la captura del e-cheq y poné la fecha de cobro.", "Cheque y e-cheq: la fecha de cobro puede ser como máximo a 20 días de la fecha de la factura que paga.", "Si el cliente dice qué facturas paga, marcalas. Si no dice, tocá “No dijo”.", "Tocá “Generar recibo” y mandáselo por WhatsApp."], x: "Cheque o e-cheq: a 20 días de la fecha de la factura, como máximo. Si el pago no alcanza, la última factura queda parcial; si sobra, queda a cuenta." },
  { k: "plata", t: "Qué hacer con la plata", q: "El que cobra y tesorería", d: ["Efectivo: en un sobre aparte con el número de recibo, a tesorería. Nunca al cajón de la caja.", "Tesorería, en Pendientes, toca “Recibí el sobre”.", "Transferencias y Mercado Pago: tesorería las busca en el banco o MP y toca “Está en el banco / MP”.", "E-cheq: tesorería lo acepta en el banco y toca “Aceptado en el banco”."], x: "Si una transferencia no aparece en 48 horas, se avisa." },
- { k: "error", t: "Me equivoqué", q: "Tesorería o administrador", d: ["Nada se borra.", "Un cobro mal cargado: tesorería o el administrador lo anulan manteniendo apretado “Anular” y escriben el motivo. Queda tachado.", "Una factura con error: el administrador hace una nota de crédito en el sistema y en la app."], x: "Avisale al administrador cualquier error, aunque sea chico." },
+ { k: "error", t: "Me equivoqué", q: "Tesorería o administrador", d: ["Nada se borra.", "Un cobro mal cargado: tesorería o el administrador lo anulan manteniendo apretado “Anular” y escriben el motivo. Queda tachado.", "Una factura con error: el administrador hace una nota de crédito en el sistema y en la app.", "Saldo más alto que en la app de Gestión (transición): Registrar cobro → medio “Actualización cta. cte.”, el monto de la diferencia y una aclaración. No genera recibo."], x: "Avisale al administrador cualquier error, aunque sea chico." },
  { k: "limite", t: "Cliente que pasó su límite", q: "Todos", d: ["El límite es lo que el cliente compra en 15 días. La app lo marca en rojo: “pasó el límite”.", "La próxima entrega va a contraboleta: paga lo anterior cuando recibe lo nuevo.", "Ante la duda, consultá al administrador antes de entregar."], x: "No se le corta la venta: se le pide que pague lo anterior." },
  { k: "admin", t: "Clientes, saldos y perfiles", q: "Administrador", d: ["Admin → “+ Cliente”: nombre fijo, nombre del sistema, WhatsApp y límite.", "En el cliente: “Cargar saldo inicial”, una sola vez, cruzado con el sistema.", "Para detallar el saldo inicial: “+ Cargar venta” con la fecha vieja y marcá “Es una factura vieja que ya está dentro del saldo inicial”. No suma deuda: se descuenta del saldo inicial.", "En Pendientes: dar el OK a las imputaciones que el cliente no indicó.", "En Admin elegís el perfil de cada usuario."], x: "Cada cliente se llama siempre igual, en la app y en el sistema." }
 ];
@@ -530,14 +532,15 @@ const DO = {
     if (!monto) return toast("Escribí el monto."); if (!f.medio) return toast("Elegí el medio.");
     if (["Transferencia", "Mercado Pago", "Cheque", "E-cheq"].includes(f.medio) && !f.foto) return toast("Sacá la foto o captura del comprobante: es obligatoria para transferencias, Mercado Pago, cheques y e-cheqs.");
     if (["Cheque", "E-cheq"].includes(f.medio) && !f.fechaCobro) return toast("Poné la fecha de cobro del " + (f.medio === "E-cheq" ? "e-cheq." : "cheque."));
+    if (f.medio === ACT && !(f.aclaracion || "").trim()) return toast("Escribí la aclaración.");
     if (!f.indico) return toast("Decí si el cliente indicó qué paga.");
     if (f.indico === "cliente" && !(f.sel || []).length && cuenta(S.cli).imp.length) return toast("Marcá las facturas que paga.");
     const ap = aplicar(cuenta(S.cli), monto, f), btn = document.querySelector('[data-do="guardarCobro"]'); btn.disabled = true; btn.classList.add("busy");
-    try { const recibo = await nuevoRecibo();
+    try { const esAct = f.medio === ACT, recibo = esAct ? null : await nuevoRecibo();
       const ref = await addDoc(collection(fs, "cc_movs"), { ...base(), tipo: "cobro", cliente: S.cli, monto, medio: f.medio, fecha: f.fecha || hoy(), recibo,
-        imput: ap.lista.map(a => ({ f: a.f, m: a.m })), indico: f.indico, imputOk: f.indico === "cliente", foto: !!f.foto, ...(f.medio === "Efectivo" ? { sobre: "pendiente" } : {}), ...(["Cheque", "E-cheq"].includes(f.medio) ? (() => { const pl = plazo20(cuenta(S.cli), ap, f); return { fechaCobro: f.fechaCobro, ...(pl && f.fechaCobro > pl.lim ? { fueraPlazo: true } : {}) }; })() : {}) });
+        imput: ap.lista.map(a => ({ f: a.f, m: a.m })), indico: f.indico, imputOk: f.indico === "cliente" || esAct, foto: !!f.foto, ...(esAct ? { actualizacion: true, aclaracion: f.aclaracion.trim() } : {}), ...(f.medio === "Efectivo" ? { sobre: "pendiente" } : {}), ...(["Cheque", "E-cheq"].includes(f.medio) ? (() => { const pl = plazo20(cuenta(S.cli), ap, f); return { fechaCobro: f.fechaCobro, ...(pl && f.fechaCobro > pl.lim ? { fueraPlazo: true } : {}) }; })() : {}) });
       if (f.foto) await setDoc(doc(fs, "cc_fotos", ref.id), { img: f.foto, cliente: S.cli, ts: serverTimestamp() });
-      S.recibo = ref.id; go("recibo");
+      if (esAct) { toast("Actualización guardada."); go("cliente"); } else { S.recibo = ref.id; go("recibo"); }
     } catch (e) { btn.disabled = false; btn.classList.remove("busy"); toast("No se pudo guardar. ¿Hay internet?"); } },
   async guardarCliente() { const f = S.f, c = S.clientes.find(x => x.id === S.cli) || {}, nombre_ = (f.nombre ?? c.nombre ?? "").trim();
     if (!nombre_) return toast("Poné el nombre fijo.");
