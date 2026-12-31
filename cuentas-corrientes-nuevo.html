@@ -147,6 +147,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .limtxt{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:var(--muted)}
 .limtxt .vm{color:var(--pri);font-weight:800}
 .rows{display:flex;flex-direction:column;gap:4px}
+.visor{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.visor img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
+.visor .sec{max-width:240px}
 .rows div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
 .rows span{color:var(--muted);font-weight:700}
 .rows b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
@@ -213,7 +216,7 @@ const fs = getFirestore(app);
 const BANCHI = ["esteban"];           // siempre administrador
 const RECIBO_INICIAL = 22;            // la app Preventista llegó a R-0022: esta sigue en R-0023
 const ME = window.FRIO_USUARIO || "";
-const S = { clientes: [], movs: [], roles: {}, screen: "saldos", cli: null, f: {}, recibo: null, ult: null, ok: { c: 0, m: 0, u: 0 } };
+const S = { clientes: [], movs: [], roles: {}, fotos: {}, screen: "saldos", cli: null, f: {}, recibo: null, ult: null, ok: { c: 0, m: 0, u: 0 } };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -366,6 +369,7 @@ function fila(m, r) {
   const det = m.anulado ? "Anulado por " + esc(m.anulado.por) + ": " + esc(m.anulado.motivo) : (m.motivo ? esc(m.motivo) : (m.imput && m.imput.length ? "Aplica a " + m.imput.map(i => esc(etq(i.f))).join(", ") : ""));
   const puedeAnular = !m.anulado && (r === "banchi" || (r === "fer" && m.tipo === "cobro"));
   return `<div class="item ${m.anulado ? "anul" : ""}"><span><span class="n">${esc(t)}</span>${chips}<br><span class="s">${dm(m.fecha)} · cargó ${esc(m.usuario)}${det ? " · " + det : ""}</span>
+  ${m.tipo === "factura" && !m.anulado && !m.actualizacion ? (S.fotos[m.id] ? `<br><button class="mini" data-verfoto="${m.id}" style="margin-top:6px">Ver foto</button>` : `<br><span class="chip w">sin foto</span> <label class="mini" for="ff-${m.id}" style="margin-top:6px;display:inline-flex;cursor:pointer">Subir foto</label><input id="ff-${m.id}" type="file" accept="image/*" capture="environment" hidden data-fotofac="${m.id}">`) : ""}
   ${m.tipo === "cobro" && !m.anulado && m.medio !== ACT ? `<br><button class="mini" data-recibo="${m.id}" style="margin-top:6px">Ver recibo</button>` : ""}${puedeAnular ? ` <button class="mini hold" data-hold="${m.id}" style="margin-top:6px;color:var(--bad)"><i></i>Mantené apretado para anular</button>` : ""}</span><b>${sig}${$$(m.monto)}</b></div>`;
 }
 function etq(id) { const m = S.movs.find(x => x.id === id); return !m ? "?" : m.tipo === "inicial" ? "Saldo anterior" : m.tipo === "ajuste" ? "Ajuste" : facN(m); }
@@ -379,6 +383,7 @@ V.venta = () => { const c = S.clientes.find(x => x.id === S.cli), k = cuenta(S.c
   ${rol() === "banchi" && k.ini ? `<label class="chk panel" style="padding:12px 14px"><input type="checkbox" data-ini="1" ${f.ini ? "checked" : ""}><span class="t">Es una factura vieja que ya está dentro del saldo inicial<small>No suma deuda: se descuenta del saldo inicial (queda ${$$(k.ini.monto)}).</small></span></label>` : ""}
   <div class="panel"><div class="row"><span>Saldo actual</span><b>${$$(k.saldo)}</b></div><div class="row" style="font-weight:800"><span>Saldo con esta venta</span><b id="v-nuevo" style="color:var(--pri)">${$$(k.saldo + (f.ini ? 0 : num(f.monto)))}</b></div>
   <div class="note">Solo 3 datos, sin productos. Cuentas corrientes la controla después contra el sistema.</div></div>
+  <label class="foto" for="v-foto">${f.foto ? `<img src="${f.foto}" alt="Foto de la factura">` : "Sacar foto de la factura o remito firmado (opcional)"}</label><input id="v-foto" type="file" accept="image/*" capture="environment" hidden>
   <button class="pri" data-do="guardarVenta">Guardar venta</button>`; };
 
 const ACT = "Actualización cta. cte.";
@@ -453,7 +458,7 @@ function txtEstado(c, k) {
 }
 
 const AYUDA = [
- { k: "venta", t: "Cargar una venta en cuenta corriente", q: "Cajero, en el momento", d: ["Facturá en el sistema con medio de pago “Cuenta corriente”. Solo ese medio suma deuda.", "En Saldos tocá el cliente y después “+ Cargar venta en cta. cte.”.", "Poné el número de factura, el monto y la fecha. Tocá “Guardar venta”."], x: "El estado de cuenta no viaja en el papel de la entrega: se le manda al responsable por WhatsApp." },
+ { k: "venta", t: "Cargar una venta en cuenta corriente", q: "Cajero, en el momento", d: ["Facturá en el sistema con medio de pago “Cuenta corriente”. Solo ese medio suma deuda.", "En Saldos tocá el cliente y después “+ Cargar venta en cta. cte.”.", "Poné el número de factura, el monto y la fecha. Tocá “Guardar venta”.", "Foto de la factura o remito firmado: sacala ahí mismo, o después desde la ficha del cliente con “Subir foto”. Si la mandan por WhatsApp, el administrador la guarda en la carpeta FOTOS FACTURAS y se engancha sola."], x: "El estado de cuenta no viaja en el papel de la entrega: se le manda al responsable por WhatsApp." },
  { k: "estado", t: "Mandar el estado de cuenta", q: "Cualquiera del equipo", d: ["Tocá el cliente y después “Estado de cuenta”.", "Revisá que estén las facturas impagas y el saldo.", "Tocá “Mandar por WhatsApp” o “Imprimir / PDF”."], x: "Va siempre al responsable del cliente." },
  { k: "cobro", t: "Registrar un cobro", q: "El que cobra", d: ["Tocá el cliente y después “Registrar cobro”.", "Poné el monto y elegí el medio.", "Transferencia, Mercado Pago o cheque: sacá la foto del comprobante (el cheque de los dos lados).", "E-cheq: subí la captura del e-cheq y poné la fecha de cobro.", "Cheque y e-cheq: la fecha de cobro puede ser como máximo a 20 días de la fecha de la factura que paga.", "Si el cliente dice qué facturas paga, marcalas. Si no dice, tocá “No dijo”.", "Tocá “Generar recibo” y mandáselo por WhatsApp."], x: "Cheque o e-cheq: a 20 días de la fecha de la factura, como máximo. Si el pago no alcanza, la última factura queda parcial; si sobra, queda a cuenta." },
  { k: "plata", t: "Qué hacer con la plata", q: "El que cobra y tesorería", d: ["Efectivo: en un sobre aparte con el número de recibo, a tesorería. Nunca al cajón de la caja.", "Tesorería, en Pendientes, toca “Recibí el sobre”.", "Transferencias y Mercado Pago: tesorería las busca en el banco o MP y toca “Está en el banco / MP”.", "E-cheq: tesorería lo acepta en el banco y toca “Aceptado en el banco”."], x: "Si una transferencia no aparece en 48 horas, se avisa." },
@@ -490,6 +495,8 @@ V.pend = () => { const p = pendientes(), r = rol();
   return `<h2>Pendientes</h2>
   ${bloque("Sobres de efectivo a confirmar", p.sobres, m => `<br><button class="mini" data-sobre="${m.id}" style="margin-top:6px">Recibí el sobre</button>`)}
   ${bloque("Transferencias y MP sin verificar", p.transf, m => `<br><button class="mini" data-verif="${m.id}" style="margin-top:6px">Está en el banco / MP</button>`)}
+  ${(() => { const lim = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), xs = S.movs.filter(m => m.tipo === "factura" && !m.anulado && !m.actualizacion && !S.fotos[m.id] && m.fecha >= lim).sort((a, b) => a.fecha < b.fecha ? 1 : -1);
+    return `<h3>Facturas sin foto, últimos 30 días (${xs.length})</h3><div class="panel">${xs.length ? xs.map(m => `<div class="item"><span><span class="n">${esc(nombre(m.cliente))} · ${esc(facN(m))}</span><br><span class="s">${dm(m.fecha)} · ${$$(m.monto)}</span><br><label class="mini" for="fp-${m.id}" style="margin-top:6px;display:inline-flex;cursor:pointer">Subir foto</label><input id="fp-${m.id}" type="file" accept="image/*" capture="environment" hidden data-fotofac="${m.id}"></span></div>`).join("") : '<div class="empty">Todas tienen foto.</div>'}</div>`; })()}
   ${bloque("E-cheqs sin verificar", p.echeq, m => `<br><span class="s">Cobra el ${m.fechaCobro ? dm(m.fechaCobro) : "?"}</span><br><button class="mini" data-verif="${m.id}" style="margin-top:6px">Aceptado en el banco</button>`)}
   ${r === "banchi" ? bloque("Imputaciones para dar el OK", p.imput, m => `<br><span class="s">Propuesta: ${(m.imput || []).map(i => esc(etq(i.f)) + " " + $$(i.m)).join(", ") || "a cuenta"}</span><br><button class="mini" data-okimp="${m.id}" style="margin-top:6px">OK</button> <button class="mini" data-recibo="${m.id}" style="margin-top:6px">Ver</button>`) : ""}
   <div class="note">Si en 48 h una transferencia no aparece, Cuentas corrientes avisa.</div>`; };
@@ -529,7 +536,8 @@ const DO = {
     if (S.movs.some(m => m.tipo === "factura" && !m.anulado && m.nro === nro)) return toast("Esa factura ya está cargada.");
     const kk = cuenta(S.cli); if (f.ini && (!kk.ini || monto > kk.ini.monto)) return toast("El monto es mayor que lo que queda del saldo inicial.");
     const b = document.querySelector('[data-do="guardarVenta"]'); b.disabled = true; b.classList.add("busy");
-    await addDoc(collection(fs, "cc_movs"), { ...base(), tipo: "factura", cliente: S.cli, nro, monto, fecha: f.fecha || hoy(), ...(f.ini ? { deInicial: kk.ini.id } : {}) });
+    const rv = await addDoc(collection(fs, "cc_movs"), { ...base(), tipo: "factura", cliente: S.cli, nro, monto, fecha: f.fecha || hoy(), ...(f.ini ? { deInicial: kk.ini.id } : {}) });
+    if (f.foto) await guardarFotoFac(rv.id, S.cli, f.foto);
     toast("Venta guardada. Saldo actualizado."); go("cliente"); },
   async guardarCobro() { const f = S.f, monto = num(f.monto);
     if (!monto) return toast("Escribí el monto."); if (!f.medio) return toast("Elegí el medio.");
@@ -583,6 +591,10 @@ document.addEventListener("click", async e => {
     else if (d.do) { const auto = t.classList.contains("pri") && !/^guardar(Venta|Cobro)$/.test(d.do);
       if (auto) { if (t.disabled) return; t.disabled = true; t.classList.add("busy"); }
       try { await DO[d.do](); } finally { if (auto && t.isConnected) { t.disabled = false; t.classList.remove("busy"); } } }
+    else if (d.verfoto) { const sn = await getDoc(doc(fs, "cc_fotos", d.verfoto)); if (!sn.exists()) return toast("No encontré la foto.");
+      const v = document.createElement("div"); v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Foto de la factura");
+      v.innerHTML = `<img src="${sn.data().img}" alt="Foto de la factura"><button class="sec" data-cerrarvisor="1">Cerrar</button>`; document.body.appendChild(v); }
+    else if (d.cerrarvisor) { t.closest(".visor").remove(); }
     else if (d.medio) { S.f.medio = d.medio; render(); }
     else if (d.actsig) { S.f.actSig = Number(d.actsig); render(); }
     else if (d.indico) { S.f.indico = d.indico; S.f.sel = []; render(); }
@@ -615,7 +627,12 @@ document.addEventListener("change", async e => {
   if (t.dataset.sel) { const s = new Set(S.f.sel || []); t.checked ? s.add(t.dataset.sel) : s.delete(t.dataset.sel); S.f.sel = [...s]; render(); }
   else if (t.dataset.rol) { await setDoc(doc(fs, "cc_usuarios", t.dataset.rol), { rol: t.value, por: ME, ts: serverTimestamp() }); toast("Perfil cambiado."); }
   else if (t.id === "c-foto" && t.files[0]) { S.f.foto = await achicar(t.files[0]); render(); }
+  else if (t.id === "v-foto" && t.files[0]) { S.f.foto = await achicar(t.files[0]); render(); }
+  else if (t.dataset.fotofac && t.files[0]) { const id = t.dataset.fotofac, m = S.movs.find(x => x.id === id); toast("Subiendo foto…");
+    try { await guardarFotoFac(id, m.cliente, await achicar(t.files[0])); toast("Foto guardada."); } catch (er) { toast("No se pudo subir la foto. ¿Hay internet?"); } }
 });
+async function guardarFotoFac(id, cliente, img) { await setDoc(doc(fs, "cc_fotos", id), { img, cliente, tipo: "factura", por: ME, ts: serverTimestamp() });
+  await setDoc(doc(fs, "cc_meta", "fotosFac"), { [id]: true }, { merge: true }); }
 function achicar(file) { return new Promise(res => { const img = new Image(); img.onload = () => { const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement("canvas");
   c.width = img.width * k; c.height = img.height * k; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .6)); }; img.src = URL.createObjectURL(file); }); }
 
@@ -625,6 +642,7 @@ const err = e => { console.error(e); $("main").innerHTML = '<div class="panel"><
 const sinFormAbierto = () => !["venta", "cobro", "editcli", "inicial", "nc", "ajuste"].includes(S.screen);
 onSnapshot(collection(fs, "cc_clientes"), s => { S.clientes = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.nombre.localeCompare(b.nombre)); S.ok.c = 1; if (listo() && sinFormAbierto()) render(); }, err);
 onSnapshot(collection(fs, "cc_movs"), s => { S.movs = s.docs.map(d => ({ id: d.id, ...d.data() })); S.ok.m = 1; if (listo() && sinFormAbierto()) render(); }, err);
+onSnapshot(doc(fs, "cc_meta", "fotosFac"), s => { S.fotos = s.exists() ? s.data() : {}; if (listo() && sinFormAbierto()) render(); }, () => {});
 onSnapshot(collection(fs, "cc_usuarios"), s => { S.roles = Object.fromEntries(s.docs.map(d => [d.id, d.data().rol])); S.ok.u = 1; if (listo() && sinFormAbierto()) render(); }, err);
 </script>
 </body>
