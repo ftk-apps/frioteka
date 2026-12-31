@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F5F7A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuentas">
+<title>Cuentas corrientes FRIOTEKA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* App de cuentas corrientes FRIOTEKA (rediseño PANORAMA 04/12, prototipo aprobado 14/12). Estética nueva: crema, tarjetas blancas, encabezado azul petróleo. */
+:root{--pri:#1F5F7A;--pri2:#16465A;--pril:#DCEAF0;--bg:#F4F2EF;--ink:#1F1D1B;--muted:#6B655F;--line:#E7E3DE;--warn:#94600C;--warn-soft:#FBECD2;--bad:#B0303A;--bad-soft:#F7DEE0;--ok:#2C7A57;--ok-soft:#DDF0E6;--wa:#1F9D55;--display:"Fredoka One",Nunito,sans-serif;--body:Nunito,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.3;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.hdr{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 14px;border-radius:0 0 22px 22px;display:flex;flex-direction:column;gap:4px}
+.hdr .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:.3px}
+.hsub{font-size:12.5px;font-weight:700;color:#D3E6EE}
+.who{font-size:12px;font-weight:800;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;white-space:nowrap}
+main{display:flex;flex-direction:column;gap:12px;padding:0 14px}
+.panel{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--display);font-weight:400;font-size:21px;margin:0;color:var(--pri2);line-height:1.15}
+h3{margin:4px 2px 0;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.big{font-family:var(--display);font-size:30px;color:var(--pri);line-height:1.1;font-variant-numeric:tabular-nums}
+.lbl,label{font-size:13px;font-weight:800;color:var(--muted)}
+.note{font-size:12.5px;font-weight:600;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cli{width:100%;border:0;text-align:left;background:#fff;border-radius:16px;padding:12px 14px;min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:inherit;color:inherit;cursor:pointer}
+.cli>span:first-child{min-width:0;overflow-wrap:anywhere}
+.cli .n{font-size:15.5px;font-weight:800}
+.cli .s{font-size:12px;font-weight:600;color:var(--muted)}
+.cli .m{font-size:15.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.m.alto{color:var(--bad)} .m.cero{color:var(--ok)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item .n{font-size:14.5px;font-weight:800}
+.item .s{font-size:12px;font-weight:600;color:var(--muted)}
+.item b{font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item.anul{opacity:.5} .item.anul .n{text-decoration:line-through}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--pril);color:var(--pri2);white-space:nowrap;vertical-align:middle}
+.chip.w{background:var(--warn-soft);color:var(--warn)} .chip.b{background:var(--bad-soft);color:var(--bad)} .chip.o{background:var(--ok-soft);color:var(--ok)} .chip.g{background:#EEE9E2;color:#4A4540}
+input,select,textarea{width:100%;font:700 17px var(--body);padding:11px 12px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+textarea{min-height:70px;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:5px}
+.pri,.sec,.wa,.mini{font:800 16px var(--body);border-radius:16px;min-height:52px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;width:100%}
+.pri{border:0;background:var(--pri);color:#fff}
+.pri:disabled{background:#D8D3CD;cursor:default}
+.sec{border:2px solid var(--pri);background:#fff;color:var(--pri)}
+.sec.bad{border-color:var(--bad);color:var(--bad)}
+.wa{border:0;background:var(--wa);color:#fff}
+.mini{font-size:13px;min-height:40px;padding:6px 12px;border-radius:12px;width:auto;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{font:800 14px var(--body);border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.pills button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.back{align-self:flex-start;border:0;background:none;font:800 14px var(--body);color:var(--pri);padding:6px 0;min-height:40px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-of-type{border-top:0}
+.chk input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--pri)}
+.chk .t{flex:1;font-size:14.5px;font-weight:800}
+.chk .t small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.aviso{border-radius:14px;padding:11px 13px;font-size:13.5px;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+.aviso.ok{background:var(--ok-soft);color:var(--ok)} .aviso.b{background:var(--bad-soft);color:var(--bad)} .aviso.i{background:var(--pril);color:var(--pri2)}
+.foto{border:2px dashed #C9C2B8;border-radius:14px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;color:var(--muted);background:#FAF8F5;cursor:pointer;padding:8px}
+.foto img{max-height:120px;border-radius:10px}
+.doc{border-top:8px solid var(--pri)}
+.empty{text-align:center;color:var(--muted);padding:20px 8px;font-weight:700}
+.nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.08);display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:30}
+.nav button{flex:1 1 auto;border:0;border-radius:999px;min-height:48px;padding:0 6px;font:800 13px var(--body);background:#fff;color:var(--ink);cursor:pointer;position:relative}
+.nav button[aria-selected="true"]{background:var(--pri);color:#fff}
+.nav b{position:absolute;top:2px;right:10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;line-height:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));max-width:480px;width:calc(100% - 28px);background:#1F1D1B;color:#fff;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;text-align:center;z-index:60}
+.help{display:flex;flex-direction:column;gap:8px}
+.help details{background:#fff;border-radius:16px;padding:0 14px}
+.help summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:15.5px}
+.help summary::after{content:"+";font-size:22px;color:var(--pri)}
+.help details[open] summary::after{content:"–"}
+.help .who2{font-size:12px;font-weight:800;color:var(--pri2);background:var(--pril);border-radius:999px;padding:3px 10px}
+.help ol{margin:0 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:600}
+.help .regla{margin:0 0 14px;border-radius:12px;background:var(--warn-soft);color:var(--warn);padding:10px 12px;font-size:13.5px;font-weight:700}
+.como{align-self:flex-start;border:0;background:var(--pril);color:var(--pri2);font:800 13px var(--body);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.hold{position:relative;overflow:hidden}
+.hold i{position:absolute;inset:0;width:0;background:rgba(176,48,58,.18);transition:none}
+.hold.on i{width:100%;transition:width 1.2s linear}
+.pri.busy{position:relative;overflow:hidden;color:transparent}
+.pri.busy::after{content:"";position:absolute;left:0;top:0;bottom:0;width:40%;background:rgba(255,255,255,.35);animation:bar 1s linear infinite}
+.pri.busy::before{content:"Guardando…";position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+@keyframes bar{from{left:-40%}to{left:100%}}
+.sk{background:#fff;border-radius:16px;height:62px;position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.05),transparent);animation:bar 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.aygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ayst{border:0;background:#fff;border-radius:16px;padding:12px 8px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:800 13.5px var(--body);color:var(--ink);text-align:center}
+.ayst svg{width:32px;height:32px;stroke:var(--pri);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ayst[aria-pressed="true"]{background:var(--pri);color:#fff}.ayst[aria-pressed="true"] svg{stroke:#fff}
+.ayst.dim{opacity:.35}
+.ayol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ayol li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600}
+.ayol i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800}
+.ayregla{border-radius:14px;background:#1F1D1B;color:#fff;padding:12px 14px;font-weight:700;font-size:14.5px}
+.ayregla span{display:block;color:#FFB070;font-size:12px;font-weight:800;margin-bottom:2px}
+
+/* ===== Onda nueva (24/12): encabezado con degradé, tablero y versión escritorio ===== */
+.hdr{background:linear-gradient(120deg,#1F5F7A 0%,#2A7D9C 55%,#3BA3A0 100%);box-shadow:0 6px 20px rgba(31,95,122,.25)}
+.logo{display:flex;align-items:center;gap:8px}.logo::before{content:"";width:28px;height:28px;border-radius:9px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5F7A' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 19V9M10 19V5M16 19v-7M22 19H2'/%3E%3C/svg%3E") center/18px no-repeat}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--pri))}
+.kpi .v{font-family:var(--display);font-size:26px;line-height:1.05;color:var(--c,var(--pri));font-variant-numeric:tabular-nums}
+.kpi .t{font-size:12.5px;font-weight:800;color:var(--muted)}
+.kpi .d{font-size:12px;font-weight:600;color:var(--muted)}
+.aging{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line)}
+.aging span{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+.card{border:0;text-align:left;background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.07)}
+.card .top{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-size:16px;color:#fff;flex:none}
+.card .n{font-size:15.5px;font-weight:800;line-height:1.15}
+.card .s{font-size:12px;font-weight:600;color:var(--muted)}
+.card .m{margin-left:auto;font-family:var(--display);font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.barlim{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.barlim span{display:block;height:100%;border-radius:99px}
+.limtxt{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted)}
+.rank .fila{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 86px;gap:10px;align-items:center;font-size:13px;font-weight:700;padding:3px 0}
+.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .bx{position:relative;height:14px;background:var(--bg);border-radius:99px}
+.rank .bx span{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.rank .bx em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+.rank .vv{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.dash2{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:1000px){
+  body{padding-bottom:24px}
+  .wrap{max-width:1240px;padding-left:220px}
+  .hdr{border-radius:0 0 22px 22px;padding:18px 26px}
+  main{padding:0 22px}
+  .nav{top:0;bottom:0;left:max(0px,calc((100vw - 1240px)/2));right:auto;width:200px;max-width:none;margin:0;flex-direction:column;justify-content:flex-start;padding:22px 12px;border-radius:0 22px 22px 0;box-shadow:4px 0 18px rgba(0,0,0,.05)}
+  .nav::before{content:"FRIOTEKA";font-family:var(--display);font-size:20px;color:var(--pri);padding:4px 12px 16px}
+  .nav button{flex:none;text-align:left;padding:0 16px;font-size:14.5px}
+  .toast{bottom:24px}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dash2{grid-template-columns:1.4fr 1fr}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panel{padding:18px}
+}
+@media (min-width:700px) and (max-width:999px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+#print{display:none}
+@media print{body{padding:0;background:#fff}.wrap,.nav,.toast{display:none!important}#print{display:block;font-family:Nunito,Arial,sans-serif;color:#000;padding:10mm}#print .panel{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div class="top"><span class="logo">Cuentas corrientes</span><span class="who" id="who"></span></div>
+    <div class="hsub" id="act">Conectando…</div>
+  </header>
+  <main id="main" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
+</div>
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="print"></div>
+
+<script type="module">
+import { requireLogin } from "./login.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, addDoc, updateDoc, getDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyC5voDKO_imN8QqRRpjMQdwV7QILrJw40g",
+  authDomain: "frioteka-preventista.firebaseapp.com",
+  projectId: "frioteka-preventista",
+  storageBucket: "frioteka-preventista.firebasestorage.app",
+  messagingSenderId: "212598423220",
+  appId: "1:212598423220:web:aee51bc39626b3c08621e1"
+}, "cuentas");
+await requireLogin(app, { color: "#1F5F7A", titulo: "Cuentas corrientes" });
+const fs = getFirestore(app);
+
+/* ===== Colecciones propias (prefijo cc_, no tocan las de la app Preventista) =====
+   cc_clientes/{id}  nombre fijo, razón social del sistema, teléfono del responsable, límite
+   cc_movs/{id}      factura | inicial | cobro | nc | ajuste. Nunca se borran: se anulan con motivo.
+   cc_fotos/{movId}  foto del comprobante de un cobro (achicada)
+   cc_meta/recibos   último número de recibo
+   cc_usuarios/{u}   rol: banchi | fer | equipo                                                     */
+const BANCHI = ["esteban"];           // siempre administrador
+const RECIBO_INICIAL = 22;            // la app Preventista llegó a R-0022: esta sigue en R-0023
+const ME = window.FRIO_USUARIO || "";
+const S = { clientes: [], movs: [], roles: {}, screen: "saldos", cli: null, f: {}, recibo: null, ult: null, ok: { c: 0, m: 0, u: 0 } };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = n => Math.round(n).toLocaleString("es-AR");
+const $$ = n => "$ " + nf(n);
+const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const dm = f => f ? f.slice(8, 10) + "/" + f.slice(5, 7) : "";
+const dmy = f => f ? dm(f) + "/" + f.slice(0, 4) : "";
+const dias = f => Math.round((new Date(hoy()) - new Date(f)) / 864e5);
+const num = v => parseInt(String(v || "").replace(/\D/g, ""), 10) || 0;
+const rol = () => BANCHI.includes(ME) ? "banchi" : (S.roles[ME] || "equipo");
+const puede = r => r === "fer" ? ["fer", "banchi"].includes(rol()) : rol() === r;
+const ROLN = { banchi: "Administrador", fer: "Tesorería", equipo: "Equipo" };
+const CARGO = ["factura", "inicial"];
+function toast(t) { const e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 3500); }
+
+/* ===== Cálculo de saldos (solo lectura de los movimientos) ===== */
+function esCargo(m) { return CARGO.includes(m.tipo) || (m.tipo === "ajuste" && m.signo > 0); }
+function cuenta(cid) {
+  const ms = S.movs.filter(m => m.cliente === cid);
+  const val = ms.filter(m => !m.anulado);
+  const desg = {}; for (const m of val) if (m.tipo === "factura" && m.deInicial) desg[m.deInicial] = (desg[m.deInicial] || 0) + m.monto;
+  const cargos = val.filter(esCargo).map(c => c.tipo === "inicial" && desg[c.id] ? { ...c, montoOrig: c.monto, monto: Math.max(c.monto - desg[c.id], 0) } : c).sort((a, b) => (a.fecha + a.id).localeCompare(b.fecha + b.id));
+  const abonos = val.filter(m => !esCargo(m));
+  const pag = {}; let aCuenta = 0;
+  for (const a of abonos) { let usado = 0; for (const i of a.imput || []) { pag[i.f] = (pag[i.f] || 0) + i.m; usado += i.m; } aCuenta += a.monto - usado; }
+  const fac = cargos.map(c => ({ ...c, pagado: pag[c.id] || 0, pend: Math.max(c.monto - (pag[c.id] || 0), 0) }));
+  const saldo = cargos.reduce((s, c) => s + c.monto, 0) - abonos.reduce((s, a) => s + a.monto, 0);
+  const imp = fac.filter(f => f.pend > 0);
+  const ini = cargos.find(c => c.tipo === "inicial");
+  return { ms, fac, imp, saldo, aCuenta, vieja: imp[0] ? imp[0].fecha : null, ini };
+}
+function nombre(cid) { const c = S.clientes.find(x => x.id === cid); return c ? c.nombre : "?"; }
+function pendientes() {
+  const imput = S.movs.filter(m => m.tipo === "cobro" && !m.anulado && m.indico === "propuesta" && !m.imputOk);
+  const sobres = S.movs.filter(m => m.tipo === "cobro" && !m.anulado && m.medio === "Efectivo" && m.sobre !== "entregado");
+  const transf = S.movs.filter(m => m.tipo === "cobro" && !m.anulado && ["Transferencia", "Mercado Pago"].includes(m.medio) && !m.verificado);
+  const echeq = S.movs.filter(m => m.tipo === "cobro" && !m.anulado && m.medio === "E-cheq" && !m.verificado);
+  return { imput, sobres, transf, echeq };
+}
+
+/* ===== Escrituras (siempre agregan; nunca borran) ===== */
+const base = () => ({ usuario: ME, ts: serverTimestamp() });
+async function nuevoRecibo() {
+  return runTransaction(fs, async t => {
+    const r = doc(fs, "cc_meta", "recibos"); const s = await t.get(r);
+    const n = ((s.exists() && s.data().ultimo) || RECIBO_INICIAL) + 1; t.set(r, { ultimo: n }, { merge: true });
+    return "R-" + String(n).padStart(4, "0");
+  });
+}
+async function anular(m) {
+  const motivo = prompt("Motivo de la anulación (obligatorio):");
+  if (!motivo || !motivo.trim()) return toast("Sin motivo no se anula.");
+  await updateDoc(doc(fs, "cc_movs", m.id), { anulado: { por: ME, motivo: motivo.trim(), fecha: hoy(), ts: serverTimestamp() } });
+  toast("Anulado. Queda a la vista, tachado.");
+}
+
+/* ===== Pantallas ===== */
+function render() {
+  const r = rol(), p = pendientes(), nPend = p.imput.length + p.sobres.length + p.transf.length + p.echeq.length;
+  $("who").textContent = (ME || "?") + " · " + ROLN[r];
+  const ult = S.movs.reduce((a, m) => { const t = m.ts && m.ts.toDate ? m.ts.toDate() : null; return t && (!a || t > a) ? t : a; }, null);
+  $("act").textContent = "Actualizado al: " + (ult ? ult.toLocaleDateString("es-AR") + " " + ult.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }) : "—") + " · en vivo";
+  const tabs = [["saldos", "Saldos"], ["seg", "Seguimiento"]];
+  tabs.push(["ayuda", "Ayuda"]);
+  if (r !== "equipo") tabs.push(["pend", "Pendientes"]);
+  if (r === "banchi") tabs.push(["admin", "Admin"]);
+  tabs.push(tabs.splice(tabs.findIndex(t => t[0] === "ayuda"), 1)[0]);
+  const tabDe = { cliente: "saldos", venta: "saldos", cobro: "saldos", recibo: "saldos", estado: "saldos", nc: "saldos", ajuste: "saldos", inicial: "saldos", editcli: "admin" };
+  const act = tabDe[S.screen] || S.screen;
+  $("nav").innerHTML = tabs.map(([k, t]) => `<button data-go="${k}" aria-selected="${act === k}">${t}${k === "pend" && nPend ? `<b>${nPend}</b>` : ""}</button>`).join("");
+  $("main").innerHTML = (V[S.screen] || V.saldos)();
+  window.scrollTo(0, 0);
+}
+const V = {};
+const PAL = ["#1F5F7A", "#2C7A57", "#94600C", "#7A4FA3", "#B0303A", "#2A7D9C", "#5E6B2E", "#A14F7E"];
+const ini2 = n => n.replace(/\(.*?\)/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const corto = v => Math.abs(v) >= 1e6 ? "$ " + (v / 1e6).toFixed(1).replace(".", ",") + " M" : $$(v);
+V.saldos = () => {
+  const lista = S.clientes.filter(c => c.activo !== false && !/prueba/i.test(c.razon || "")).map(c => ({ c, k: cuenta(c.id) })).sort((a, b) => b.k.saldo - a.k.saldo);
+  const prueba = S.clientes.filter(c => c.activo !== false && /prueba/i.test(c.razon || "")).map(c => ({ c, k: cuenta(c.id) }));
+  if (!lista.length && !prueba.length) return `<div class="panel"><h2>Sin clientes todavía</h2><p class="note">El administrador da de alta los clientes en Admin, con su nombre fijo y su saldo inicial.</p></div>`;
+  const conSaldo = lista.filter(x => x.k.saldo > 0), total = conSaldo.reduce((s, x) => s + x.k.saldo, 0);
+  const pasados = lista.filter(x => x.c.limite && x.k.saldo > x.c.limite);
+  const tramos = [0, 0, 0];
+  for (const { k } of lista) for (const f of k.imp) { const d = dias(f.fecha); tramos[d <= 15 ? 0 : d <= 30 ? 1 : 2] += f.pend; }
+  const tt = tramos[0] + tramos[1] + tramos[2] || 1, p = pendientes(), nPend = p.imput.length + p.sobres.length + p.transf.length + p.echeq.length;
+  const col = x => x.c.limite && x.k.saldo > x.c.limite ? "var(--bad)" : x.k.imp.length && dias(x.k.vieja) > 30 ? "var(--warn)" : x.k.saldo > 0 ? "var(--pri)" : "var(--ok)";
+  const top = conSaldo.slice(0, 8), mx = Math.max(...top.map(x => Math.max(x.k.saldo, x.c.limite || 0)), 1);
+  const card = (x, i) => { const { c, k } = x, pct = c.limite ? Math.min(k.saldo / c.limite * 100, 100) : 0;
+    return `<button class="card" data-cli="${c.id}"><div class="top"><span class="av" style="background:${PAL[i % PAL.length]}">${esc(ini2(c.nombre) || "?")}</span><span style="min-width:0"><span class="n">${esc(c.nombre)}</span><br><span class="s">${k.imp.length ? k.imp.length + (k.imp.length === 1 ? " factura" : " facturas") + " · desde " + dm(k.vieja) : (k.saldo < 0 ? "A favor del cliente" : "Al día ✓")}</span></span><span class="m" style="color:${col(x)}">${corto(k.saldo)}</span></div>
+    ${c.limite ? `<div class="barlim"><span style="width:${pct}%;background:${col(x)}"></span></div><div class="limtxt"><span>${c.limite && k.saldo > c.limite ? "⚠️ pasó el límite" : "Usa " + Math.round(k.saldo / c.limite * 100) + "% del límite"}</span><span>límite ${corto(c.limite)}</span></div>` : `<div class="limtxt"><span>Sin límite cargado</span><span></span></div>`}</button>`; };
+  return `<div class="kpis">
+    <div class="kpi"><span class="t">💰 Total a cobrar</span><span class="v">${corto(total)}</span><span class="d">${conSaldo.length} clientes con saldo</span></div>
+    <div class="kpi" style="--c:var(--bad)"><span class="t">🚦 Pasaron el límite</span><span class="v">${pasados.length}</span><span class="d">${pasados.length ? esc(pasados.map(x => x.c.nombre.replace(/\s*\(.*\)/, "")).join(", ")) : "Ninguno"}</span></div>
+    <div class="kpi" style="--c:var(--warn)"><span class="t">⏳ Deuda de más de 30 días</span><span class="v">${corto(tramos[2])}</span><span class="d">${Math.round(tramos[2] / tt * 100)}% de lo que se debe</span></div>
+    <div class="kpi" style="--c:var(--ok)"><span class="t">📋 Pendientes de revisar</span><span class="v">${nPend}</span><span class="d">sobres, transferencias, e-cheqs e imputaciones</span></div>
+  </div>
+  <div class="dash2">
+    <div class="panel rank"><h2>Quién debe más</h2><div class="note">La raya negra es el límite de cada cliente.</div>
+      ${top.map(x => `<div class="fila"><span class="nm">${esc(x.c.nombre)}</span><span class="bx" aria-hidden="true"><span style="width:max(6px,${x.k.saldo / mx * 100}%);background:${col(x)}"></span>${x.c.limite ? `<em style="left:${x.c.limite / mx * 100}%"></em>` : ""}</span><span class="vv">${corto(x.k.saldo)}</span></div>`).join("") || '<div class="empty">Nadie debe nada 🎉</div>'}
+    </div>
+    <div class="panel"><h2>¿Hace cuánto nos deben?</h2>
+      <div class="aging" role="img" aria-label="Deuda por antigüedad: ${corto(tramos[0])} hasta 15 días, ${corto(tramos[1])} de 16 a 30 días y ${corto(tramos[2])} de más de 30 días"><span style="width:${tramos[0] / tt * 100}%;background:var(--ok)"></span><span style="width:${tramos[1] / tt * 100}%;background:#E0A12E"></span><span style="width:${tramos[2] / tt * 100}%;background:var(--bad)"></span></div>
+      <div class="row"><span class="leg"><span><i style="background:var(--ok)"></i>Hasta 15 días</span></span><b>${corto(tramos[0])}</b></div>
+      <div class="row"><span class="leg"><span><i style="background:#E0A12E"></i>16 a 30 días</span></span><b>${corto(tramos[1])}</b></div>
+      <div class="row"><span class="leg"><span><i style="background:var(--bad)"></i>Más de 30 días</span></span><b>${corto(tramos[2])}</b></div>
+      <div class="note">Los saldos iniciales cuentan desde que se cargaron, hasta que se detallen sus facturas viejas.</div>
+    </div>
+  </div>
+  <div class="row"><h3>Clientes</h3><button class="mini" data-nuevocli="1">+ Cliente nuevo</button></div>
+  <div class="cards">${lista.map(card).join("")}</div>
+  ${prueba.length ? `<h3>Prueba (no cuenta en los totales)</h3><div class="cards">${prueba.map((x, i) => card(x, i + 3)).join("")}</div>` : ""}`;
+};
+V.cliente = () => {
+  const c = S.clientes.find(x => x.id === S.cli); if (!c) { S.screen = "saldos"; return V.saldos(); }
+  const k = cuenta(c.id), r = rol();
+  const movs = [...k.ms].sort((a, b) => (b.fecha + (b.ts?.seconds || 0)).localeCompare(a.fecha + (a.ts?.seconds || 0))).slice(0, 40);
+  return `<button class="back" data-go="saldos">‹ Todos los clientes</button>
+  <div class="panel"><h2>${esc(c.nombre)}</h2><div class="note">${esc(c.razon || "")}${c.tel ? " · WhatsApp " + esc(c.tel) : ""}</div>
+    <div class="lbl" style="margin-top:4px">Saldo</div><div class="big">${$$(k.saldo)}</div>
+    ${c.limite ? `<div class="note">Límite: ${$$(c.limite)}${k.saldo > c.limite ? ' · <span class="chip b">pasó el límite</span>' : ""}</div>` : ""}
+    ${k.aCuenta > 0 ? `<div class="note">Plata a cuenta sin aplicar: ${$$(k.aCuenta)}</div>` : ""}</div>
+  <button class="pri" data-go="venta">+ Cargar venta en cta. cte.</button>
+  <div class="grid2"><button class="sec" data-go="cobro">Registrar cobro</button><button class="sec" data-go="estado">Estado de cuenta</button></div>
+  ${r === "banchi" ? `<div class="grid2"><button class="mini" data-go="nc">Nota de crédito</button><button class="mini" data-go="ajuste">Ajuste</button></div>` : ""}
+  <h3>Facturas impagas</h3>
+  <div class="panel">${k.imp.length ? k.imp.map(f => `<div class="item"><span><span class="n">${esc(f.tipo === "inicial" ? "Saldo inicial (sin detallar)" : "Fac " + f.nro)}</span><br><span class="s">${dm(f.fecha)} · ${f.pagado > 0 ? "parcial, pagó " + $$(f.pagado) : "pendiente"} · ${dias(f.fecha)} días</span></span><b>${$$(f.pend)}</b></div>`).join("") : '<div class="empty">Está al día.</div>'}</div>
+  <h3>Movimientos</h3>
+  <div class="panel">${movs.length ? movs.map(m => fila(m, r)).join("") : '<div class="empty">Sin movimientos.</div>'}</div>`;
+};
+function fila(m, r) {
+  const sig = esCargo(m) ? "" : "− ";
+  const t = { factura: "Fac " + m.nro, inicial: "Saldo inicial", cobro: "Cobro " + (m.recibo || ""), nc: "Nota de crédito " + (m.nro || ""), ajuste: "Ajuste" }[m.tipo];
+  let chips = m.deInicial ? ' <span class="chip g">del saldo inicial</span>' : "";
+  if (m.tipo === "cobro") { chips += ` <span class="chip g">${esc(m.medio)}</span>`;
+    if (m.indico === "propuesta" && !m.imputOk) chips += ' <span class="chip w">imputación a aprobar</span>';
+    if (m.medio === "Efectivo") chips += m.sobre === "entregado" ? ' <span class="chip o">sobre entregado</span>' : ' <span class="chip w">sobre a Fer</span>';
+    if (["Transferencia", "Mercado Pago"].includes(m.medio)) chips += m.verificado ? ' <span class="chip o">verificada</span>' : ' <span class="chip w">sin verificar</span>';
+    if (m.medio === "Cheque" && m.fechaCobro) chips += ` <span class="chip g">cobra ${dm(m.fechaCobro)}</span>`;
+    if (m.fueraPlazo) chips += ' <span class="chip w">más de 20 días</span>';
+    if (m.medio === "E-cheq") chips += (m.fechaCobro ? ` <span class="chip g">cobra ${dm(m.fechaCobro)}</span>` : "") + (m.verificado ? ' <span class="chip o">aceptado en el banco</span>' : ' <span class="chip w">sin verificar</span>'); }
+  const det = m.anulado ? "Anulado por " + esc(m.anulado.por) + ": " + esc(m.anulado.motivo) : (m.motivo ? esc(m.motivo) : (m.imput && m.imput.length ? "Aplica a " + m.imput.map(i => esc(etq(i.f))).join(", ") : ""));
+  const puedeAnular = !m.anulado && (r === "banchi" || (r === "fer" && m.tipo === "cobro"));
+  return `<div class="item ${m.anulado ? "anul" : ""}"><span><span class="n">${esc(t)}</span>${chips}<br><span class="s">${dm(m.fecha)} · cargó ${esc(m.usuario)}${det ? " · " + det : ""}</span>
+  ${m.tipo === "cobro" && !m.anulado ? `<br><button class="mini" data-recibo="${m.id}" style="margin-top:6px">Ver recibo</button>` : ""}${puedeAnular ? ` <button class="mini hold" data-hold="${m.id}" style="margin-top:6px;color:var(--bad)"><i></i>Mantené apretado para anular</button>` : ""}</span><b>${sig}${$$(m.monto)}</b></div>`;
+}
+function etq(id) { const m = S.movs.find(x => x.id === id); return !m ? "?" : m.tipo === "inicial" ? "Saldo anterior" : m.tipo === "ajuste" ? "Ajuste" : "Fac " + m.nro; }
+
+V.venta = () => { const c = S.clientes.find(x => x.id === S.cli), k = cuenta(S.cli), f = S.f;
+  return `<button class="back" data-go="cliente">‹ ${esc(c.nombre)}</button><h2>Cargar venta en cta. cte.</h2><button class="como" data-ayuda="venta">¿Cómo se hace?</button>
+  <div class="panel"><div class="lbl">Cliente</div><div style="font-weight:800">${esc(c.nombre)} <span class="note">· ${esc(c.razon || "")}</span></div>
+  <div class="field"><label for="v-nro">Nº de factura</label><input id="v-nro" data-f="nro" value="${esc(f.nro || "")}" placeholder="Ej: 0010-78…" autocomplete="off"></div>
+  <div class="field"><label for="v-monto">Monto de la factura</label><input id="v-monto" data-f="monto" inputmode="numeric" value="${esc(f.monto || "")}" placeholder="Ej: 231628…"></div>
+  <div class="field"><label for="v-fecha">Fecha</label><input id="v-fecha" type="date" data-f="fecha" value="${esc(f.fecha || hoy())}"></div></div>
+  ${rol() === "banchi" && k.ini ? `<label class="chk panel" style="padding:12px 14px"><input type="checkbox" data-ini="1" ${f.ini ? "checked" : ""}><span class="t">Es una factura vieja que ya está dentro del saldo inicial<small>No suma deuda: se descuenta del saldo inicial (queda ${$$(k.ini.monto)}).</small></span></label>` : ""}
+  <div class="panel"><div class="row"><span>Saldo actual</span><b>${$$(k.saldo)}</b></div><div class="row" style="font-weight:800"><span>Saldo con esta venta</span><b id="v-nuevo" style="color:var(--pri)">${$$(k.saldo + (f.ini ? 0 : num(f.monto)))}</b></div>
+  <div class="note">Solo 3 datos, sin productos. Cuentas corrientes la controla después contra el sistema.</div></div>
+  <button class="pri" data-do="guardarVenta">Guardar venta</button>`; };
+
+const MEDIOS = ["Efectivo", "Transferencia", "Mercado Pago", "Cheque", "E-cheq"];
+V.cobro = () => { const c = S.clientes.find(x => x.id === S.cli), k = cuenta(S.cli), f = S.f;
+  const monto = num(f.monto), ap = aplicar(k, monto, f);
+  return `<button class="back" data-go="cliente">‹ ${esc(c.nombre)}</button><h2>Registrar cobro</h2><button class="como" data-ayuda="cobro">¿Cómo se hace?</button>
+  <div class="panel"><div class="field"><label for="c-monto">Monto que pagó</label><input id="c-monto" data-f="monto" inputmode="numeric" value="${esc(f.monto || "")}" placeholder="Ej: 500000…"></div>
+  <span class="lbl">Medio</span><div class="pills">${MEDIOS.map(m => `<button data-medio="${m}" aria-pressed="${f.medio === m}">${m}</button>`).join("")}</div>
+  ${f.medio === "Efectivo" ? "" : `<label class="foto" for="c-foto">${f.foto ? `<img src="${f.foto}" alt="Comprobante">` : "Sacar foto del comprobante (obligatoria)"}</label>`}<input id="c-foto" type="file" accept="image/*" capture="environment" hidden>
+  ${["Cheque", "E-cheq"].includes(f.medio) ? `<div class="field"><label for="c-fcobro">Fecha de cobro del ${f.medio === "E-cheq" ? "e-cheq" : "cheque"}</label><input id="c-fcobro" type="date" data-f="fechaCobro" value="${esc(f.fechaCobro || "")}"></div>${(() => { const pl = plazo20(k, ap, f); return pl && f.fechaCobro > pl.lim ? `<div class="aviso">Pasa los 20 días: ${esc(pl.et)} es del ${dm(pl.fec)}, así que el ${f.medio === "E-cheq" ? "e-cheq" : "cheque"} tendría que cobrarse hasta el ${dm(pl.lim)}.</div>` : ""; })()}` : ""}
+  <div class="field"><label for="c-fecha">Fecha</label><input id="c-fecha" type="date" data-f="fecha" value="${esc(f.fecha || hoy())}"></div></div>
+  <div class="panel"><span class="lbl">¿El cliente dijo qué facturas paga?</span>
+  <div class="pills"><button data-indico="cliente" aria-pressed="${f.indico === "cliente"}">Sí, las marco</button><button data-indico="propuesta" aria-pressed="${f.indico === "propuesta"}">No dijo</button></div>
+  ${f.indico === "cliente" ? (k.imp.length ? k.imp.map(x => `<label class="chk"><input type="checkbox" data-sel="${x.id}" ${(f.sel || []).includes(x.id) ? "checked" : ""}><span class="t">${esc(x.tipo === "inicial" ? "Saldo inicial" : "Fac " + x.nro)}<small>${dm(x.fecha)} · debe ${$$(x.pend)}</small></span></label>`).join("") : '<div class="note">No tiene facturas impagas: queda a cuenta.</div>') : ""}
+  ${f.indico === "propuesta" ? '<div class="aviso i">Se aplica de la más vieja a la más nueva y queda para que el administrador dé el OK.</div>' : ""}
+  ${monto && f.indico ? `<div>${ap.lista.map(a => `<div class="row" style="font-size:14px;font-weight:700;padding:3px 0"><span>${esc(etq(a.f))} · ${a.m >= a.pend ? "cancela" : "parcial"}</span><b>${$$(a.m)}</b></div>`).join("")}${ap.resto > 0 ? `<div class="row" style="font-size:14px;font-weight:700"><span>A cuenta (sin factura)</span><b>${$$(ap.resto)}</b></div>` : ""}</div>` : ""}
+  <div class="row" style="font-weight:800;border-top:1px solid var(--line);padding-top:8px"><span>Saldo después del cobro</span><b>${$$(k.saldo - monto)}</b></div></div>
+  ${f.medio === "Efectivo" ? '<div class="aviso">Efectivo: va en un sobre aparte con el Nº de recibo y se le entrega a Fer. No va al cajón de la caja.</div>' : ""}
+  <button class="pri" data-do="guardarCobro">Generar recibo</button>`; };
+function plazo20(k, ap, f) { const ids = ap.lista.length ? ap.lista.map(a => a.f) : k.imp.map(x => x.id);
+  const xs = k.imp.filter(x => ids.includes(x.id)).sort((a, b) => a.fecha < b.fecha ? -1 : 1); if (!xs.length) return null;
+  const x = xs[0], d = new Date(x.fecha + "T12:00:00"); d.setDate(d.getDate() + 20);
+  return { fec: x.fecha, lim: d.toISOString().slice(0, 10), et: x.tipo === "inicial" ? "el saldo inicial" : "la factura " + x.nro }; }
+function aplicar(k, monto, f) {
+  const orden = f.indico === "cliente" ? k.imp.filter(x => (f.sel || []).includes(x.id)) : k.imp;
+  let resto = monto; const lista = [];
+  for (const x of orden) { if (resto <= 0) break; const m = Math.min(resto, x.pend); lista.push({ f: x.id, m, pend: x.pend }); resto -= m; }
+  return { lista, resto };
+}
+
+V.recibo = () => { const m = S.movs.find(x => x.id === S.recibo); if (!m) return '<div class="empty">Generando recibo…</div>';
+  const c = S.clientes.find(x => x.id === m.cliente) || {}, k = cuenta(m.cliente);
+  return `<button class="back" data-go="cliente">‹ ${esc(c.nombre)}</button>${docRecibo(m, c, k)}
+  <div class="grid2"><a class="wa" target="_blank" rel="noopener" href="${wa(c.tel, txtRecibo(m, c, k))}">Mandar por WhatsApp</a><button class="sec" data-do="imprimirRecibo">Imprimir / PDF</button></div>
+  ${m.anulado ? '<div class="aviso b">Este recibo está ANULADO.</div>' : ""}`; };
+function docRecibo(m, c, k) {
+  return `<div class="panel doc"><div class="row"><h2>Recibo</h2><b style="color:var(--pri)">Nº ${esc(m.recibo)}</b></div>
+  <div class="note">FRIOTEKA · Culasso Izaguirre SAS · ${dmy(m.fecha)}</div>
+  <div style="font-weight:700">Recibimos de <b>${esc(c.nombre)}</b>${c.razon ? " (" + esc(c.razon) + ")" : ""}</div>
+  <div class="big">${$$(m.monto)}</div><div style="font-weight:700">Medio: ${esc(m.medio)} · Cobró: ${esc(m.usuario)}</div>
+  <div style="border-top:1px solid var(--line);padding-top:6px">${(m.imput || []).map(i => `<div class="row" style="font-size:14px;font-weight:700"><span>${esc(etq(i.f))}</span><b>${$$(i.m)}</b></div>`).join("")}
+  ${m.monto - (m.imput || []).reduce((s, i) => s + i.m, 0) > 0 ? `<div class="row" style="font-size:14px;font-weight:700"><span>A cuenta</span><b>${$$(m.monto - (m.imput || []).reduce((s, i) => s + i.m, 0))}</b></div>` : ""}</div>
+  <div class="row" style="font-weight:800;border-top:1px solid var(--line);padding-top:6px"><span>Saldo pendiente hoy</span><b>${$$(k.saldo)}</b></div></div>`;
+}
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function txtRecibo(m, c, k) {
+  return `*FRIOTEKA · Recibo ${m.recibo}*\nFecha: ${dmy(m.fecha)}\nRecibimos de ${c.nombre}: *${$$(m.monto)}* (${m.medio})\n` +
+    (m.imput || []).map(i => `✔ ${etq(i.f)}: ${$$(i.m)}`).join("\n") + `\n\n💰 Saldo pendiente: *${$$(k.saldo)}*\n¡Gracias!`;
+}
+function wa(tel, txt) { return "https://wa.me/" + String(tel || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(txt); }
+
+V.estado = () => { const c = S.clientes.find(x => x.id === S.cli), k = cuenta(S.cli);
+  return `<button class="back" data-go="cliente">‹ ${esc(c.nombre)}</button><button class="como" data-ayuda="estado">¿Cómo se hace?</button>${docEstado(c, k)}
+  <div class="grid2"><a class="wa" target="_blank" rel="noopener" href="${wa(c.tel, txtEstado(c, k))}">Mandar por WhatsApp</a><button class="sec" data-do="imprimirEstado">Imprimir / PDF</button></div>
+  ${c.tel ? "" : '<div class="aviso">Este cliente no tiene WhatsApp cargado: WhatsApp te va a pedir a quién mandarlo.</div>'}
+  <div class="note">Se manda al responsable del cliente, nunca en el papel que viaja con la entrega.</div>`; };
+function docEstado(c, k) {
+  return `<div class="panel doc"><div class="row"><h2>Estado de cuenta</h2><span class="note">al ${dmy(hoy())}</span></div>
+  <div style="font-weight:700">${esc(c.nombre)}${c.razon ? " · " + esc(c.razon) : ""}</div>
+  <div class="row" style="background:var(--pri);color:#fff;border-radius:14px;padding:10px 14px"><span style="font-weight:800">Saldo a pagar</span><span style="font-family:var(--display);font-size:24px">${$$(k.saldo)}</span></div>
+  ${k.imp.map(f => `<div class="row" style="font-size:13.5px;font-weight:700;border-bottom:1px solid var(--line);padding:5px 0"><span>${dm(f.fecha)} · ${esc(f.tipo === "inicial" ? "Saldo anterior" : "Fac " + f.nro)}${f.pagado > 0 ? " (parcial)" : ""}</span><b>${$$(f.pend)}</b></div>`).join("") || '<div class="note">No hay facturas impagas.</div>'}
+  ${k.aCuenta > 0 ? `<div class="row" style="font-size:13.5px;font-weight:700"><span>Pagos a cuenta</span><b>− ${$$(k.aCuenta)}</b></div>` : ""}
+  <div class="note">Gracias por su compra.</div></div>`;
+}
+function txtEstado(c, k) {
+  return `*FRIOTEKA · Estado de cuenta*\n${c.nombre} · al ${dmy(hoy())}\n\n` + (k.imp.map(f => `📄 ${dm(f.fecha)} ${f.tipo === "inicial" ? "Saldo anterior" : "Fac " + f.nro}: ${$$(f.pend)}`).join("\n") || "Sin facturas impagas") +
+    (k.aCuenta > 0 ? `\n➖ Pagos a cuenta: ${$$(k.aCuenta)}` : "") + `\n\n💰 *Saldo a pagar: ${$$(k.saldo)}*`;
+}
+
+const AYUDA = [
+ { k: "venta", t: "Cargar una venta en cuenta corriente", q: "Cajero, en el momento", d: ["Facturá en el sistema con medio de pago “Cuenta corriente”. Solo ese medio suma deuda.", "En Saldos tocá el cliente y después “+ Cargar venta en cta. cte.”.", "Poné el número de factura, el monto y la fecha. Tocá “Guardar venta”."], x: "El estado de cuenta no viaja en el papel de la entrega: se le manda al responsable por WhatsApp." },
+ { k: "estado", t: "Mandar el estado de cuenta", q: "Cualquiera del equipo", d: ["Tocá el cliente y después “Estado de cuenta”.", "Revisá que estén las facturas impagas y el saldo.", "Tocá “Mandar por WhatsApp” o “Imprimir / PDF”."], x: "Va siempre al responsable del cliente." },
+ { k: "cobro", t: "Registrar un cobro", q: "El que cobra", d: ["Tocá el cliente y después “Registrar cobro”.", "Poné el monto y elegí el medio.", "Transferencia, Mercado Pago o cheque: sacá la foto del comprobante (el cheque de los dos lados).", "E-cheq: subí la captura del e-cheq y poné la fecha de cobro.", "Cheque y e-cheq: la fecha de cobro puede ser como máximo a 20 días de la fecha de la factura que paga.", "Si el cliente dice qué facturas paga, marcalas. Si no dice, tocá “No dijo”.", "Tocá “Generar recibo” y mandáselo por WhatsApp."], x: "Cheque o e-cheq: a 20 días de la fecha de la factura, como máximo. Si el pago no alcanza, la última factura queda parcial; si sobra, queda a cuenta." },
+ { k: "plata", t: "Qué hacer con la plata", q: "El que cobra y tesorería", d: ["Efectivo: en un sobre aparte con el número de recibo, a tesorería. Nunca al cajón de la caja.", "Tesorería, en Pendientes, toca “Recibí el sobre”.", "Transferencias y Mercado Pago: tesorería las busca en el banco o MP y toca “Está en el banco / MP”.", "E-cheq: tesorería lo acepta en el banco y toca “Aceptado en el banco”."], x: "Si una transferencia no aparece en 48 horas, se avisa." },
+ { k: "error", t: "Me equivoqué", q: "Tesorería o administrador", d: ["Nada se borra.", "Un cobro mal cargado: tesorería o el administrador lo anulan manteniendo apretado “Anular” y escriben el motivo. Queda tachado.", "Una factura con error: el administrador hace una nota de crédito en el sistema y en la app."], x: "Avisale al administrador cualquier error, aunque sea chico." },
+ { k: "limite", t: "Cliente que pasó su límite", q: "Todos", d: ["El límite es lo que el cliente compra en 15 días. La app lo marca en rojo: “pasó el límite”.", "La próxima entrega va a contraboleta: paga lo anterior cuando recibe lo nuevo.", "Ante la duda, consultá al administrador antes de entregar."], x: "No se le corta la venta: se le pide que pague lo anterior." },
+ { k: "admin", t: "Clientes, saldos y perfiles", q: "Administrador", d: ["Admin → “+ Cliente”: nombre fijo, nombre del sistema, WhatsApp y límite.", "En el cliente: “Cargar saldo inicial”, una sola vez, cruzado con el sistema.", "Para detallar el saldo inicial: “+ Cargar venta” con la fecha vieja y marcá “Es una factura vieja que ya está dentro del saldo inicial”. No suma deuda: se descuenta del saldo inicial.", "En Pendientes: dar el OK a las imputaciones que el cliente no indicó.", "En Admin elegís el perfil de cada usuario."], x: "Cada cliente se llama siempre igual, en la app y en el sistema." }
+];
+const ICO = { venta: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', estado: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>', cobro: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>', plata: '<path d="M4 7h16v12H4z"/><path d="M4 7l8 6 8-6"/>', error: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v.5"/>', limite: '<path d="M4 20h16M6 16l4-6 4 3 4-7"/>', admin: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>' };
+const ROLAY = { venta: ["equipo"], estado: ["equipo"], cobro: ["equipo"], plata: ["equipo", "fer"], error: ["fer", "banchi"], limite: ["equipo", "fer", "banchi"], admin: ["banchi"] };
+V.ayuda = () => { const sel = AYUDA.find(a => a.k === S.ayuda) || AYUDA[0], rf = S.ayRol || null;
+  return `<h2>Ayuda</h2><div class="note">Tocá lo que tenés que hacer.</div>
+  <div class="pills">${[["equipo", "Equipo"], ["fer", "Tesorería"], ["banchi", "Administrador"]].map(([k, t]) => `<button data-ayrol="${k}" aria-pressed="${rf === k}">${t}</button>`).join("")}</div>
+  <div class="aygrid">${AYUDA.map(a => `<button class="ayst${rf && !ROLAY[a.k].includes(rf) ? " dim" : ""}" data-ayuda="${a.k}" aria-pressed="${a.k === sel.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[a.k]}</svg><b>${a.t}</b></button>`).join("")}</div>
+  <div class="panel aydet"><h2>${sel.t}</h2><span class="chip">${sel.q}</span>
+  <ol class="ayol">${sel.d.map((x, i) => `<li><i>${i + 1}</i><span>${x}</span></li>`).join("")}</ol>
+  <div class="ayregla"><span>Regla clave</span>${sel.x}</div></div>`; };
+V.seg = () => {
+  const mes = hoy().slice(0, 7), filas = S.clientes.filter(c => c.activo !== false).map(c => {
+    const fs_ = S.movs.filter(m => m.cliente === c.id && m.tipo === "factura" && !m.anulado);
+    const enMes = fs_.filter(m => m.fecha.startsWith(mes)).reduce((s, m) => s + m.monto, 0);
+    const ult = fs_.map(m => m.fecha).sort().pop() || null;
+    return { c, enMes, ult, d: ult ? dias(ult) : null };
+  }).sort((a, b) => (b.d ?? 999) - (a.d ?? 999));
+  const av = filas.filter(x => x.d === null || x.d > 15).length;
+  return `<div class="panel"><h2>Seguimiento de mayoristas</h2><div class="note">Compras en cta. cte. de ${MESES[+mes.slice(5) - 1]} y última compra. Los mayoristas de contado los suma Cuentas corrientes desde el sistema en su control diario.</div>
+  <div style="font-weight:800;color:var(--bad)">${av} sin comprar hace más de 15 días</div></div>
+  ${filas.map(x => `<div class="panel" style="gap:4px"><div class="row"><span style="font-weight:800">${esc(x.c.nombre)}</span><span class="chip">CTA. CTE.</span></div>
+  <div class="row note"><span>Este mes ${$$(x.enMes)}</span><span>Última: ${x.ult ? dm(x.ult) : "—"}</span></div>
+  ${x.d === null || x.d > 15 ? `<div style="font-size:12.5px;font-weight:800;color:var(--bad)">${x.d === null ? "Sin compras cargadas" : "Hace " + x.d + " días que no compra"}</div>` : ""}</div>`).join("")}`;
+};
+
+V.pend = () => { const p = pendientes(), r = rol();
+  const bloque = (t, xs, btn) => `<h3>${t} (${xs.length})</h3><div class="panel">${xs.length ? xs.map(m => `<div class="item"><span><span class="n">${esc(nombre(m.cliente))} · ${esc(m.recibo)}</span><br><span class="s">${dm(m.fecha)} · ${esc(m.medio)} · cobró ${esc(m.usuario)}</span>${btn(m)}</span><b>${$$(m.monto)}</b></div>`).join("") : '<div class="empty">Nada pendiente.</div>'}</div>`;
+  return `<h2>Pendientes</h2>
+  ${bloque("Sobres de efectivo a confirmar", p.sobres, m => `<br><button class="mini" data-sobre="${m.id}" style="margin-top:6px">Recibí el sobre</button>`)}
+  ${bloque("Transferencias y MP sin verificar", p.transf, m => `<br><button class="mini" data-verif="${m.id}" style="margin-top:6px">Está en el banco / MP</button>`)}
+  ${bloque("E-cheqs sin verificar", p.echeq, m => `<br><span class="s">Cobra el ${m.fechaCobro ? dm(m.fechaCobro) : "?"}</span><br><button class="mini" data-verif="${m.id}" style="margin-top:6px">Aceptado en el banco</button>`)}
+  ${r === "banchi" ? bloque("Imputaciones para dar el OK", p.imput, m => `<br><span class="s">Propuesta: ${(m.imput || []).map(i => esc(etq(i.f)) + " " + $$(i.m)).join(", ") || "a cuenta"}</span><br><button class="mini" data-okimp="${m.id}" style="margin-top:6px">OK</button> <button class="mini" data-recibo="${m.id}" style="margin-top:6px">Ver</button>`) : ""}
+  <div class="note">Si en 48 h una transferencia no aparece, Cuentas corrientes avisa.</div>`; };
+
+V.admin = () => `<h2>Admin</h2>
+  <div class="panel"><div class="row"><b>Clientes</b><button class="mini" data-nuevocli="1">+ Cliente</button></div>
+  ${S.clientes.map(c => `<div class="item"><span><span class="n">${esc(c.nombre)}</span> ${c.activo === false ? '<span class="chip g">dado de baja</span>' : ""}<br><span class="s">${esc(c.razon || "sin razón social")} · ${c.tel ? esc(c.tel) : "sin WhatsApp"}${c.limite ? " · límite " + $$(c.limite) : ""}</span></span><button class="mini" data-editcli="${c.id}">Editar</button></div>`).join("") || '<div class="empty">Todavía no hay clientes.</div>'}</div>
+  <div class="panel"><b>Usuarios y perfiles</b><div class="note">Los usuarios se crean en Firebase (nombre@frioteka.app). Acá se elige qué puede hacer cada uno.</div>
+  ${Object.entries(S.roles).map(([u, r]) => `<div class="item"><span class="n">${esc(u)}</span><select data-rol="${esc(u)}" aria-label="Perfil de ${esc(u)}" style="width:auto">${["equipo", "fer", "banchi"].map(x => `<option value="${x}" ${r === x ? "selected" : ""}>${ROLN[x]}</option>`).join("")}</select></div>`).join("")}
+  <div class="grid2"><input id="u-nuevo" aria-label="Usuario nuevo" autocomplete="off" spellcheck="false" placeholder="usuario (ej. gonzalo)" autocapitalize="none"><button class="mini" data-do="agregarUsuario">Agregar</button></div></div>`;
+V.editcli = () => { const c = S.clientes.find(x => x.id === S.cli) || {}, f = S.f, nuevo = !c.id, k = nuevo ? null : cuenta(c.id);
+  const adm = rol() === "banchi";
+  return `<button class="back" data-go="${adm ? "admin" : "saldos"}">‹ ${adm ? "Admin" : "Saldos"}</button><h2>${nuevo ? "Cliente nuevo" : esc(c.nombre)}</h2>
+  <div class="panel"><div class="field"><label for="e-n">Nombre fijo (como lo conocemos)</label><input id="e-n" data-f="nombre" value="${esc(f.nombre ?? c.nombre ?? "")}" placeholder="Ej: Pulpería"></div>
+  <div class="field"><label for="e-r">Nombre en el sistema (razón social)</label><input id="e-r" data-f="razon" value="${esc(f.razon ?? c.razon ?? "")}" placeholder="Ej: AGUSTIN ALBERTO FERNANDEZ"></div>
+  <div class="field"><label for="e-t">WhatsApp del responsable</label><input id="e-t" data-f="tel" inputmode="tel" value="${esc(f.tel ?? c.tel ?? "")}" placeholder="Ej: 5493541000000"></div>
+  ${adm ? `<div class="field"><label for="e-l">Límite de crédito (opcional)</label><input id="e-l" data-f="limite" inputmode="numeric" value="${esc(f.limite ?? c.limite ?? "")}"></div>` : '<div class="note">El límite y el saldo inicial los carga el administrador.</div>'}</div>
+  <button class="pri" data-do="guardarCliente">Guardar</button>
+  ${!nuevo && adm ? `<button class="sec" data-go="inicial">Cargar saldo inicial</button>${k.ms.some(m => m.tipo === "inicial" && !m.anulado) ? '<div class="note">Ya tiene saldo inicial cargado.</div>' : ""}
+  <button class="sec bad" data-do="bajaCliente">${c.activo === false ? "Volver a activar" : "Dar de baja (no se borra)"}</button>` : ""}`; };
+V.inicial = () => formSimple("Saldo inicial", "Lo que debía el cliente a la fecha de arranque, ya cruzado con el sistema.", "guardarInicial", true);
+V.nc = () => formSimple("Nota de crédito", "Descuenta deuda. Se aplica a las facturas más viejas.", "guardarNC", false, true);
+V.ajuste = () => formSimple("Ajuste", "Solo con motivo. Elegí si suma o resta deuda.", "guardarAjuste", false, false, true);
+function formSimple(t, nota, acc, fecha, nro, signo) { const c = S.clientes.find(x => x.id === S.cli), f = S.f;
+  return `<button class="back" data-go="${acc === "guardarInicial" ? "editcli" : "cliente"}">‹ ${esc(c.nombre)}</button><h2>${t}</h2><div class="panel"><div class="note">${nota}</div>
+  ${nro ? `<div class="field"><label for="s-nro">Nº de la nota de crédito</label><input id="s-nro" data-f="nro" value="${esc(f.nro || "")}"></div>` : ""}
+  ${signo ? `<div class="pills"><button data-signo="1" aria-pressed="${f.signo === 1}">Suma deuda</button><button data-signo="-1" aria-pressed="${f.signo === -1}">Resta deuda</button></div>` : ""}
+  <div class="field"><label for="s-m">Monto</label><input id="s-m" data-f="monto" inputmode="numeric" value="${esc(f.monto || "")}"></div>
+  <div class="field"><label for="s-f">Fecha</label><input id="s-f" type="date" data-f="fecha" value="${esc(f.fecha || hoy())}"></div>
+  <div class="field"><label for="s-mo">Motivo${fecha ? " (opcional)" : ""}</label><textarea id="s-mo" data-f="motivo">${esc(f.motivo || "")}</textarea></div></div>
+  <button class="pri" data-do="${acc}">Guardar</button>`; }
+
+/* ===== Acciones ===== */
+const DO = {
+  async guardarVenta() { const f = S.f, monto = num(f.monto), nro = (f.nro || "").trim();
+    if (!nro || !monto) return toast("Completá el Nº de factura y el monto.");
+    if (S.movs.some(m => m.tipo === "factura" && !m.anulado && m.nro === nro)) return toast("Esa factura ya está cargada.");
+    const kk = cuenta(S.cli); if (f.ini && (!kk.ini || monto > kk.ini.monto)) return toast("El monto es mayor que lo que queda del saldo inicial.");
+    const b = document.querySelector('[data-do="guardarVenta"]'); b.disabled = true; b.classList.add("busy");
+    await addDoc(collection(fs, "cc_movs"), { ...base(), tipo: "factura", cliente: S.cli, nro, monto, fecha: f.fecha || hoy(), ...(f.ini ? { deInicial: kk.ini.id } : {}) });
+    toast("Venta guardada. Saldo actualizado."); go("cliente"); },
+  async guardarCobro() { const f = S.f, monto = num(f.monto);
+    if (!monto) return toast("Escribí el monto."); if (!f.medio) return toast("Elegí el medio.");
+    if (["Transferencia", "Mercado Pago", "Cheque", "E-cheq"].includes(f.medio) && !f.foto) return toast("Sacá la foto o captura del comprobante: es obligatoria para transferencias, Mercado Pago, cheques y e-cheqs.");
+    if (["Cheque", "E-cheq"].includes(f.medio) && !f.fechaCobro) return toast("Poné la fecha de cobro del " + (f.medio === "E-cheq" ? "e-cheq." : "cheque."));
+    if (!f.indico) return toast("Decí si el cliente indicó qué paga.");
+    if (f.indico === "cliente" && !(f.sel || []).length && cuenta(S.cli).imp.length) return toast("Marcá las facturas que paga.");
+    const ap = aplicar(cuenta(S.cli), monto, f), btn = document.querySelector('[data-do="guardarCobro"]'); btn.disabled = true; btn.classList.add("busy");
+    try { const recibo = await nuevoRecibo();
+      const ref = await addDoc(collection(fs, "cc_movs"), { ...base(), tipo: "cobro", cliente: S.cli, monto, medio: f.medio, fecha: f.fecha || hoy(), recibo,
+        imput: ap.lista.map(a => ({ f: a.f, m: a.m })), indico: f.indico, imputOk: f.indico === "cliente", foto: !!f.foto, ...(f.medio === "Efectivo" ? { sobre: "pendiente" } : {}), ...(["Cheque", "E-cheq"].includes(f.medio) ? (() => { const pl = plazo20(cuenta(S.cli), ap, f); return { fechaCobro: f.fechaCobro, ...(pl && f.fechaCobro > pl.lim ? { fueraPlazo: true } : {}) }; })() : {}) });
+      if (f.foto) await setDoc(doc(fs, "cc_fotos", ref.id), { img: f.foto, cliente: S.cli, ts: serverTimestamp() });
+      S.recibo = ref.id; go("recibo");
+    } catch (e) { btn.disabled = false; btn.classList.remove("busy"); toast("No se pudo guardar. ¿Hay internet?"); } },
+  async guardarCliente() { const f = S.f, c = S.clientes.find(x => x.id === S.cli) || {}, nombre_ = (f.nombre ?? c.nombre ?? "").trim();
+    if (!nombre_) return toast("Poné el nombre fijo.");
+    if (S.clientes.some(x => x.id !== c.id && x.nombre.toLowerCase() === nombre_.toLowerCase())) return toast("Ya hay un cliente con ese nombre.");
+    const d = { nombre: nombre_, razon: (f.razon ?? c.razon ?? "").trim(), tel: String(f.tel ?? c.tel ?? "").replace(/\D/g, ""), limite: rol() === "banchi" ? (num(f.limite ?? c.limite) || null) : null, editado: ME, ts: serverTimestamp() };
+    if (c.id) await updateDoc(doc(fs, "cc_clientes", c.id), d); else { const r = await addDoc(collection(fs, "cc_clientes"), { ...d, activo: true, creadoPor: ME }); S.cli = r.id; }
+    toast("Cliente guardado."); go(rol() === "banchi" ? "admin" : "saldos"); },
+  async bajaCliente() { const c = S.clientes.find(x => x.id === S.cli); await updateDoc(doc(fs, "cc_clientes", c.id), { activo: c.activo === false }); go("admin"); },
+  async guardarInicial() { const f = S.f, monto = num(f.monto); if (!monto) return toast("Poné el monto.");
+    await addDoc(collection(fs, "cc_movs"), { ...base(), tipo: "inicial", cliente: S.cli, monto, fecha: f.fecha || hoy(), motivo: (f.motivo || "").trim() || "Saldo inicial cruzado con el sistema" });
+    toast("Saldo inicial cargado."); go("cliente"); },
+  async guardarNC() { const f = S.f, monto = num(f.monto); if (!monto || !(f.motivo || "").trim()) return toast("Monto y motivo son obligatorios.");
+    const ap = aplicar(cuenta(S.cli), monto, { indico: "propuesta" });
+    await addDoc(collection(fs, "cc_movs"), { ...base(), tipo: "nc", cliente: S.cli, nro: (f.nro || "").trim(), monto, fecha: f.fecha || hoy(), motivo: f.motivo.trim(), imput: ap.lista.map(a => ({ f: a.f, m: a.m })) });
+    toast("Nota de crédito cargada."); go("cliente"); },
+  async guardarAjuste() { const f = S.f, monto = num(f.monto); if (!monto || !f.signo || !(f.motivo || "").trim()) return toast("Elegí suma/resta, monto y motivo.");
+    const d = { ...base(), tipo: "ajuste", cliente: S.cli, monto, signo: f.signo, fecha: f.fecha || hoy(), motivo: f.motivo.trim() };
+    if (f.signo < 0) d.imput = aplicar(cuenta(S.cli), monto, { indico: "propuesta" }).lista.map(a => ({ f: a.f, m: a.m }));
+    await addDoc(collection(fs, "cc_movs"), d); toast("Ajuste cargado."); go("cliente"); },
+  async agregarUsuario() { const u = ($("u-nuevo").value || "").trim().toLowerCase().replace("@frioteka.app", ""); if (!u) return;
+    await setDoc(doc(fs, "cc_usuarios", u), { rol: "equipo", por: ME, ts: serverTimestamp() }); toast("Agregado como Equipo."); },
+  imprimirRecibo() { const m = S.movs.find(x => x.id === S.recibo); $("print").innerHTML = docRecibo(m, S.clientes.find(x => x.id === m.cliente), cuenta(m.cliente)); print(); },
+  imprimirEstado() { $("print").innerHTML = docEstado(S.clientes.find(x => x.id === S.cli), cuenta(S.cli)); print(); }
+};
+function go(s) { if (!["cobro", "venta", "editcli", "inicial", "nc", "ajuste"].includes(s) || S.screen !== s) S.f = s === "cobro" ? { medio: "", indico: "" } : {}; S.screen = s; render(); }
+
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button,[data-cli]"); if (!t) return;
+  const d = t.dataset;
+  try {
+    if (d.go) { if (d.go === "editcli" && !S.cli) return; go(d.go); }
+    else if (d.cli) { S.cli = d.cli; go("cliente"); }
+    else if (d.do) await DO[d.do]();
+    else if (d.medio) { S.f.medio = d.medio; render(); }
+    else if (d.indico) { S.f.indico = d.indico; S.f.sel = []; render(); }
+    else if (d.signo) { S.f.signo = +d.signo; render(); }
+    else if (d.recibo) { S.recibo = d.recibo; S.cli = S.movs.find(m => m.id === d.recibo).cliente; S.screen = "recibo"; render(); }
+    else if (d.hold && e.detail === 0) await anular(S.movs.find(m => m.id === d.hold));
+    else if (d.ayuda) { S.ayuda = d.ayuda; S.screen = "ayuda"; render(); setTimeout(() => { const e = document.querySelector(".aydet"); e && e.scrollIntoView({ block: "start" }); }, 50); }
+    else if (d.ayrol) { S.ayRol = S.ayRol === d.ayrol ? null : d.ayrol; const f = AYUDA.find(a => ROLAY[a.k].includes(S.ayRol)); if (S.ayRol && f) S.ayuda = f.k; render(); }
+    else if (d.sobre) { await updateDoc(doc(fs, "cc_movs", d.sobre), { sobre: "entregado", sobrePor: ME, sobreTs: serverTimestamp() }); toast("Sobre confirmado."); }
+    else if (d.verif) { await updateDoc(doc(fs, "cc_movs", d.verif), { verificado: ME, verifTs: serverTimestamp() }); toast("Marcada como verificada."); }
+    else if (d.okimp) { await updateDoc(doc(fs, "cc_movs", d.okimp), { imputOk: true, imputOkPor: ME }); toast("Imputación aprobada."); }
+    else if (d.nuevocli) { S.cli = null; S.f = {}; S.screen = "editcli"; render(); }
+    else if (d.editcli) { S.cli = d.editcli; S.f = {}; S.screen = "editcli"; render(); }
+  } catch (err) { console.error(err); toast("No se pudo guardar. Revisá la conexión."); }
+});
+let holdT = null;
+document.addEventListener("pointerdown", e => { const b = e.target.closest("[data-hold]"); if (!b) return; b.classList.add("on");
+  holdT = setTimeout(() => { b.classList.remove("on"); anular(S.movs.find(m => m.id === b.dataset.hold)).catch(() => toast("No se pudo anular.")); }, 1200); });
+for (const ev of ["pointerup", "pointerleave", "pointercancel"]) document.addEventListener(ev, e => { if (ev === "pointerleave" && !(e.target.dataset && e.target.dataset.hold)) return; clearTimeout(holdT); document.querySelectorAll(".hold.on").forEach(x => x.classList.remove("on")); }, true);
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.f) { S.f[t.dataset.f] = t.value;
+    if (S.screen === "venta" && t.dataset.f === "monto") $("v-nuevo").textContent = $$(cuenta(S.cli).saldo + (S.f.ini ? 0 : num(t.value)));
+    if (S.screen === "cobro" && t.dataset.f === "fechaCobro" && t.value.length === 10) { clearTimeout(S.tm); S.tm = setTimeout(render, 400); }
+    if (S.screen === "cobro" && t.dataset.f === "monto") { clearTimeout(S.tm); S.tm = setTimeout(() => { render(); const i = $("c-monto"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 600); } }
+});
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if (t.dataset.ini) { S.f.ini = t.checked; render(); return; }
+  if (t.dataset.sel) { const s = new Set(S.f.sel || []); t.checked ? s.add(t.dataset.sel) : s.delete(t.dataset.sel); S.f.sel = [...s]; render(); }
+  else if (t.dataset.rol) { await setDoc(doc(fs, "cc_usuarios", t.dataset.rol), { rol: t.value, por: ME, ts: serverTimestamp() }); toast("Perfil cambiado."); }
+  else if (t.id === "c-foto" && t.files[0]) { S.f.foto = await achicar(t.files[0]); render(); }
+});
+function achicar(file) { return new Promise(res => { const img = new Image(); img.onload = () => { const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+  c.width = img.width * k; c.height = img.height * k; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .6)); }; img.src = URL.createObjectURL(file); }); }
+
+/* ===== Datos en vivo ===== */
+const listo = () => S.ok.c && S.ok.m && S.ok.u;
+const err = e => { console.error(e); $("main").innerHTML = '<div class="panel"><h2>No se pudo leer</h2><div class="note">Revisá internet. Si sigue, avisale al administrador (puede ser un permiso de Firebase).</div></div>'; };
+const sinFormAbierto = () => !["venta", "cobro", "editcli", "inicial", "nc", "ajuste"].includes(S.screen);
+onSnapshot(collection(fs, "cc_clientes"), s => { S.clientes = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.nombre.localeCompare(b.nombre)); S.ok.c = 1; if (listo() && sinFormAbierto()) render(); }, err);
+onSnapshot(collection(fs, "cc_movs"), s => { S.movs = s.docs.map(d => ({ id: d.id, ...d.data() })); S.ok.m = 1; if (listo() && sinFormAbierto()) render(); }, err);
+onSnapshot(collection(fs, "cc_usuarios"), s => { S.roles = Object.fromEntries(s.docs.map(d => [d.id, d.data().rol])); S.ok.u = 1; if (listo() && sinFormAbierto()) render(); }, err);
+</script>
+</body>
+</html>
