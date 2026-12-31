@@ -15,7 +15,7 @@
   (LISTA.TOGO||[]).forEach(function(t){TX["T"+t.codigo]=t;});
   /* Banchi 31/12: TOGO · elaboraciones sacado por el momento (también de un carrito viejo). Para que vuelva: true acá y en cliente-nuevo.html */
   var VER_TOGO=false;
-  function leer(){var c=null;try{c=JSON.parse(localStorage.getItem(KEY));}catch(e){}c=c||{};c.cong=c.cong||{};if(!VER_TOGO)Object.keys(c.cong).forEach(function(k){if(k.charAt(0)==="T")delete c.cong[k];});/* Banchi 31/12: lo que se sacó de la tienda (Cool Mind 9 y 12 mm) sale también de un carrito viejo */Object.keys(c.cong).forEach(function(k){if(PX[k]&&PX[k].sinStock&&PX[k].soloActual)delete c.cong[k];});c.alm=c.alm||{};c.ats=c.ats||null;c.combos=c.combos||{};return c;}
+  function leer(){var c=null;try{c=JSON.parse(localStorage.getItem(KEY));}catch(e){}c=c||{};c.cong=c.cong||{};if(!VER_TOGO)Object.keys(c.cong).forEach(function(k){if(k.charAt(0)==="T")delete c.cong[k];});/* Banchi 31/12: lo que se sacó de la tienda (Cool Mind 9 y 12 mm) sale también de un carrito viejo */Object.keys(c.cong).forEach(function(k){if(PX[k]&&PX[k].sinStock/* Banchi 31/12: nada sin stock */)delete c.cong[k];});c.alm=c.alm||{};c.ats=c.ats||null;c.combos=c.combos||{};return c;}
   function guardar(c){try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}if(window.FTKCAR&&FTKCAR.onCambio)FTKCAR.onCambio();}
   function precioCong(k){if(TX[k])return +TX[k].precioMin||0;var p=PX[k];return p?(+p.precioMinorista||0):0;}
   function nombreCong(k){if(TX[k])return TX[k].nombre;var p=PX[k];return p?p.nombre:k;}
