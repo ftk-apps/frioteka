@@ -345,8 +345,8 @@ body{background:var(--bg)}
 @keyframes gira{from{transform:rotate(-120deg) scale(.96)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.pl .ph img{transition:none}.pl:hover .ph img{transform:none}.pl .ph.gira img{animation:none}}
 </style>
-<script src="iconos.js?v=20261230a"></script><!-- Banchi 25/12: iconos de línea -->
-<script src="portada.js?v=20261230a"></script>
+<script src="iconos.js?v=20261231a"></script><!-- Banchi 25/12: iconos de línea -->
+<script src="portada.js?v=20261231a"></script>
 </head>
 <body>
 <div class="hdr">
@@ -1142,6 +1142,7 @@ var FOTO_ENTERA={"Pastel de carne con puré de calabaza":"img/menus/pastel-de-ca
 /* Banchi 15/12: una foto para todos los platos de un tipo (ej. todos los ravioles con salsa rosa) */
 /* Banchi 21/12: fotos nuevas (por nombre exacto, ganan a las de grupo) */
 /* Banchi 28/12: los ñoquis con salsa roja, con foto de ñoquis */["fileto","salsa roja"].forEach(function(s){FOTO_ENTERA["Ñoquis con "+s]="img/menus/noquis-con-salsa-lista-de-tuco.webp";FOTO_ENTERA["Ñoquis tricolor con "+s]="img/menus/noquis-tricolor-con-salsa-lista-filetto.webp";});
+/* Banchi 31/12: fotos nuevas */FOTO_ENTERA["Minestrón"]="img/menus/minestron.webp";FOTO_ENTERA["Ñoquis tricolor con crema de brócoli"]="img/menus/noquis-tricolor-con-crema-de-brocoli.webp";
 /* Banchi 28/12: fotos nuevas */FOTO_ENTERA["Tortilla de acelga"]="img/menus/tortilla-de-acelga.webp";FOTO_ENTERA["Arroz integral salteado con verduras y huevo"]="img/menus/arroz-integral-salteado-con-verduras-y-huevo.webp";FOTO_ENTERA["Celentanos con crema de brócoli"]="img/menus/celentanos-con-crema-de-brocoli.webp";FOTO_ENTERA["Fideos al huevo al ajillo"]="img/menus/fideos-al-huevo-al-ajillo.webp";FOTO_ENTERA["Fideos al huevo con crema de espinaca"]="img/menus/fideos-al-huevo-con-crema-de-espinaca.webp";FOTO_ENTERA["Moñitos con salsa portuguesa"]="img/menus/monitos-con-salsa-portuguesa.webp";FOTO_ENTERA["Ñoquis con pesto de albahaca"]="img/menus/noquis-con-pesto-de-albahaca.webp";FOTO_ENTERA["Tallarines con salsa blanca"]="img/menus/tallarines-con-salsa-blanca.webp";
 /* Banchi 24/12 noche */FOTO_ENTERA["Moñitos con salsa blanca"]="img/menus/monitos-con-salsa-blanca.webp";FOTO_ENTERA["Filet de pechuga al wok con vegetales"]="img/menus/filet-de-pechuga-al-wok-con-vegetales.webp";FOTO_ENTERA["Arroz salteado con camarones"]="img/menus/arroz-salteado-con-camarones.webp";FOTO_ENTERA["Fideos al huevo con salsa blanca"]="img/menus/fideos-al-huevo-con-salsa-blanca.webp";FOTO_ENTERA["Fideos de espinaca con salsa lista de tuco"]="img/menus/fideos-de-espinaca-con-salsa-lista-de-tuco.webp";FOTO_ENTERA["Mostacholes con crema de brócoli"]="img/menus/mostacholes-con-crema-de-brocoli.webp";FOTO_ENTERA["Moñitos con parisienne"]="img/menus/monitos-con-parisienne.webp";FOTO_ENTERA["Ñoquis con salsa Caruso"]="img/menus/noquis-con-salsa-caruso.webp";FOTO_ENTERA["Celentanos con crema de espinaca"]="img/menus/celentanos-con-crema-de-espinaca.webp";FOTO_ENTERA["Picadita de mar"]="img/menus/picadita-de-mar.webp";FOTO_ENTERA["Fideos de morrón con salsa rosa"]="img/menus/fideos-de-morron-con-salsa-rosa.webp";FOTO_ENTERA["Ñoquis tricolor con crema de espinaca"]="img/menus/noquis-tricolor-con-crema-de-espinaca.webp";
 /* Banchi 24/12: fotos nuevas */FOTO_ENTERA["Fideos al huevo con pesto de espinaca"]="img/menus/fideos-al-huevo-con-pesto-de-espinaca.webp";FOTO_ENTERA["Sopa crema de champiñones"]="img/menus/sopa-crema-de-champinones.webp";FOTO_ENTERA["Sopa crema de brócoli"]="img/menus/sopa-crema-de-brocoli.webp";FOTO_ENTERA["Ñoquis al ajillo"]="img/menus/noquis-al-ajillo.webp";FOTO_ENTERA["Sopa de verduras con pollo"]="img/menus/sopa-de-verduras-con-pollo.webp";FOTO_ENTERA["Tortilla de papa"]="img/menus/tortilla-de-papa.webp";
@@ -1187,7 +1188,7 @@ var FOTO_RX=[/* Banchi 28/12: misma salsa con una pasta parecida */[/^(Tallarine
    Si un raviol no tiene foto propia, usa la de cualquier raviol con la misma salsa. */
 var RAV_RE=/^Ravio(?:les|lón) de (?:ricota|pollo|verdura|4 quesos) (.+)$/,RAV=null;
 function ravFoto(v){var m=RAV_RE.exec(v.n);if(!m)return null;var own=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(own&&own.length)return null;
-  if(!RAV){RAV={"al ajillo":"img/menus/ravioles-de-ricota-al-ajillo.webp","con crema de choclo":"img/menus/ravioles-de-ricota-con-crema-de-choclo.webp","con parisienne":"img/menus/ravioles-de-ricota-con-parisienne.webp","con crema de espinaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con pesto de albahaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con salsa blanca":"img/menus/raviolon-de-verdura-con-salsa-blanca.webp","con pesto de espinaca":"img/menus/ravioles-de-ricota-con-pesto-de-espinaca.webp","con salsa mixta":"img/menus/ravioles-de-ricota-con-salsa-mixta.webp"/* Banchi 24/12 */,"con salsa portuguesa":"img/menus/raviolon-de-verdura-con-salsa-portuguesa.webp","con salsa Caruso":"img/menus/raviolon-de-4-quesos-con-salsa-caruso.webp","con crema de brócoli":"img/menus/ravioles-de-ricota-con-crema-de-brocoli.webp"/* Banchi 25/12 *//* Banchi 24/12 noche *//* Banchi 23/12: misma foto para todos los ravioles con la misma salsa */};D2.combos.forEach(function(c){var k=RAV_RE.exec(c.n),A=D2.fotos&&c.f&&D2.fotos[String(c.f)];if(k&&A&&A.length&&!RAV[k[1]])RAV[k[1]]=A[0];});}
+  if(!RAV){RAV={/* Banchi 31/12 */"con crema de champiñones":"img/menus/raviolon-de-verdura-con-crema-de-champinones.webp","al ajillo":"img/menus/ravioles-de-ricota-al-ajillo.webp","con crema de choclo":"img/menus/ravioles-de-ricota-con-crema-de-choclo.webp","con parisienne":"img/menus/ravioles-de-ricota-con-parisienne.webp","con crema de espinaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con pesto de albahaca":"img/menus/ravioles-con-crema-de-espinaca.webp","con salsa blanca":"img/menus/raviolon-de-verdura-con-salsa-blanca.webp","con pesto de espinaca":"img/menus/ravioles-de-ricota-con-pesto-de-espinaca.webp","con salsa mixta":"img/menus/ravioles-de-ricota-con-salsa-mixta.webp"/* Banchi 24/12 */,"con salsa portuguesa":"img/menus/raviolon-de-verdura-con-salsa-portuguesa.webp","con salsa Caruso":"img/menus/raviolon-de-4-quesos-con-salsa-caruso.webp","con crema de brócoli":"img/menus/ravioles-de-ricota-con-crema-de-brocoli.webp"/* Banchi 25/12 *//* Banchi 24/12 noche *//* Banchi 23/12: misma foto para todos los ravioles con la misma salsa */};D2.combos.forEach(function(c){var k=RAV_RE.exec(c.n),A=D2.fotos&&c.f&&D2.fotos[String(c.f)];if(k&&A&&A.length&&!RAV[k[1]])RAV[k[1]]=A[0];});}
   if(!RAV[m[1]]&&/salsa roja|fileto|filetto|tuco|pomarola|salsa de tomate|bolognesa/i.test(m[1]))return "img/menus/ravioles-con-salsa-roja.webp";/* Banchi 17/12: cualquier salsa roja */
   return RAV[m[1]]||null;}
 function fotoEntera(v){if(!v||!v.n)return null;var N=v.n0||v.n;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];if(FOTO_ENTERA[N])return FOTO_ENTERA[N];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(N))return FOTO_RX[i][1];return ravFoto(v);}
@@ -1783,7 +1784,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261230a">❄ Congelados</a><a href="almacen-nuevo.html?v=20261230a">🧂 Almacén</a><a href="combos-nuevo.html?v=20261230a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20261231a">❄ Congelados</a><a href="almacen-nuevo.html?v=20261231a">🧂 Almacén</a><a href="combos-nuevo.html?v=20261231a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1802,7 +1803,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20261230a";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20261231a";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -2101,7 +2102,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261230a"},{src:"combos.js?v=20261230a"},{src:"salvador.js?v=20261230a"},{src:"nav.js?v=20261230a"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20261231a"},{src:"combos.js?v=20261231a"},{src:"salvador.js?v=20261231a"},{src:"nav.js?v=20261231a"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
