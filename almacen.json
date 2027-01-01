@@ -1,6 +1,6 @@
 {
-"fuente": "Sistema t051 (Almacén y Pesables, solo con stock), leído el 30/11/2026 + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén) + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén)",
-"fecha": "21/12/2026",
+"fuente": "Sistema t051 (Almacén y Pesables, solo con stock), leído el 30/11/2026 + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén) + APP CLIENTE\\datos\\ALMACEN_APP.xlsx (Precios almacén) + revisión completa de precios t051 01/01/2027",
+"fecha": "01/01/2027",
 "familias": [
 "Lácteos y huevos",
 "Fiambres y quesos",
@@ -84,7 +84,7 @@
 {
 "cod": "7793913013443",
 "nom": "Crema de Leche Tregar x 350 cc",
-"precio": 4290.0,
+"precio": 4190.0,
 "fam": "Lácteos y huevos",
 "sub": "Cremas",
 "marca": "Tregar",
@@ -92,14 +92,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "porción 15 g (1 y 1/2 cucharada sopera) · 61 kcal · 0 g carb. · 0,3 g prot. · crema doble · materia grasa mínima 44%"
 },
 {
 "cod": "7793913013436",
 "nom": "Crema de leche Tregar 200 cc",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Lácteos y huevos",
 "sub": "Cremas",
 "marca": "Tregar",
@@ -107,7 +107,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "porción 15 g (1 y 1/2 cucharada sopera) · 61 kcal · 0 g carb. · 0,3 g prot. · crema doble · materia grasa mínima 44%"
 },
@@ -179,7 +179,7 @@
 {
 "cod": "8445291388598",
 "nom": "Leche en Polvo la Lechera x 200g",
-"precio": 3390.0,
+"precio": 3990.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "",
@@ -187,12 +187,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790742430601",
 "nom": "Leche Armonia Desc 1% Sachet 1l",
-"precio": 2290.0,
+"precio": 2090.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "Armonia",
@@ -200,7 +200,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790742340306",
@@ -220,7 +220,7 @@
 {
 "cod": "7790742358103",
 "nom": "Leche La Serenísima Calcio+colageno Pet 1l",
-"precio": 3190.0,
+"precio": 2890.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -228,14 +228,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "extra calcio con colágeno (flexibilidad y movimiento) · porción 200 ml (1 vaso) · 86 kcal · 9,5 g carb. · 7,7 g prot."
 },
 {
 "cod": "7790742333605",
 "nom": "Leche La Serenísima Cero Lactosa Pet 1l",
-"precio": 3190.0,
+"precio": 2890.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -243,7 +243,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "✓ 0% lactosa · descremada, fácil digestión · porción 200 ml (1 vaso) · 80 kcal · 9,6 g carb. · 0 g lactosa · 6 g prot. · vitaminas A, B6, B9 y D"
 },
@@ -310,7 +310,7 @@
 {
 "cod": "7790742448101",
 "nom": "Leche La Serenísima Ultra Desc 1% Sachet 1l",
-"precio": 2390.0,
+"precio": 2190.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -318,24 +318,11 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790742352101",
 "nom": "Leche La Serenísima Ultra Desc Protein 1l",
-"precio": 2690.0,
-"fam": "Lácteos y huevos",
-"sub": "Leches",
-"marca": "La Serenísima",
-"tam": "1 L",
-"kilo": false,
-"paso": 1,
-"sinTacc": false,
-"fecha": "30/11/2026"
-},
-{
-"cod": "7790742448309",
-"nom": "Leche La Serenísima Ultra Entera 3% Sachet 1l",
 "precio": 2390.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
@@ -344,12 +331,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
-"cod": "7790742352200",
-"nom": "Leche La Serenísima Zero Lactosa Sachet 1l",
-"precio": 2690.0,
+"cod": "7790742448309",
+"nom": "Leche La Serenísima Ultra Entera 3% Sachet 1l",
+"precio": 2190.0,
 "fam": "Lácteos y huevos",
 "sub": "Leches",
 "marca": "La Serenísima",
@@ -357,7 +344,20 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
+},
+{
+"cod": "7790742352200",
+"nom": "Leche La Serenísima Zero Lactosa Sachet 1l",
+"precio": 2390.0,
+"fam": "Lácteos y huevos",
+"sub": "Leches",
+"marca": "La Serenísima",
+"tam": "1 L",
+"kilo": false,
+"paso": 1,
+"sinTacc": false,
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790742335807",
@@ -547,7 +547,7 @@
 {
 "cod": "7794820903292",
 "nom": "Manteca Milkaut x 100 g",
-"precio": 2490.0,
+"precio": 2590.0,
 "fam": "Lácteos y huevos",
 "sub": "Mantecas y margarinas",
 "marca": "Milkaut",
@@ -555,7 +555,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "16/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "porción 10 g · 76 kcal · 0 g carb. · 0 g prot."
 },
@@ -605,7 +605,7 @@
 {
 "cod": "7793913013474",
 "nom": "Arroz con Leche Tregar Canela 180 g",
-"precio": 1390.0,
+"precio": 1590.0,
 "fam": "Lácteos y huevos",
 "sub": "Postres lácteos",
 "marca": "Tregar",
@@ -613,12 +613,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913001662",
 "nom": "Arroz con Leche Tregar Chocolate 180 g",
-"precio": 1390.0,
+"precio": 1590.0,
 "fam": "Lácteos y huevos",
 "sub": "Postres lácteos",
 "marca": "Tregar",
@@ -626,12 +626,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013450",
 "nom": "Arroz con Leche Tregar Clasico 180 g",
-"precio": 1390.0,
+"precio": 1590.0,
 "fam": "Lácteos y huevos",
 "sub": "Postres lácteos",
 "marca": "Tregar",
@@ -639,12 +639,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013467",
 "nom": "Arroz con Leche Tregar DDL 180 g",
-"precio": 1390.0,
+"precio": 1590.0,
 "fam": "Lácteos y huevos",
 "sub": "Postres lácteos",
 "marca": "Tregar",
@@ -652,7 +652,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913000504",
@@ -683,7 +683,7 @@
 {
 "cod": "7793913013627",
 "nom": "Queso Chatel Untable Jamon x 180 g",
-"precio": 2190.0,
+"precio": 2290.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Chatel",
@@ -691,12 +691,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013634",
 "nom": "Queso Chatel Untable Salame x 180 g",
-"precio": 2190.0,
+"precio": 2290.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Chatel",
@@ -704,12 +704,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013825",
 "nom": "Queso Chatel untable Ciboulette x 180 g",
-"precio": 2190.0,
+"precio": 2290.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Chatel",
@@ -717,12 +717,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013641",
 "nom": "Queso Chatel untable Descr Chatel x 180 g",
-"precio": 2190.0,
+"precio": 2290.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Chatel",
@@ -730,12 +730,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013610",
 "nom": "Queso Untable Chatel Clasico x 180 g",
-"precio": 2190.0,
+"precio": 2290.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Chatel",
@@ -743,7 +743,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790742102805",
@@ -761,7 +761,7 @@
 {
 "cod": "7794990879663",
 "nom": "Queso Crema la Paulina Light x 290 g",
-"precio": 3490.0,
+"precio": 3590.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "La Paulina",
@@ -769,12 +769,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7794990879656",
 "nom": "Queso Crema la Paulina Trad x 290 g",
-"precio": 3490.0,
+"precio": 3590.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "La Paulina",
@@ -782,7 +782,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790398100132",
@@ -839,7 +839,7 @@
 {
 "cod": "7792308000754",
 "nom": "Queso Crema Santa Maria x 290g",
-"precio": 2790.0,
+"precio": 2990.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Santa Maria",
@@ -847,12 +847,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000624",
 "nom": "Queso untable Santa Maria Azul x 180 g",
-"precio": 2290.0,
+"precio": 2390.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Santa Maria",
@@ -860,12 +860,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000617",
 "nom": "Queso untable Santa Maria Gruyere x 180 g",
-"precio": 2290.0,
+"precio": 2390.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Santa Maria",
@@ -873,12 +873,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000631",
 "nom": "Queso untable Santa Maria Jamon x 180 g",
-"precio": 2290.0,
+"precio": 2390.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Santa Maria",
@@ -886,7 +886,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013719",
@@ -904,7 +904,7 @@
 {
 "cod": "7793913013405",
 "nom": "Queso Crema Tregar Clasico x 280 g",
-"precio": 3890.0,
+"precio": 4290.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Tregar",
@@ -912,12 +912,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013412",
 "nom": "Queso Crema Tregar Light x 280 g",
-"precio": 3890.0,
+"precio": 4290.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Tregar",
@@ -925,7 +925,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913000139",
@@ -943,7 +943,7 @@
 {
 "cod": "7793913013511",
 "nom": "Queso Rallado Tregar x 120g",
-"precio": 4890.0,
+"precio": 5690.0,
 "fam": "Lácteos y huevos",
 "sub": "Quesos untables y rallados",
 "marca": "Tregar",
@@ -951,7 +951,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798423230038",
@@ -1053,7 +1053,7 @@
 {
 "cod": "7794820904237",
 "nom": "Yogur Milkaut Zero bebible Frutilla 900g",
-"precio": 3290.0,
+"precio": 3390.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Milkaut",
@@ -1061,12 +1061,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7794820904213",
 "nom": "Yogur Milkaut Zero bebible Natural 900g",
-"precio": 3290.0,
+"precio": 3390.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Milkaut",
@@ -1074,12 +1074,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7794820904244",
 "nom": "Yogur Milkaut Zero bebible Vainilla 900g",
-"precio": 3290.0,
+"precio": 3390.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Milkaut",
@@ -1087,12 +1087,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7794820903605",
 "nom": "Yogur Natural Milkaut x 950 g",
-"precio": 4290.0,
+"precio": 4990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Milkaut",
@@ -1100,12 +1100,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000761",
 "nom": "Yogur Santa Maria Sachet Duraz x 900 g",
-"precio": 2090.0,
+"precio": 2190.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Santa Maria",
@@ -1113,12 +1113,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000785",
 "nom": "Yogur Santa Maria Sachet Frut x 900 g",
-"precio": 2090.0,
+"precio": 2190.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Santa Maria",
@@ -1126,12 +1126,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000778",
 "nom": "Yogur Santa Maria Sachet Vai x 900 g",
-"precio": 2090.0,
+"precio": 2190.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Santa Maria",
@@ -1139,12 +1139,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000334",
 "nom": "Yogur batido Santa Maria Frut x 125g",
-"precio": 690.0,
+"precio": 790.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Santa Maria",
@@ -1152,12 +1152,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000341",
 "nom": "Yogur batido Santa Maria Vainilla x 125 g",
-"precio": 690.0,
+"precio": 790.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Santa Maria",
@@ -1165,12 +1165,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013375",
 "nom": "Yogur Bebible Tregar Arandano 900 g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1178,12 +1178,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013368",
 "nom": "Yogur Bebible Tregar Durazno x 900g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1191,12 +1191,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013573",
 "nom": "Yogur Bebible Tregar Frutilla x 900 g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1204,12 +1204,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013580",
 "nom": "Yogur Bebible Tregar Vainilla x 900 g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1217,7 +1217,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913002423",
@@ -1237,7 +1237,7 @@
 {
 "cod": "7793913014228",
 "nom": "Yogur Tregar C/frutas Anana 150 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1245,12 +1245,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913014211",
 "nom": "Yogur Tregar C/frutas Arandanos 150 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1258,12 +1258,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913014242",
 "nom": "Yogur Tregar C/frutas Cereza 150 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1271,12 +1271,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913014204",
 "nom": "Yogur Tregar C/frutas Durazno 150 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1284,12 +1284,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913014198",
 "nom": "Yogur Tregar C/frutas Frutilla 150 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1297,12 +1297,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913014235",
 "nom": "Yogur Tregar C/frutas Mango 150 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1310,12 +1310,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013528",
 "nom": "Yogur Tregar Cremoso Frutilla x 125 g",
-"precio": 990.0,
+"precio": 1090.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1323,12 +1323,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013535",
 "nom": "Yogur Tregar Cremoso Vainilla x 125 g",
-"precio": 990.0,
+"precio": 1090.0,
 "fam": "Lácteos y huevos",
 "sub": "Yogures",
 "marca": "Tregar",
@@ -1336,7 +1336,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913013986",
@@ -1505,7 +1505,7 @@
 {
 "cod": "7791564012495",
 "nom": "Queso Adler Fundido Azul 100 g",
-"precio": 3190.0,
+"precio": 3290.0,
 "fam": "Fiambres y quesos",
 "sub": "Quesos",
 "marca": "Adler",
@@ -1513,12 +1513,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791564012501",
 "nom": "Queso Adler Fundido Fontina x 100 g",
-"precio": 3190.0,
+"precio": 3290.0,
 "fam": "Fiambres y quesos",
 "sub": "Quesos",
 "marca": "Adler",
@@ -1526,12 +1526,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791564013355",
 "nom": "Queso Adler Fundido Gruyere x 100 g",
-"precio": 3190.0,
+"precio": 3290.0,
 "fam": "Fiambres y quesos",
 "sub": "Quesos",
 "marca": "Adler",
@@ -1539,12 +1539,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791564012488",
 "nom": "Queso Adler Fundido Jamon x 100 g",
-"precio": 3190.0,
+"precio": 3290.0,
 "fam": "Fiambres y quesos",
 "sub": "Quesos",
 "marca": "Adler",
@@ -1552,12 +1552,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791564012525",
 "nom": "Queso Adler Fundido Salame x 100 g",
-"precio": 3190.0,
+"precio": 3290.0,
 "fam": "Fiambres y quesos",
 "sub": "Quesos",
 "marca": "Adler",
@@ -1565,7 +1565,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792308000792",
@@ -1637,7 +1637,7 @@
 {
 "cod": "7790079010828",
 "nom": "Salchichas Paladini 6 u 225 g",
-"precio": 2890.0,
+"precio": 2990.0,
 "fam": "Fiambres y quesos",
 "sub": "Salchichas",
 "marca": "Paladini",
@@ -1645,7 +1645,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793893001966",
@@ -1741,7 +1741,7 @@
 {
 "cod": "7795293601302",
 "nom": "Pan hamburguesa Maxi Don Yeyo x 280 g",
-"precio": 3100.0,
+"precio": 3290.0,
 "fam": "Panificación",
 "sub": "Pan de hamburguesa y pancho",
 "marca": "Don Yeyo",
@@ -1749,7 +1749,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791708001248",
@@ -1819,7 +1819,7 @@
 {
 "cod": "3335",
 "nom": "Pan de Papa Clasico la Bolleria x 4",
-"precio": 2900.0,
+"precio": 3290.0,
 "fam": "Panificación",
 "sub": "Panes",
 "marca": "La Bolleria",
@@ -1827,12 +1827,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "8126",
 "nom": "Pan de Papa Gratinado la Bolleria x 4",
-"precio": 3500.0,
+"precio": 3890.0,
 "fam": "Panificación",
 "sub": "Panes",
 "marca": "La Bolleria",
@@ -1840,7 +1840,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791708001484",
@@ -1858,7 +1858,7 @@
 {
 "cod": "7791708001477",
 "nom": "Pan Integral Veneziana x 630g",
-"precio": 4790.0,
+"precio": 4890.0,
 "fam": "Panificación",
 "sub": "Panes",
 "marca": "Veneziana",
@@ -1866,12 +1866,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791708611454",
 "nom": "Pan Lacteado Veneziana x 400 g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Panificación",
 "sub": "Panes",
 "marca": "Veneziana",
@@ -1879,7 +1879,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791708611379",
@@ -1962,7 +1962,7 @@
 {
 "cod": "7791708001798",
 "nom": "Pre Pizza Veneziana x 2",
-"precio": 2690.0,
+"precio": 2790.0,
 "fam": "Panificación",
 "sub": "Prepizzas y fajitas",
 "marca": "Veneziana",
@@ -1970,7 +1970,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "2560",
@@ -2014,7 +2014,7 @@
 {
 "cod": "7793890262643",
 "nom": "Pan Fargo Cereal y Semillas x 400 g",
-"precio": 3472.0,
+"precio": 3900.0,
 "marca": "Fargo",
 "tam": "400 g",
 "fam": "Panificación",
@@ -2022,7 +2022,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "05/12/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7795293202110",
@@ -2066,7 +2066,7 @@
 {
 "cod": "7795293001164",
 "nom": "Tapa Don Yeyo Criolla Rotisera x 12 u x 500g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Tapas y masas",
 "sub": "Tapas de empanadas",
 "marca": "Don Yeyo",
@@ -2074,12 +2074,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7795293101123",
 "nom": "Tapa Don Yeyo Freir x 12 u x 330 g",
-"precio": 1790.0,
+"precio": 1890.0,
 "fam": "Tapas y masas",
 "sub": "Tapas de empanadas",
 "marca": "Don Yeyo",
@@ -2087,12 +2087,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7795293000266",
 "nom": "Tapa Don Yeyo Hojaldre x 18 u x 615 g",
-"precio": 3100.0,
+"precio": 3190.0,
 "fam": "Tapas y masas",
 "sub": "Tapas de empanadas",
 "marca": "Don Yeyo",
@@ -2100,12 +2100,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7795293001157",
 "nom": "Tapa Don Yeyo Horno Rotisera x 12 u x 500g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Tapas y masas",
 "sub": "Tapas de empanadas",
 "marca": "Don Yeyo",
@@ -2113,7 +2113,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7795293000020",
@@ -2261,7 +2261,7 @@
 {
 "cod": "7798138555433",
 "nom": "Fideo Santa Isabel Celent. x 500g",
-"precio": 690.0,
+"precio": 790.0,
 "fam": "Fideos secos",
 "sub": "Fideos",
 "marca": "Santa Isabel",
@@ -2269,12 +2269,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138555525",
 "nom": "Fideo Santa Isabel Tallarin x 500g",
-"precio": 690.0,
+"precio": 790.0,
 "fam": "Fideos secos",
 "sub": "Fideos",
 "marca": "Santa Isabel",
@@ -2282,12 +2282,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138555532",
 "nom": "Fideo Santa Isabel Tirab x 500g",
-"precio": 690.0,
+"precio": 790.0,
 "fam": "Fideos secos",
 "sub": "Fideos",
 "marca": "Santa Isabel",
@@ -2295,12 +2295,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138555709",
 "nom": "Fideos Santa Isabel Dedalito x 500 g",
-"precio": 690.0,
+"precio": 790.0,
 "fam": "Fideos secos",
 "sub": "Fideos",
 "marca": "Santa Isabel",
@@ -2308,12 +2308,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138555464",
 "nom": "Fideos Santa Isabel Most Ray x 500g",
-"precio": 690.0,
+"precio": 790.0,
 "fam": "Fideos secos",
 "sub": "Fideos",
 "marca": "Santa Isabel",
@@ -2321,7 +2321,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792180142948",
@@ -2547,7 +2547,7 @@
 {
 "cod": "7797470133330",
 "nom": "Arroz El Dique 1 kg",
-"precio": 1490.0,
+"precio": 1590.0,
 "fam": "Arroces y polentas",
 "sub": "Arroces",
 "marca": "El Dique",
@@ -2555,7 +2555,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾✡",
 "info": "porción 50 g (1/4 taza) · 164 kcal · 38 g carb. · cocción 13 a 15 min",
 "etq": "Oferta"
@@ -2692,7 +2692,7 @@
 {
 "cod": "7790580134518",
 "nom": "Salsa Arcor Tuco x 340 g",
-"precio": 1390.0,
+"precio": 1590.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Arcor",
@@ -2700,14 +2700,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾🍳",
 "info": "porción 60 g (3 cucharadas de sopa) · 17 kcal · 3.2 g carb. · 0.7 g prot. · ✓ sin conservantes · ⚠ exceso sodio"
 },
 {
 "cod": "7790580133184",
 "nom": "Salsa Lista Arcor Filetto x 340 g",
-"precio": 1490.0,
+"precio": 1590.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Arcor",
@@ -2715,12 +2715,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790580133139",
 "nom": "Salsa Lista Arcor Pomarola x 340 g",
-"precio": 1390.0,
+"precio": 1590.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Arcor",
@@ -2728,14 +2728,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾🍳",
 "info": "porción 60 g (3 cucharadas de sopa) · 17 kcal · 3.5 g carb. · 0.6 g prot. · ✓ sin conservantes"
 },
 {
 "cod": "7790580133153",
 "nom": "Salsa Lista Pizza Arcor x 340g",
-"precio": 1490.0,
+"precio": 1590.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Arcor",
@@ -2743,12 +2743,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790580567101",
 "nom": "Tomate Cubeteado Arcor x 400 g",
-"precio": 1990.0,
+"precio": 2190.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Arcor",
@@ -2756,12 +2756,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790580567903",
 "nom": "Tomate Perita Arcor x 400g",
-"precio": 1590.0,
+"precio": 1890.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Arcor",
@@ -2769,7 +2769,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾🍳",
 "info": "porción 130 g (1/2 taza de té) · 24 kcal · 4.6 g carb. · 0.9 g prot."
 },
@@ -2789,7 +2789,7 @@
 {
 "cod": "7797470199749",
 "nom": "Puré de Tomate Marolio x 1030g",
-"precio": 1490.0,
+"precio": 1690.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Marolio",
@@ -2797,7 +2797,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾"
 },
 {
@@ -2876,7 +2876,7 @@
 {
 "cod": "7798138554603",
 "nom": "Pure de Tomate Molto x 520 g",
-"precio": 1090.0,
+"precio": 1190.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Molto",
@@ -2884,7 +2884,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138555716",
@@ -2903,7 +2903,7 @@
 {
 "cod": "7798138553002",
 "nom": "Salsa Molto Filetto x 340g",
-"precio": 1090.0,
+"precio": 1190.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Molto",
@@ -2911,14 +2911,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "⭐🌾✡🍳",
 "info": "porción 60 g (3 cucharadas de sopa) · 26 kcal · 4.8 g carb. · 0.8 g prot."
 },
 {
 "cod": "7798138553019",
 "nom": "Salsa Molto Pizza x 340 g",
-"precio": 1090.0,
+"precio": 1190.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Molto",
@@ -2926,12 +2926,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138553026",
 "nom": "Salsa Molto Pomarola x 340g",
-"precio": 1090.0,
+"precio": 1190.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Molto",
@@ -2939,14 +2939,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "⭐🌾✡🍳",
 "info": "porción 60 g (3 cucharadas de sopa) · 21 kcal · 4 g carb. · 0 g prot."
 },
 {
 "cod": "7798138553033",
 "nom": "Salsa Portuguesa Molto x 340g",
-"precio": 1090.0,
+"precio": 1190.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Molto",
@@ -2954,7 +2954,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "⭐🌾✡🍳",
 "info": "porción 60 g (3 cucharadas de sopa) · 24 kcal · 4 g carb. · 1.3 g prot. · ⚠ exceso sodio"
 },
@@ -2974,7 +2974,7 @@
 {
 "cod": "7798138550605",
 "nom": "Puré de tomate Santa Isabel 520 g",
-"precio": 690.0,
+"precio": 790.0,
 "fam": "Salsas",
 "sub": "Salsas de tomate",
 "marca": "Santa Isabel",
@@ -2982,7 +2982,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾✡🤝🍳",
 "info": "porción 60 g · 19 kcal · 3.7 g carb. · 0.7 g prot."
 },
@@ -3054,7 +3054,7 @@
 {
 "cod": "7798146139434",
 "nom": "Salsa Guacamole Tau x 290 g",
-"precio": 5990.0,
+"precio": 6290.0,
 "fam": "Salsas",
 "sub": "Salsas listas",
 "marca": "Tau",
@@ -3062,7 +3062,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798060853119",
@@ -3304,7 +3304,7 @@
 {
 "cod": "7794000006072",
 "nom": "Mayonesa Hellmann's clásica 475 g",
-"precio": 2490.0,
+"precio": 2990.0,
 "fam": "Aderezos",
 "sub": "Mayonesas",
 "marca": "Hellmanns",
@@ -3312,7 +3312,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "29/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7794000006058",
@@ -3678,7 +3678,7 @@
 {
 "cod": "7798154092967",
 "nom": "Bicarbonato la Canasta x 50g",
-"precio": 999.0,
+"precio": 990.0,
 "fam": "Condimentos",
 "sub": "Especias",
 "marca": "La Canasta",
@@ -3686,7 +3686,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798154093018",
@@ -3873,7 +3873,7 @@
 {
 "cod": "7798154091809",
 "nom": "Provenzal la Canasta x 25 g",
-"precio": 1399.0,
+"precio": 1390.0,
 "fam": "Condimentos",
 "sub": "Especias",
 "marca": "La Canasta",
@@ -3881,7 +3881,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798154096088",
@@ -3913,7 +3913,7 @@
 {
 "cod": "7797470004586",
 "nom": "Sal Fina Marolio Caja 500 g",
-"precio": 890.0,
+"precio": 1090.0,
 "fam": "Condimentos",
 "sub": "Sal",
 "marca": "Marolio",
@@ -3921,12 +3921,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470130308",
 "nom": "Sal Fina Marolio Paq x 500 g",
-"precio": 890.0,
+"precio": 990.0,
 "fam": "Condimentos",
 "sub": "Sal",
 "marca": "Marolio",
@@ -3934,7 +3934,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798092610018",
@@ -3967,7 +3967,7 @@
 {
 "cod": "7797470133187",
 "nom": "Aceitunas Verdes Marolio doypack 180 g",
-"precio": 1990.0,
+"precio": 2290.0,
 "fam": "Encurtidos",
 "sub": "Aceitunas",
 "marca": "Marolio",
@@ -3975,7 +3975,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790127000320",
@@ -4098,7 +4098,7 @@
 {
 "cod": "7792180001641",
 "nom": "Aceite Cañuelas Girasol x 900 ml",
-"precio": 4790.0,
+"precio": 3990.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Cañuelas",
@@ -4106,7 +4106,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "info": "porción 13 ml (1 cucharada) · 108 kcal · 0 g carb. · 0 g prot."
 },
 {
@@ -4127,7 +4127,7 @@
 {
 "cod": "7790070012050",
 "nom": "Aceite Girasol Cocinero x 900 ml",
-"precio": 4290.0,
+"precio": 3690.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Cocinero",
@@ -4135,7 +4135,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "con vitamina E y omega 6 · porción 13 ml (1 cucharada) · 108 kcal · 0 g carb. · 0 g prot."
 },
@@ -4156,7 +4156,7 @@
 {
 "cod": "7798316700808",
 "nom": "Aceite Legitimo x 900 ml",
-"precio": 3790.0,
+"precio": 3490.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Legitimo",
@@ -4164,7 +4164,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "con omega 6 y omega 9 · porción 13 ml (1 cucharada) · 108 kcal · 0 g carb. · 0 g prot."
 },
@@ -4199,7 +4199,7 @@
 {
 "cod": "7797470004715",
 "nom": "Aceite Mezcla Marolio x 1,5 L",
-"precio": 4890.0,
+"precio": 3990.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Marolio",
@@ -4207,7 +4207,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "fuera": true
 },
 {
@@ -4227,7 +4227,7 @@
 {
 "cod": "7797470005514",
 "nom": "Aceite de girasol Marolio 900 ml",
-"precio": 3390.0,
+"precio": 3290.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Marolio",
@@ -4235,7 +4235,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "29/11/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "porción 13 ml (1 cucharada) · 106 kcal · 0 g carb. · 0 g prot."
 },
@@ -4272,7 +4272,7 @@
 {
 "cod": "7798138552616",
 "nom": "Aceite de Girasol Molto x 900 ml",
-"precio": 3490.0,
+"precio": 3290.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Molto",
@@ -4280,14 +4280,14 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "sellos": "⭐🌾",
 "info": "porción 13 ml (1 cucharada) · 108 kcal · 0 g carb. · 0 g prot."
 },
 {
 "cod": "7790272001005",
 "nom": "Aceite Natura Girasol x 900 ml",
-"precio": 4890.0,
+"precio": 3990.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Natura",
@@ -4295,7 +4295,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "sellos": "🌾",
 "info": "primera prensada en frío · porción 13 ml (1 cucharada) · 105 kcal · 0 g carb. · 0 g prot."
 },
@@ -4384,7 +4384,7 @@
 {
 "cod": "7792540260138",
 "nom": "Azucar Ledesma x 1 kg",
-"precio": 1690.0,
+"precio": 1790.0,
 "fam": "Despensa",
 "sub": "Azúcar y endulzantes",
 "marca": "Ledesma",
@@ -4392,12 +4392,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470001394",
 "nom": "Azucar Marolio x 1 kg",
-"precio": 1690.0,
+"precio": 1590.0,
 "fam": "Despensa",
 "sub": "Azúcar y endulzantes",
 "marca": "Marolio",
@@ -4405,12 +4405,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790036948188",
 "nom": "Edulcorante Clasico Si Diet x 200 ml",
-"precio": 1890.0,
+"precio": 1990.0,
 "fam": "Despensa",
 "sub": "Azúcar y endulzantes",
 "marca": "Si Diet",
@@ -4418,7 +4418,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790036975092",
@@ -4488,7 +4488,7 @@
 {
 "cod": "7798334587757",
 "nom": "Granola Proteica Mole Chocolate 400 g",
-"precio": 15590.0,
+"precio": 17190.0,
 "fam": "Despensa",
 "sub": "Cereales y granolas",
 "marca": "Mole",
@@ -4496,12 +4496,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798334587764",
 "nom": "Granola Proteica Mole Fr Rojos 400 g",
-"precio": 15590.0,
+"precio": 17190.0,
 "fam": "Despensa",
 "sub": "Cereales y granolas",
 "marca": "Mole",
@@ -4509,12 +4509,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470004838",
 "nom": "Atun Desmenuzado Agua/aceite x 170 g",
-"precio": 1790.0,
+"precio": 2690.0,
 "fam": "Despensa",
 "sub": "Conservas",
 "marca": "",
@@ -4522,7 +4522,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7795933000502",
@@ -4540,7 +4540,7 @@
 {
 "cod": "7795933000298",
 "nom": "Atun desmenuzado al Natural Bahia x 170 g",
-"precio": 2090.0,
+"precio": 2190.0,
 "fam": "Despensa",
 "sub": "Conservas",
 "marca": "Bahia",
@@ -4548,7 +4548,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7795933000281",
@@ -4579,7 +4579,7 @@
 {
 "cod": "7791885001550",
 "nom": "Atun Cumana desmenuzado natural x 170 g",
-"precio": 1890.0,
+"precio": 1990.0,
 "fam": "Despensa",
 "sub": "Conservas",
 "marca": "Cumana",
@@ -4587,7 +4587,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791885004087",
@@ -4605,7 +4605,7 @@
 {
 "cod": "7791885001208",
 "nom": "Atun desmenuzado en Aceite Cumana x 170 g",
-"precio": 1890.0,
+"precio": 1990.0,
 "fam": "Despensa",
 "sub": "Conservas",
 "marca": "Cumana",
@@ -4613,7 +4613,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791885004094",
@@ -4698,7 +4698,7 @@
 {
 "cod": "7797470000854",
 "nom": "Durazno Marolio Mitad x 820g",
-"precio": 3590.0,
+"precio": 3890.0,
 "fam": "Despensa",
 "sub": "Conservas",
 "marca": "Marolio",
@@ -4706,12 +4706,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470006955",
 "nom": "Jurel Marolio al Aceite x 425 g",
-"precio": 4190.0,
+"precio": 5890.0,
 "fam": "Despensa",
 "sub": "Conservas",
 "marca": "Marolio",
@@ -4719,7 +4719,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470003930",
@@ -4819,7 +4819,7 @@
 {
 "cod": "7798138551961",
 "nom": "Durazno Molto x 820g",
-"precio": 3990.0,
+"precio": 5390.0,
 "fam": "Despensa",
 "sub": "Conservas",
 "marca": "Molto",
@@ -4827,7 +4827,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "⭐🌾✡🍳",
 "info": "porción 100 g · 62 kcal · 14 g carb./100 g · ⚠ exceso azúcar"
 },
@@ -4862,7 +4862,7 @@
 {
 "cod": "7794906000129",
 "nom": "Premezcla Pan Kapac x 500 g",
-"precio": 5200.0,
+"precio": 5190.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "",
@@ -4870,12 +4870,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7794906000136",
 "nom": "Premezcla Pizza Kapac x 500 g",
-"precio": 5200.0,
+"precio": 5190.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "",
@@ -4883,7 +4883,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792180142184",
@@ -4996,7 +4996,7 @@
 {
 "cod": "7797470005668",
 "nom": "Harina Marolio 0000 x 1 kg",
-"precio": 1390.0,
+"precio": 1290.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "Marolio",
@@ -5004,7 +5004,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "info": "porción 50 g (⅓ taza) · 167 kcal · 37 g carb. · 4,8 g prot."
 },
 {
@@ -5078,7 +5078,7 @@
 {
 "cod": "7798334587788",
 "nom": "Pancake Proteico Mole Chocolate 450 g",
-"precio": 15590.0,
+"precio": 17990.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "Mole",
@@ -5086,12 +5086,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798334588105",
 "nom": "Pancake Proteico Mole Salado 450 g",
-"precio": 16590.0,
+"precio": 17990.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "Mole",
@@ -5099,12 +5099,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798334587771",
 "nom": "Pancake Proteico Mole Vainilla 450 g",
-"precio": 15590.0,
+"precio": 17990.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "Mole",
@@ -5112,12 +5112,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138554955",
 "nom": "Pan rallado Molto 1 kg",
-"precio": 2290.0,
+"precio": 2390.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "Molto",
@@ -5125,7 +5125,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "29/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138554931",
@@ -5143,7 +5143,7 @@
 {
 "cod": "7792180004901",
 "nom": "Harina Pureza Pan Casero x 1 kg",
-"precio": 1890.0,
+"precio": 1990.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "Pureza",
@@ -5151,7 +5151,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "info": "especial para pan casero, con levadura · porción 50 g (⅓ taza) · 180 kcal · 37 g carb. · 5,8 g prot."
 },
 {
@@ -5171,7 +5171,7 @@
 {
 "cod": "7792180004567",
 "nom": "Harina Pureza Pizzas Caseras 1 kg",
-"precio": 2190.0,
+"precio": 1990.0,
 "fam": "Despensa",
 "sub": "Harinas y premezclas",
 "marca": "Pureza",
@@ -5179,7 +5179,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026",
+"fecha": "01/01/2027",
 "info": "especial para pizzas caseras, con levadura · porción 50 g (⅓ taza) · 180 kcal · 37 g carb. · 5,8 g prot."
 },
 {
@@ -5380,7 +5380,7 @@
 {
 "cod": "7790040153462",
 "nom": "Galletas Formis Chocolate x 90 g",
-"precio": 1299.0,
+"precio": 1590.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "",
@@ -5388,7 +5388,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790040139657",
@@ -5458,7 +5458,7 @@
 {
 "cod": "7790040143364",
 "nom": "Galletitas Diversion Surtidas 400 g",
-"precio": 3090.0,
+"precio": 3190.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "",
@@ -5466,7 +5466,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7622202220531",
@@ -5588,7 +5588,7 @@
 {
 "cod": "7798048730876",
 "nom": "Galletas Ddln Pepas Membrillo x 350 g",
-"precio": 1990.0,
+"precio": 2190.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "DDLN",
@@ -5596,12 +5596,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798048730906",
 "nom": "Pepas Ddln Batata x 180 g",
-"precio": 1100.0,
+"precio": 1190.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "DDLN",
@@ -5609,7 +5609,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798048730364",
@@ -5627,7 +5627,7 @@
 {
 "cod": "7798048730883",
 "nom": "Pepas Ddln Membrillo x 180 g",
-"precio": 1100.0,
+"precio": 1190.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "DDLN",
@@ -5635,7 +5635,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791672000766",
@@ -5757,7 +5757,7 @@
 {
 "cod": "7790628102714",
 "nom": "Galletas Mauri Surtidas Fauna x 150 g",
-"precio": 990.0,
+"precio": 1090.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "Mauri",
@@ -5765,7 +5765,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790628102684",
@@ -5939,7 +5939,7 @@
 {
 "cod": "7622202038099",
 "nom": "Galletitas Oreo sin TACC x 95g",
-"precio": 2890.0,
+"precio": 3390.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "Oreo",
@@ -5947,7 +5947,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7622201735906",
@@ -6095,7 +6095,7 @@
 {
 "cod": "7798125811085",
 "nom": "Galletas Tostex Avena Arand Naranja 270 g",
-"precio": 2390.0,
+"precio": 2590.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "Tostex",
@@ -6103,12 +6103,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798125811078",
 "nom": "Galletas Tostex Avena y Pasas 270 g",
-"precio": 2390.0,
+"precio": 2590.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "Tostex",
@@ -6116,12 +6116,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798125811016",
 "nom": "Galletas Tostex Avena y Semillas 270 g",
-"precio": 2390.0,
+"precio": 2590.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Dulces",
 "marca": "Tostex",
@@ -6129,7 +6129,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798125811023",
@@ -6199,7 +6199,7 @@
 {
 "cod": "7790040719804",
 "nom": "Galletitas Rex Estuche Original x 125 g",
-"precio": 2290.0,
+"precio": 2690.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "",
@@ -6207,7 +6207,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7622202241505",
@@ -6264,7 +6264,7 @@
 {
 "cod": "7622201736033",
 "nom": "Galletitas Cerealitas Clasica x 212g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Cerealitas",
@@ -6272,12 +6272,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7622201745905",
 "nom": "Galletitas Cerealitas Clasicas x 3 636 g",
-"precio": 6790.0,
+"precio": 6990.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Cerealitas",
@@ -6285,7 +6285,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7622202843594",
@@ -6303,7 +6303,7 @@
 {
 "cod": "7622201745981",
 "nom": "Galletitas Cerealitas Salvado 212 g",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Cerealitas",
@@ -6311,7 +6311,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7622201746032",
@@ -6342,7 +6342,7 @@
 {
 "cod": "7790040377806",
 "nom": "Galletas Criollitas x 3 x 100 g",
-"precio": 2090.0,
+"precio": 2290.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Criollitas",
@@ -6350,7 +6350,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798181511516",
@@ -6446,7 +6446,7 @@
 {
 "cod": "7790580716806",
 "nom": "Galletas Saladix Calabresa x 100 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Saladix",
@@ -6454,12 +6454,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790580716707",
 "nom": "Galletas Saladix Jamon x 100 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Saladix",
@@ -6467,12 +6467,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790580697303",
 "nom": "Galletas Saladix Pizza x 100 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Saladix",
@@ -6480,7 +6480,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790040152021",
@@ -6498,7 +6498,7 @@
 {
 "cod": "7790040143616",
 "nom": "Galletitas Serranitas x 3 x 315g",
-"precio": 1990.0,
+"precio": 2190.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Serranitas",
@@ -6506,7 +6506,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798181510205",
@@ -6524,7 +6524,7 @@
 {
 "cod": "7790040143937",
 "nom": "Galletas Traviata Crack Rex 96 g",
-"precio": 1090.0,
+"precio": 1190.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Traviata",
@@ -6532,12 +6532,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790040143944",
 "nom": "Galletas Traviata Kesitas x 96 g",
-"precio": 1090.0,
+"precio": 1190.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Traviata",
@@ -6545,12 +6545,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790040144088",
 "nom": "Galletitas Traviata x 3 x 96 g",
-"precio": 2290.0,
+"precio": 2490.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Saladas",
 "marca": "Traviata",
@@ -6558,7 +6558,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790503000289",
@@ -6862,7 +6862,7 @@
 {
 "cod": "7790071070417",
 "nom": "Tostadas Riera 7 Semillas x 200 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Tostadas y grisines",
 "marca": "Riera",
@@ -6870,7 +6870,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "076625212005",
@@ -6888,7 +6888,7 @@
 {
 "cod": "076625212074",
 "nom": "Tostadas Risky Dit Clasicas x 150 g",
-"precio": 1990.0,
+"precio": 2090.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Tostadas y grisines",
 "marca": "Risky",
@@ -6896,12 +6896,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "076625212050",
 "nom": "Tostadas Risky Dit Dulces x 150 g",
-"precio": 1990.0,
+"precio": 2090.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Tostadas y grisines",
 "marca": "Risky",
@@ -6909,12 +6909,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "656750731338",
 "nom": "Tostadas Risky Dit Semillas x 150 g",
-"precio": 1990.0,
+"precio": 2090.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Tostadas y grisines",
 "marca": "Risky",
@@ -6922,12 +6922,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "076625212067",
 "nom": "Tostadas Risky Dit sin Sal x 150 g",
-"precio": 1990.0,
+"precio": 2090.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Tostadas y grisines",
 "marca": "Risky",
@@ -6935,7 +6935,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798125811542",
@@ -6979,7 +6979,7 @@
 {
 "cod": "7791708001361",
 "nom": "Grisines Veneziana Clasicos x 180 g",
-"precio": 1690.0,
+"precio": 1790.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Tostadas y grisines",
 "marca": "Veneziana",
@@ -6987,12 +6987,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791708002023",
 "nom": "Grisines Veneziana Trisalvado x 180 g",
-"precio": 1690.0,
+"precio": 1790.0,
 "fam": "Galletitas, tostadas y grisines",
 "sub": "Tostadas y grisines",
 "marca": "Veneziana",
@@ -7000,7 +7000,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790742624901",
@@ -7278,7 +7278,7 @@
 {
 "cod": "7798151952332",
 "nom": "Pasta de Mani Mani King Natural x 485 g",
-"precio": 3899.0,
+"precio": 4090.0,
 "fam": "Dulces para untar",
 "sub": "Pastas de maní y cremas",
 "marca": "King",
@@ -7286,7 +7286,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798334588051",
@@ -7330,7 +7330,7 @@
 {
 "cod": "7898024395232",
 "nom": "Pasta de Avellanas Nutella x 140 g",
-"precio": 5990.0,
+"precio": 6290.0,
 "fam": "Dulces para untar",
 "sub": "Pastas de maní y cremas",
 "marca": "Nutella",
@@ -7338,12 +7338,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "8445291121867",
 "nom": "Cacao Nesquik x 180 g",
-"precio": 2490.0,
+"precio": 2690.0,
 "fam": "Infusiones",
 "sub": "Cacao y chocolatadas",
 "marca": "Nesquik",
@@ -7351,7 +7351,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "8445291121881",
@@ -7369,7 +7369,7 @@
 {
 "cod": "8445291169722",
 "nom": "Chocolatada Nesquik Menos Azucar x 200 ml",
-"precio": 1490.0,
+"precio": 1690.0,
 "fam": "Infusiones",
 "sub": "Cacao y chocolatadas",
 "marca": "Nesquik",
@@ -7377,12 +7377,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "8445291395961",
 "nom": "Leche Chocolatada Nesquik x 200 ml",
-"precio": 1490.0,
+"precio": 1690.0,
 "fam": "Infusiones",
 "sub": "Cacao y chocolatadas",
 "marca": "Nesquik",
@@ -7390,7 +7390,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7891000337271",
@@ -7408,7 +7408,7 @@
 {
 "cod": "8445292798440",
 "nom": "Nesquik Polvo Menos Azucar x 150 g",
-"precio": 3590.0,
+"precio": 3790.0,
 "fam": "Infusiones",
 "sub": "Cacao y chocolatadas",
 "marca": "Nesquik",
@@ -7416,7 +7416,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790380023401",
@@ -7434,7 +7434,7 @@
 {
 "cod": "7793913002119",
 "nom": "Leche Choc Tregar x 200 ml",
-"precio": 1190.0,
+"precio": 1290.0,
 "fam": "Infusiones",
 "sub": "Cacao y chocolatadas",
 "marca": "Tregar",
@@ -7442,7 +7442,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793913001990",
@@ -7473,7 +7473,7 @@
 {
 "cod": "7792360097754",
 "nom": "Cafe Bonafide Tostado Molido Intenso x 200 g",
-"precio": 8290.0,
+"precio": 8590.0,
 "fam": "Infusiones",
 "sub": "Cafés",
 "marca": "Bonafide",
@@ -7481,7 +7481,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790550022371",
@@ -7707,7 +7707,7 @@
 {
 "cod": "7797470001936",
 "nom": "Te Marolio Negro x 25 u",
-"precio": 690.0,
+"precio": 890.0,
 "fam": "Infusiones",
 "sub": "Tés",
 "marca": "Marolio",
@@ -7715,7 +7715,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470004258",
@@ -7798,7 +7798,7 @@
 {
 "cod": "7798039850019",
 "nom": "Yerba Mate Andresito Trad x 1 kg",
-"precio": 3790.0,
+"precio": 4090.0,
 "fam": "Infusiones",
 "sub": "Yerbas",
 "marca": "Andresito",
@@ -7806,7 +7806,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790710334641",
@@ -7824,7 +7824,7 @@
 {
 "cod": "7792280005730",
 "nom": "Yerba Cachamai Hierbas Serranas Blanco x 500 g",
-"precio": 2100.0,
+"precio": 2190.0,
 "fam": "Infusiones",
 "sub": "Yerbas",
 "marca": "Cachamai",
@@ -7832,7 +7832,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7730241003715",
@@ -7889,7 +7889,7 @@
 {
 "cod": "7797470130865",
 "nom": "Yerba Marolio Dorada x 1 kg",
-"precio": 2790.0,
+"precio": 3090.0,
 "fam": "Infusiones",
 "sub": "Yerbas",
 "marca": "Marolio",
@@ -7897,12 +7897,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470000106",
 "nom": "Yerba Marolio Tradic x 1 kg",
-"precio": 2790.0,
+"precio": 3090.0,
 "fam": "Infusiones",
 "sub": "Yerbas",
 "marca": "Marolio",
@@ -7910,7 +7910,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470000090",
@@ -7967,7 +7967,7 @@
 {
 "cod": "7790411001958",
 "nom": "Yerba Rosamonte 55 Aniv x 500 g",
-"precio": 2300.0,
+"precio": 2390.0,
 "fam": "Infusiones",
 "sub": "Yerbas",
 "marca": "Rosamonte",
@@ -7975,7 +7975,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790387014617",
@@ -8058,7 +8058,7 @@
 {
 "cod": "7792280006294",
 "nom": "Barra Cereal Cachamai Fruty Manzana 21 g",
-"precio": 1090.0,
+"precio": 1190.0,
 "fam": "Snacks",
 "sub": "Barras de cereal y proteicas",
 "marca": "Cachamai",
@@ -8066,7 +8066,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798334587337",
@@ -8123,7 +8123,7 @@
 {
 "cod": "7798151953346",
 "nom": "Mani King Salado x 350 g",
-"precio": 4100.0,
+"precio": 4290.0,
 "fam": "Snacks",
 "sub": "Maní",
 "marca": "King",
@@ -8131,7 +8131,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "8105",
@@ -8214,7 +8214,7 @@
 {
 "cod": "7790040173200",
 "nom": "Snack Kesitas Queso x 125 g",
-"precio": 2290.0,
+"precio": 2690.0,
 "fam": "Snacks",
 "sub": "Palitos, crujitas y otros",
 "marca": "",
@@ -8222,7 +8222,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790310985113",
@@ -8344,7 +8344,7 @@
 {
 "cod": "7790040374607",
 "nom": "Saladix Duo Jamon y Queso x 80 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Snacks",
 "sub": "Palitos, crujitas y otros",
 "marca": "Saladix",
@@ -8352,7 +8352,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790310983256",
@@ -8773,7 +8773,7 @@
 {
 "cod": "7790040155633",
 "nom": "Papas Saladix Cheddar x 90 g",
-"precio": 1790.0,
+"precio": 1990.0,
 "fam": "Snacks",
 "sub": "Papas fritas y chips",
 "marca": "Saladix",
@@ -8781,7 +8781,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790040153141",
@@ -8877,7 +8877,7 @@
 {
 "cod": "7798091450370",
 "nom": "Bidon Agua Lagoa x 6.5l",
-"precio": 2590.0,
+"precio": 2890.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "",
@@ -8885,12 +8885,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792799000059",
 "nom": "Agua Eco de los Andes x 1,5 L",
-"precio": 2290.0,
+"precio": 2990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "Eco De Los Andes",
@@ -8898,7 +8898,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792799000011",
@@ -8942,7 +8942,7 @@
 {
 "cod": "7791813403029",
 "nom": "H2oh! sin Gas Limonada x 1.5 L",
-"precio": 1800.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "H2Oh",
@@ -8950,12 +8950,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791813403036",
 "nom": "H2oh! sin Gas Manzana x 1.5 L",
-"precio": 1800.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "H2Oh",
@@ -8963,12 +8963,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791813000723",
 "nom": "H2oh! sin Gas Naranja x 1.5 L",
-"precio": 1800.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "H2Oh",
@@ -8976,12 +8976,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791813403012",
 "nom": "H2oh! sin Gas Pomelo x 1.5 L",
-"precio": 1800.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "H2Oh",
@@ -8989,12 +8989,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7799155000135",
 "nom": "Agua Villa del Sur Bidon x 6,25 L",
-"precio": 4490.0,
+"precio": 5190.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "Villa Del Sur",
@@ -9002,7 +9002,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790315000149",
@@ -9020,7 +9020,7 @@
 {
 "cod": "7798062547559",
 "nom": "Agua Villa del Sur sin Gas x 2,25 L",
-"precio": 2590.0,
+"precio": 2890.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "Villa Del Sur",
@@ -9028,7 +9028,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798062540109",
@@ -9072,7 +9072,7 @@
 {
 "cod": "7799155000203",
 "nom": "Agua Villavicencio con Gas x 500 ml",
-"precio": 1590.0,
+"precio": 1690.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "Villavicencio",
@@ -9080,12 +9080,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7799155000180",
 "nom": "Agua Villavicencio sin Gas x 1,5 L",
-"precio": 2390.0,
+"precio": 2590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Aguas",
 "marca": "Villavicencio",
@@ -9093,7 +9093,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7799155000197",
@@ -9176,7 +9176,7 @@
 {
 "cod": "7790950141030",
 "nom": "Amargo Terma Patagonico Cero 1,35 L",
-"precio": 2490.0,
+"precio": 2590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Amargos",
 "marca": "Terma",
@@ -9184,12 +9184,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790950133318",
 "nom": "Amargo Terma Serrano 1,35 L",
-"precio": 2490.0,
+"precio": 2590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Amargos",
 "marca": "Terma",
@@ -9197,12 +9197,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790950133325",
 "nom": "Amargo Terma Serrano Cero 1,35 L",
-"precio": 2490.0,
+"precio": 2590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Amargos",
 "marca": "Terma",
@@ -9210,7 +9210,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790950003420",
@@ -9267,7 +9267,7 @@
 {
 "cod": "7799155001934",
 "nom": "Full Sport Dragon Punch",
-"precio": 1590.0,
+"precio": 2090.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "",
@@ -9275,12 +9275,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7799155001750",
 "nom": "Full Sport Fresh Blue",
-"precio": 1590.0,
+"precio": 2090.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "",
@@ -9288,12 +9288,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7799155001767",
 "nom": "Full Sport Frutas Tropicales",
-"precio": 1590.0,
+"precio": 2090.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "",
@@ -9301,12 +9301,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7799155001743",
 "nom": "Full Sport Manzana",
-"precio": 1590.0,
+"precio": 2090.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "",
@@ -9314,12 +9314,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792170042258",
 "nom": "Energizante Gatorade Cool Blue x 500 ml",
-"precio": 2390.0,
+"precio": 2490.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "Gatorade",
@@ -9327,12 +9327,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792170042029",
 "nom": "Energizante Gatorade Frut Trop x 500 ml",
-"precio": 2390.0,
+"precio": 2490.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "Gatorade",
@@ -9340,12 +9340,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792170042005",
 "nom": "Energizante Gatorade Manzana x 500 ml",
-"precio": 2390.0,
+"precio": 2490.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "Gatorade",
@@ -9353,7 +9353,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798422620045",
@@ -9397,7 +9397,7 @@
 {
 "cod": "7791813111252",
 "nom": "Energizante Rockstar Berries x 500 ml",
-"precio": 1990.0,
+"precio": 2690.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "Rockstar",
@@ -9405,12 +9405,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791813111214",
 "nom": "Energizante Rockstar x 500 ml",
-"precio": 1990.0,
+"precio": 2690.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Energizantes y deportivas",
 "marca": "Rockstar",
@@ -9418,7 +9418,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798140257431",
@@ -9527,7 +9527,7 @@
 {
 "cod": "7791813777403",
 "nom": "Gaseosa 7up x 2 L",
-"precio": 3990.0,
+"precio": 4390.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "7Up",
@@ -9535,7 +9535,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895000430",
@@ -9553,7 +9553,7 @@
 {
 "cod": "7790895067587",
 "nom": "Coca Cola Zero Lata x 354 ml",
-"precio": 1900.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Coca-Cola",
@@ -9561,12 +9561,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895067617",
 "nom": "Coca Cola Zero Retornable x 2 L",
-"precio": 4490.0,
+"precio": 4590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Coca-Cola",
@@ -9574,7 +9574,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895067556",
@@ -9618,7 +9618,7 @@
 {
 "cod": "7790895000218",
 "nom": "Coca-Cola Original retornable 2 L",
-"precio": 4490.0,
+"precio": 4590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Coca-Cola",
@@ -9626,12 +9626,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895000232",
 "nom": "Gaseosa Coca Cola Lata x 354 ml",
-"precio": 1900.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Coca-Cola",
@@ -9639,12 +9639,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895005374",
 "nom": "Gaseosa Coca Cola Ret x 1.25 L",
-"precio": 3000.0,
+"precio": 3090.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Coca-Cola",
@@ -9652,12 +9652,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895067532",
 "nom": "Gaseosa Coca Cola Zero x 500 ml",
-"precio": 2200.0,
+"precio": 2290.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Coca-Cola",
@@ -9665,12 +9665,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895000782",
 "nom": "Gaseosa Coca Cola x 500 ml",
-"precio": 2200.0,
+"precio": 2290.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Coca-Cola",
@@ -9678,7 +9678,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791913001859",
@@ -9696,7 +9696,7 @@
 {
 "cod": "7791913000791",
 "nom": "Gaseosa Doble Cola x 3 L",
-"precio": 2890.0,
+"precio": 2990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Doble Cola",
@@ -9704,12 +9704,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895002304",
 "nom": "Fanta Naranja Zero x 1,5 L",
-"precio": 4500.0,
+"precio": 4590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Fanta",
@@ -9717,12 +9717,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895002335",
 "nom": "Fanta Naranja Zero x 500 ml",
-"precio": 2200.0,
+"precio": 2290.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Fanta",
@@ -9730,12 +9730,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790895000256",
 "nom": "Gaseosa Fanta Naranja x 354 ml",
-"precio": 1900.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Fanta",
@@ -9743,7 +9743,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798113301246",
@@ -9839,7 +9839,7 @@
 {
 "cod": "7791813888376",
 "nom": "Gaseosa Pepsi Lata x 354 ml",
-"precio": 1590.0,
+"precio": 1690.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Pepsi",
@@ -9847,12 +9847,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791813888468",
 "nom": "Gaseosa Pepsi x 2000 cc",
-"precio": 3990.0,
+"precio": 4390.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Pepsi",
@@ -9860,12 +9860,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791813888406",
 "nom": "Gaseosa Pepsi x 500 ml",
-"precio": 1490.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Pepsi",
@@ -9873,7 +9873,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791813828457",
@@ -9891,7 +9891,7 @@
 {
 "cod": "7791913000265",
 "nom": "Gaseosa Pritty Limon x 1,5 L",
-"precio": 2390.0,
+"precio": 2490.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Pritty",
@@ -9899,7 +9899,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791913000746",
@@ -10034,7 +10034,7 @@
 {
 "cod": "7790895000829",
 "nom": "Sprite x 500 ml",
-"precio": 2200.0,
+"precio": 2290.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Gaseosas",
 "marca": "Sprite",
@@ -10042,12 +10042,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "9797",
 "nom": "Jugo Estancia los Naranjos x 500 ml",
-"precio": 3790.0,
+"precio": 4090.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "",
@@ -10055,12 +10055,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798085682145",
 "nom": "Jugo Exprimido Cítrico Pomelo x 315 ml",
-"precio": 2100.0,
+"precio": 2190.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "",
@@ -10068,12 +10068,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790070507341",
 "nom": "Jugo Minerva Limon x 500 cc",
-"precio": 2590.0,
+"precio": 2690.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "",
@@ -10081,7 +10081,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7622202856327",
@@ -10177,7 +10177,7 @@
 {
 "cod": "7790036000343",
 "nom": "Jugo Baggio Durazno 1 L",
-"precio": 2490.0,
+"precio": 2590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "Baggio",
@@ -10185,12 +10185,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790036000589",
 "nom": "Jugo Baggio Durazno x 200 cc",
-"precio": 799.0,
+"precio": 890.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "Baggio",
@@ -10198,7 +10198,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790036976488",
@@ -10216,7 +10216,7 @@
 {
 "cod": "7790036000466",
 "nom": "Jugo Baggio Multifruta 1 L",
-"precio": 2490.0,
+"precio": 2590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "Baggio",
@@ -10224,12 +10224,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790036000619",
 "nom": "Jugo Baggio Multifruta x 200 ml",
-"precio": 799.0,
+"precio": 890.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "Baggio",
@@ -10237,12 +10237,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790036000329",
 "nom": "Jugo Baggio Naranja 1 L",
-"precio": 2490.0,
+"precio": 2590.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "Baggio",
@@ -10250,12 +10250,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790036000565",
 "nom": "Jugo Baggio Naranja 200 ml",
-"precio": 799.0,
+"precio": 890.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "Baggio",
@@ -10263,7 +10263,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798085681933",
@@ -10346,7 +10346,7 @@
 {
 "cod": "7798085682138",
 "nom": "Jugo Exprimido Citric Naranja x 315 ml",
-"precio": 2100.0,
+"precio": 2190.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Jugos",
 "marca": "Citric",
@@ -10354,7 +10354,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7622202236846",
@@ -10515,7 +10515,7 @@
 {
 "cod": "7791913000753",
 "nom": "Soda en sifón Saldán 2 L",
-"precio": 2090.0,
+"precio": 1990.0,
 "fam": "Bebidas sin alcohol",
 "sub": "Sodas",
 "marca": "Saldan",
@@ -10523,7 +10523,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792834000457",
@@ -10541,7 +10541,7 @@
 {
 "cod": "7792798013951",
 "nom": "Cerveza 1890 Rubia x 473 ml",
-"precio": 1799.0,
+"precio": 1890.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "",
@@ -10549,12 +10549,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792798015511",
 "nom": "Cerveza 1890 x 710 cc",
-"precio": 2790.0,
+"precio": 2590.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "",
@@ -10562,7 +10562,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792798010882",
@@ -10606,7 +10606,7 @@
 {
 "cod": "7798054012980",
 "nom": "Cerveza 361 1 L",
-"precio": 2290.0,
+"precio": 2390.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "361",
@@ -10614,7 +10614,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798054013697",
@@ -10632,7 +10632,7 @@
 {
 "cod": "7798054013291",
 "nom": "Cerveza 361 Rubia Lata x 473 ml",
-"precio": 1590.0,
+"precio": 1790.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "361",
@@ -10640,7 +10640,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147572853",
@@ -10658,7 +10658,7 @@
 {
 "cod": "7792798014156",
 "nom": "Cerveza Andes Rubia x 710 cc",
-"precio": 4490.0,
+"precio": 4590.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Andes",
@@ -10666,7 +10666,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792798015061",
@@ -10697,7 +10697,7 @@
 {
 "cod": "7798054013703",
 "nom": "Cerveza Brul Lager Lata 1 L",
-"precio": 4190.0,
+"precio": 4390.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Brul",
@@ -10705,12 +10705,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792798013357",
 "nom": "Cerveza Budweiser x 710 cc",
-"precio": 3990.0,
+"precio": 4090.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Budweiser",
@@ -10718,12 +10718,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147573249",
 "nom": "Cerveza Cordoba Lata x 473 cc",
-"precio": 1790.0,
+"precio": 2290.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Cordoba",
@@ -10731,7 +10731,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792798003716",
@@ -10749,7 +10749,7 @@
 {
 "cod": "7793147009199",
 "nom": "Cerveza Heineken Lata x 473 cc",
-"precio": 3690.0,
+"precio": 4690.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Heineken",
@@ -10757,7 +10757,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147000899",
@@ -10788,7 +10788,7 @@
 {
 "cod": "7793147571160",
 "nom": "Cerveza Imperial APA x 473 cc",
-"precio": 2890.0,
+"precio": 3190.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Imperial",
@@ -10796,7 +10796,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147000752",
@@ -10814,7 +10814,7 @@
 {
 "cod": "7793147571689",
 "nom": "Cerveza Imperial Golden Lata x 473 cc",
-"precio": 2390.0,
+"precio": 2690.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Imperial",
@@ -10822,12 +10822,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147570743",
 "nom": "Cerveza Imperial IPA x 473 cc",
-"precio": 2890.0,
+"precio": 3190.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Imperial",
@@ -10835,12 +10835,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147572723",
 "nom": "Cerveza Imperial Roja x 473 ml",
-"precio": 2890.0,
+"precio": 3190.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Imperial",
@@ -10848,12 +10848,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147001742",
 "nom": "Cerveza Imperial Stout x 473 cc",
-"precio": 2890.0,
+"precio": 3190.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Imperial",
@@ -10861,7 +10861,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7840050009737",
@@ -10892,7 +10892,7 @@
 {
 "cod": "7793147571382",
 "nom": "Cerveza Miller Lata x 710 ml",
-"precio": 4190.0,
+"precio": 4590.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Miller",
@@ -10900,7 +10900,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792798002351",
@@ -10957,7 +10957,7 @@
 {
 "cod": "7793147570286",
 "nom": "Cerveza Santa Fe Rubia Lata x 473 cc",
-"precio": 2190.0,
+"precio": 2690.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Santa Fe",
@@ -10965,12 +10965,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147574222",
 "nom": "Cerveza Schneider Remix Limon x 473 cc",
-"precio": 2190.0,
+"precio": 2290.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Schneider",
@@ -10978,12 +10978,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147574352",
 "nom": "Cerveza Schneider Remix Pomelo Lata x 473 cc",
-"precio": 2190.0,
+"precio": 2290.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Schneider",
@@ -10991,12 +10991,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147118860",
 "nom": "Cerveza Schneider Rubia Lata x 473",
-"precio": 1990.0,
+"precio": 2490.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Schneider",
@@ -11004,7 +11004,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7793147570606",
@@ -11048,7 +11048,7 @@
 {
 "cod": "7792798013975",
 "nom": "Cerveza Stella Artois x 710 cc",
-"precio": 5790.0,
+"precio": 5990.0,
 "fam": "Bebidas con alcohol",
 "sub": "Cervezas",
 "marca": "Stella",
@@ -11056,12 +11056,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7891136057029",
 "nom": "Aperitivo Aperol 750 ml",
-"precio": 12490.0,
+"precio": 14390.0,
 "fam": "Bebidas con alcohol",
 "sub": "Fernet y aperitivos",
 "marca": "",
@@ -11069,7 +11069,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7891136052000",
@@ -11100,7 +11100,7 @@
 {
 "cod": "7790950142921",
 "nom": "Gancia One Lima Limon Lata x 473 ml",
-"precio": 2990.0,
+"precio": 3190.0,
 "fam": "Bebidas con alcohol",
 "sub": "Fernet y aperitivos",
 "marca": "",
@@ -11108,7 +11108,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790290101602",
@@ -11126,7 +11126,7 @@
 {
 "cod": "7792410523165",
 "nom": "Fernet Buhero Negro 700 ml",
-"precio": 9190.0,
+"precio": 9490.0,
 "fam": "Bebidas con alcohol",
 "sub": "Fernet y aperitivos",
 "marca": "Buhero",
@@ -11134,7 +11134,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7792410779616",
@@ -11152,7 +11152,7 @@
 {
 "cod": "7798322521053",
 "nom": "Mas Loco/cabra Durazno",
-"precio": 4690.0,
+"precio": 4990.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "",
@@ -11160,12 +11160,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798322521060",
 "nom": "Mas Loco/cabra F. Rojos",
-"precio": 4690.0,
+"precio": 4990.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "",
@@ -11173,7 +11173,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798322521039",
@@ -11191,7 +11191,7 @@
 {
 "cod": "7798162671314",
 "nom": "Vino 4 Monos Locos 750 ml",
-"precio": 4390.0,
+"precio": 5490.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "",
@@ -11199,7 +11199,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798108833950",
@@ -11217,7 +11217,7 @@
 {
 "cod": "7798353194653",
 "nom": "Vino Cordero con Piel de Lobo Malbec 750 ml",
-"precio": 5990.0,
+"precio": 6390.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "",
@@ -11225,7 +11225,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790314079726",
@@ -11373,7 +11373,7 @@
 {
 "cod": "7798322520643",
 "nom": "Vino Mas Loco Que Una Cabra Malbec 750 ml",
-"precio": 3690.0,
+"precio": 4990.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "",
@@ -11381,7 +11381,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798165200436",
@@ -11490,7 +11490,7 @@
 {
 "cod": "7790762754107",
 "nom": "Vino Cazador Malbec 750 ml",
-"precio": 5690.0,
+"precio": 5990.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "Cazador",
@@ -11498,12 +11498,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790168904649",
 "nom": "Vino Colon Selecto Dulce Durazno 750 ml",
-"precio": 8890.0,
+"precio": 8990.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "Colon",
@@ -11511,12 +11511,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790168904663",
 "nom": "Vino Colon Selecto Dulce Fr Rojos 750 ml",
-"precio": 8890.0,
+"precio": 8990.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "Colon",
@@ -11524,12 +11524,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791540049934",
 "nom": "Vino el Bautismo Blanco Dulce 750 ml",
-"precio": 6990.0,
+"precio": 7390.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "El Bautismo",
@@ -11537,12 +11537,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791540049910",
 "nom": "Vino el Bautismo Malbec 750 ml",
-"precio": 6990.0,
+"precio": 7390.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "El Bautismo",
@@ -11550,12 +11550,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7790336030507",
 "nom": "Vino Lopez Malbec 750 ml",
-"precio": 5090.0,
+"precio": 6490.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "Lopez",
@@ -11563,7 +11563,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791843008911",
@@ -11646,7 +11646,7 @@
 {
 "cod": "7790577002165",
 "nom": "Vino Trumpeter Malbec x 750 cc",
-"precio": 11890.0,
+"precio": 14890.0,
 "fam": "Bebidas con alcohol",
 "sub": "Vinos",
 "marca": "Trumpeter",
@@ -11654,7 +11654,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "30/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "1005",
@@ -11672,7 +11672,7 @@
 {
 "cod": "1030",
 "nom": "Queso cremoso Santa María (por kilo)",
-"precio": 9290.0,
+"precio": 9590.0,
 "fam": "Fiambres y quesos",
 "sub": "Por kilo",
 "marca": "",
@@ -11680,7 +11680,7 @@
 "kilo": true,
 "paso": 0.25,
 "sinTacc": false,
-"fecha": "29/11/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470002292",
@@ -11698,7 +11698,7 @@
 {
 "cod": "7797470196137",
 "nom": "Polenta Marolio tradicional 500 g",
-"precio": 700.0,
+"precio": 990.0,
 "fam": "Arroces y polentas",
 "sub": "Polentas",
 "marca": "Marolio",
@@ -11706,7 +11706,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "05/12/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470197523",
@@ -11817,7 +11817,7 @@
 {
 "cod": "7790070507372",
 "nom": "Jugo de limón Minerva 250 cc",
-"precio": 1590.0,
+"precio": 1690.0,
 "fam": "Condimentos",
 "sub": "Jugo de limón",
 "marca": "",
@@ -11825,7 +11825,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "05/12/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7791190003706",
@@ -11979,7 +11979,7 @@
 {
 "cod": "7798138553095",
 "nom": "Arroz integral Molto x1 kg",
-"precio": 1890.0,
+"precio": 1990.0,
 "fam": "Arroces y polentas",
 "sub": "Arroces",
 "marca": "Molto",
@@ -11987,7 +11987,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": true,
-"fecha": "06/12/2026",
+"fecha": "01/01/2027",
 "sellos": "⭐🌾✡🍳",
 "info": "porción 50 g (1/4 taza) · 162 kcal · 34 g carb. · cocción 38 a 40 min"
 },
@@ -12251,7 +12251,7 @@
 {
 "cod": "7790272001029",
 "nom": "Aceite de girasol Natura 1,5 L",
-"precio": 7490.0,
+"precio": 6390.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Natura",
@@ -12259,12 +12259,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "17/12/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470005279",
 "nom": "Aceite de girasol Marolio 1,5 L",
-"precio": 5690.0,
+"precio": 5190.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Marolio",
@@ -12272,12 +12272,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "17/12/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7798138552623",
 "nom": "Aceite de girasol Molto 1,5 L",
-"precio": 6190.0,
+"precio": 5190.0,
 "fam": "Despensa",
 "sub": "Aceites",
 "marca": "Molto",
@@ -12285,12 +12285,12 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "17/12/2026"
+"fecha": "01/01/2027"
 },
 {
 "cod": "7797470132715",
 "nom": "Vinagre de manzana Marolio 500 cc",
-"precio": 1890.0,
+"precio": 1590.0,
 "fam": "Aderezos",
 "sub": "Vinagres y acetos",
 "marca": "Marolio",
@@ -12298,7 +12298,7 @@
 "kilo": false,
 "paso": 1,
 "sinTacc": false,
-"fecha": "17/12/2026"
+"fecha": "01/01/2027"
 }
 ]
 }
