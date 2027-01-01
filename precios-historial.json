@@ -5183,5 +5183,1000 @@
 "despues": "baja"
 }
 ]
+},
+{
+"fecha": "01/01/2027",
+"hora": "09:20",
+"tipo": "Actualización",
+"fuente": "Sistema t051, revisión completa 01/01/2027 (igual en t045)",
+"cargo": "Claude",
+"aprobo": "Banchi",
+"resumen": "164 productos cambian de precio; ofertas de enero",
+"cambios": [
+{
+"cod": 3001,
+"producto": "PAQ. ACELGA X 600 GR",
+"antes": "min 4650 / may 3278",
+"despues": "min 4990 / may 3485"
+},
+{
+"cod": 3002,
+"producto": "PAQ. ARANDANOS X 400GR",
+"antes": "min 4990 / may 4208",
+"despues": "min 6490 / may 4634"
+},
+{
+"cod": 3003,
+"producto": "PAQ. ARVEJA X 600GR",
+"antes": "min 4999 / may 4316",
+"despues": "min 6590 / may 4643"
+},
+{
+"cod": 3004,
+"producto": "PAQ. CALABAZA EN CUBOS X 600GR",
+"antes": "min 5590 / may 3528",
+"despues": "min 5690 / may 3581"
+},
+{
+"cod": 3005,
+"producto": "PAQ. CHAMPIGNONES X 400GR",
+"antes": "min 8999 / may 6069",
+"despues": "min 9350 / may 6298"
+},
+{
+"cod": 3006,
+"producto": "PAQ. CHAUCHAS TROZADAS X600 GR",
+"antes": "min 6390 / may 4489",
+"despues": "min 6650 / may 4662"
+},
+{
+"cod": 3007,
+"producto": "PAQ. ESPINACA  X 600GR",
+"antes": "min 5750 / may 4078",
+"despues": "min 6090 / may 4301"
+},
+{
+"cod": 3008,
+"producto": "PAQ. FRUTILLAS X 600GR",
+"antes": "min 6490 / may 4567",
+"despues": "min 4999 / may 4466"
+},
+{
+"cod": 3009,
+"producto": "PAQ. MIX FRUTOS ROJOS X 400GR",
+"antes": "min 4990 / may 4018",
+"despues": "min 6490 / may 4482"
+},
+{
+"cod": 3010,
+"producto": "PAQ. ENSALADA JARDINERA X 600GR",
+"antes": "min 5580 / may 3601",
+"despues": "min 5690 / may 3656"
+},
+{
+"cod": 3011,
+"producto": "PAQ. ENSALADA PRIMAVERA X 600GR",
+"antes": "min 6099 / may 4483",
+"despues": "min 6550 / may 4653"
+},
+{
+"cod": 3012,
+"producto": "PAQ. RELLENO TARTA VERDURA X 600GR",
+"antes": "min 6199 / may 4270",
+"despues": "min 6950 / may 4681"
+},
+{
+"cod": 3013,
+"producto": "PAQ. RELLENO TARTA ZAPALLITOS X 600GR",
+"antes": "min 5290 / may 3335",
+"despues": "min 5390 / may 3380"
+},
+{
+"cod": 3014,
+"producto": "PAQ. MIX SALSA DE TOMATE X 600GR",
+"antes": "min 5399 / may 3613",
+"despues": "min 5590 / may 3751"
+},
+{
+"cod": 3015,
+"producto": "PAQ. MIX VEGETALES PARA SOPA X 600GR",
+"antes": "min 6750 / may 4339",
+"despues": "min 6890 / may 4406"
+},
+{
+"cod": 3017,
+"producto": "PAQ. PIMIENTO CUBO CONGELADO X 600GR",
+"antes": "min 7990 / may 5203",
+"despues": "min 5900 / may 5130"
+},
+{
+"cod": 3018,
+"producto": "PAQ. ZANAHORIA CUBOS X 600GR",
+"antes": "min 3380 / may 2462",
+"despues": "min 4390 / may 2949"
+},
+{
+"cod": 3020,
+"producto": "PAQ. MIX WOK DE VEGETALES X 600GR",
+"antes": "min 6390 / may 4085",
+"despues": "min 7090 / may 4557"
+},
+{
+"cod": 3021,
+"producto": "PAQ. CHOCLO EN GRANOS X 600GR",
+"antes": "min 6090 / may 4007",
+"despues": "min 6320 / may 4159"
+},
+{
+"cod": 3022,
+"producto": "PAQ. CEBOLLA EN CUBOS X 600GR",
+"antes": "min 5690 / may 3998",
+"despues": "min 5690 / may 3940"
+},
+{
+"cod": 3023,
+"producto": "PAQ. MIX PARA TACOS X600GR",
+"antes": "min 6990 / may 5186",
+"despues": "min 8590 / may 5612"
+},
+{
+"cod": 3024,
+"producto": "PAQ. BROCOLI CONGELADO X600GR",
+"antes": "min 7990 / may 5317",
+"despues": "min 5990 / may 5000"
+},
+{
+"cod": 3025,
+"producto": "PAQ. MANGO EN CUBOS X400GR",
+"antes": "min 5799 / may 4010",
+"despues": "min 5890 / may 4070"
+},
+{
+"cod": 3026,
+"producto": "PAQ. MIX ARROZ CON VEGETALES X 600GR",
+"antes": "min 7450 / may 4829",
+"despues": "min 7550 / may 4904"
+},
+{
+"cod": 3033,
+"producto": "PAQ. PULPA DE PALTA BIOMAC X500GR",
+"antes": "min 6490 / may 5990",
+"despues": "min 8990 / may 6115"
+},
+{
+"cod": 3034,
+"producto": "PAQ. PALTA EN MITADES BIOMAC X500GR",
+"antes": "min 10990 / may 8046",
+"despues": "min 11490 / may 8046"
+},
+{
+"cod": 3038,
+"producto": "PAQ. PIMIENTO TRICOLOR JULIANA X 600 GR",
+"antes": "min 7990 / may 5537",
+"despues": "min 9799 / may 6487"
+},
+{
+"cod": 3064,
+"producto": "PAQ. MORA X 500GR",
+"antes": "min 7790 / may 6216",
+"despues": "min 8190 / may 6532"
+},
+{
+"cod": 3065,
+"producto": "PAQ. DURAZNOS REBANADAS X500GR",
+"antes": "min 6699 / may 5029",
+"despues": "min 5590 / may 4988"
+},
+{
+"cod": 3066,
+"producto": "PAQ. ANANA TROZOS X500GR",
+"antes": "min 8390 / may 6138",
+"despues": "min 8990 / may 6326"
+},
+{
+"cod": 2740,
+"producto": "MIX BERRIES X 15KG",
+"antes": "min 150211 / may 150211",
+"despues": "min 152395 / may 152395"
+},
+{
+"cod": 2741,
+"producto": "CHOCLO X 15KG",
+"antes": "min 86571 / may 86571",
+"despues": "min 87829 / may 87829"
+},
+{
+"cod": 2742,
+"producto": "ESPINACA x10kg",
+"antes": "min 56369 / may 56369",
+"despues": "min 57286 / may 57286"
+},
+{
+"cod": 2743,
+"producto": "FRUTILLAS ENTERAS X 13.6KG",
+"antes": "min 66734 / may 66734",
+"despues": "min 67731 / may 67731"
+},
+{
+"cod": 2744,
+"producto": "CEBOLLA PICADA X 10KG",
+"antes": "min 49184 / may 49184",
+"despues": "min 49849 / may 49849"
+},
+{
+"cod": 2746,
+"producto": "ACELGA X 10KG GRANEL",
+"antes": "min 45165 / may 45165",
+"despues": "min 45892 / may 45892"
+},
+{
+"cod": 2747,
+"producto": "PRIMAVERA X 15KG",
+"antes": "min 91437 / may 91437",
+"despues": "min 92814 / may 92814"
+},
+{
+"cod": 2748,
+"producto": "ARVEJAS X 15KG",
+"antes": "min 87117 / may 87117",
+"despues": "min 88541 / may 88541"
+},
+{
+"cod": 2749,
+"producto": "CHAUCHAS TROZADAS X 10KG",
+"antes": "min 51795 / may 51795",
+"despues": "min 52539 / may 52539"
+},
+{
+"cod": 2750,
+"producto": "PIMIENTO ROJO/VERDE X 15KG",
+"antes": "min 115198 / may 115198",
+"despues": "min 117026 / may 117026"
+},
+{
+"cod": 2751,
+"producto": "ZAPALLO EN CUBOS X 15KG",
+"antes": "min 69408 / may 69408",
+"despues": "min 70500 / may 70500"
+},
+{
+"cod": 2752,
+"producto": "ZAPALLITO ZUQUINI X 15KG",
+"antes": "min 57089 / may 57089",
+"despues": "min 57919 / may 57919"
+},
+{
+"cod": 2753,
+"producto": "ZANAHORIA EN CUBOS X 15KG",
+"antes": "min 50134 / may 50134",
+"despues": "min 50798 / may 50798"
+},
+{
+"cod": 1829,
+"producto": "PANCITOS INTEGRALES HORNEADOS 12u 460GR",
+"antes": "min 3999 / may 3767",
+"despues": "min 5390 / may 4214"
+},
+{
+"cod": 3705,
+"producto": "PAQ. MIL. SOJA CLAS. X6 450G",
+"antes": "min 3899 / may 2596",
+"despues": "min 4090 / may 2708"
+},
+{
+"cod": 3706,
+"producto": "PAQ. MED. SOJA C/ESPIN X6 375G",
+"antes": "min 3999 / may 2708",
+"despues": "min 4150 / may 2817"
+},
+{
+"cod": 3707,
+"producto": "PAQ. MED. SOJA CAPRESE X4 350G",
+"antes": "min 4219 / may 3569",
+"despues": "min 5199 / may 3783"
+},
+{
+"cod": 1802,
+"producto": "NATUFANS REB ACEL Y ARROZ YAMANI x380GR",
+"antes": "min 3890 / may 2689",
+"despues": "min 3890 / may 2797"
+},
+{
+"cod": 1806,
+"producto": "NATUFANS S/R ACEL Y ARROZ YAMANI x340GR",
+"antes": "min 3530 / may 2411",
+"despues": "min 3690 / may 2569"
+},
+{
+"cod": 1807,
+"producto": "NATUFANS MED. ESPINACA S/R X340GR",
+"antes": "min 3880 / may 2618",
+"despues": "min 2999 / may 2639"
+},
+{
+"cod": 1808,
+"producto": "NATUFANS MEDALLONES DE LENTEJA X 340GR",
+"antes": "min 2840 / may 2411",
+"despues": "min 3759 / may 2569"
+},
+{
+"cod": 1809,
+"producto": "PIZZA DE ARROZ RUCULA NATUFANS X370G",
+"antes": "min 7490 / may 5749",
+"despues": "min 7830 / may 6126"
+},
+{
+"cod": 1810,
+"producto": "PIZZA DE ARROZ MOZZARELLA NATUFANS X360G",
+"antes": "min 7490 / may 5749",
+"despues": "min 6790 / may 5890"
+},
+{
+"cod": 1811,
+"producto": "PIZZA  DE ARROZ JAMON Y QUESO NATUFANS X390G",
+"antes": "min 6740 / may 5697",
+"despues": "min 7830 / may 6126"
+},
+{
+"cod": 1812,
+"producto": "PIZZA  DE ARROZ CAPRESE NATUFANS X400G",
+"antes": "min 7490 / may 5749",
+"despues": "min 7830 / may 6126"
+},
+{
+"cod": 1703,
+"producto": "FILET DE SABALO",
+"antes": "min 18199 / may 16125",
+"despues": "min 19099 / may 16398"
+},
+{
+"cod": 1714,
+"producto": "MEDIO PACU DESPINADO (C/COSTILLA)",
+"antes": "min 22790 / may 19536",
+"despues": "min 20999 / may 19536"
+},
+{
+"cod": 1719,
+"producto": "LANGOSTINO PELADO X 250GR",
+"antes": "min 11190 / may 8528",
+"despues": "min 11799 / may 8670"
+},
+{
+"cod": 1720,
+"producto": "CAMARON X250GR",
+"antes": "min 11099 / may 10699",
+"despues": "min 14590 / may 10716"
+},
+{
+"cod": 1721,
+"producto": "MEJILLON X250GR",
+"antes": "min 8190 / may 6125",
+"despues": "min 8490 / may 6229"
+},
+{
+"cod": 1724,
+"producto": "BOGA DESPINADA",
+"antes": "min 21990 / may 18834",
+"despues": "min 22990 / may 19153"
+},
+{
+"cod": 1725,
+"producto": "SABALO DESPINADO XKG",
+"antes": "min 20190 / may 17184",
+"despues": "min 20890 / may 17329"
+},
+{
+"cod": 1728,
+"producto": "FILET DE PACU DESPINADO SIN COSTILLA",
+"antes": "min 25770 / may 24856",
+"despues": "min 33690 / may 26632"
+},
+{
+"cod": 1729,
+"producto": "CAZUELA MARISCO X500",
+"antes": "min 15590 / may 13094",
+"despues": "min 16790 / may 14079"
+},
+{
+"cod": 3513,
+"producto": "MEDALLON DE MERLUZA X400G",
+"antes": "min 3680 / may 3110",
+"despues": "min 3690 / may 3161"
+},
+{
+"cod": 3514,
+"producto": "MED. MERL. C/ESPIN. X400G",
+"antes": "min 4650 / may 3270",
+"despues": "min 4920 / may 3323"
+},
+{
+"cod": 3515,
+"producto": "RABAS X300 GR",
+"antes": "min 12090 / may 8689",
+"despues": "min 9900 / may 8689"
+},
+{
+"cod": 3516,
+"producto": "PAELLA X400GR",
+"antes": "min 9380 / may 8161",
+"despues": "min 11990 / may 8295"
+},
+{
+"cod": 3550,
+"producto": "MEDALLON DE BOGA X4 340GR",
+"antes": "min 4050 / may 2918",
+"despues": "min 4290 / may 3074"
+},
+{
+"cod": 3555,
+"producto": "FILET DE MERLUZA X 1KG DOÑA FRANCISCA",
+"antes": "min 17990 / may 14868",
+"despues": "min 18790 / may 14868"
+},
+{
+"cod": 1702,
+"producto": "FILET DE TARARIRA",
+"antes": "min 19900 / may 17040",
+"despues": "min 24900 / may 21871"
+},
+{
+"cod": 3410,
+"producto": "RAVIOLES RICOTA X500GR",
+"antes": "min 2290 / may 1953",
+"despues": "min 2999 / may 2244"
+},
+{
+"cod": 3411,
+"producto": "RAVIOLES VERDURA X500G",
+"antes": "min 2999 / may 2207",
+"despues": "min 2999 / may 2244"
+},
+{
+"cod": 3412,
+"producto": "RAVIOLON 4 QUESOS X500GR",
+"antes": "min 2699 / may 2340",
+"despues": "min 3790 / may 2688"
+},
+{
+"cod": 3413,
+"producto": "RAVIOLON VERDURA X500GR",
+"antes": "min 3790 / may 2644",
+"despues": "min 2760 / may 2380"
+},
+{
+"cod": 3417,
+"producto": "ÑOQUIS X500GR",
+"antes": "min 3090 / may 2214",
+"despues": "min 3090 / may 2251"
+},
+{
+"cod": 3419,
+"producto": "ÑOQUIS TRICOLOR X 500GR",
+"antes": "min 2990 / may 2214",
+"despues": "min 2290 / may 2010"
+},
+{
+"cod": 3423,
+"producto": "FIDEOS CON ESPINACA X500 GR",
+"antes": "min 1479 / may 1270",
+"despues": "min 1890 / may 1293"
+},
+{
+"cod": 1563,
+"producto": "PAPAS BASTON COOL MIND TRADICIONAL x2,5kg 10mm",
+"antes": "min 14900 / may 10847",
+"despues": "min 16500 / may 12246"
+},
+{
+"cod": 1557,
+"producto": "PAPAS BASTON COOL MIND x2kg",
+"antes": "min 9990 / may 7721",
+"despues": "min 10490 / may 8406"
+},
+{
+"cod": 3068,
+"producto": "PAPAS BASTON COOL MIND x2,5kg 12mm",
+"antes": "min 12490 / may 9651",
+"despues": "min 15900 / may 12209"
+},
+{
+"cod": 3040,
+"producto": "PAQ. PAPA NOISETTE MCCAIN x600GR",
+"antes": "min 7799 / may 6539",
+"despues": "min 8890 / may 6648"
+},
+{
+"cod": 3041,
+"producto": "PAQ. PAPA SMILE MCCAIN X 700GR",
+"antes": "min 11990 / may 8935",
+"despues": "min 9990 / may 8855"
+},
+{
+"cod": 3044,
+"producto": "PAQ. PAPAS BASTON 9MM LW X 2.5KG",
+"antes": "min 15990 / may 11911",
+"despues": "min 15990 / may 12558"
+},
+{
+"cod": 3053,
+"producto": "PAQ. PAPAS BASTON MCCAIN TRADICIONAL X700GR",
+"antes": "min 5990 / may 5314",
+"despues": "min 7190 / may 5402"
+},
+{
+"cod": 3058,
+"producto": "PAQ. PAPAS NOISETTE MCCAIN X1.2KG",
+"antes": "min 12900 / may 11597",
+"despues": "min 15190 / may 11790"
+},
+{
+"cod": 3067,
+"producto": "PAPAS MCCAIN GOLAZO X700GR",
+"antes": "min 10990 / may 7818",
+"despues": "min 8990 / may 7818"
+},
+{
+"cod": 3525,
+"producto": "PAQ. PAPAS NOISETTE MYDIBEL X2.5KG",
+"antes": "min 23900 / may 18615",
+"despues": "min 23900 / may 19069"
+},
+{
+"cod": 3820,
+"producto": "MEDIALUNAS SALADAS X12UNI",
+"antes": "min 7990 / may 5919",
+"despues": "min 6990 / may 6018"
+},
+{
+"cod": 3821,
+"producto": "CROISSANT AGRIDULCE X12UN",
+"antes": "min 6990 / may 5909",
+"despues": "min 8450 / may 6018"
+},
+{
+"cod": 3822,
+"producto": "PAQ. BIZCOCHOS SALADOS X500gr",
+"antes": "min 3590 / may 3093",
+"despues": "min 4850 / may 3147"
+},
+{
+"cod": 3826,
+"producto": "PAQ. CHIPA X500GR",
+"antes": "min 9259 / may 6737",
+"despues": "min 7790 / may 6792"
+},
+{
+"cod": 2713,
+"producto": "PAN HAMB.CONG X 6",
+"antes": "min 3990 / may 3593",
+"despues": "min 4590 / may 3812"
+},
+{
+"cod": 1512,
+"producto": "PATITA DE CARNE X380 GR",
+"antes": "min 9850 / may 7039",
+"despues": "min 9990 / may 7332"
+},
+{
+"cod": 3522,
+"producto": "PAQ. MILANESA DE MERLUZA X 500GR",
+"antes": "min 12190 / may 8992",
+"despues": "min 12990 / may 8992"
+},
+{
+"cod": 3605,
+"producto": "MILANESA DE POLLO X800",
+"antes": "min 12990 / may 10433",
+"despues": "min 13250 / may 10641"
+},
+{
+"cod": 3620,
+"producto": "PAQ. MILANESA DE CARNE X750GR",
+"antes": "min 17390 / may 15470",
+"despues": "min 17690 / may 15733"
+},
+{
+"cod": 3621,
+"producto": "PAQ. MILANESAS DE CERDO X750GR",
+"antes": "min 9990 / may 8208",
+"despues": "min 9490 / may 8195"
+},
+{
+"cod": 3039,
+"producto": "PAQ. AROS DE CEBOLLA X 500GR PAMPA GREEN",
+"antes": "min 8290 / may 6465",
+"despues": "min 7890 / may 6680"
+},
+{
+"cod": 3510,
+"producto": "BARRITA MOZZARELLA X400GR",
+"antes": "min 8490 / may 6161",
+"despues": "min 9290 / may 6262"
+},
+{
+"cod": 3511,
+"producto": "FORMITAS DE MERLUZA X400G",
+"antes": "min 3660 / may 3092",
+"despues": "min 3790 / may 3143"
+},
+{
+"cod": 3512,
+"producto": "CROQ. PAPA JAM/QUE X400GR",
+"antes": "min 4999 / may 3563",
+"despues": "min 5450 / may 3622"
+},
+{
+"cod": 3520,
+"producto": "CROQUETAS DE ESPINACA Y QUESO X 400GR",
+"antes": "min 5990 / may 3918",
+"despues": "min 6490 / may 4142"
+},
+{
+"cod": 3523,
+"producto": "FORMITA DE POLLO X400GR",
+"antes": "min 4750 / may 4022",
+"despues": "min 5599 / may 4166"
+},
+{
+"cod": 3297,
+"producto": "TORTA HELADA CHOCOTORTA",
+"antes": "min 23000 / may 17776",
+"despues": "min 23390 / may 18077"
+},
+{
+"cod": 3298,
+"producto": "TORTA HELADA SELVA NEGRA",
+"antes": "min 23000 / may 17776",
+"despues": "min 23390 / may 18077"
+},
+{
+"cod": 3299,
+"producto": "TORTA HELADA TIRAMISU",
+"antes": "min 23000 / may 17776",
+"despues": "min 23390 / may 18077"
+},
+{
+"cod": 3300,
+"producto": "TORTA HELADA FRUTILLA",
+"antes": "min 23000 / may 17776",
+"despues": "min 23390 / may 18077"
+},
+{
+"cod": 3301,
+"producto": "CONO ECCO 1 D.NEVE",
+"antes": "min 2469 / may 1817",
+"despues": "min 2790 / may 1933"
+},
+{
+"cod": 3302,
+"producto": "CONO ECCO 2 D.NEVE",
+"antes": "min 2469 / may 1817",
+"despues": "min 2790 / may 1933"
+},
+{
+"cod": 3303,
+"producto": "CONO ECCO 3 D.NEVE",
+"antes": "min 2469 / may 1817",
+"despues": "min 2790 / may 1933"
+},
+{
+"cod": 3304,
+"producto": "IMPULSO DE AGUA",
+"antes": "min 599 / may 382",
+"despues": "min 599 / may 397"
+},
+{
+"cod": 3305,
+"producto": "BOMBON HELADO",
+"antes": "min 1359 / may 916",
+"despues": "min 1500 / may 975"
+},
+{
+"cod": 3306,
+"producto": "CROCANTE HELADO",
+"antes": "min 1859 / may 1379",
+"despues": "min 2200 / may 1467"
+},
+{
+"cod": 3307,
+"producto": "CONO ECCO 4 D.NEVE",
+"antes": "min 2469 / may 1817",
+"despues": "min 2790 / may 1933"
+},
+{
+"cod": 3309,
+"producto": "ALFAJOR HELADO D.NEVE",
+"antes": "min 2199 / may 1541",
+"despues": "min 2400 / may 1601"
+},
+{
+"cod": 3311,
+"producto": "BOMBON ESCOCES N X8 784GR",
+"antes": "min 17900 / may 14927",
+"despues": "min 16999 / may 15176"
+},
+{
+"cod": 3312,
+"producto": "BOMBON ESCOCES B X8 784GR",
+"antes": "min 17900 / may 14927",
+"despues": "min 19590 / may 15176"
+},
+{
+"cod": 3313,
+"producto": "BOMBON SUIZO X8UN 776G",
+"antes": "min 17900 / may 14927",
+"despues": "min 19590 / may 15176"
+},
+{
+"cod": 3314,
+"producto": "POTE HELADO SAPE LIMON 500GR",
+"antes": "min 8899 / may 7048",
+"despues": "min 10090 / may 7452"
+},
+{
+"cod": 3315,
+"producto": "POTE HELADO SAPE FRUTILLA GRANIZADO 500GR",
+"antes": "min 8899 / may 7048",
+"despues": "min 10090 / may 7452"
+},
+{
+"cod": 3316,
+"producto": "POTE HELADO SAPE CHOCOLATE Y DDL GRANIZADO 500GR",
+"antes": "min 8899 / may 7048",
+"despues": "min 10090 / may 7452"
+},
+{
+"cod": 3319,
+"producto": "POTE HELADO SAPE 3 CHOCOLATES X 500GR",
+"antes": "min 9499 / may 7610",
+"despues": "min 10890 / may 8381"
+},
+{
+"cod": 3320,
+"producto": "POTE HELADO SAPE SUPER DDL X 500GR",
+"antes": "min 9499 / may 7610",
+"despues": "min 10890 / may 8381"
+},
+{
+"cod": 3328,
+"producto": "ARANDANOS BAÑADOS CON CHOC Y DDL",
+"antes": "min 5990 / may 4873",
+"despues": "min 7890 / may 5572"
+},
+{
+"cod": 3329,
+"producto": "FRUTILLAS MITADES BAÑADAS C/CHOC BLANCO",
+"antes": "min 5990 / may 4533",
+"despues": "min 4999 / may 5001"
+},
+{
+"cod": 3330,
+"producto": "FRAMBUESAS BAÑADAS C/CHOC BLANCO",
+"antes": "min 5990 / may 5190",
+"despues": "min 7890 / may 6260"
+},
+{
+"cod": 3353,
+"producto": "PALETA SAPE H. ARTE TRAMONTANA",
+"antes": "min 2850 / may 1877",
+"despues": "min 1990 / may 1817"
+},
+{
+"cod": 3356,
+"producto": "PALETA SAPE H. ARTE FRUTILLA",
+"antes": "min 2850 / may 1877",
+"despues": "min 1990 / may 1817"
+},
+{
+"cod": 3377,
+"producto": "POTE LMTVDA S.FLAN X300GR",
+"antes": "min 4690 / may 4048",
+"despues": "min 5790 / may 4287"
+},
+{
+"cod": 3378,
+"producto": "POTE LMTVDA D.LECH X300GR",
+"antes": "min 4690 / may 4048",
+"despues": "min 4790 / may 4287"
+},
+{
+"cod": 3379,
+"producto": "POTE LMTVDA ALPINO X300GR",
+"antes": "min 4690 / may 4048",
+"despues": "min 5790 / may 4287"
+},
+{
+"cod": 3381,
+"producto": "POTE LMTVD CHOCOL. S/AZUCAR 210GR",
+"antes": "min 6450 / may 5537",
+"despues": "min 7390 / may 5854"
+},
+{
+"cod": 3383,
+"producto": "POTE LMTVDA D.LECH B.SPLIT S/AZUCAR 210GR",
+"antes": "min 6450 / may 5537",
+"despues": "min 7390 / may 5854"
+},
+{
+"cod": 3384,
+"producto": "TORTA FRUTOS DEL BOSQUE",
+"antes": "min 18000 / may 14282",
+"despues": "min 20590 / may 16277"
+},
+{
+"cod": 3385,
+"producto": "TORTA BOMBA DULCE DE LECHE",
+"antes": "min 18000 / may 14282",
+"despues": "min 20590 / may 16277"
+},
+{
+"cod": 3391,
+"producto": "HELADO QUEEN AM FR DL FLA",
+"antes": "min 16990 / may 14654",
+"despues": "min 17900 / may 14185"
+},
+{
+"cod": 3392,
+"producto": "HELADO QUEEN CH DL BA GR",
+"antes": "min 16990 / may 14654",
+"despues": "min 17900 / may 14185"
+},
+{
+"cod": 3393,
+"producto": "HELADO ACAPULCO 3L 4 GUS",
+"antes": "min 12900 / may 11895",
+"despues": "min 14990 / may 11534"
+},
+{
+"cod": 1505,
+"producto": "MEDALLONES FRIAR 2X110G",
+"antes": "min 2590 / may 2340",
+"despues": "min 2690 / may 2454"
+},
+{
+"cod": 1506,
+"producto": "HAMB. FRIAR GIGANTE 2X110",
+"antes": "min 4999 / may 4212",
+"despues": "min 5250 / may 4298"
+},
+{
+"cod": 1520,
+"producto": "MEDALLONES CARRIBAR 2X55G",
+"antes": "min 1399 / may 1162",
+"despues": "min 1299 / may 1162"
+},
+{
+"cod": 1521,
+"producto": "MEDALLONES CARRIBAR 2X80G",
+"antes": "min 2159 / may 1670",
+"despues": "min 2350 / may 1732"
+},
+{
+"cod": 1548,
+"producto": "HAMBURGUESA SWIFT 2X80G",
+"antes": "min 3699 / may 3159",
+"despues": "min 4099 / may 3151"
+},
+{
+"cod": 1550,
+"producto": "HAMB. TIPO CASERA 2X120G",
+"antes": "min 6850 / may 6013",
+"despues": "min 7690 / may 6266"
+},
+{
+"cod": 1564,
+"producto": "CAJA HAMB. SWIFT 12X80G",
+"antes": "min 25990 / may 23120",
+"despues": "min 27990 / may 23505"
+},
+{
+"cod": 3440,
+"producto": "HAMBURGUESAS BURGUIS 2X80G",
+"antes": "min 3349 / may 2876",
+"despues": "min 3790 / may 2992"
+},
+{
+"cod": 3554,
+"producto": "HAMBURGUESAS NATURAL DE PACU",
+"antes": "min 5790 / may 4636",
+"despues": "min 6790 / may 4636"
+},
+{
+"cod": 3600,
+"producto": "PAQ. 4 MED. POLLO ESPINACA Y QUESO X320GR",
+"antes": "min 4790 / may 4286",
+"despues": "min 6390 / may 4434"
+},
+{
+"cod": 3601,
+"producto": "PAQ. 4 MED. POLLO JAMON Y QUESO X320GR",
+"antes": "min 6290 / may 4356",
+"despues": "min 6390 / may 4434"
+},
+{
+"cod": 3607,
+"producto": "MED. POLLO REB. X4 X320GR",
+"antes": "min 5099 / may 3533",
+"despues": "min 4190 / may 3546"
+},
+{
+"cod": 3609,
+"producto": "MED. POLLO S/R X4 X320GR",
+"antes": "min 6950 / may 4861",
+"despues": "min 7090 / may 4958"
+},
+{
+"cod": 2449,
+"producto": "PIZZA XG MUZZARELLA X690GR",
+"antes": "min 6999 / may 6714",
+"despues": "min 8550 / may 7370"
+},
+{
+"cod": 2443,
+"producto": "CARNE X4 U EMPANADAS",
+"antes": "min 5899 / may 5138",
+"despues": "min 5899 / may 5095"
+},
+{
+"cod": 2444,
+"producto": "JAMON Y QUESO X4U EMP.",
+"antes": "min 5899 / may 5053",
+"despues": "min 5899 / may 5095"
+},
+{
+"cod": 2445,
+"producto": "VERDURA X4U EMP",
+"antes": "min 5899 / may 5053",
+"despues": "min 5899 / may 5095"
+},
+{
+"cod": 2446,
+"producto": "POLLO X4U EMP",
+"antes": "min 5899 / may 5053",
+"despues": "min 5899 / may 5095"
+},
+{
+"cod": 2433,
+"producto": "TORTILLA DE PAPA X 300GR",
+"antes": "min 5199 / may 3728",
+"despues": "min 4299 / may 3728"
+},
+{
+"cod": 2434,
+"producto": "TORTILLA DE VERDURA X 300GR",
+"antes": "min 4329 / may 3660",
+"despues": "min 5240 / may 3728"
+},
+{
+"cod": 2442,
+"producto": "TARTA DE JAMON YQUESO",
+"antes": "min 5799 / may 4626",
+"despues": "min 5190 / may 4626"
+},
+{
+"cod": 2653,
+"producto": "TARTA CASERA JAMON Y QUESO",
+"antes": "min 6590 / may 5248",
+"despues": "min 6890 / may 5379"
+},
+{
+"cod": 1121,
+"producto": "CHORIZO CERDO CRIOLLO",
+"antes": "min 7690 / may 6084",
+"despues": "min 6990 / may 6084"
+},
+{
+"cod": 1122,
+"producto": "MORCILLA",
+"antes": "min 2999 / may 2773",
+"despues": "min 3590 / may 2884"
+},
+{
+"cod": 1154,
+"producto": "PECHUGUITAS REBOZADAS X 1KG.",
+"antes": "min 11690 / may 9461",
+"despues": "min 10990 / may 9542"
+}
+]
 }
 ]
