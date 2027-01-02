@@ -10,6 +10,21 @@
    ============================================================ */
 (function(){
   var KEY="ftkCarrito";
+  /* Banchi 02/01: si pasan 3 horas sin usar la tienda, la próxima vez arranca de cero (pedido, semana y platos elegidos).
+     Quedan: sus datos, Mis pedidos y recetas, favoritos, puntajes, freezer y la semana pasada. El pedido vive solo en este celular: quien abre el link no lo ve. */
+  var USO="ftkUso",LIMITE=3*3600*1000,uT=0;
+  function marcarUso(){uT=Date.now();try{localStorage.setItem(USO,String(uT));}catch(e){}}
+  function vencido(){var u=0;try{u=+localStorage.getItem(USO)||0;}catch(e){return false;}return Date.now()-u>LIMITE;}
+  function reiniciar(){try{localStorage.removeItem(KEY);var s=JSON.parse(localStorage.getItem("ftkAts2"));
+    if(s){s.plan=null;s.elig=[];s.tengo=[];s.needDesp=[];s.plus={};s.budget=null;s.ppE=null;
+      var env=s.pendUlt&&s.enviadoDesdeCarrito&&s.enviadoDesdeCarrito>=s.pendUlt.t;if(!env)s.pendUlt=null;
+      if(!env&&!s.ult){delete s.S;s.respondio=false;}/* nunca compró: también las preguntas de cero (la página pone las de fábrica) */
+      localStorage.setItem("ftkAts2",JSON.stringify(s));}}catch(e){}}
+  if(vencido())reiniciar();marcarUso();
+  ["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){if(Date.now()-uT>30000&&!vencido())marcarUso();},true);});
+  /* la dejó abierta y vuelve más tarde */
+  function volvio(){if(document.visibilityState!=="hidden"&&vencido()){reiniciar();marcarUso();location.reload();}}
+  document.addEventListener("visibilitychange",volvio);window.addEventListener("pageshow",volvio);window.addEventListener("focus",volvio);
   var LISTA=window.PRECIOS||{},PX={},TX={};
   (LISTA.P||[]).forEach(function(p){PX[String(p.codigo)]=p;});
   (LISTA.TOGO||[]).forEach(function(t){TX["T"+t.codigo]=t;});
