@@ -345,8 +345,8 @@ body{background:var(--bg)}
 @keyframes gira{from{transform:rotate(-120deg) scale(.96)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.pl .ph img{transition:none}.pl:hover .ph img{transform:none}.pl .ph.gira img{animation:none}}
 </style>
-<script src="iconos.js?v=20270101b"></script><!-- Banchi 25/12: iconos de línea -->
-<script src="portada.js?v=20270101b"></script>
+<script src="iconos.js?v=20270102a"></script><!-- Banchi 25/12: iconos de línea -->
+<script src="portada.js?v=20270102a"></script>
 </head>
 <body>
 <div class="hdr">
@@ -454,6 +454,12 @@ function mrxPieza(k){if(PZ[k])return PZ[k];
   if(!D2.prodsChef["3607"])D2.prodsChef["3607"]={n:"MED. POLLO REB. X4 X320GR",k:320};
   try{if(D2.pasos&&D2.pasos.PRO07&&!D2.pasos.PRO07R)D2.pasos.PRO07R=Object.assign({},D2.pasos.PRO07,{n:z.n});}catch(e){}
   var nu=[];D2.combos.forEach(function(c){if(c.p.indexOf("PRO07")<0)return;var x=JSON.parse(JSON.stringify(c));x.p=x.p.map(function(q){return q==="PRO07"?"PRO07R":q;});x.n=x.n.replace("Medallones de pollo, espinaca y queso","Medallones de pollo rebozados");if(x.drop)x.drop=x.drop.map(function(q){return q==="PRO07"?"PRO07R":q;});if(x.r==="PRO07")x.r="PRO07R";if(x.m&&x.m[0]===44)x.m[0]=41;nu.push(x);});
+  nu.forEach(function(x){if(!D2.combos.some(function(c){return c.n===x.n;}))D2.combos.push(x);});})();
+/* Banchi 02/01: medallones de merluza Y ESPINACA (3514) como plato aparte en todas las recetas del común (3513). Chef los tenía juntos en PRO17 como dos opciones y se elegía solo el más barato. Misma foto que el común. Avisado a Chef */
+(function(){var A=PZ.PRO17;if(!A||PZ.PRO17E)return;var V="Medallones de merluza",N="Medallones de merluza y espinaca",op={};A.ings[0].o.forEach(function(o){op[o.cs[0].c]=o;});if(!op["3513"]||!op["3514"])return;
+  var z=JSON.parse(JSON.stringify(A));z.n=N;z.ings[0]={i:"Medallones de merluza y espinaca x400 g",o:[{nv:"Única",cs:[{c:"3514",q:200}]}],nota:null};PZ.PRO17E=z;
+  A.ings[0].o=[{nv:"Única",cs:[{c:"3513",q:200}]}];A.ings[0].nota=null;
+  var nu=[];D2.combos.forEach(function(c){if(c.p.indexOf("PRO17")<0)return;var x=JSON.parse(JSON.stringify(c)),s=function(q){return q==="PRO17"?"PRO17E":q;};x.p=x.p.map(s);if(x.drop)x.drop=x.drop.map(s);if(x.r==="PRO17")x.r="PRO17E";x.n=x.n.replace(V,N);if(x.n0)x.n0=x.n0.replace(V,N);nu.push(x);});
   nu.forEach(function(x){if(!D2.combos.some(function(c){return c.n===x.n;}))D2.combos.push(x);});})();
 /* Banchi 24/12: en Elijo yo > Pollo > Al horno faltaba el filet de pechuga (el bife no va). Chef no tiene el filet al horno en RECETAS: se arma copiando la pata deshuesada al horno (misma preparación y guarniciones; la receta de Chef ya dice "pechuga 20 a 25 minutos"). Foto: la mitad de pechuga a la plancha (Banchi 24/12: "es igual"). Avisado a Chef */
 (function(){if(!PZ.PRO04)return;var nu=[];D2.combos.forEach(function(c){if(c.p[0]!=="PRO02"||c.p.indexOf("PRE01")<0)return;var x=JSON.parse(JSON.stringify(c));x.p=x.p.map(function(q){return q==="PRO02"?"PRO04":q;});x.n=x.n.replace("Pata deshuesada","Filet de pechuga");if(x.drop)x.drop=x.drop.map(function(q){return q==="PRO02"?"PRO04":q;});if(x.r==="PRO02")x.r="PRO04";delete x.f;var ip=D2.mit?D2.mit.indexOf("bife-de-pechuga-a-la-plancha"):-1;if(x.m&&ip>=0)x.m[0]=ip;nu.push(x);});
@@ -1138,6 +1144,7 @@ var FOTO_FAM={};Object.keys(FOTO_MENU).forEach(function(n){var k=famFoto(n);if(k
 /* Chef 12/12: las fotos van agrupadas por lo que se ve en el plato (CHEF\FOTOS_AGRUPADAS.xlsx): cada plato trae su N° de foto (v.f)
    y D2.fotos dice qué archivo tiene ese N°. Si hay más de una, se elige siempre la misma para el mismo plato. Sin foto: Salvador. */
 /* Banchi 13/12: fotos enteras nuevas, por nombre exacto del plato (mandan sobre las agrupadas) */
+/* Banchi 02/01: merluza y espinaca, la misma foto que el común */Object.keys(FOTO_MENU).forEach(function(k){if(/^Medallones de merluza (?!y )/.test(k))FOTO_MENU[k.replace("Medallones de merluza","Medallones de merluza y espinaca")]=FOTO_MENU[k];});
 var FOTO_ENTERA={"Pastel de carne con puré de calabaza":"img/menus/pastel-de-carne-con-pure-de-calabaza.webp","Pastel de carne con puré de papa":"img/menus/pastel-de-carne-con-pure-de-papa.webp",/* Banchi 15/12 */"Empanadas de carne":"img/menus/empanadas-de-carne.webp","Empanadas de jamón y queso":"img/menus/empanadas-de-jamon-y-queso.webp","Empanadas de verdura":"img/menus/empanadas-de-verdura.webp","Empanadas de pollo":"img/menus/empanadas-de-pollo.webp"};
 /* Banchi 15/12: una foto para todos los platos de un tipo (ej. todos los ravioles con salsa rosa) */
 /* Banchi 21/12: fotos nuevas (por nombre exacto, ganan a las de grupo) */
@@ -1194,7 +1201,7 @@ function ravFoto(v){var m=RAV_RE.exec(v.n);if(!m)return null;var own=D2.fotos&&v
 function fotoEntera(v){if(!v||!v.n)return null;var N=v.n0||v.n;if(FOTO_ENTERA[v.n])return FOTO_ENTERA[v.n];if(FOTO_ENTERA[N])return FOTO_ENTERA[N];for(var i=0;i<FOTO_RX.length;i++)if(FOTO_RX[i][0].test(N))return FOTO_RX[i][1];return ravFoto(v);}
 function fotoUrl(v){var fe=fotoEntera(v);if(fe)return fe;var A=D2.fotos&&v.f&&D2.fotos[String(v.f)];if(!A||!A.length){if(mitDe(v)&&D2.mit)return "img/mitades/"+D2.mit[v.m[1]]+".webp";
   /* Banchi 17/12: los platos listos que son congelados de FRIOTEKA (tartas caseras, ricota y choclo…) sin foto propia usan la foto del producto, la misma de Congelados */
-  if(v.listo){var cp=codPrincipal(v);if(cp)return img(cp);}return null;}var h=0;for(var i=0;i<v.n.length;i++)h=(h*31+v.n.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
+  if(v.listo){var cp=codPrincipal(v);if(cp)return img(cp);}return null;}var h=0;var nf=v.n.replace("merluza y espinaca","merluza");/* Banchi 02/01: misma foto que el común */for(var i=0;i<nf.length;i++)h=(h*31+nf.charCodeAt(i))|0;return A[Math.abs(h)%A.length];}
 /* "difuminado" en cada paso de Elijo yo (Banchi 12/12): la foto de un plato de esa opción; si ninguno tiene foto, una fija por cocción o guarnición */
 var FOTO_OPC={coc:{frita:"img/menus/milanesa-de-carne-a-la-napolitana-con-papas-noisette.webp",horno:"img/menus/pata-muslo-al-horno-con-arroz-con-manteca.webp",airfryer:"img/menus/hamburguesas-al-plato-con-papas-finitas.webp",plancha:"img/menus/costeleta-de-cerdo-a-la-plancha-con-papas-finitas-air-fryer-y-brocoli.webp",braseado:"img/menus/bondiola-a-la-cacerola-con-arroz-blanco.webp",rapido:"img/menus/omelette-de-queso.webp"},
   fam:{arroz:"img/mitades/arroz-blanco.webp",papas:"img/mitades/papas-finitas.webp",pure:"img/mitades/pure-de-papa.webp",ensalada:"img/mitades/ensalada-de-chauchas-con-huevo-duro.webp",verdura:"img/mitades/revuelto-de-brocoli.webp"}};
@@ -1784,7 +1791,7 @@ function fraseInicio(){var h=new Date().getHours(),n=+S.pers||0,fam=n>=3||(S.chi
   if(yaDijo&&fam)return "🍽 Comida rica para toda la familia, sin pensar qué cocinar.";
   return com==="comer"?"🍽 Comé rico toda la semana, sin pensar qué cocinar.":"🍽 ¿Qué hay para "+com+"? Comé rico sin pensar qué cocinar.";}
 /* tres entradas de la app de clientes (V2 2.1): se define probando */
-function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20270101b">❄ Congelados</a><a href="almacen-nuevo.html?v=20270101b">🧂 Almacén</a><a href="combos-nuevo.html?v=20270101b">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
+function entradas(){return '<div class="entr"><a href="cliente-nuevo.html?v=20270102a">❄ Congelados</a><a href="almacen-nuevo.html?v=20270102a">🧂 Almacén</a><a href="combos-nuevo.html?v=20270102a">🎉 Combos</a><span class="on">🍳 Armá tu semana</span></div>';}
 /* Salvador (Chef 05/12, hoja "POR PANTALLA"): un globito distinto por pantalla; pantalla que no está en la hoja = sin globito */
 function salvHook(){if(!window.SALVADOR)return;try{
   var k=VISTA==="inicio"?"Entrada a Armá tu semana":VISTA==="quiz"?PREG[PASO].t:VISTA==="presu"?"¿Cuánto querés gastar?":
@@ -1803,7 +1810,7 @@ function sumarAlCarrito(){var R=resumen(),P=R.P,rows=P.rows.filter(function(r){r
   FTKCAR.setAts({rows:rows,platos:R.platos,prom:Math.round(R.prom),semana:sem,pers:S.pers,budget:ST.budget||null,freezer:R.F.map(function(x){return {cod:x.c,queda:x.txt};})});
   var nf={};R.F.forEach(function(x){nf[x.c]=Math.round(x.q);});
   ST.pendUlt={t:Date.now(),ult:{fecha:Date.now(),plan:(ST.plan||[]).map(serial),elig:ST.elig.map(serial),budget:ST.budget,platos:R.platos,total:P.total,ahorro:Math.round(R.ahorro),pers:S.pers},freezer:{fecha:Date.now(),items:nf}};
-  guardarTodo();location.href="pedido-nuevo.html?v=20270101b";}
+  guardarTodo();location.href="pedido-nuevo.html?v=20270102a";}
 /* cuando "Mi pedido" ya se mandó: recién ahí queda guardado el freezer y "la semana pasada" */
 (function(){if(ST.pendUlt&&ST.enviadoDesdeCarrito&&ST.enviadoDesdeCarrito>=ST.pendUlt.t){ST.ult=ST.pendUlt.ult;ST.ult.fecha=ST.enviadoDesdeCarrito;ST.freezer=ST.pendUlt.freezer;ST.usarFrz=true;ST.pv={};ST.pendUlt=null;ST.enviadoDesdeCarrito=null;guardar();}})();
 /* freezer de la semana pasada (V2 4.2) */
@@ -2102,7 +2109,7 @@ pintar();
 <script>
 /* Banchi 19/12 (BASE_DE_APPS): primero se pinta la pantalla con el esqueleto y después se bajan precios, productos y recetas
    y arranca el programa, en el mismo orden de siempre. Así nunca se ve la pantalla en blanco. */
-(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20270101b"},{src:"combos.js?v=20270101b"},{src:"salvador.js?v=20270101b"},{src:"nav.js?v=20270101b"},{id:"ftkMain"}],hecho=false;
+(function(){var L=[{src:"precios.js"},{src:"carrito.js?v=20270102a"},{src:"combos.js?v=20270102a"},{src:"salvador.js?v=20270102a"},{src:"nav.js?v=20270102a"},{id:"ftkMain"}],hecho=false;
   function corre(){if(hecho)return;hecho=true;var i=0;(function sig(){if(i>=L.length)return;var x=L[i++],sc=document.createElement("script");
     if(x.src){sc.src=x.src;sc.onload=sc.onerror=sig;document.body.appendChild(sc);}
     else{var t=document.getElementById(x.id);sc.textContent=t?t.textContent:"";document.body.appendChild(sc);sig();}})();}
